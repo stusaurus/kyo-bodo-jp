@@ -256,6 +256,45 @@ def fetch_inspections(session):
             ("PARTIAL" if observed else "UNAVAILABLE"), "pages": pages}
 
 
+def parse_sitemap_status(payload):
+    """Report only the exact public sitemap, without treating missing data as zero."""
+    if not isinstance(payload, dict) or payload.get("path") != SITE + "sitemap.xml":
+        return {"status": "UNAVAILABLE", "reason": "UNEXPECTED_SITEMAP"}
+    def count(value):
+        if isinstance(value, bool):
+            return None
+        if isinstance(value, (int, str)) and re.fullmatch(r"[0-9]{1,18}", str(value)):
+            return int(value)
+        return None
+    def timestamp(key):
+        value = payload.get(key)
+        if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z", value):
+            return None
+        try:
+            dt.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        return value
+    pending = payload.get("isPending")
+    pending = pending if isinstance(pending, bool) else None
+    entries = payload.get("contents")
+    web = [row for row in entries if isinstance(row, dict) and row.get("type") == "web"] if isinstance(entries, list) else []
+    return {"status": "OBSERVED", "pending": pending,
+            "last_submitted_utc": timestamp("lastSubmitted"),
+            "last_downloaded_utc": timestamp("lastDownloaded"),
+            "errors": count(payload.get("errors")), "warnings": count(payload.get("warnings")),
+            "web_urls_submitted": count(web[0].get("submitted")) if len(web) == 1 else None}
+
+
+def fetch_sitemap_status(session):
+    endpoint = (GSC_API + "/sites/" + quote(SITE, safe="") +
+                "/sitemaps/" + quote(SITE + "sitemap.xml", safe=""))
+    try:
+        return parse_sitemap_status(safe_json(session.get(endpoint, timeout=30), "GSC_SITEMAP"))
+    except Exception:
+        return {"status": "UNAVAILABLE", "reason": "SITEMAP_API_FAILED"}
+
+
 def fetch_gsc(session, today):
     windows = report_dates(today)
     access = safe_json(session.get(GSC_API + "/sites", timeout=30), "GSC_ACCESS")
@@ -278,6 +317,7 @@ def fetch_gsc(session, today):
     except Exception:
         result["search_queries"] = {"status": "UNAVAILABLE", "reason": "QUERY_API_FAILED", "rows": None}
     result["url_inspection"] = fetch_inspections(session)
+    result["sitemap_status"] = fetch_sitemap_status(session)
     return result
 
 
@@ -483,6 +523,20 @@ def to_markdown(report):
                              "：表示 " + str(item["impressions"]) +
                              "、クリック " + str(item["clicks"]) +
                              "、平均順位 " + str(item["average_position"]))
+    sitemap = b.get("sitemap_status")
+    if sitemap:
+        lines += ["", "### GSC サイトマップ処理状況（読み取り専用）",
+                  "- 状態：" + sitemap["status"]]
+        if sitemap["status"] == "OBSERVED":
+            def known(value):
+                return str(value) if value is not None else "不明"
+            lines += ["- 処理待ち：" + known(sitemap["pending"]),
+                      "- 最終送信UTC：" + known(sitemap["last_submitted_utc"]),
+                      "- 最終ダウンロードUTC：" + known(sitemap["last_downloaded_utc"]),
+                      "- エラー数：" + known(sitemap["errors"]),
+                      "- 警告数：" + known(sitemap["warnings"]),
+                      "- web URL数（Google報告）： " + known(sitemap["web_urls_submitted"]),
+                      "- URL数はインデックス登録数ではありません。処理待ち・欠損値は取得失敗や0と同一視しません。"]
     inspection = b.get("url_inspection")
     if inspection:
         lines += ["", "### GSC URL検査（Googleインデックス内の保存情報）",
