@@ -9,9 +9,9 @@ const source=fs.readFileSync(path.join(__dirname,'../assets/two-player-quick-fil
 function build(records) {
   const items=records.map(record=>({dataset:{
     timeMax:String(record.minutes),minAge:String(record.age),
-    cooperative:record.coop?'1':'0'
+    cooperative:record.coop?'1':'0',beginner:record.beginner===true?'1':'0'
   },hidden:false}));
-  const fields={minutes:'0',style:'any',age:'0'};
+  const fields={minutes:'0',style:'any',age:'0',experience:'any'};
   const counter={textContent:''};
   const empty={hidden:true};
   let onChange,onMore;
@@ -145,4 +145,15 @@ test('expand shows only all matching results and new filters reset to three',()=
   assert.deepEqual(app.visible(),[1]);
   assert.equal(app.more.hidden,true);
   assert.equal(app.more.attrs['aria-expanded'],'false');
+});
+
+
+test('beginner option combines with time age and cooperation, resets without changing default order',()=>{
+  const app=build([{minutes:20,age:7,coop:false,beginner:true},{minutes:15,age:6,coop:true,beginner:true},{minutes:20,age:7,coop:false,beginner:false},{minutes:30,age:7,coop:true,beginner:true},{minutes:15,age:9,coop:true,beginner:true}]);
+  app.change({minutes:'20',age:'7',experience:'beginner'});
+  assert.deepEqual(app.visible(),[0,1]);
+  app.change({style:'cooperative'});
+  assert.deepEqual(app.visible(),[1]);
+  app.change({experience:'any',style:'any',age:'0',minutes:'0'});
+  assert.deepEqual(app.visible(),[0,1,2]);
 });

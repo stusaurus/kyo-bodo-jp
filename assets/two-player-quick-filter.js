@@ -1,5 +1,6 @@
 /* Filter only verified two-player catalog metadata already rendered in HTML.
- * Not a ranking, recommendation score, availability or popularity claim.
+ * Beginner flag is an explicitly labeled editorial criterion, not publisher metadata.
+ * Not a ranking, availability or popularity claim.
  */
 (function(){
   'use strict';
@@ -18,13 +19,15 @@
       var max=Number(settings.get('minutes')||0);
       var age=Number(settings.get('age')||0);
       var style=settings.get('style');
+      var beginner=settings.get('experience')==='beginner';
       var coop=style==='cooperative',versus=style==='versus';
       var matched=items.filter(function(node){
         var time=Number(node.dataset.timeMax),minAge=Number(node.dataset.minAge);
         return Number.isFinite(time)&&time>0&&Number.isFinite(minAge)&&minAge>=0
           &&(!max||time<=max)&&(!age||minAge<=age)
           &&(!coop||node.dataset.cooperative==='1')
-          &&(!versus||node.dataset.cooperative==='0');
+          &&(!versus||node.dataset.cooperative==='0')
+          &&(!beginner||node.dataset.beginner==='1');
       });
       var chosen=expanded?matched:matched.slice(0,3);
       if(more){
