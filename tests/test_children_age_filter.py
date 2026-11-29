@@ -39,6 +39,7 @@ def test_age_filter_uses_all_real_catalog_entries_and_only_valid_metadata():
     for row, g in zip(parser.rows, expected):
         assert int(row["data-child-age"]) == g["age"]
         assert int(row["data-child-minutes"]) == g["play_time_max"]
+        assert int(row["data-child-beginner"]) == int(g["difficulty"] <= 2 and g["beginner"] >= 4)
         supported = [int(n) for n in row["data-child-players"].split()]
         assert supported == [n for n in range(2, 7) if m.supports_players(g, n)]
         assert f'href="{m.u("games/" + g["game_id"] + "/")}"' in html
@@ -105,6 +106,10 @@ def test_only_children_scene_changes_and_schema_remains_true():
     child = next(s for s in m.SCENES if s["scene_id"] == "children")
     html = m.scene_page(child)
     assert html.count('id="children-age-compare"') == 1
+    assert f'href="#children-age-compare">掲載{len(eligible())}作品を年齢・人数・時間で絞り込む' in html
+    assert 'id="children-experience" name="experience"' in html
+    assert "初心者向け（編集評価）" in html
+    assert "難しさ5段階中2以下、初心者向け評価4以上" in html
     assert "6〜12歳の子どもの年齢・人数・時間から候補を絞る" in html
     assert "6〜12歳・人数・時間で比較" in html
     assert "assets/children-filter.js" in html
