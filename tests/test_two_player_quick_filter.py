@@ -71,7 +71,7 @@ class TwoPlayerQuickFilterTests(unittest.TestCase):
 
     def test_two_player_page_quick_selector_uses_full_verified_catalog(self):
         page = scene_page(self.scene)
-        section = re.search(r'<section class="two-player-quick".*?</section>', page, re.S)
+        section = re.search(r'<section\b(?=[^>]*\bid="two-player-quick-filter")(?=[^>]*\bclass="two-player-quick")[^>]*>.*?</section>', page, re.S)
         self.assertIsNotNone(section)
         quick = section.group(0)
         self.assertEqual(quick.count(' data-two-game '), len(self.games))

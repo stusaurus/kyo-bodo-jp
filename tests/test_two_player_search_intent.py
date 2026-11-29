@@ -60,3 +60,17 @@ def test_home_has_descriptive_link_to_existing_two_player_search_entry():
     home = m.home()
     assert '2人用ボードゲームの対戦・協力と遊び方を比べる' in home
     assert f'<a href="{m.u("scenes/two-player/")}">2人用ボードゲーム' in home
+
+
+def test_two_player_hero_links_to_full_quick_filter_only_on_two_player_page():
+    scene = next(x for x in m.SCENES if x["scene_id"] == "two-player")
+    page = m.scene_page(scene)
+    count = sum(1 for g in m.GAMES if m.supports_players(g, 2)
+                and int(g["play_time_max"]) > 0 and int(g["age"]) >= 0)
+    hero = page.split('class="scene-hero-copy"', 1)[1].split('class="scene-art', 1)[0]
+    assert f'href="#two-player-quick-filter">2人対応{count}作品を時間・年齢で絞り込む' in hero
+    assert hero.index('href="#two-player-quick-filter"') < hero.index('href="#two-player-choices"')
+    assert page.count('id="two-player-quick-filter"') == 1
+    for other in m.SCENES:
+        if other["scene_id"] != "two-player":
+            assert 'href="#two-player-quick-filter"' not in m.scene_page(other)
