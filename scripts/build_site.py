@@ -589,12 +589,12 @@ def children_age_filter():
         rows.append(
             f'<li class="children-choice-item" data-child-game="{e(g["game_id"])}" '
             f'data-child-age="{g["age"]}" data-child-players="{players}" '
-            f'data-child-minutes="{g["play_time_max"]}"{hidden}>'
+            f'data-child-minutes="{g["play_time_max"]}" data-child-beginner="{int(g["difficulty"] <= 2 and g["beginner"] >= 4)}"{hidden}>'
             f'<a href="{u("games/" + g["game_id"] + "/")}" data-track="game_detail_click" '
             f'data-game-id="{e(g["game_id"])}" data-source="children_age_filter">'
             f'<strong>{e(g["title"])}</strong>'
             f'<span>{e(player_label(g))}／{format_play_time(g)}／対象{g["age"]}歳〜</span>'
-            f'<small>すること：{e(g["how_to_play"][1])}</small>'
+            f'<small>{"初心者向け（編集評価）／" if g["difficulty"] <= 2 and g["beginner"] >= 4 else ""}すること：{e(g["how_to_play"][1])}</small>'
             '</a></li>'
         )
     nine_year_olds = [g for g in eligible if g["age"] == 9]
@@ -619,7 +619,7 @@ def children_age_filter():
 <h2 id="children-choice-heading">6〜12歳の子どもの年齢・人数・時間から候補を絞る</h2>
 <p>最年少の子どもの年齢を6〜12歳の1歳刻みで選べます。9歳なら「9歳」を指定すると、対象年齢が9歳以下の掲載作品を探せます。
 参加する人数と遊べる時間も指定できます。表示するのは<strong>掲載データの対象年齢以下・人数対応・所要時間上限以内</strong>をすべて満たす作品です。
-人気順や実際に遊んだ評価ではありません。</p>
+初心者向けは当サイトの編集評価（難しさ5段階中2以下、初心者向け評価4以上）で絞れます。メーカー公式評価ではなく、人気順や実際に遊んだ評価ではありません。</p>
 <p class="small">たとえば「9歳から」の作品には{nine_examples}があります。これらの作品を含め、
 実際に一緒に遊ぶ人数や制限時間で候補が変わります。表示しているのは製品の対象年齢で、
 小学校の学年や9歳の子に必ず合うという保証ではありません。</p>
@@ -628,12 +628,13 @@ def children_age_filter():
 <label for="children-age">最年少の子どもの年齢<select id="children-age" name="age">{ages}</select></label>
 <label for="children-players">実際に遊ぶ人数（大人も含む）<select id="children-players" name="players">{players}</select></label>
 <label for="children-time">遊べる時間の上限<select id="children-time" name="minutes">{times}</select></label>
-<button id="children-choice-reset" type="button">6歳・2人・20分に戻す</button>
+<label for="children-experience">ルールの難しさ<select id="children-experience" name="experience"><option value="any" selected>指定なし</option><option value="beginner">初心者向け</option></select></label>
+<button id="children-choice-reset" type="button">6歳・2人・20分に戻す（難しさ指定なし）</button>
 </form>
 <p class="children-choice-count" role="status" aria-live="polite" aria-atomic="true">
 条件に合う <strong id="children-choice-count">{initial_count}本</strong> ／ カタログ掲載順</p>
 <ul class="children-choice-results" id="children-choice-results">{''.join(rows)}</ul>
-<p class="children-choice-empty" id="children-choice-empty" hidden>この条件に合う掲載作品はありません。年齢はそのままに人数や時間を変えてみてください。</p>
+<p class="children-choice-empty" id="children-choice-empty" hidden>この条件に合う掲載作品はありません。年齢はそのままに人数・時間・難しさの指定を変えてみてください。</p>
 <p class="small">対象年齢は「その年齢から遊べる目安」で、学年・理解度や一緒に遊ぶ大人の人数を保証するものではありません。
 掲載の時間にはルール説明・準備・片付けが含まれない場合があります。
 購入前に販売版の対象年齢・人数・ソロ用ルール・在庫を確認してください。</p>
@@ -907,6 +908,11 @@ def scene_page(s):
     if s["scene_id"] == "friends":
         choice_link += (f'<p><a class="text-link" href="{u("guides/three-player/")}">'
                         '3人で遊べる作品を時間・協力型で比較 →</a></p>')
+
+    if s["scene_id"] == "children":
+        child_count = sum(1 for g in GAMES if g["age"] <= 12 and any(supports_players(g, n) for n in range(2, 7)))
+        choice_link += (f'<div><a class="btn" href="#children-age-compare">'
+                        f'掲載{child_count}作品を年齢・人数・時間で絞り込む →</a></div>')
 
     if s["scene_id"] in ("children", "family"):
         choice_link += (f'<p class="small"><a class="text-link" '
