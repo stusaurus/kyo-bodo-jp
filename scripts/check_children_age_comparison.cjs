@@ -97,7 +97,30 @@ async function visibleIds(page){
         }
         console.log(JSON.stringify({width,scenario:config.label,matched:ids.length,errors:0,overflow:0}));
       }
+      await page.locator('#children-age').selectOption('9');
+      await page.locator('#children-players').selectOption('2');
+      await page.locator('#children-time').selectOption('20');
+      await page.locator('#children-experience').selectOption('beginner');
+      const baseIds=idsFor(9,2,'20');
+      const beginnerIds=eligible.filter(g=>baseIds.includes(g.game_id)&&g.difficulty<=2&&g.beginner>=4).map(g=>g.game_id);
+      assert(beginnerIds.length>0&&beginnerIds.length<baseIds.length);
+      assert.deepEqual(await visibleIds(page),beginnerIds);
+      assert.equal((await page.locator('#children-choice-count').innerText()).trim(),beginnerIds.length+'本');
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+      await page.locator('#children-experience').selectOption('any');
+      assert.deepEqual(await visibleIds(page),baseIds);
+      await page.locator('#children-experience').selectOption('beginner');
+      await page.locator('#children-nine-quick').click();
+      assert.equal(await page.locator('#children-experience').inputValue(),'any');
+      assert.deepEqual(await visibleIds(page),idsFor(9,2,'30'));
+      await page.locator('#children-experience').selectOption('beginner');
       await page.locator('#children-choice-reset').click();
+      assert.equal(await page.locator('#children-experience').inputValue(),'any');
+      const hero=page.locator('.scene-page-hero a[href="#children-age-compare"]');
+      assert((await hero.innerText()).includes('掲載'+eligible.length+'作品'));
+      await hero.click();
+      assert.equal(new URL(page.url()).hash,'#children-age-compare');
+      console.log('CHILDREN_BEGINNER_BROWSER '+JSON.stringify({width,count:beginnerIds.length}));
       assert.deepEqual(await visibleIds(page),idsFor(6,2,'20'),'reset must restore default');
       assert.equal(await page.locator('#children-age').inputValue(),'6');
       const source=page.locator('#children-choice-results li:not([hidden]) a').first();
