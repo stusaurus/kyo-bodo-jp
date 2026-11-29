@@ -7,6 +7,7 @@ Missing credentials, unavailable dimensions and absent rows are NEVER zeroes.
 import datetime as dt
 import json
 import os
+import re
 from pathlib import Path
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
@@ -28,6 +29,7 @@ SCOPES = ("https://www.googleapis.com/auth/analytics.readonly",
           "https://www.googleapis.com/auth/webmasters.readonly")
 AUDIT_DIR = Path("audit-results/free-google")
 GSC_API = "https://www.googleapis.com/webmasters/v3"
+INSPECTION_API = "https://searchconsole.googleapis.com/v1/urlInspection/index:inspect"
 GA_API = "https://analyticsdata.googleapis.com/v1beta"
 
 
@@ -205,6 +207,55 @@ def safe_json(response, source):
     return response.json()
 
 
+def parse_inspection(payload, expected_url):
+    """Allowlist index evidence; never publish arbitrary URLs or response bodies."""
+    try:
+        data = payload["inspectionResult"]["indexStatusResult"]
+        verdict = data["verdict"]
+        if verdict not in ("PASS", "FAIL", "NEUTRAL", "PARTIAL", "VERDICT_UNSPECIFIED"):
+            raise ValueError("invalid verdict")
+    except (KeyError, TypeError, ValueError):
+        return {"status": "UNAVAILABLE", "reason": "MALFORMED_INDEX_RESULT"}
+    def enum_value(key):
+        value = data.get(key)
+        return value if isinstance(value, str) and re.fullmatch(r"[A-Z_]{1,80}", value) else None
+    def canonical_match(key):
+        value = data.get(key)
+        return value == expected_url if isinstance(value, str) and value else None
+    stamp = data.get("lastCrawlTime")
+    if not isinstance(stamp, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?Z", stamp):
+        stamp = None
+    else:
+        try:
+            dt.datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+        except ValueError:
+            stamp = None
+    return {"status": "OBSERVED", "verdict": verdict,
+            "last_crawl_time_utc": stamp,
+            "indexing_state": enum_value("indexingState"),
+            "robots_txt_state": enum_value("robotsTxtState"),
+            "page_fetch_state": enum_value("pageFetchState"),
+            "google_canonical_matches": canonical_match("googleCanonical"),
+            "user_canonical_matches": canonical_match("userCanonical")}
+
+
+def fetch_inspections(session):
+    """Fixed property and five public URLs only; no live test or reindex request."""
+    pages = {}
+    for path in PAGES:
+        url = SITE + path
+        try:
+            payload = safe_json(session.post(INSPECTION_API, json={
+                "inspectionUrl": url, "siteUrl": SITE, "languageCode": "en-US"
+            }, timeout=30), "GSC_INSPECTION")
+            pages[path] = parse_inspection(payload, url)
+        except Exception:
+            pages[path] = {"status": "UNAVAILABLE", "reason": "INSPECTION_API_FAILED"}
+    observed = sum(row["status"] == "OBSERVED" for row in pages.values())
+    return {"status": "OBSERVED" if observed == len(PAGES) else
+            ("PARTIAL" if observed else "UNAVAILABLE"), "pages": pages}
+
+
 def fetch_gsc(session, today):
     windows = report_dates(today)
     access = safe_json(session.get(GSC_API + "/sites", timeout=30), "GSC_ACCESS")
@@ -226,6 +277,7 @@ def fetch_gsc(session, today):
         result["search_queries"] = parse_gsc_queries(disclosed, (start, end))
     except Exception:
         result["search_queries"] = {"status": "UNAVAILABLE", "reason": "QUERY_API_FAILED", "rows": None}
+    result["url_inspection"] = fetch_inspections(session)
     return result
 
 
@@ -431,6 +483,24 @@ def to_markdown(report):
                              "：表示 " + str(item["impressions"]) +
                              "、クリック " + str(item["clicks"]) +
                              "、平均順位 " + str(item["average_position"]))
+    inspection = b.get("url_inspection")
+    if inspection:
+        lines += ["", "### GSC URL検査（Googleインデックス内の保存情報）",
+                  "- 状態：" + inspection["status"],
+                  "- 公開URLテスト・再クロール要求・順位の保証ではありません。"]
+        for path, item in inspection["pages"].items():
+            if item["status"] != "OBSERVED":
+                lines.append("- " + (path or "トップ") + "：不明（取得失敗）")
+                continue
+            def match_label(value):
+                return "一致" if value is True else ("不一致" if value is False else "不明")
+            lines.append("- " + (path or "トップ") + "：判定 " + item["verdict"] +
+                         "、最終クロールUTC " + (item["last_crawl_time_utc"] or "不明") +
+                         "、Google canonical " + match_label(item["google_canonical_matches"]) +
+                         "、宣言 canonical " + match_label(item["user_canonical_matches"]) +
+                         "、取得 " + (item["page_fetch_state"] or "不明") +
+                         "、robots " + (item["robots_txt_state"] or "不明") +
+                         "、indexing " + (item["indexing_state"] or "不明"))
     campaigns = report.get("note_campaigns", {CAMPAIGN: a})
     for campaign, a in campaigns.items():
         lines += ["", "### GA4（note：" + campaign + "）", "- 状態：" + a["status"]]
