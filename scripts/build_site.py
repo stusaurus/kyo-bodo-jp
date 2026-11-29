@@ -872,7 +872,15 @@ def scene_page(s):
                   if s['rule']['type'] == 'players' else
                   'シーン条件と編集評価による適合度順。同点はカタログ掲載順です。')
     scene_i=SCENE_ART[s["scene_id"]]
-    choice_link = '<div><a class="text-link" href="#two-player-choices">2人向け・協力の候補から選ぶ →</a></div>' if s["scene_id"] == "two-player" else ""
+    choice_link = ""
+    if s["scene_id"] == "two-player":
+        quick_count = sum(1 for g in GAMES if supports_players(g, 2)
+                          and int(g["play_time_max"]) > 0 and int(g["age"]) >= 0)
+        choice_link = (
+            f'<div><a class="btn" href="#two-player-quick-filter">'
+            f'2人対応{quick_count}作品を時間・年齢で絞り込む →</a></div>'
+            '<div><a class="text-link" href="#two-player-choices">2人向け・協力の候補から選ぶ →</a></div>'
+        )
     if s["scene_id"] == "short":
         # The full 10/15/20-minute finder already exists below the
         # comparison table; let search visitors reach it from the hero.

@@ -57,7 +57,7 @@ def render_two_player_quick_filter(games, url, asset_url, player_label, supports
         )
         filters.append(f'<fieldset><legend>{legend}</legend><div class="two-quick-options">{opts}</div></fieldset>')
     return (
-        '<section class="two-player-quick" data-two-player-quick-filter'
+        '<section id="two-player-quick-filter" class="two-player-quick" data-two-player-quick-filter'
         ' aria-labelledby="two-player-quick-title">'
         '<div class="eyebrow">CHOOSE IN THREE TAPS</div>'
         '<h2 id="two-player-quick-title">2人で遊ぶ、条件から3本を見つける</h2>'

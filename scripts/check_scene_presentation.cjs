@@ -99,6 +99,22 @@ function serve(root,port){return new Promise(resolve=>{
      assert.equal(await table.locator('thead th').count(),7,'Factual play-step column missing');
      assert.equal(await table.locator('tbody tr').count(),12);
      const quick=page.locator('[data-two-player-quick-filter]');
+     const heroQuick=page.locator('.scene-hero-copy a[href="#two-player-quick-filter"]');
+     assert.equal(await heroQuick.count(),1);
+     const quickCount=await quick.locator('[data-two-game]').count();
+     assert((await heroQuick.innerText()).includes(String(quickCount)+'作品'));
+     await heroQuick.click();
+     assert.equal(await page.evaluate(()=>location.hash),'#two-player-quick-filter');
+     await page.waitForFunction(()=>{
+       const title=document.querySelector('#two-player-quick-title');
+       const header=document.querySelector('.site-header');
+       if(!title||!header)return false;
+       const box=title.getBoundingClientRect();
+       return box.top>=header.getBoundingClientRect().bottom-2 && box.bottom<=innerHeight;
+     });
+     assert(await quick.isVisible());
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+     console.log('TWO_PLAYER_HERO_QUICK '+JSON.stringify({width,count:quickCount}));
      await quick.locator('input[name="style"][value="versus"]').check();
      assert.equal(await quick.locator('[data-two-game]:visible').count(),3);
      assert((await quick.locator('[data-two-game]:visible').evaluateAll(els=>els.map(x=>x.dataset.cooperative))).every(x=>x==='0'));
