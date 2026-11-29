@@ -17,6 +17,7 @@ class TwoPlayerQuickFilterTests(unittest.TestCase):
         self.assertEqual(html.count('data-time-max='), len(self.games))
         self.assertEqual(html.count('data-min-age='), len(self.games))
         self.assertEqual(html.count('data-cooperative='), len(self.games))
+        self.assertEqual(html.count('data-beginner='), len(self.games))
         self.assertIn('data-two-quick-count role="status" aria-live="polite"', html)
         self.assertIn('two-player-quick-filter.js', html)
         self.assertNotIn('人気順におすすめ', html)
@@ -33,6 +34,18 @@ class TwoPlayerQuickFilterTests(unittest.TestCase):
         self.assertEqual(page.count(' data-two-game '), len(self.games))
         self.assertEqual(len(set(re.findall(r'data-game-id="([^"]+)"', page))), len(self.games))
         self.assertIn('人気・優劣・購入可能性の順位ではありません', page)
+
+    def test_beginner_filter_is_labeled_and_uses_existing_editorial_scores(self):
+        html = render_two_player_quick_filter(self.games, u, asset, player_label, supports_players)
+        matches = re.findall(r'<li data-two-game[^>]* data-beginner="([01])"[^>]*>.*?data-game-id="([^"]+)"', html, re.S)
+        expected = {g["game_id"]: str(int(g["difficulty"] <= 2 and g["beginner"] >= 4)) for g in self.games}
+        self.assertEqual({gid: flag for flag, gid in matches}, expected)
+        self.assertIn('name="experience" value="beginner"', html)
+        self.assertIn('初心者向け（編集評価）', html)
+        self.assertIn('難しさ5段階中2以下、初心者向け評価4以上', html)
+        self.assertIn('実遊レビューやメーカー公認の難易度ではありません', html)
+        self.assertIn('0', expected.values())
+        self.assertIn('1', expected.values())
 
     def test_non_matching_game_never_enters_shortlist(self):
         game = dict(self.games[0], players_min=3, players_max=5)

@@ -156,6 +156,14 @@ function serve(root,port){return new Promise(resolve=>{
      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'filtered result page overflow');
      await quick.locator('input[name="age"][value="9"]').check();
      const nine=await expectedIds(20,9,'any');
+     await quick.locator('input[name="experience"][value="beginner"]').check();
+     const beginnerIds=await quick.locator('[data-two-game]').evaluateAll(els=>els.filter(x=>x.dataset.beginner==='1'&&Number(x.dataset.timeMax)<=20&&Number(x.dataset.minAge)<=9).map(x=>x.querySelector('a').dataset.gameId));
+     assert(beginnerIds.length>0 && beginnerIds.length<nine.length,'beginner criteria must narrow actual catalog');
+     assert.deepEqual(await visibleIds(),beginnerIds.slice(0,3));
+     if(beginnerIds.length>3){await more.click();assert.deepEqual(await visibleIds(),beginnerIds);}
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+     await quick.locator('input[name="experience"][value="any"]').check();
+     console.log('TWO_PLAYER_BEGINNER_BROWSER '+JSON.stringify({width,count:beginnerIds.length}));
      assert.deepEqual(await visibleIds(),nine.slice(0,3));
      assert.equal(await more.getAttribute('aria-expanded'),'false');
      await quick.locator('input[name="style"][value="cooperative"]').check();

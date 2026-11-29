@@ -1,4 +1,4 @@
-"""Optional 2-player shortlist based only on published metadata, never rankings."""
+"""Optional 2-player shortlist using published specs and explicitly labeled editorial difficulty, never rankings."""
 from html import escape
 
 
@@ -31,21 +31,25 @@ def render_two_player_quick_filter(games, url, asset_url, player_label, supports
         label = escape(str(player_label(g)), quote=True)
         format_label = ("掲載人数が2人だけ · "
                         if g["players_min"] == g["players_max"] == 2 else "")
+        beginner = int(g["difficulty"]) <= 2 and int(g["beginner"]) >= 4
         rows.append(
             f'<li data-two-game data-time-max="{time}" data-min-age="{age}"'
             f' data-cooperative="{1 if g["cooperative"] else 0}"'
+            f' data-beginner="{1 if beginner else 0}"'
             f'{" hidden" if i >= 3 else ""}>'
             f'<a data-track="game_detail_click" data-source="two_player_quick"'
             f' data-game-id="{gid}" href="{escape(url("games/" + g["game_id"] + "/"), quote=True)}">'
             f'<strong>{title}</strong><span>{label} · {format_label}'
             f'{format_play_time(g)} · 対象{age}歳〜 · '
-            f'{"協力" if g["cooperative"] else "非協力"}</span></a></li>'
+            f'{"協力" if g["cooperative"] else "非協力"}'
+            f'{" · 初心者向け（編集評価）" if beginner else ""}</span></a></li>'
         )
     if not rows:
         return ""
     choices = (
         ("minutes", "遊べる時間", (("0", "指定なし"), ("15", "15分以内"), ("20", "20分以内"), ("30", "30分以内"), ("60", "60分以内"))),
         ("style", "遊び方", (("any", "どちらでも"), ("versus", "対戦するゲーム"), ("cooperative", "協力するゲーム"))),
+        ("experience", "ルールの難しさ", (("any", "指定なし"), ("beginner", "初心者向け"))),
         ("age", "一番小さい人の年齢", (("0", "指定なし"),) + tuple((str(age), f"{age}歳") for age in sorted(set(range(4, 15)) | {int(g["age"]) for g in eligible if int(g["age"]) > 0}))),
     )
     filters = []
@@ -59,10 +63,10 @@ def render_two_player_quick_filter(games, url, asset_url, player_label, supports
     return (
         '<section id="two-player-quick-filter" class="two-player-quick" data-two-player-quick-filter'
         ' aria-labelledby="two-player-quick-title">'
-        '<div class="eyebrow">CHOOSE IN THREE TAPS</div>'
+        '<div class="eyebrow">CHOOSE BY YOUR CONDITIONS</div>'
         '<h2 id="two-player-quick-title">2人で遊ぶ、条件から3本を見つける</h2>'
-        '<p>掲載カタログの2人対応' + str(len(rows)) + '本から、時間・遊び方・年齢で絞ります。'
-        '確認できた対応人数・所要時間上限・対象年齢だけで判定。'
+        '<p>掲載カタログの2人対応' + str(len(rows)) + '本から、時間・遊び方・年齢・ルールの難しさで絞ります。'
+        '人数・所要時間上限・対象年齢は掲載仕様で判定。初心者向けは当サイトの編集評価（難しさ5段階中2以下、初心者向け評価4以上）です。実遊レビューやメーカー公認の難易度ではありません。'
         '人気・優劣・購入可能性の順位ではありません。</p>'
         '<form aria-label="2人用ゲームの簡単な絞り込み">' + "".join(filters) + '</form>'
         '<p class="two-quick-count" data-two-quick-count role="status" aria-live="polite">'
