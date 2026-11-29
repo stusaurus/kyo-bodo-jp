@@ -14,8 +14,9 @@
   var ages=document.getElementById('children-age');
   var players=document.getElementById('children-players');
   var times=document.getElementById('children-time');
+  var experience=document.getElementById('children-experience');
   var rows=Array.prototype.slice.call(root.querySelectorAll('li[data-child-game]'));
-  if(!form||!count||!empty||!reset||!ages||!players||!times||!rows.length) return;
+  if(!form||!count||!empty||!reset||!ages||!players||!times||!experience||!rows.length) return;
 
   function matches(row){
     var age=Number(ages.value),size=String(players.value);
@@ -23,7 +24,8 @@
     var supported=(row.dataset.childPlayers||'').split(' ');
     return Number(row.dataset.childAge)<=age &&
       supported.indexOf(size)!==-1 &&
-      (minutes==='any'||Number(row.dataset.childMinutes)<=Number(minutes));
+      (minutes==='any'||Number(row.dataset.childMinutes)<=Number(minutes)) &&
+      (experience.value!=='beginner'||row.dataset.childBeginner==='1');
   }
   function render(){
     var visible=0;
@@ -52,13 +54,14 @@
       ages.value='9';
       players.value='2';
       times.value='30';
+      experience.value='any';
       track('nine_year_quick',render());
       ages.focus();
     });
   }
   render();
   form.addEventListener('submit',function(event){event.preventDefault()});
-  [ages,players,times].forEach(function(input){
+  [ages,players,times,experience].forEach(function(input){
     input.addEventListener('change',function(){
       track(input.name,render());
     });
@@ -67,6 +70,7 @@
     ages.value='6';
     players.value='2';
     times.value='20';
+    experience.value='any';
     track('reset',render());
     ages.focus();
   });
