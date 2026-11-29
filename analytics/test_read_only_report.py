@@ -279,6 +279,55 @@ class FreeOfficialMeasurementTests(TestCase):
         self.assertEqual(r["status"], "NOT_AUTHORIZED")
         self.assertEqual(r["reason"], "EXACT_SITE_PERMISSION_MISSING")
 
+    def test_inspection_missing_is_unknown_and_foreign_canonical_is_not_exposed(self):
+        url = m.SITE + "scenes/children/"
+        payload = {"inspectionResult": {"indexStatusResult": {
+            "verdict": "PASS", "lastCrawlTime": "2026-11-09T10:29:00Z",
+            "googleCanonical": "https://other.example/?private=secret",
+            "userCanonical": url, "pageFetchState": "SUCCESSFUL",
+            "robotsTxtState": "ALLOWED", "indexingState": "INDEXING_ALLOWED"}}}
+        result = m.parse_inspection(payload, url)
+        self.assertEqual(result["status"], "OBSERVED")
+        self.assertFalse(result["google_canonical_matches"])
+        self.assertTrue(result["user_canonical_matches"])
+        self.assertEqual(result["last_crawl_time_utc"], "2026-11-09T10:29:00Z")
+        self.assertNotIn("private", str(result))
+        empty = m.parse_inspection({"inspectionResult": {"indexStatusResult": {
+            "verdict": "NEUTRAL"}}}, url)
+        self.assertIsNone(empty["last_crawl_time_utc"])
+        self.assertIsNone(empty["google_canonical_matches"])
+        self.assertEqual(m.parse_inspection({}, url)["status"], "UNAVAILABLE")
+
+    def test_inspections_are_read_only_fixed_scope_and_partial_failure_isolated(self):
+        class Response:
+            status_code = 200
+            def __init__(self, url):
+                self.url = url
+            def json(self):
+                return {"inspectionResult": {"indexStatusResult": {
+                    "verdict": "PASS", "googleCanonical": self.url}}}
+        class Session:
+            def __init__(self):
+                self.calls = []
+            def post(self, endpoint, json, **kwargs):
+                assert endpoint == m.INSPECTION_API
+                assert json["siteUrl"] == m.SITE
+                self.calls.append(json["inspectionUrl"])
+                if json["inspectionUrl"].endswith("scenes/couple/"):
+                    raise RuntimeError("untrusted response")
+                return Response(json["inspectionUrl"])
+        session = Session()
+        result = m.fetch_inspections(session)
+        self.assertEqual(session.calls, [m.SITE + p for p in m.PAGES])
+        self.assertEqual(result["status"], "PARTIAL")
+        self.assertEqual(result["pages"]["scenes/couple/"]["status"], "UNAVAILABLE")
+        self.assertTrue(result["pages"]["scenes/children/"]["google_canonical_matches"])
+        md = m.to_markdown({"ga4": {"status": "NO_OBSERVED_ROWS"},
+                            "gsc": {"status": "OBSERVED_ROWS", "url_inspection": result}})
+        self.assertIn("公開URLテスト・再クロール要求・順位の保証ではありません", md)
+        self.assertIn("scenes/couple/：不明", md)
+        self.assertNotIn("untrusted response", md)
+
 
 if __name__ == "__main__":
     import unittest
