@@ -217,3 +217,16 @@ def test_children_search_answer_counts_all_seven_ages_and_uses_varied_examples()
             assert expected["age"] == 9
     assert len(used) >= 5
     assert "人気順や実際に遊んだ評価ではありません" in html
+
+
+def test_age_examples_offer_exact_filter_shortcuts_and_keep_static_links():
+    from pathlib import Path
+    html = m.children_search_answer()
+    for age in range(6, 13):
+        candidates = [g for g in eligible() if g["age"] <= age and m.supports_players(g, 3)
+                      and g["play_time_max"] <= 30]
+        if candidates:
+            assert f'data-child-example-age="{age}" aria-controls="children-age-compare" hidden>{age}歳の{len(candidates)}本を比較' in html
+    js = Path("assets/children-filter.js").read_text(encoding="utf-8")
+    assert "track('age_example_quick',render())" in js
+    assert "最年少の子どもの年齢が掲載対象年齢以上" in m.children_age_filter()
