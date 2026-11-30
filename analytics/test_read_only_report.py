@@ -370,6 +370,57 @@ class FreeOfficialMeasurementTests(TestCase):
         self.assertIn("処理待ち：True", md)
         self.assertIn("エラー数：不明", md)
 
+    def test_inventory_sitemap_rejects_foreign_duplicates_and_incomplete(self):
+        def xml(paths):
+            return ('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
+                    ''.join('<url><loc>' + url + '</loc></url>' for url in paths) +
+                    '</urlset>').encode()
+        base = [m.SITE + p for p in m.PAGES]
+        paths = m.parse_inventory_sitemap(xml(base + [m.SITE + "games/ito/"]))
+        self.assertEqual(len(paths), 6)
+        self.assertEqual(paths[-1], "games/ito/")
+        for bad in (base + [base[0]], base + ["https://other.example/"],
+                    base + [m.SITE + "games/ito/?x=1"], base[:-1]):
+            with self.assertRaises(ValueError):
+                m.parse_inventory_sitemap(xml(bad))
+
+    def test_inventory_reuses_priority_and_stops_on_quota(self):
+        class Response:
+            status_code = 429
+        class Session:
+            def __init__(self):
+                self.urls = []
+            def post(self, endpoint, json, **kwargs):
+                assert endpoint == m.INSPECTION_API
+                assert json["siteUrl"] == m.SITE
+                self.urls.append(json["inspectionUrl"])
+                return Response()
+        session = Session()
+        priority = {p: {"status": "OBSERVED", "verdict": "PASS"} for p in m.PAGES}
+        paths = list(m.PAGES) + ["scenes/short/", "games/ito/"]
+        with mock.patch.object(m, "read_public_inventory", return_value=paths):
+            result = m.fetch_index_inventory(session, dt.date(2026, 12, 1), priority)
+        self.assertEqual(session.urls, [m.SITE + "scenes/short/"])
+        self.assertEqual(result["counts"], {"pass": 5, "nonpass": 0, "unknown": 2})
+        self.assertEqual(result["status"], "PARTIAL")
+        self.assertEqual(result["pages"]["games/ito/"]["reason"], "BUDGET_OR_QUOTA_STOP")
+        self.assertEqual(m.fetch_index_inventory(object(), dt.date(2026, 11, 30), priority)["status"],
+                         "NOT_SCHEDULED")
+
+    def test_inventory_counts_observed_nonpass_separately(self):
+        class Response:
+            status_code = 200
+            def json(self):
+                return {"inspectionResult": {"indexStatusResult": {"verdict": "NEUTRAL"}}}
+        class Session:
+            def post(self, endpoint, json, **kwargs):
+                return Response()
+        priority = {p: {"status": "OBSERVED", "verdict": "PASS"} for p in m.PAGES}
+        with mock.patch.object(m, "read_public_inventory", return_value=list(m.PAGES) + ["games/ito/"]):
+            result = m.fetch_index_inventory(Session(), dt.date(2026, 12, 1), priority)
+        self.assertEqual(result["counts"], {"pass": 5, "nonpass": 1, "unknown": 0})
+        self.assertEqual(result["status"], "OBSERVED")
+
 
 if __name__ == "__main__":
     import unittest

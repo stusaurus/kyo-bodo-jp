@@ -9,6 +9,9 @@ import json
 import os
 import re
 from pathlib import Path
+import time
+import xml.etree.ElementTree as ET
+from urllib.request import urlopen
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
@@ -256,6 +259,85 @@ def fetch_inspections(session):
             ("PARTIAL" if observed else "UNAVAILABLE"), "pages": pages}
 
 
+INVENTORY_LIMIT = 160
+INVENTORY_SECONDS = 240
+INVENTORY_WEEKDAYS = (1, 4)  # Tuesday and Friday, JST
+
+
+def parse_inventory_sitemap(raw):
+    """Accept only a bounded list of paths on this exact project."""
+    if len(raw) > 262144 or b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+        raise ValueError("unsafe sitemap")
+    ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    root = ET.fromstring(raw)
+    if root.tag != ns + "urlset":
+        raise ValueError("not a sitemap urlset")
+    paths = []
+    for node in root:
+        locs = node.findall(ns + "loc")
+        if node.tag != ns + "url" or len(locs) != 1:
+            raise ValueError("invalid sitemap entry")
+        loc = locs[0].text
+        if not loc or not loc.startswith(SITE):
+            raise ValueError("foreign sitemap URL")
+        path = loc[len(SITE):]
+        if not re.fullmatch(r"(?:[a-z0-9-]+/)*", path) or path in paths:
+            raise ValueError("noncanonical or duplicate path")
+        paths.append(path)
+    if not paths or len(paths) > INVENTORY_LIMIT or not set(PAGES).issubset(paths):
+        raise ValueError("incomplete or oversized inventory")
+    return sorted(paths, key=lambda p: (p not in PAGES, p.startswith("games/"), p))
+
+
+def read_public_inventory():
+    # Never send Google credentials to the public website.
+    url = SITE + "sitemap.xml"
+    with urlopen(url, timeout=15) as response:
+        if response.status != 200 or response.geturl() != url:
+            raise ValueError("unexpected sitemap response")
+        return parse_inventory_sitemap(response.read(262145))
+
+
+def fetch_index_inventory(session, today, priority):
+    """Bounded twice-weekly snapshot; missing coverage remains unknown."""
+    if today.weekday() not in INVENTORY_WEEKDAYS:
+        return {"status": "NOT_SCHEDULED"}
+    try:
+        paths = read_public_inventory()
+    except Exception:
+        return {"status": "UNAVAILABLE", "reason": "PUBLIC_SITEMAP_INVALID_OR_UNAVAILABLE"}
+    results = {}
+    deadline = time.monotonic() + INVENTORY_SECONDS
+    stopped = False
+    for path in paths:
+        if path in priority:
+            results[path] = priority[path]
+            continue
+        if stopped or time.monotonic() >= deadline:
+            results[path] = {"status": "UNAVAILABLE", "reason": "BUDGET_OR_QUOTA_STOP"}
+            continue
+        try:
+            response = session.post(INSPECTION_API, json={
+                "inspectionUrl": SITE + path, "siteUrl": SITE, "languageCode": "en-US"
+            }, timeout=8)
+            if response.status_code in (401, 403, 429):
+                stopped = True
+            results[path] = parse_inspection(safe_json(response, "GSC_INSPECTION"), SITE + path)
+        except Exception:
+            results[path] = {"status": "UNAVAILABLE", "reason": "INSPECTION_API_FAILED"}
+    groups = {g: {"pass": 0, "nonpass": 0, "unknown": 0} for g in ("games", "scenes", "guides", "other")}
+    counts = {"pass": 0, "nonpass": 0, "unknown": 0}
+    for path, row in results.items():
+        key = ("pass" if row.get("status") == "OBSERVED" and row.get("verdict") == "PASS"
+               else "nonpass" if row.get("status") == "OBSERVED" and row.get("verdict") in ("NEUTRAL", "FAIL", "PARTIAL")
+               else "unknown")
+        counts[key] += 1
+        group = path.split("/")[0]
+        groups[group if group in ("games", "scenes", "guides") else "other"][key] += 1
+    return {"status": "OBSERVED" if not counts["unknown"] else "PARTIAL",
+            "inventory_size": len(paths), "counts": counts, "groups": groups, "pages": results}
+
+
 def parse_sitemap_status(payload):
     """Report only the exact public sitemap, without treating missing data as zero."""
     if not isinstance(payload, dict) or payload.get("path") != SITE + "sitemap.xml":
@@ -318,6 +400,7 @@ def fetch_gsc(session, today):
         result["search_queries"] = {"status": "UNAVAILABLE", "reason": "QUERY_API_FAILED", "rows": None}
     result["url_inspection"] = fetch_inspections(session)
     result["sitemap_status"] = fetch_sitemap_status(session)
+    result["index_inventory"] = fetch_index_inventory(session, today, result["url_inspection"]["pages"])
     return result
 
 
@@ -523,6 +606,22 @@ def to_markdown(report):
                              "：表示 " + str(item["impressions"]) +
                              "、クリック " + str(item["clicks"]) +
                              "、平均順位 " + str(item["average_position"]))
+    inventory = b.get("index_inventory")
+    if inventory:
+        lines += ["", "### GSC 全公開URL登録監査（火・金、読み取り専用）",
+                  "- 状態：" + inventory["status"]]
+        if "counts" in inventory:
+            c = inventory["counts"]
+            lines += ["- サイトマップ掲載：" + str(inventory["inventory_size"]),
+                      "- PASS：" + str(c["pass"]) + "、非PASS：" + str(c["nonpass"]) +
+                      "、不明：" + str(c["unknown"]),
+                      "- 非PASSは一律の未登録判定ではありません。不明を未登録とみなしません。"]
+            for group, counts in inventory["groups"].items():
+                lines.append("- " + group + "：" + str(counts))
+            for path, row in inventory["pages"].items():
+                if row.get("verdict") != "PASS":
+                    lines.append("- 要確認 " + (path or "トップ") + "：" +
+                                 row.get("verdict", row.get("reason", "不明")))
     sitemap = b.get("sitemap_status")
     if sitemap:
         lines += ["", "### GSC サイトマップ処理状況（読み取り専用）",
