@@ -496,12 +496,34 @@ def parse_organic(events_response, visits_response, window):
 
 
 
-def parse_organic_breakdown(response, dimension):
-    import re
+def public_landing_label(value, public_paths):
+    """Never emit arbitrary analytics path text; return only known public routes."""
+    prefix = "/kyo-bodo-jp/"
+    if value in ("", "(not set)"):
+        return "(unknown landing page)", "missing"
+    # Drop query and fragment without saving any values.
+    path = value.split("?", 1)[0].split("#", 1)[0]
+    if path == prefix.rstrip("/"):
+        path = prefix
+    if not path.startswith(prefix):
+        raise ValueError("foreign landing")
+    relative = path[len(prefix):]
+    if relative == "index.html" or relative.endswith("/index.html"):
+        relative = relative[:-len("index.html")]
+    elif relative and not relative.endswith("/"):
+        relative += "/"
+    if relative in public_paths:
+        return prefix + relative, "canonical" if value == prefix + relative else "normalized"
+    return "(other site path)", "unrecognized"
+
+
+def parse_organic_breakdown(response, dimension, public_paths=None):
     reason = ga4_quality(response)
     if reason:
         return unavailable("GA4 organic breakdown", reason, "QUALITY_RESTRICTED")
     counts = {}
+    path_kinds = {}
+    public_paths = set(PAGES if public_paths is None else public_paths)
     known_sources = {"google", "bing", "yahoo", "duckduckgo", "baidu", "yandex",
                      "ecosia", "brave", "naver", "aol", "ask"}
     for row in response.get("rows", []):
@@ -518,23 +540,23 @@ def parse_organic_breakdown(response, dimension):
                 if label not in known_sources:
                     label = "(unknown source)" if label in ("(not set)", "") else "(other source)"
             elif dimension == "landingPage":
-                if value in ("", "(not set)"):
-                    label = "(unknown landing page)"
-                elif not value.startswith("/kyo-bodo-jp/"):
+                try:
+                    label, kind = public_landing_label(value, public_paths)
+                except ValueError:
                     return unavailable("GA4 organic breakdown", "UNEXPECTED_LANDING_SCOPE",
                                        "QUALITY_RESTRICTED")
-                elif re.fullmatch(r"/kyo-bodo-jp/(?:[a-z0-9-]+/)*(?:index\.html)?", value):
-                    label = value
-                else:
-                    label = "(other site path)"
+                path_kinds[kind] = path_kinds.get(kind, 0) + count
             else:
                 raise ValueError("unexpected dimension")
             counts[label] = counts.get(label, 0) + count
         except (KeyError, TypeError, ValueError, IndexError):
             return unavailable("GA4 organic breakdown", "MALFORMED_BREAKDOWN", "QUALITY_RESTRICTED")
-    return {"status": "OBSERVED_ROWS" if counts else "NO_OBSERVED_ROWS",
-            "rows": [{"label": k, "sessions_including_tests": v}
-                     for k, v in sorted(counts.items(), key=lambda x: (-x[1], x[0]))]}
+    result = {"status": "OBSERVED_ROWS" if counts else "NO_OBSERVED_ROWS",
+              "rows": [{"label": k, "sessions_including_tests": v}
+                       for k, v in sorted(counts.items(), key=lambda x: (-x[1], x[0]))]}
+    if dimension == "landingPage":
+        result["path_classification_sessions"] = path_kinds
+    return result
 
 
 def fetch_organic(session, today):
@@ -576,7 +598,18 @@ def fetch_organic(session, today):
             result[field] = unavailable('GA4 organic breakdown', 'DIMENSION_UNAVAILABLE', 'DATA_LIMITED')
             continue
         try:
-            result[field] = parse_organic_breakdown(query([dimension], 'sessions', [channel, host, site_path]), dimension)
+            raw = query([dimension], 'sessions', [channel, host, site_path])
+            if dimension == "landingPage":
+                try:
+                    public_paths = read_public_inventory()
+                    coverage = "PUBLIC_SITEMAP"
+                except Exception:
+                    public_paths = PAGES
+                    coverage = "PRIORITY_ONLY"
+                result[field] = parse_organic_breakdown(raw, dimension, public_paths)
+                result[field]["allowlist_coverage"] = coverage
+            else:
+                result[field] = parse_organic_breakdown(raw, dimension)
         except Exception:
             result[field] = unavailable('GA4 organic breakdown', 'BREAKDOWN_QUERY_FAILED')
     return result
