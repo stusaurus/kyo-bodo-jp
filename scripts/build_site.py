@@ -540,14 +540,20 @@ def children_search_answer():
     if not eligible:
         raise ValueError("Children's search answer has no eligible catalog items")
     examples = []
-    for age in (6, 8, 10, 12):
+    used_ids = set()
+    for age in (6, 7, 8, 9, 10, 11, 12):
         candidates = [g for g in eligible if g["age"] <= age
                       and supports_players(g, 3) and g["play_time_max"] <= 30]
         if not candidates:
+            examples.append(f'<li data-example-age="{age}"><strong>{age}歳・大人を含む3人・30分以内</strong>：0本</li>')
             continue
-        g = candidates[0]
+        # Prefer a new example close to the selected minimum age, not a popularity ranking.
+        unused = [g for g in candidates if g["game_id"] not in used_ids]
+        g = max(unused or candidates, key=lambda item: item["age"])
+        used_ids.add(g["game_id"])
         examples.append(
-            f'<li><strong>{age}歳・大人を含む3人・30分以内</strong>：'
+            f'<li data-example-age="{age}"><strong>{age}歳・大人を含む3人・30分以内</strong>：'
+            f'<span class="small">条件に合う掲載作品 {len(candidates)}本／例：</span>'
             f'<a href="{u("games/" + g["game_id"] + "/")}" '
             f'data-track="game_detail_click" data-source="children_search_answer" '
             f'data-game-id="{e(g["game_id"])}">{e(g["title"])}</a>'
@@ -560,7 +566,8 @@ def children_search_answer():
         '次に<strong>大人を含む参加人数</strong>、最後に<strong>遊べる時間</strong>を合わせます。'
         '「小学生向け」という表記だけでは、6歳と12歳に同じ作品が合うとは限りません。</p>'
         '<p>例えば、次はすべてカタログ上で3人に対応し、掲載時間が30分以内の候補です。'
-        '人気順や実際に遊んだ評価ではなく、各年齢で条件を満たす作品の一例です。</p>'
+        '年齢ごとの掲載候補数と、対象年齢が近くなるように選んだ作品の一例です。'
+        '例はできる限り重複を避けています。人気順や実際に遊んだ評価ではありません。</p>'
         '<ul>' + ''.join(examples) + '</ul>'
         '<p>年齢が同じでも、勝敗を競うのが好きか、協力したいか、'
         'ルール説明にどのくらい時間をかけられるかで選択は変わります。'
