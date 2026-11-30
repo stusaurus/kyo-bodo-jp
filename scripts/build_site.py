@@ -557,7 +557,9 @@ def children_search_answer():
             f'<a href="{u("games/" + g["game_id"] + "/")}" '
             f'data-track="game_detail_click" data-source="children_search_answer" '
             f'data-game-id="{e(g["game_id"])}">{e(g["title"])}</a>'
-            f'（対象{g["age"]}歳〜、{format_play_time(g)}、{e(player_label(g))}）</li>'
+            f'（対象{g["age"]}歳〜、{format_play_time(g)}、{e(player_label(g))}）'
+            f'<button type="button" class="children-example-jump" data-child-example-age="{age}" '
+            f'aria-controls="children-age-compare" hidden>{age}歳の{len(candidates)}本を比較</button></li>'
         )
     return (
         '<section class="section" aria-labelledby="children-answer-title">'
@@ -625,7 +627,7 @@ def children_age_filter():
 <div class="eyebrow">CHOOSE WITH CONFIDENCE</div>
 <h2 id="children-choice-heading">6〜12歳の子どもの年齢・人数・時間から候補を絞る</h2>
 <p>最年少の子どもの年齢を6〜12歳の1歳刻みで選べます。9歳なら「9歳」を指定すると、対象年齢が9歳以下の掲載作品を探せます。
-参加する人数と遊べる時間も指定できます。表示するのは<strong>掲載データの対象年齢以下・人数対応・所要時間上限以内</strong>をすべて満たす作品です。
+参加する人数と遊べる時間も指定できます。表示するのは<strong>最年少の子どもの年齢が掲載対象年齢以上・人数対応・所要時間上限以内</strong>をすべて満たす作品です。
 初心者向けは当サイトの編集評価（難しさ5段階中2以下、初心者向け評価4以上）で絞れます。メーカー公式評価ではなく、人気順や実際に遊んだ評価ではありません。</p>
 <p class="small">たとえば「9歳から」の作品には{nine_examples}があります。これらの作品を含め、
 実際に一緒に遊ぶ人数や制限時間で候補が変わります。表示しているのは製品の対象年齢で、
