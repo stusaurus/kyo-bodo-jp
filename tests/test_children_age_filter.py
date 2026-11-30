@@ -192,3 +192,28 @@ def test_group_size_comparison_exact_membership_and_scene_isolation():
             assert 'href="#group-size-comparison"' in page
             assert '4・5・6・7・8人で比較' in page
     assert "人気順や実遊評価ではありません" in html
+
+
+def test_children_search_answer_counts_all_seven_ages_and_uses_varied_examples():
+    html = m.children_search_answer()
+    used = set()
+    for age in range(6, 13):
+        row = re.search(rf'<li data-example-age="{age}">(.*?)</li>', html, re.S)
+        assert row
+        candidates = [g for g in eligible() if g["age"] <= age
+                      and m.supports_players(g, 3) and g["play_time_max"] <= 30]
+        if not candidates:
+            assert "0本" in row[1]
+            continue
+        assert f"条件に合う掲載作品 {len(candidates)}本" in row[1]
+        gid = re.search(r'data-game-id="([^"]+)"', row[1])[1]
+        unused = [g for g in candidates if g["game_id"] not in used]
+        expected = max(unused or candidates, key=lambda g: g["age"])
+        assert gid == expected["game_id"]
+        assert f'対象{expected["age"]}歳〜' in row[1]
+        assert f'href="{m.u("games/" + gid + "/")}"' in row[1]
+        used.add(gid)
+        if age == 9:
+            assert expected["age"] == 9
+    assert len(used) >= 5
+    assert "人気順や実際に遊んだ評価ではありません" in html
