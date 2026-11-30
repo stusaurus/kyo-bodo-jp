@@ -328,6 +328,48 @@ class FreeOfficialMeasurementTests(TestCase):
         self.assertIn("scenes/couple/：不明", md)
         self.assertNotIn("untrusted response", md)
 
+    def test_sitemap_status_pending_and_missing_are_not_zero(self):
+        result = m.parse_sitemap_status({"path": m.SITE + "sitemap.xml",
+            "isPending": True, "errors": "0", "warnings": "0",
+            "lastSubmitted": "2026-11-29T11:26:00Z"})
+        self.assertTrue(result["pending"])
+        self.assertEqual(result["errors"], 0)
+        self.assertIsNone(result["last_downloaded_utc"])
+        self.assertIsNone(result["web_urls_submitted"])
+        self.assertEqual(m.parse_sitemap_status({"path": "https://other.example/sitemap.xml"})["status"],
+                         "UNAVAILABLE")
+        result = m.parse_sitemap_status({"path": m.SITE + "sitemap.xml",
+            "isPending": False, "lastDownloaded": "2026-11-29T11:28:00Z",
+            "errors": "2", "contents": [{"type": "web", "submitted": "122", "indexed": "999"}]})
+        self.assertFalse(result["pending"])
+        self.assertEqual(result["web_urls_submitted"], 122)
+        self.assertEqual(result["errors"], 2)
+        self.assertNotIn("indexed", result)
+        malformed = m.parse_sitemap_status({"path": m.SITE + "sitemap.xml",
+            "isPending": "false", "errors": True, "warnings": "-1"})
+        self.assertIsNone(malformed["pending"])
+        self.assertIsNone(malformed["errors"])
+        self.assertIsNone(malformed["warnings"])
+
+    def test_sitemap_status_exact_read_only_endpoint(self):
+        from urllib.parse import quote
+        class Response:
+            status_code = 200
+            def json(self):
+                return {"path": m.SITE + "sitemap.xml", "isPending": True}
+        class Session:
+            def get(self, endpoint, **kwargs):
+                assert endpoint == (m.GSC_API + "/sites/" + quote(m.SITE, safe="") +
+                    "/sitemaps/" + quote(m.SITE + "sitemap.xml", safe=""))
+                return Response()
+        result = m.fetch_sitemap_status(Session())
+        self.assertTrue(result["pending"])
+        self.assertEqual(m.fetch_sitemap_status(object())["status"], "UNAVAILABLE")
+        md = m.to_markdown({"ga4": {"status": "NO_OBSERVED_ROWS"},
+            "gsc": {"status": "OBSERVED_ROWS", "sitemap_status": result}})
+        self.assertIn("処理待ち：True", md)
+        self.assertIn("エラー数：不明", md)
+
 
 if __name__ == "__main__":
     import unittest
