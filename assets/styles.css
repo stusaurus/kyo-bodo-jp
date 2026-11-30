@@ -527,3 +527,9 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   .gift-checklist-grid li{padding:15px}
   .gift-age .gift-cards{margin:16px 0}
 }
+
+/* Age examples lead to the exact corresponding comparison; no-JS fallback keeps links. */
+.children-example-jump{display:block;min-height:44px;max-width:100%;margin:4px 0 10px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:14px;font-weight:700;white-space:normal;text-align:left;cursor:pointer}
+.children-example-jump[hidden]{display:none!important}
+.children-example-jump:hover{background:#f3f7ff}
+.children-example-jump:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
