@@ -60,6 +60,26 @@ async function visibleIds(page){
       assert((await page.title()).includes('6〜12歳・人数・時間で比較'));
       assert.deepEqual(await page.locator('#children-age option').evaluateAll(nodes=>nodes.map(n=>n.value)),
         ['6','7','8','9','10','11','12']);
+      const exampleRows=page.locator('[aria-labelledby="children-answer-title"] li[data-example-age]');
+      assert.equal(await exampleRows.count(),7);
+      const seen=new Set();
+      for(let age=6;age<=12;age++){
+        const row=exampleRows.filter({has:page.locator('strong',{hasText:age+'歳・大人を含む3人・30分以内'})});
+        assert.equal(await row.count(),1);
+        const candidates=idsFor(age,3,'30');
+        assert((await row.innerText()).includes(candidates.length+'本'));
+        if(candidates.length){
+          const link=row.locator('a[data-game-id]');
+          const gid=await link.getAttribute('data-game-id');
+          assert(candidates.includes(gid));
+          assert.equal((await page.request.get('http://127.0.0.1:8794'+await link.getAttribute('href'))).status(),200);
+          if(age===9)assert.equal(catalog.find(g=>g.game_id===gid).age,9);
+          seen.add(gid);
+        }
+      }
+      assert(seen.size>=5);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+      console.log('CHILDREN_EXAMPLES_BROWSER '+JSON.stringify({width,ages:7,distinct:seen.size}));
       const sets=[
         {age:6,players:2,time:'20',label:'default'},
         {age:8,players:4,time:'20',label:'age8-4p-short'},
