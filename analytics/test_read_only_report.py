@@ -422,6 +422,36 @@ class FreeOfficialMeasurementTests(TestCase):
         self.assertEqual(result["status"], "OBSERVED")
 
 
+    def test_public_landing_aliases_only_emit_verified_canonical_paths(self):
+        paths = [*m.PAGES, "games/scout/"]
+        raw = {"rows": [
+            row(["/kyo-bodo-jp/scenes/children"], [4]),
+            row(["/kyo-bodo-jp/scenes/children/index.html"], [3]),
+            row(["/kyo-bodo-jp/scenes/children/?private=secret"], [2]),
+            row(["/kyo-bodo-jp/games/scout/"], [1]),
+            row(["/kyo-bodo-jp"], [2]),
+            row(["/kyo-bodo-jp/games/private-token/"], [5]),
+            row(["(not set)"], [1])]}
+        result = m.parse_organic_breakdown(raw, "landingPage", paths)
+        self.assertEqual({r["label"]: r["sessions_including_tests"] for r in result["rows"]},
+            {"/kyo-bodo-jp/scenes/children/": 9, "/kyo-bodo-jp/games/scout/": 1,
+             "/kyo-bodo-jp/": 2, "(other site path)": 5, "(unknown landing page)": 1})
+        self.assertEqual(result["path_classification_sessions"],
+            {"normalized": 11, "canonical": 1, "unrecognized": 5, "missing": 1})
+        self.assertNotIn("private", str(result))
+        self.assertNotIn("secret", str(result))
+        for foreign in ("/daily-cost-jp/", "/kyo-bodo-jp-other/", "https://evil.example/kyo-bodo-jp/"):
+            self.assertEqual(m.parse_organic_breakdown({"rows": [row([foreign], [2])]},
+                "landingPage", paths)["status"], "QUALITY_RESTRICTED")
+
+    def test_unknown_path_is_not_normalized_into_known_page(self):
+        paths = ["", "scenes/children/"]
+        for value in ("/kyo-bodo-jp/scenes/children//", "/kyo-bodo-jp/scenes/../scenes/children/",
+                      "/kyo-bodo-jp/scenes/%63hildren/", "/kyo-bodo-jp/secret/"):
+            self.assertEqual(m.public_landing_label(value, paths),
+                             ("(other site path)", "unrecognized"))
+
+
 if __name__ == "__main__":
     import unittest
     unittest.main()
