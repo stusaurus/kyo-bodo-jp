@@ -49,7 +49,9 @@ function server(root,port){
       const twoInsights=page.locator('.today-pick [data-decision-insight]');
       assert.equal(await twoInsights.count(),await page.locator('.today-pick').count());
       for(const verdict of await twoInsights.all())assert.equal(await verdict.getAttribute('data-decision-insight'),'eligible','only publisher-supported 2-player candidates may be recommended');
-      const twoIds=await page.locator('.today-pick [data-game-id][data-track]').evaluateAll(els=>els.map(x=>x.dataset.gameId));
+      const twoIds=await page.locator('.today-pick a[data-game-id][data-track="game_detail_click"]').evaluateAll(els=>els.map(x=>x.dataset.gameId));
+      assert.equal(twoIds.length,await page.locator('.today-pick').count(),'one detail link per recommendation');
+      assert.equal(new Set(twoIds).size,twoIds.length,'recommendations must be unique');
       assert(twoIds.length>0&&twoIds.length<=3);
       for(const id of twoIds){
         const g=byId.get(id);assert(g,'unknown game '+id);
@@ -66,13 +68,19 @@ function server(root,port){
       await page.locator('#todaySavedGames [data-today-remove]').click();
       assert.equal(await page.locator('#todaySavedGames[hidden]').count(),1);
       await page.locator('[data-today-mode="family"]').click();
-      const familyIds=await page.locator('.today-pick [data-game-id][data-track]').evaluateAll(els=>els.map(x=>x.dataset.gameId));
+      const familyIds=await page.locator('.today-pick a[data-game-id][data-track="game_detail_click"]').evaluateAll(els=>els.map(x=>x.dataset.gameId));
+      assert.equal(familyIds.length,await page.locator('.today-pick').count(),'one detail link per recommendation');
+      assert.equal(new Set(familyIds).size,familyIds.length,'recommendations must be unique');
+      assert(familyIds.length>0&&familyIds.length<=3);
       for(const id of familyIds)assert(Number(byId.get(id).family)>=4);
       await page.locator('[data-today-mode="short"]').click();
       const shortInsights=page.locator('.today-pick [data-decision-insight]');
       assert.equal(await shortInsights.count(),await page.locator('.today-pick').count());
       for(const verdict of await shortInsights.all())assert.equal(await verdict.getAttribute('data-decision-insight'),'eligible','short-play recommendation requires confirmed duration');
-      const shortIds=await page.locator('.today-pick [data-game-id][data-track]').evaluateAll(els=>els.map(x=>x.dataset.gameId));
+      const shortIds=await page.locator('.today-pick a[data-game-id][data-track="game_detail_click"]').evaluateAll(els=>els.map(x=>x.dataset.gameId));
+      assert.equal(shortIds.length,await page.locator('.today-pick').count(),'one detail link per recommendation');
+      assert.equal(new Set(shortIds).size,shortIds.length,'recommendations must be unique');
+      assert(shortIds.length>0&&shortIds.length<=3);
       for(const id of shortIds)assert(Number(byId.get(id).play_time_max)<=30);
       await page.locator('[data-today-remember]').click();
       const remembered=await page.evaluate(()=>localStorage.getItem('kyo_bodo_today_mode_v1'));
