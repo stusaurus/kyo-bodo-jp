@@ -236,7 +236,7 @@ def coverage_reason(data):
     value = data.get("coverageState")
     if not isinstance(value, str) or not value or len(value) > 200:
         return None
-    label = value.strip().lower().replace("–", "-").replace("—", "-").replace("’", "'")
+    label = value.strip().lower().replace("–", "-").replace("—", "-").replace("’", "'").replace("‘", "'")
     return COVERAGE_REASONS.get(label, "UNRECOGNIZED_LABEL")
 
 
