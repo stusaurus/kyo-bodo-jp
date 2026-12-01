@@ -241,3 +241,18 @@ def test_family_exact_age_filter_metadata_and_static_fallback():
         assert f'<option value="{age}">{age}歳</option>' in html
     assert "family-age-filter.js" in html
     assert "4歳未満はこの絞り込みの対象外" in html
+
+
+def test_context_links_connect_home_children_and_family_to_existing_comparison():
+    family_target = m.u("scenes/family/") + "#family-four-player"
+    children_target = m.u("scenes/children/") + "#children-age-compare"
+    home = m.home()
+    child = m.scene_page(next(x for x in m.SCENES if x["scene_id"] == "children"))
+    family = m.scene_page(next(x for x in m.SCENES if x["scene_id"] == "family"))
+    assert f'href="{family_target}"' in home and f'href="{children_target}"' in home
+    assert f'href="{family_target}"' in child and "4〜5歳のきょうだい" in child
+    assert f'href="{children_target}"' in family
+    assert 'id="family-four-player"' in family and 'id="children-age-compare"' in child
+    for scene in m.SCENES:
+        if scene["scene_id"] not in ("children", "family"):
+            assert f'href="{family_target}"' not in m.scene_page(scene)
