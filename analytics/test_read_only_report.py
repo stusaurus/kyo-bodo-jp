@@ -400,12 +400,11 @@ class FreeOfficialMeasurementTests(TestCase):
         paths = list(m.PAGES) + ["scenes/short/", "games/ito/"]
         with mock.patch.object(m, "read_public_inventory", return_value=paths):
             result = m.fetch_index_inventory(session, dt.date(2026, 12, 1), priority)
-        self.assertEqual(session.urls, [m.SITE + "scenes/short/"])
+        self.assertEqual(session.urls, [m.SITE + "games/ito/"])
         self.assertEqual(result["counts"], {"pass": 5, "nonpass": 0, "unknown": 2})
         self.assertEqual(result["status"], "PARTIAL")
-        self.assertEqual(result["pages"]["games/ito/"]["reason"], "BUDGET_OR_QUOTA_STOP")
-        self.assertEqual(m.fetch_index_inventory(object(), dt.date(2026, 11, 30), priority)["status"],
-                         "NOT_SCHEDULED")
+        self.assertEqual(result["pages"]["scenes/short/"]["reason"], "API_AUTH_OR_QUOTA_STOP")
+        self.assertEqual(result["pages"]["games/ito/"]["reason"], "API_AUTH_OR_QUOTA_STOP")
 
     def test_inventory_counts_observed_nonpass_separately(self):
         class Response:
@@ -450,6 +449,45 @@ class FreeOfficialMeasurementTests(TestCase):
                       "/kyo-bodo-jp/scenes/%63hildren/", "/kyo-bodo-jp/secret/"):
             self.assertEqual(m.public_landing_label(value, paths),
                              ("(other site path)", "unrecognized"))
+
+
+    def test_daily_partitions_cover_all_122_without_overlap(self):
+        priority = {p: {"status": "OBSERVED", "verdict": "PASS"} for p in m.PAGES}
+        paths = list(m.PAGES) + list(m.INVENTORY_FIRST) + ["games/g%d/" % n for n in range(115)]
+        seen = set()
+        for day in range(5):
+            date = m.INVENTORY_EPOCH + dt.timedelta(days=day)
+            batch, number, total = m.inventory_batch(paths, date, priority)
+            self.assertEqual((number, total), (day + 1, 5))
+            self.assertLessEqual(len(batch), 25)
+            self.assertFalse(seen.intersection(batch))
+            seen.update(batch)
+            self.assertEqual(m.inventory_batch(list(reversed(paths)), date, priority)[0], batch)
+            if day == 0:
+                self.assertEqual(tuple(batch[:2]), m.INVENTORY_FIRST)
+        self.assertEqual(seen, set(paths) - set(priority))
+        self.assertEqual(m.inventory_batch(paths, m.INVENTORY_EPOCH + dt.timedelta(days=5), priority)[1], 1)
+
+    def test_daily_snapshot_keeps_unselected_unknown(self):
+        class Response:
+            status_code = 200
+            def json(self):
+                return {"inspectionResult": {"indexStatusResult": {"verdict": "PASS"}}}
+        class Session:
+            def __init__(self):
+                self.calls = 0
+            def post(self, *args, **kwargs):
+                self.calls += 1
+                return Response()
+        priority = {p: {"status": "OBSERVED", "verdict": "PASS"} for p in m.PAGES}
+        paths = list(m.PAGES) + ["games/g%d/" % n for n in range(117)]
+        session = Session()
+        with mock.patch.object(m, "read_public_inventory", return_value=paths):
+            result = m.fetch_index_inventory(session, m.INVENTORY_EPOCH, priority)
+        self.assertEqual(session.calls, 25)
+        self.assertEqual(result["counts"], {"pass": 30, "nonpass": 0, "unknown": 92})
+        self.assertEqual(result["status"], "PARTIAL")
+        self.assertEqual(sum(x.get("reason") == "NOT_IN_DAILY_BATCH" for x in result["pages"].values()), 92)
 
 
 if __name__ == "__main__":
