@@ -261,7 +261,9 @@ def fetch_inspections(session):
 
 INVENTORY_LIMIT = 160
 INVENTORY_SECONDS = 240
-INVENTORY_WEEKDAYS = (1, 4)  # Tuesday and Friday, JST
+INVENTORY_BATCH_SIZE = 25
+INVENTORY_EPOCH = dt.date(2026, 12, 2)
+INVENTORY_FIRST = ("games/lost-cities/", "scenes/family/")
 
 
 def parse_inventory_sitemap(raw):
@@ -298,30 +300,40 @@ def read_public_inventory():
         return parse_inventory_sitemap(response.read(262145))
 
 
+def inventory_batch(paths, today, priority):
+    """Stable daily partition; prefer remaining uninspected games in the first cycle."""
+    remaining = set(paths) - set(priority)
+    ordered = [p for p in INVENTORY_FIRST if p in remaining]
+    ordered += sorted(remaining - set(ordered))
+    batches = max(1, (len(ordered) + INVENTORY_BATCH_SIZE - 1) // INVENTORY_BATCH_SIZE)
+    index = (today - INVENTORY_EPOCH).days % batches
+    return ordered[index * INVENTORY_BATCH_SIZE:(index + 1) * INVENTORY_BATCH_SIZE], index + 1, batches
+
+
 def fetch_index_inventory(session, today, priority):
-    """Bounded twice-weekly snapshot; missing coverage remains unknown."""
-    if today.weekday() not in INVENTORY_WEEKDAYS:
-        return {"status": "NOT_SCHEDULED"}
+    """Daily bounded snapshot, not a cumulative index count."""
     try:
         paths = read_public_inventory()
     except Exception:
         return {"status": "UNAVAILABLE", "reason": "PUBLIC_SITEMAP_INVALID_OR_UNAVAILABLE"}
-    results = {}
+    batch, batch_number, batch_total = inventory_batch(paths, today, priority)
+    results = {p: priority[p] if p in priority else
+               {"status": "UNAVAILABLE", "reason": "NOT_IN_DAILY_BATCH"}
+               for p in paths}
     deadline = time.monotonic() + INVENTORY_SECONDS
-    stopped = False
-    for path in paths:
-        if path in priority:
-            results[path] = priority[path]
-            continue
-        if stopped or time.monotonic() >= deadline:
-            results[path] = {"status": "UNAVAILABLE", "reason": "BUDGET_OR_QUOTA_STOP"}
+    stop_reason = None
+    for path in batch:
+        if stop_reason or time.monotonic() >= deadline:
+            results[path] = {"status": "UNAVAILABLE", "reason": stop_reason or "TIME_BUDGET_STOP"}
             continue
         try:
             response = session.post(INSPECTION_API, json={
                 "inspectionUrl": SITE + path, "siteUrl": SITE, "languageCode": "en-US"
             }, timeout=8)
             if response.status_code in (401, 403, 429):
-                stopped = True
+                stop_reason = "API_AUTH_OR_QUOTA_STOP"
+                results[path] = {"status": "UNAVAILABLE", "reason": stop_reason}
+                continue
             results[path] = parse_inspection(safe_json(response, "GSC_INSPECTION"), SITE + path)
         except Exception:
             results[path] = {"status": "UNAVAILABLE", "reason": "INSPECTION_API_FAILED"}
@@ -335,7 +347,9 @@ def fetch_index_inventory(session, today, priority):
         group = path.split("/")[0]
         groups[group if group in ("games", "scenes", "guides") else "other"][key] += 1
     return {"status": "OBSERVED" if not counts["unknown"] else "PARTIAL",
-            "inventory_size": len(paths), "counts": counts, "groups": groups, "pages": results}
+            "inventory_size": len(paths), "counts": counts, "groups": groups, "pages": results,
+            "batch_number": batch_number, "batch_total": batch_total,
+            "batch_size": len(batch), "snapshot_date": today.isoformat()}
 
 
 def parse_sitemap_status(payload):
@@ -641,7 +655,7 @@ def to_markdown(report):
                              "、平均順位 " + str(item["average_position"]))
     inventory = b.get("index_inventory")
     if inventory:
-        lines += ["", "### GSC 全公開URL登録監査（火・金、読み取り専用）",
+        lines += ["", "### GSC 全公開URL登録監査（日次分割、読み取り専用）",
                   "- 状態：" + inventory["status"]]
         if "counts" in inventory:
             c = inventory["counts"]
@@ -649,10 +663,14 @@ def to_markdown(report):
                       "- PASS：" + str(c["pass"]) + "、非PASS：" + str(c["nonpass"]) +
                       "、不明：" + str(c["unknown"]),
                       "- 非PASSは一律の未登録判定ではありません。不明を未登録とみなしません。"]
+            if "batch_number" in inventory:
+                lines += ["- 本日の分割：" + str(inventory["batch_number"]) + "/" +
+                          str(inventory["batch_total"]) + "（追加対象 " + str(inventory["batch_size"]) + " URL）",
+                          "- 日次スナップショットです。別日の結果を足して現在の登録数とは判断しません。"]
             for group, counts in inventory["groups"].items():
                 lines.append("- " + group + "：" + str(counts))
             for path, row in inventory["pages"].items():
-                if row.get("verdict") != "PASS":
+                if row.get("verdict") != "PASS" and row.get("reason") != "NOT_IN_DAILY_BATCH":
                     lines.append("- 要確認 " + (path or "トップ") + "：" +
                                  row.get("verdict", row.get("reason", "不明")))
     sitemap = b.get("sitemap_status")
