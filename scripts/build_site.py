@@ -269,8 +269,7 @@ def lost_cities_decision_guide():
         '<p>2025年発売の国内版「ロストシティ：オリジナル」は2人・30分・10歳以上。'
         '追加ルール「マイルストーン」が同梱されています。'
         'ダイスゲームなどの別作品とは区別し、販売ページで商品名と版を確認してください。</p>'
-        '<p class="small">参照：<a href="https://www.groupsne.co.jp/products/bg/lostcities/original.html" '
-        'target="_blank" rel="noopener noreferrer">グループSNE公式製品情報</a>。'
+        '<p class="small">参照：ページ上部「取扱元の商品情報」（グループSNE公式製品情報）。'
         '在庫や販売価格は販売店で確認してください。</p>'
         '</section>'
     )
