@@ -298,6 +298,39 @@ class FreeOfficialMeasurementTests(TestCase):
         self.assertIsNone(empty["google_canonical_matches"])
         self.assertEqual(m.parse_inspection({}, url)["status"], "UNAVAILABLE")
 
+    def test_coverage_reason_is_allowlisted_and_not_inferred_from_verdict(self):
+        url = m.SITE + "scenes/family/"
+        for label, expected in (
+                ("Crawled - currently not indexed", "CRAWLED_NOT_INDEXED"),
+                ("Discovered – currently not indexed", "DISCOVERED_NOT_INDEXED"),
+                ("URL is unknown to Google", "UNKNOWN_TO_GOOGLE"),
+                ("Duplicate, Google chose different canonical than user", "DUPLICATE_GOOGLE_CANONICAL"),
+                ("Indexed, not submitted in sitemap", "INDEXED"),
+                ("Excluded by ‘noindex’ tag", "NOINDEX"),
+                ("Blocked by robots.txt", "ROBOTS_BLOCKED"),
+                ("https://other.example/private-secret", "UNRECOGNIZED_LABEL"),
+                (None, None), (123, None), ("", None), ("x" * 201, None)):
+            result = m.parse_inspection({"inspectionResult": {"indexStatusResult": {
+                "verdict": "NEUTRAL", "coverageState": label}}}, url)
+            self.assertEqual(result["coverage_reason"], expected)
+            self.assertEqual(result["verdict"], "NEUTRAL")
+            self.assertNotIn("private-secret", str(result))
+
+    def test_coverage_report_separates_observed_reasons_and_unselected(self):
+        row = {"status": "OBSERVED", "verdict": "NEUTRAL",
+               "coverage_reason": "CRAWLED_NOT_INDEXED"}
+        inventory = {"status": "PARTIAL", "inventory_size": 3,
+                     "counts": {"pass": 0, "nonpass": 2, "unknown": 1},
+                     "groups": {}, "pages": {"scenes/family/": row,
+                        "games/ito/": {"status": "OBSERVED", "verdict": "NEUTRAL"},
+                        "games/scout/": {"status": "UNAVAILABLE", "reason": "NOT_IN_DAILY_BATCH"}}}
+        md = m.to_markdown({"ga4": {"status": "NO_OBSERVED_ROWS"},
+                            "gsc": {"status": "OBSERVED_ROWS", "index_inventory": inventory}})
+        self.assertIn("'CRAWLED_NOT_INDEXED': 1", md)
+        self.assertIn("'UNKNOWN': 1", md)
+        self.assertIn("scenes/family/：NEUTRAL、登録理由 CRAWLED_NOT_INDEXED", md)
+        self.assertNotIn("games/scout/", md)
+
     def test_inspections_are_read_only_fixed_scope_and_partial_failure_isolated(self):
         class Response:
             status_code = 200
