@@ -172,6 +172,25 @@ async function visibleIds(page){
       assert(analytics.every(x=>x[2].operator_test==='1'),'operator traffic must remain test traffic');
       assert(analytics.every(x=>x[2].child_age===undefined &&
                                x[2].age===undefined),'do not transmit child ages');
+      const family=await page.goto('http://127.0.0.1:8794'+base+'scenes/family/?test=1',{waitUntil:'domcontentloaded'});
+      assert.equal(family.status(),200);
+      await page.locator('#family-age-form').waitFor({state:'visible'});
+      const familyRoot=page.locator('#family-four-player');
+      const familyEligible=catalog.filter(g=>g.age<=12&&supports(g,4)&&g.play_time_max<=30);
+      const familyIds=async()=>familyRoot.locator('li[data-family-game]:not([hidden])').evaluateAll(rows=>rows.map(x=>x.dataset.familyGame).sort());
+      assert.deepEqual(await familyIds(),familyEligible.map(g=>g.game_id).sort());
+      for(let age=4;age<=12;age++){
+        await page.locator('#family-age-select').selectOption(String(age));
+        const expected=familyEligible.filter(g=>g.age<=age).map(g=>g.game_id).sort();
+        assert.deepEqual(await familyIds(),expected);
+        assert.equal(await familyRoot.locator('li[data-family-game]:visible').count(),expected.length);
+        assert((await page.locator('#family-age-count').innerText()).includes(expected.length+'本'));
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+      }
+      await page.locator('#family-age-select').selectOption('all');
+      assert.deepEqual(await familyIds(),familyEligible.map(g=>g.game_id).sort());
+      assert.equal(errors.length,0,errors.join('\n'));
+      console.log('FAMILY_EXACT_AGE_BROWSER '+JSON.stringify({width,ages:9,total:familyEligible.length}));
       await ctx.close();
 
       const noJs=await browser.newContext({viewport:{width,height:850},javaScriptEnabled:false});
@@ -181,6 +200,9 @@ async function visibleIds(page){
       assert.equal(await staticPage.locator('button[data-child-example-age]:visible').count(),0);
       assert.deepEqual(await visibleIds(staticPage),idsFor(6,2,'20'));
       assert((await staticPage.locator('noscript').textContent()).includes('全作品から探す'));
+      await staticPage.goto('http://127.0.0.1:8794'+base+'scenes/family/',{waitUntil:'domcontentloaded'});
+      assert.equal(await staticPage.locator('#family-age-form').isVisible(),false);
+      assert.equal(await staticPage.locator('#family-four-player li[data-family-game]').count(),catalog.filter(g=>g.age<=12&&supports(g,4)&&g.play_time_max<=30).length);
       await noJs.close();
     }
   }finally{

@@ -844,7 +844,7 @@ def family_four_player_choices():
         if not matching:
             continue
         items = "".join(
-            f'<li class="children-choice-item" data-family-game="{e(g["game_id"])}">'
+            f'<li class="children-choice-item" data-family-game="{e(g["game_id"])}" data-family-age="{g["age"]}">'
             f'<a href="{u("games/" + g["game_id"] + "/")}" data-track="game_detail_click" '
             f'data-game-id="{e(g["game_id"])}" data-source="family_four_player">'
             f'<strong>{e(g["title"])}</strong>'
@@ -855,16 +855,20 @@ def family_four_player_choices():
         opened = " open" if not groups else ""
         groups.append(f'<details{opened}><summary>対象年齢が{label}の作品（{len(matching)}本）</summary>'
                       f'<ul class="children-choice-results">{items}</ul></details>')
+    age_options = "".join(f'<option value="{age}">{age}歳</option>' for age in range(4, 13))
     return f'''<section class="section children-choice" id="family-four-player">
 <div class="eyebrow">FAMILY GAME NIGHT</div>
 <h2>家族4人で30分以内に遊べるボードゲーム</h2>
 <p>大人も含めて4人全員が参加でき、掲載プレイ時間の上限が30分以内の作品を対象年齢別に比較します。
-最年少の参加者の年齢以下の対象年齢を選んでください。例えば8歳なら「5歳以下」「6〜7歳」と「8〜9歳」のうち対象8歳以下の作品が候補です。</p>
+最年少の参加者の年齢に合わせて絞ると、対象年齢を超える作品を除外できます。4歳未満はこの絞り込みの対象外です。</p>
+<form id="family-age-form" hidden><label for="family-age-select">最年少の参加者の年齢<select id="family-age-select"><option value="all">すべての対象年齢</option>{age_options}</select></label></form>
+<p id="family-age-count" role="status" aria-live="polite" hidden></p>
+<p id="family-age-empty" hidden>条件に合う掲載作品はありません。</p>
 <p class="small">対象年齢12歳以下の掲載作品{len(eligible)}本。各年齢区分はカタログ掲載順で、人気順・実遊評価ではありません。</p>
 {''.join(groups)}
 <p class="small">対象年齢は製品の目安です。理解度や読み書き、説明・準備・片付けの時間も考慮し、購入前に販売版の対象年齢・人数・ルールを確認してください。</p>
 <p><a class="text-link" href="{u("scenes/children/")}#children-age-compare">2〜6人・6〜12歳の条件を変えて探す →</a></p>
-</section>'''
+</section><script defer src="{asset("family-age-filter.js")}"></script>'''
 
 
 def group_size_choices():
@@ -973,7 +977,7 @@ def scene_page(s):
         "two-player":("2人用ボードゲームおすすめ比較｜2人専用と2人対応の違い", "2人でできるボードゲームを2人専用と複数人数対応に分けて紹介。カップル・友人・夫婦で、遊べる時間・対戦か協力か・対象年齢を確認。人気順位ではありません。"),
         "couple":("カップル・夫婦で遊べる2人用ボードゲーム｜会話・協力・対戦で選ぶ", "カップル・夫婦で遊ぶボードゲームを会話・協力・対戦の3つの過ごし方から比較。2人対応を確認した作品の人数・時間・対象年齢・遊び方を見比べて選べます。"),
         "large-group":("大人数で遊べるボードゲーム｜4・5・6・7・8人で比較", "4人から8人まで、実際の参加人数に対応する掲載ボードゲームを比較。プレイ時間・対象年齢・遊び方を確認して選べます。"),
-        "family":("家族で遊べるボードゲームおすすめ", "家族で遊べるボードゲームを紹介。小学生を含む家族でも選びやすいよう、人数・対象年齢・プレイ時間を確認できます。"),
+        "family":("家族で遊べるボードゲーム｜4人・30分以内を年齢で比較", "家族4人で30分以内に遊べる作品を最年少の参加者の年齢（4〜12歳）から絞り込み。対象年齢・人数・遊び方を確認して選べます。"),
         "children":("小学生と遊ぶボードゲーム｜6〜12歳・人数・時間で比較", "小学生と遊ぶボードゲームを、6〜12歳の1歳刻み（9歳を含む）、大人を含む2〜6人、プレイ時間上限から絞れます。対象年齢・遊び方を確認して選べます。"),
         "short":("20分以内・短時間で遊べるボードゲームおすすめ", "掲載時間が20分以内のボードゲームを紹介。平日夜やすきま時間に遊ぶ1本を、人数・対象年齢と一緒に選べます。"),
         "solo":("1人で遊べるボードゲーム比較｜ソロプレイ対応作品", "1人でも遊べる掲載作品を人数の登録情報から選出。短時間・じっくり系の遊び方や対象年齢を比較。ソロ用ルール・版は購入前に確認してください。"),
@@ -1184,6 +1188,7 @@ def main():
     shutil.copy2(ROOT/"assets/decision-insights.js", SITE/"assets/decision-insights.js")
     shutil.copy2(ROOT/"assets/two-player-quick-filter.js", SITE/"assets/two-player-quick-filter.js")
     shutil.copy2(ROOT/"assets/children-filter.js", SITE/"assets/children-filter.js")
+    shutil.copy2(ROOT/"assets/family-age-filter.js", SITE/"assets/family-age-filter.js")
     shutil.copy2(ROOT/"assets/short-filter.js", SITE/"assets/short-filter.js")
     shutil.copy2(ROOT/"assets/catalog-search.js", SITE/"assets/catalog-search.js")
     shutil.copy2(ROOT/"assets/catalog-compare.js", SITE/"assets/catalog-compare.js")

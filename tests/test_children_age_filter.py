@@ -230,3 +230,14 @@ def test_age_examples_offer_exact_filter_shortcuts_and_keep_static_links():
     js = Path("assets/children-filter.js").read_text(encoding="utf-8")
     assert "track('age_example_quick',render())" in js
     assert "最年少の子どもの年齢が掲載対象年齢以上" in m.children_age_filter()
+
+
+def test_family_exact_age_filter_metadata_and_static_fallback():
+    html = m.family_four_player_choices()
+    expected = [g for g in m.GAMES if m.supports_players(g, 4) and g["play_time_max"] <= 30 and g["age"] <= 12]
+    assert dict(re.findall(r'data-family-game="([^"]+)" data-family-age="(\d+)"', html)) == {g["game_id"]: str(g["age"]) for g in expected}
+    assert 'id="family-age-form" hidden' in html
+    for age in range(4, 13):
+        assert f'<option value="{age}">{age}歳</option>' in html
+    assert "family-age-filter.js" in html
+    assert "4歳未満はこの絞り込みの対象外" in html
