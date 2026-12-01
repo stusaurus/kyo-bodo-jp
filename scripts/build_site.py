@@ -1188,6 +1188,7 @@ def main():
     shutil.copy2(ROOT/"assets/decision-insights.js", SITE/"assets/decision-insights.js")
     shutil.copy2(ROOT/"assets/two-player-quick-filter.js", SITE/"assets/two-player-quick-filter.js")
     shutil.copy2(ROOT/"assets/children-filter.js", SITE/"assets/children-filter.js")
+    shutil.copy2(ROOT/"assets/family-age-filter.js", SITE/"assets/family-age-filter.js")
     shutil.copy2(ROOT/"assets/short-filter.js", SITE/"assets/short-filter.js")
     shutil.copy2(ROOT/"assets/catalog-search.js", SITE/"assets/catalog-search.js")
     shutil.copy2(ROOT/"assets/catalog-compare.js", SITE/"assets/catalog-compare.js")
