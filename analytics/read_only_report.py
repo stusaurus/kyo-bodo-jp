@@ -210,6 +210,36 @@ def safe_json(response, source):
     return response.json()
 
 
+# Google documents coverageState as free-form text, not an enum.
+# Map only recognized English API labels; never emit arbitrary response text.
+COVERAGE_REASONS = {
+    "submitted and indexed": "INDEXED",
+    "indexed, not submitted in sitemap": "INDEXED",
+    "indexed": "INDEXED",
+    "url is unknown to google": "UNKNOWN_TO_GOOGLE",
+    "discovered - currently not indexed": "DISCOVERED_NOT_INDEXED",
+    "crawled - currently not indexed": "CRAWLED_NOT_INDEXED",
+    "duplicate without user-selected canonical": "DUPLICATE_NO_USER_CANONICAL",
+    "duplicate, google chose different canonical than user": "DUPLICATE_GOOGLE_CANONICAL",
+    "alternate page with proper canonical tag": "ALTERNATE_CANONICAL",
+    "excluded by 'noindex' tag": "NOINDEX",
+    "blocked by robots.txt": "ROBOTS_BLOCKED",
+    "not found (404)": "NOT_FOUND",
+    "soft 404": "SOFT_404",
+    "server error (5xx)": "SERVER_ERROR",
+    "page with redirect": "REDIRECT",
+    "redirect error": "REDIRECT_ERROR",
+}
+
+
+def coverage_reason(data):
+    value = data.get("coverageState")
+    if not isinstance(value, str) or not value or len(value) > 200:
+        return None
+    label = value.strip().lower().replace("–", "-").replace("—", "-").replace("’", "'")
+    return COVERAGE_REASONS.get(label, "UNRECOGNIZED_LABEL")
+
+
 def parse_inspection(payload, expected_url):
     """Allowlist index evidence; never publish arbitrary URLs or response bodies."""
     try:
@@ -234,6 +264,7 @@ def parse_inspection(payload, expected_url):
         except ValueError:
             stamp = None
     return {"status": "OBSERVED", "verdict": verdict,
+            "coverage_reason": coverage_reason(data),
             "last_crawl_time_utc": stamp,
             "indexing_state": enum_value("indexingState"),
             "robots_txt_state": enum_value("robotsTxtState"),
@@ -669,10 +700,19 @@ def to_markdown(report):
                           "- 日次スナップショットです。別日の結果を足して現在の登録数とは判断しません。"]
             for group, counts in inventory["groups"].items():
                 lines.append("- " + group + "：" + str(counts))
+            reason_counts = {}
+            for row in inventory["pages"].values():
+                if row.get("status") == "OBSERVED":
+                    reason = row.get("coverage_reason") or "UNKNOWN"
+                    reason_counts[reason] = reason_counts.get(reason, 0) + 1
+            if reason_counts:
+                lines.append("- 今回検査済みの登録理由：" + str(dict(sorted(reason_counts.items()))))
             for path, row in inventory["pages"].items():
                 if row.get("verdict") != "PASS" and row.get("reason") != "NOT_IN_DAILY_BATCH":
                     lines.append("- 要確認 " + (path or "トップ") + "：" +
-                                 row.get("verdict", row.get("reason", "不明")))
+                                 row.get("verdict", row.get("reason", "不明")) +
+                                 ("、登録理由 " + (row.get("coverage_reason") or "不明")
+                                  if row.get("status") == "OBSERVED" else ""))
     sitemap = b.get("sitemap_status")
     if sitemap:
         lines += ["", "### GSC サイトマップ処理状況（読み取り専用）",
@@ -699,6 +739,7 @@ def to_markdown(report):
             def match_label(value):
                 return "一致" if value is True else ("不一致" if value is False else "不明")
             lines.append("- " + (path or "トップ") + "：判定 " + item["verdict"] +
+                         "、登録理由 " + (item.get("coverage_reason") or "不明") +
                          "、最終クロールUTC " + (item["last_crawl_time_utc"] or "不明") +
                          "、Google canonical " + match_label(item["google_canonical_matches"]) +
                          "、宣言 canonical " + match_label(item["user_canonical_matches"]) +
