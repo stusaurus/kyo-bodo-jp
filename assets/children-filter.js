@@ -59,6 +59,19 @@
       ages.focus();
     });
   }
+  document.querySelectorAll('button[data-child-example-age]').forEach(function(button){
+    var age=button.dataset.childExampleAge;
+    if(!/^(6|7|8|9|10|11|12)$/.test(age))return;
+    button.hidden=false;
+    button.addEventListener('click',function(){
+      ages.value=age;
+      players.value='3';
+      times.value='30';
+      experience.value='any';
+      track('age_example_quick',render());
+      ages.focus();
+    });
+  });
   render();
   form.addEventListener('submit',function(event){event.preventDefault()});
   [ages,players,times,experience].forEach(function(input){

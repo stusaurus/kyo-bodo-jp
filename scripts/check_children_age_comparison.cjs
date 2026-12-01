@@ -80,6 +80,23 @@ async function visibleIds(page){
       assert(seen.size>=5);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
       console.log('CHILDREN_EXAMPLES_BROWSER '+JSON.stringify({width,ages:7,distinct:seen.size}));
+      for(let age=6;age<=12;age++){
+        const button=page.locator('button[data-child-example-age="'+age+'"]');
+        const expected=idsFor(age,3,'30');
+        if(!expected.length)continue;
+        await page.locator('#children-experience').selectOption('beginner');
+        await button.click();
+        assert.equal(await page.locator('#children-age').inputValue(),String(age));
+        assert.equal(await page.locator('#children-players').inputValue(),'3');
+        assert.equal(await page.locator('#children-time').inputValue(),'30');
+        assert.equal(await page.locator('#children-experience').inputValue(),'any');
+        assert.deepEqual(await visibleIds(page),expected);
+        assert.equal((await page.locator('#children-choice-count').innerText()).trim(),expected.length+'本');
+        assert.equal(await page.locator('#children-age').evaluate(el=>el===document.activeElement),true);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+      }
+      await page.locator('#children-choice-reset').click();
+      console.log('CHILDREN_AGE_SHORTCUT_BROWSER '+JSON.stringify({width,ages:7}));
       const sets=[
         {age:6,players:2,time:'20',label:'default'},
         {age:8,players:4,time:'20',label:'age8-4p-short'},
@@ -161,6 +178,7 @@ async function visibleIds(page){
       const staticPage=await noJs.newPage();
       await staticPage.goto('http://127.0.0.1:8794'+base+'scenes/children/',{waitUntil:'domcontentloaded'});
       assert.equal(await staticPage.locator('#children-choice-form').isVisible(),false);
+      assert.equal(await staticPage.locator('button[data-child-example-age]:visible').count(),0);
       assert.deepEqual(await visibleIds(staticPage),idsFor(6,2,'20'));
       assert((await staticPage.locator('noscript').textContent()).includes('全作品から探す'));
       await noJs.close();
