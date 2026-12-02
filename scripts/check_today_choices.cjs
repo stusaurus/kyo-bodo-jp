@@ -48,6 +48,13 @@ function server(root,port){
           const gid=await card.locator('a[data-track="game_detail_click"]').getAttribute('data-game-id');
           const g=byId.get(gid);assert(g);
           assert.equal(await card.locator('[data-today-age]').innerText(),'対象'+g.age+'歳〜');
+          assert.equal(await card.locator('[data-today-time]').innerText(),String(g.play_time_min)+(g.play_time_min===g.play_time_max?'':'〜'+g.play_time_max)+'分');
+          for(const link of await card.locator('.card-actions .text-link').all()){
+            assert((await link.boundingBox()).height>=44,'undersized action');
+          }
+          if(width<=760&&!await card.evaluate(el=>el.classList.contains('featured'))){
+            assert.equal(await card.locator('.game-media').evaluate(el=>getComputedStyle(el).paddingLeft),'8px');
+          }
           assert.equal(await card.locator('[data-today-play]').innerText(),g.how_to_play[1]);
           assert.equal(await card.locator('.today-cooperative').count(),g.cooperative===true?1:0);
           assert((await card.locator('[data-today-play]').evaluate(el=>getComputedStyle(el).fontSize))==='13px');
