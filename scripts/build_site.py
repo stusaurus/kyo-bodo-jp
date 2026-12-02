@@ -275,6 +275,43 @@ def lost_cities_decision_guide():
     )
 
 
+
+def lost_cities_experience():
+    """Original interactive illustration of one ordering/score decision, not a game port."""
+    return f'''<section class="section expedition" id="expedition-trial" aria-labelledby="expedition-title">
+<div class="expedition-intro">
+<div class="expedition-kicker">FIELD NOTES / 01</div>
+<h2 id="expedition-title">まだ見ぬ遺跡へ。</h2>
+<p>先に大きな数字を選ぶか、先の道を残すか。遠征の一場面を体験してみよう。</p>
+<span class="expedition-stamp">約30秒の独自体験</span>
+</div>
+<div class="expedition-board">
+<div class="expedition-map" aria-hidden="true">
+<svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 132 60 85 93 111 151 37 207 112 262 60 309 103 367 24 425 115 477 63 536 102 600 49V160H0Z" fill="#536e60"/>
+<path d="M0 151 92 130 164 146 251 112 343 137 415 101 502 130 600 96V160H0Z" fill="#213d37"/>
+<path d="M20 138Q115 65 190 116T340 91T526 46" fill="none" stroke="#dfc99b" stroke-width="3" stroke-dasharray="5 8"/>
+<g fill="#d9c59a"><circle cx="20" cy="138" r="6"/><circle cx="190" cy="116" r="6"/><circle cx="340" cy="91" r="6"/></g>
+<path d="M505 64H570V73H505ZM513 32H562V40H513ZM520 17H555V24H520ZM518 40H526V64H518ZM549 40H557V64H549ZM507 73H568V80H507Z" fill="#e1cc9e"/>
+</svg>
+<span>探検記録 / 一つの遠征</span>
+</div>
+<div class="expedition-content">
+<p class="expedition-instructions">最初の地点は4。7と10のうち、どちらへ先に進む？ すでに通過した数字より小さい地点には戻れません。</p>
+<div class="expedition-ledger"><div><span>到達した地点</span><strong id="expedition-route">4</strong></div><div><span>この時点で終了した得点</span><strong id="expedition-score">−16点</strong></div></div>
+<div class="expedition-controls" hidden>
+<p class="expedition-label">進む地点を選ぶ</p>
+<div class="expedition-choices"><button type="button" data-expedition-step="7">7<span>途中の遺跡</span></button><button type="button" data-expedition-step="10">10<span>奥の遺跡</span></button></div>
+<p id="expedition-feedback" role="status" aria-live="polite">どちらから探索する？</p>
+<div class="expedition-actions"><button type="button" id="expedition-finish">ここで遠征を終える</button><button type="button" id="expedition-reset">もう一度試す</button></div>
+</div>
+<p class="expedition-static">例：4 → 7 → 10 なら21−20＝1点。4 → 10 なら14−20＝−6点。早く大きな数字を選ぶと途中の数字が使えなくなります。</p>
+<p class="expedition-disclaimer">きょうボド独自の操作図解です。数字の順序とコストだけを表現し、対戦相手・手札補充・投資・ボーナスなどは省略しています。公式デジタル版や本編の試合ではありません。作品：ロストシティ：オリジナル／ゲームデザイン：ライナー・クニツィア／国内版：グループSNE。正式なルールは製品の説明書をご確認ください。</p>
+</div></div>
+<script defer src="{asset("expedition-trial.js")}"></script>
+</section>'''
+
+
 def game_page(g):
     r,img,label=load_rakuten(g)
     tracking_attr, link_rel = outgoing_tracking(g)
@@ -282,6 +319,9 @@ def game_page(g):
     if g["game_id"] == "lost-cities":
         similar = [BY_ID[gid] for gid in ("jaipur", "mandala", "patchwork")]
     extra_guide = lost_cities_decision_guide() if g["game_id"] == "lost-cities" else ""
+    expedition = lost_cities_experience() if g["game_id"] == "lost-cities" else ""
+    hero_class = " expedition-hero" if expedition else ""
+    trial_link = '<p><a class="expedition-entry" href="#expedition-trial">遠征の一手を体験する →</a></p>' if expedition else ""
     axes=[("難しさ","difficulty"),("戦略性","strategy"),("運要素","luck"),("会話量","conversation"),("盛り上がり","excitement"),("協力度","cooperation"),("初心者向け","beginner")]
     axis="".join(f'<div class="axis"><span>{n}</span><span class="dots" aria-label="5段階中{g[k]}">{"●"*g[k]}{"○"*(5-g[k])}</span></div>' for n,k in axes)
     hero_art=f'<img src="{e(img)}" alt="{e(g["title"])}の商品画像" decoding="async">' if img else PLACEHOLDER
@@ -313,7 +353,7 @@ def game_page(g):
     source_note = (f'<p class="small">人数・所要時間・対象年齢の確認元：'
                    f'<a href="{e(g["specs_source"])}" target="_blank" rel="noopener noreferrer">'
                    f'取扱元の商品情報</a></p>') if g.get("specs_source") else ""
-    body=f'''<section class="game-detail-hero"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section><section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
+    body=f'''<section class="game-detail-hero{hero_class}"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}{trial_link}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section>{expedition}<section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
     game_url=canon("games/"+g["game_id"]+"/")
     schema=json.dumps({"@context":"https://schema.org","@graph":[
         {"@type":"WebPage","name":g["title"]+"｜きょうボド","description":g["description"],"url":game_url,"isPartOf":{"@type":"WebSite","name":"きょうボド","url":SITE_URL}},
@@ -1191,6 +1231,7 @@ def main():
     shutil.copy2(ROOT/"assets/decision-insights.js", SITE/"assets/decision-insights.js")
     shutil.copy2(ROOT/"assets/two-player-quick-filter.js", SITE/"assets/two-player-quick-filter.js")
     shutil.copy2(ROOT/"assets/children-filter.js", SITE/"assets/children-filter.js")
+    shutil.copy2(ROOT/"assets/expedition-trial.js", SITE/"assets/expedition-trial.js")
     shutil.copy2(ROOT/"assets/family-age-filter.js", SITE/"assets/family-age-filter.js")
     shutil.copy2(ROOT/"assets/short-filter.js", SITE/"assets/short-filter.js")
     shutil.copy2(ROOT/"assets/catalog-search.js", SITE/"assets/catalog-search.js")
