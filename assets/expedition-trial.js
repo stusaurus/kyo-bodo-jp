@@ -4,7 +4,8 @@
 var root=document.getElementById('expedition-trial');
 if(!root)return;
 var controls=root.querySelector('.expedition-controls'),routeEl=root.querySelector('#expedition-route'),scoreEl=root.querySelector('#expedition-score'),feedback=root.querySelector('#expedition-feedback'),finish=root.querySelector('#expedition-finish'),reset=root.querySelector('#expedition-reset'),buttons=Array.from(root.querySelectorAll('[data-expedition-step]'));
-if(!controls||!routeEl||!scoreEl||!feedback||!finish||!reset||buttons.length!==2)return;
+var explanation=root.querySelector('#expedition-explanation'),nodes=Array.from(root.querySelectorAll('[data-expedition-node]')),edges=Array.from(root.querySelectorAll('[data-expedition-edge]'));
+if(!controls||!routeEl||!scoreEl||!feedback||!finish||!reset||!explanation||buttons.length!==2||nodes.length!==3||edges.length!==3)return;
 var route=[4],ended=false;
 function render(message){
 var score=route.reduce(function(sum,n){return sum+n},0)-20,last=route[route.length-1];
@@ -12,6 +13,18 @@ routeEl.textContent=route.join(' → ');
 scoreEl.textContent=(score<0?'−'+Math.abs(score):String(score))+'点';
 buttons.forEach(function(b){b.disabled=ended||Number(b.dataset.expeditionStep)<=last;});
 finish.disabled=ended;
+root.classList.toggle('is-ended',ended);
+explanation.hidden=!ended;
+nodes.forEach(function(node){
+var n=Number(node.dataset.expeditionNode);
+node.classList.toggle('is-visited',route.indexOf(n)!==-1);
+node.classList.toggle('is-current',n===last);
+node.classList.toggle('is-skipped',n<last&&route.indexOf(n)===-1);
+});
+edges.forEach(function(edge){
+var active=route.some(function(n,i){return i>0&&route[i-1]+'-'+n===edge.dataset.expeditionEdge;});
+edge.classList.toggle('is-active',active);
+});
 feedback.textContent=message;
 }
 buttons.forEach(function(b){b.addEventListener('click',function(){
