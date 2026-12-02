@@ -48,7 +48,20 @@ function serve(root,port){
               assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),await before.locator('link[rel="canonical"]').getAttribute('href'));
               assert.equal(await page.title(),await before.title());
               assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
-              if(width<500)assert((await page.locator('.game-hero-purchase-link').boundingBox()).height>=44);
+              const artwork=await hero.locator('.game-hero-art').boundingBox();
+              const label=await hero.locator('.world-art-label').boundingBox();
+              const product=await hero.locator('.world-product').boundingBox();
+              assert(artwork&&label&&product,'hero compositions must render');
+              const overlap=(a,b)=>Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y));
+              assert(overlap(label,product)<2,'editorial label overlaps product '+id+' '+width);
+              if(width<500){
+                const cta=await page.locator('.game-hero-purchase-link').boundingBox();
+                const facts=await hero.locator('.game-fast-facts').boundingBox();
+                assert(cta.height>=44);
+                assert(artwork.y+artwork.height<=facts.y+2,'mobile art should precede facts');
+                assert(facts.y+facts.height<=cta.y+2,'facts should precede purchase');
+                assert(product.width>=artwork.width*.5,'product image too small');
+              }
               assert.deepEqual(errors,[]);
               const opts={animations:'disabled',style:'.site-header{visibility:hidden!important}'};
               await hero.screenshot({...opts,path:path.join(out,engine+'-'+id+'-after-hero-'+width+'.png')});

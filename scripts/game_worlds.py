@@ -82,9 +82,10 @@ def world_parts(game, image_html):
     label = escape(world["label"])
     tag = escape(world["tagline"])
     # Illustrations are deliberately decorative; actual game facts remain text.
+    product_caption = "商品画像" if image_html.startswith("<img ") else "商品画像は未取得"
     hero = ('<div class="world-artwork">'+world["art"]+'</div>'
             '<div class="world-art-label"><span>きょうボドの独自イメージ</span><strong>'+label+'</strong></div>'
-            '<div class="world-product">'+image_html+'<span>商品画像（取得できた場合）</span></div>')
+            '<div class="world-product">'+image_html+'<span>'+product_caption+'</span></div>')
     steps = game["how_to_play"]
     if len(steps) != len(world["icons"]):
         raise ValueError("Original rule illustration must match the existing catalog steps")
