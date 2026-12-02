@@ -84,6 +84,8 @@ function server(){
           assert.equal(await score.innerText(),'−16点');
           const explanation=trial.locator('#expedition-explanation');
           assert(await explanation.isHidden());
+          assert.equal(await trial.locator('#expedition-formula').innerText(),'4 − 20');
+          assert(await trial.locator('.expedition-disclaimer details summary').isVisible());
           assert.equal(await trial.locator('.expedition-node.is-current').getAttribute('data-expedition-node'),'4');
           await ten.click();
           assert.equal(await score.innerText(),'−6点');
@@ -99,6 +101,9 @@ function server(){
           assert.equal(await trial.locator('.expedition-node.is-current').getAttribute('data-expedition-node'),'7');
           await ten.click();
           assert.equal(await score.innerText(),'1点');
+          assert.equal(await trial.locator('#expedition-formula').innerText(),'4 + 7 + 10 − 20');
+          assert.equal(await trial.locator('#expedition-map-label').textContent(),'遠征記録 / 探索終了');
+          assert.equal(await trial.evaluate(el=>el.classList.contains('is-profitable')),true);
           assert.equal(await trial.locator('#expedition-route').innerText(),'4 → 7 → 10');
           assert.deepEqual(await trial.locator('.expedition-edge.is-active').evaluateAll(xs=>xs.map(x=>x.dataset.expeditionEdge)),['4-7','7-10']);
           assert.equal(await trial.locator('.expedition-node.is-visited').count(),3);
