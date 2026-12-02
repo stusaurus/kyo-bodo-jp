@@ -43,8 +43,30 @@ function server(root,port){
       await page.locator('[data-today-mode="all"]').waitFor({timeout:15000});
       assert.equal(await page.locator('[data-today-mode]').count(),4);
       assert.equal(await page.locator('.today-pick').count(),3);
+      async function assertPlayPreviews(){
+        for(const card of await page.locator('.today-pick').all()){
+          const gid=await card.locator('a[data-track="game_detail_click"]').getAttribute('data-game-id');
+          const g=byId.get(gid);assert(g);
+          assert.equal(await card.locator('[data-today-age]').innerText(),'対象'+g.age+'歳〜');
+          assert.equal(await card.locator('[data-today-time]').innerText(),String(g.play_time_min)+(g.play_time_min===g.play_time_max?'':'〜'+g.play_time_max)+'分');
+          for(const link of await card.locator('.card-actions .text-link').all()){
+            assert((await link.boundingBox()).height>=44,'undersized action');
+          }
+          if(width<=760&&!await card.evaluate(el=>el.classList.contains('featured'))){
+            assert.equal(await card.locator('.game-media').evaluate(el=>getComputedStyle(el).paddingLeft),'8px');
+          }
+          assert.equal(await card.locator('[data-today-play]').innerText(),g.how_to_play[1]);
+          assert.equal(await card.locator('.today-cooperative').count(),g.cooperative===true?1:0);
+          assert((await card.locator('[data-today-play]').evaluate(el=>getComputedStyle(el).fontSize))==='13px');
+        }
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+      }
+      await assertPlayPreviews();
+      await page.locator('#todayGames').screenshot({path:path.join(out,'play-preview-'+width+'.png'),animations:'disabled'});
+      console.log('TODAY_PLAY_PREVIEW '+JSON.stringify({width,cards:3}));
       await page.locator('[data-today-mode="two"]').click();
       assert.equal(await page.locator('[data-today-mode="two"]').getAttribute('aria-pressed'),'true');
+      await assertPlayPreviews();
       assert.equal(await page.evaluate(()=>localStorage.getItem('kyo_bodo_today_mode_v1')),null,'filter must not persist without opt-in');
       const twoInsights=page.locator('.today-pick [data-decision-insight]');
       assert.equal(await twoInsights.count(),await page.locator('.today-pick').count());
@@ -68,12 +90,14 @@ function server(root,port){
       await page.locator('#todaySavedGames [data-today-remove]').click();
       assert.equal(await page.locator('#todaySavedGames[hidden]').count(),1);
       await page.locator('[data-today-mode="family"]').click();
+      await assertPlayPreviews();
       const familyIds=await page.locator('.today-pick a[data-game-id][data-track="game_detail_click"]').evaluateAll(els=>els.map(x=>x.dataset.gameId));
       assert.equal(familyIds.length,await page.locator('.today-pick').count(),'one detail link per recommendation');
       assert.equal(new Set(familyIds).size,familyIds.length,'recommendations must be unique');
       assert(familyIds.length>0&&familyIds.length<=3);
       for(const id of familyIds)assert(Number(byId.get(id).family)>=4);
       await page.locator('[data-today-mode="short"]').click();
+      await assertPlayPreviews();
       const shortInsights=page.locator('.today-pick [data-decision-insight]');
       assert.equal(await shortInsights.count(),await page.locator('.today-pick').count());
       for(const verdict of await shortInsights.all())assert.equal(await verdict.getAttribute('data-decision-insight'),'eligible','short-play recommendation requires confirmed duration');
