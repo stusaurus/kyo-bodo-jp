@@ -88,7 +88,12 @@ function server(selected,listenPort){
           await page.locator('a[href="#lost-cities-official"]').click();
           assert.equal(new URL(page.url()).hash,'#lost-cities-official');
           assert(await source.isVisible());
-          await page.waitForFunction(()=>{const header=document.querySelector('.site-header'),target=document.querySelector('#lost-cities-official');return target.getBoundingClientRect().top>=header.getBoundingClientRect().bottom-1;});
+          await page.waitForFunction(()=>{
+            const header=document.querySelector('.site-header'),target=document.querySelector('#lost-cities-official h4'),link=document.querySelector('.lost-official-link');
+            const h=header.getBoundingClientRect(),t=target.getBoundingClientRect(),l=link.getBoundingClientRect();
+            return scrollY>0&&t.top>=h.bottom-1&&t.bottom<=innerHeight&&l.top>=h.bottom-1&&l.bottom<=innerHeight;
+          });
+          assert(await source.evaluate(el=>{const r=el.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight;}));
           assert(await page.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('#lost-cities-guide>p')).fontSize)>=14));
           await page.screenshot({path:path.join(out,'lost-official-anchor-'+width+'.png'),animations:'disabled'});
           // Hide sticky chrome only for the isolated guide crop, not for the actual anchor check above.
