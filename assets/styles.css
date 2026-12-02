@@ -553,3 +553,43 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   .today-pick:not(.featured) .card-actions{gap:2px 10px}
   .today-pick .card-actions .text-link{font-size:12px}
 }
+
+/* Individually authored editorial worlds. No simulation, no publisher art reproduction. */
+.game-world{--world-ink:#294b3d;--world-wash:#f4ecda;--world-line:#cdbf9f;--world-accent:#6a805f}
+.world-patchwork{--world-ink:#673f36;--world-wash:#faf0e5;--world-line:#dcc2b0;--world-accent:#b66b56}
+.world-bandido{--world-ink:#233d50;--world-wash:#eaf0f2;--world-line:#bccbd1;--world-accent:#647d8e}
+.game-detail-hero.game-world .game-hero-card{padding:clamp(16px,3vw,36px);gap:clamp(20px,4vw,56px);background:var(--world-wash);border:1px solid var(--world-line);border-radius:18px;align-items:center}
+.game-world .game-hero-copy h1{color:var(--world-ink)}
+.game-world .game-hero-copy .world-tagline{color:var(--world-ink);font-weight:700;font-size:clamp(16px,1.9vw,22px);line-height:1.55;margin:0 0 12px}
+.game-world .game-hero-copy .eyebrow{color:var(--world-ink)}
+.game-world .game-hero-art{position:relative;display:block;isolation:isolate;min-height:0;aspect-ratio:640/500;padding:0;overflow:hidden;border-radius:14px;background:var(--world-ink)}
+.world-artwork{position:absolute;inset:0}
+.world-artwork svg{width:100%;height:100%;display:block;object-fit:cover}
+.world-art-label{position:absolute;left:16px;top:16px;right:16px;display:flex;flex-direction:column;gap:3px;color:#fff7e5;text-shadow:0 1px 5px #142c24;background:#16392fe8;padding:9px 12px;width:max-content;max-width:calc(100% - 32px);border-radius:4px}
+.world-art-label span{font-size:10px;line-height:1.5}
+.world-art-label strong{font-size:clamp(16px,2vw,25px);line-height:1.4;letter-spacing:.08em}
+.world-product{position:absolute;bottom:13px;right:13px;width:50%;display:flex;flex-direction:column;align-items:center;background:#fffdf5;border:1px solid #e2d5b8;border-radius:7px;padding:9px;box-shadow:0 6px 20px #14291f55;color:#46504a;min-width:0}
+.game-world .world-product img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}
+.game-world .world-product .game-placeholder{width:100%;height:auto;min-height:0;aspect-ratio:1}
+.world-product>span{font-size:10px;text-align:center;line-height:1.5;margin-top:5px}
+.world-patchwork .game-hero-art{border-radius:7px 30px 7px 30px;background:#e9dcc2;aspect-ratio:640/490}
+.world-patchwork .world-art-label{top:auto;bottom:15px;left:13px;background:#704638f2}
+.world-patchwork .world-product{bottom:auto;top:18%;right:8%;width:45%;transform:rotate(2deg)}
+.world-bandido .game-hero-art{border-radius:4px;background:#172d3e;aspect-ratio:640/470}
+.world-bandido .world-art-label{background:#22384deb;border:1px solid #cbb68b}
+.world-bandido .world-product{right:8%;bottom:8%;border-radius:3px}
+.game-world .detail-story h2{color:var(--world-ink)}
+.game-world .detail-story>p{font-size:15px;line-height:1.85}
+.game-world .world-howto{display:grid;gap:12px;list-style:none;padding:0;margin:12px 0 8px}
+.game-world .world-howto li{display:grid;grid-template-columns:100px minmax(0,1fr);gap:14px;align-items:center;background:var(--world-wash);border:1px solid var(--world-line);padding:12px;border-radius:9px;list-style:none;counter-increment:none}
+.game-world .world-howto li:before{display:none;content:none}
+.world-step-art{color:var(--world-ink);display:grid;place-items:center;min-width:0}
+.world-step-art svg{width:100%;display:block;max-height:90px}
+.world-step-copy{min-width:0;color:var(--world-ink)}
+.world-step-no{font-size:11px;font-weight:700;letter-spacing:.12em;display:block;margin-bottom:4px}
+.world-step-copy strong{display:block;font-size:16px;line-height:1.5}
+.world-step-copy p{margin:5px 0 0;font-size:14px;line-height:1.7;color:#303b37}
+.game-world .detail-story .world-rules-note{font-size:12px;line-height:1.65;color:#57635e;margin:0 0 28px}
+.world-patchwork .world-howto li{border-style:dashed;border-radius:5px 18px 5px 18px}
+.world-bandido .world-howto li{border-left:4px solid var(--world-accent);border-radius:4px}
+@media(max-width:760px){.game-detail-hero.game-world .game-hero-card{padding:15px;gap:16px}.game-world .game-hero-art{order:1;min-height:0;aspect-ratio:640/475}.world-product{width:48%;padding:7px}.world-art-label{left:10px;top:10px;padding:7px 9px;max-width:calc(100% - 20px)}.world-patchwork .world-art-label{left:10px;top:auto;bottom:10px}.game-world .world-howto li{grid-template-columns:65px minmax(0,1fr);gap:10px;padding:10px}.world-step-copy strong{font-size:15px}.world-step-copy p{font-size:13px}.game-world .game-fast-facts{gap:16px;flex-wrap:wrap}}
