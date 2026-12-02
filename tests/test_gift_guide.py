@@ -165,3 +165,16 @@ def test_preschool_gift_comparison_keeps_age_and_purchase_paths_exact():
     bad["houseki-ippai"]["age"] = 6
     with pytest.raises(ValueError, match="Preschool gift facts changed"):
         preschool_gift_section(bad, m.supports_players, m.e, m.u, m.player_label, m.format_play_time)
+
+
+def test_gift_guide_links_directly_to_existing_child_and_family_filters():
+    html = page()
+    child = m.u("scenes/children/") + "#children-age-compare"
+    family = m.u("scenes/family/") + "#family-four-player"
+    hero = html.split('class="page-hero gift-hero"', 1)[1].split("</section>", 1)[0]
+    after = html.split('aria-labelledby="gift-after-title"', 1)[1].split("</section>", 1)[0]
+    assert f'href="{child}"' in hero and f'href="{child}"' in after
+    assert f'href="{family}"' in after
+    assert "協力型" in hero and "協力型" in after
+    assert 'id="children-age-compare"' in m.children_age_filter()
+    assert 'id="family-four-player"' in m.family_four_player_choices()
