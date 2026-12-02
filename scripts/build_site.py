@@ -290,12 +290,17 @@ def lost_cities_experience():
 <svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
 <defs><linearGradient id="expedition-sky" x2="0" y2="1"><stop stop-color="#e8d9a6"/><stop offset="1" stop-color="#89977a"/></linearGradient><linearGradient id="expedition-river" x2="1" y2="1"><stop stop-color="#789c90"/><stop offset="1" stop-color="#486e63"/></linearGradient></defs>
 <rect width="600" height="240" fill="url(#expedition-sky)"/>
+<g fill="#f1e3b6" opacity=".55"><path d="M24 44Q56 23 95 40T172 38L183 47H24Z"/><path d="M230 27Q264 9 303 27T363 25L377 34H230Z"/></g>
 <circle cx="467" cy="47" r="30" fill="#fff1ba" opacity=".7"/>
 <path d="M0 146 72 77 112 105 177 41 241 111 293 56 358 122 423 64 487 104 549 51 600 92V240H0Z" fill="#82937b"/>
 <path d="M0 172 69 117 125 162 187 95 250 163 318 114 390 157 470 97 529 155 600 106V240H0Z" fill="#526f60"/>
 <path d="M0 218Q140 164 290 195T600 152V240H0Z" fill="#274a3d"/>
+<g fill="none" stroke="#aeb69a" stroke-width="1" opacity=".55"><path d="M20 151L72 91 112 120M142 124L177 57 220 120M261 128L293 72 340 132M396 136L423 79 470 122M520 137L549 67 592 103"/></g>
 <path d="M0 229Q144 197 252 216T600 185V240H0Z" fill="url(#expedition-river)"/>
 <g fill="#bca978" stroke="#6f765a" stroke-width="2"><path d="M269 125h56v7h-56z M276 115h42v10h-42z M282 92h9v23h-9z M304 92h9v23h-9z M274 91h46l-23-14z"/><path d="M491 91h79v9h-79z M499 81h63v10h-63z M505 52h10v29h-10z M546 52h10v29h-10z M497 51h66l-33-21z"/></g>
+<g fill="#385849"><path d="M0 173l16-41 9 22 8-35 14 45 16-24 10 38Z M109 172l13-36 11 24 10-40 14 38 8-16 13 32Z M337 166l12-42 12 26 11-39 14 36 11-22 15 35Z M449 150l12-35 10 22 8-42 14 36 5 16Z M568 139l8-36 12 24 12-39v59Z"/></g>
+<g fill="#183b30"><path d="M0 218v-57l13 17 9-40 11 49 18-28 13 49Z M0 240v-25q34-24 66-9l25 34Z M600 240v-72l-13 18-12-38-11 44-20-21-10 69Z"/></g>
+<g fill="none" stroke="#c7cda9" stroke-width="1.3" opacity=".65" stroke-linecap="round"><path d="M88 225h28m6-4h18m42 12h27m72-12h24m28-4h38m82-12h23"/></g>
 <g stroke="#eee0b2" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"><path d="M76 185Q170 115 297 158T530 112"/><path d="M76 185Q320 235 530 112"/></g>
 <path data-expedition-edge="4-7" class="expedition-edge" d="M76 185Q170 115 297 158"/>
 <path data-expedition-edge="7-10" class="expedition-edge" d="M297 158Q414 200 530 112"/>
@@ -304,11 +309,11 @@ def lost_cities_experience():
 <g class="expedition-node" data-expedition-node="7" transform="translate(297 158)"><circle r="20"/><text y="7">7</text></g>
 <g class="expedition-node" data-expedition-node="10" transform="translate(530 112)"><circle r="20"/><text y="7">10</text></g>
 </svg>
-<span>探検記録 / 一つの遠征</span>
+<span id="expedition-map-label">遠征記録 / 出発地点</span>
 </div>
 <div class="expedition-content">
-<p class="expedition-instructions">最初の地点は4。7と10のうち、どちらへ先に進む？ すでに通過した数字より小さい地点には戻れません。</p>
-<div class="expedition-ledger"><div><span>到達した地点</span><strong id="expedition-route">4</strong></div><div><span>この時点で終了した得点</span><strong id="expedition-score">−16点</strong></div></div>
+<p class="expedition-instructions">数字が大きい地点にしか進めません。遠征コストは20点。どの順に探索する？</p>
+<div class="expedition-ledger"><div><span>到達した地点</span><strong id="expedition-route">4</strong></div><div><span>得点の見込み</span><strong id="expedition-score">−16点</strong><small id="expedition-formula">4 − 20</small></div></div>
 <div class="expedition-controls" hidden>
 <p class="expedition-label">進む地点を選ぶ</p>
 <div class="expedition-choices"><button type="button" data-expedition-step="7">7<span>途中の遺跡</span></button><button type="button" data-expedition-step="10">10<span>奥の遺跡</span></button></div>
@@ -316,7 +321,7 @@ def lost_cities_experience():
 <div class="expedition-actions"><button type="button" id="expedition-finish">ここで遠征を終える</button><button type="button" id="expedition-reset">もう一度試す</button></div>
 </div>
 <div class="expedition-static" id="expedition-explanation"><strong>遠征を振り返る</strong><p>例：4 → 7 → 10 なら21−20＝1点。4 → 10 なら14−20＝−6点。早く大きな数字を選ぶと途中の数字が使えなくなります。</p></div>
-<p class="expedition-disclaimer">きょうボド独自の操作図解です。数字の順序とコストだけを表現し、対戦相手・手札補充・投資・ボーナスなどは省略しています。公式デジタル版や本編の試合ではありません。作品：ロストシティ：オリジナル／ゲームデザイン：ライナー・クニツィア／国内版：グループSNE。正式なルールは製品の説明書をご確認ください。</p>
+<div class="expedition-disclaimer"><p>きょうボド独自の操作図解です。公式デジタル版や本編の試合ではありません。</p><details><summary>体験の範囲・作品情報</summary><p>数字の順序とコストだけを表現し、対戦相手・手札補充・投資・ボーナスなどは省略しています。作品：ロストシティ：オリジナル／ゲームデザイン：ライナー・クニツィア／国内版：グループSNE。正式なルールは製品の説明書をご確認ください。</p></details></div>
 </div></div>
 <script defer src="{asset("expedition-trial.js")}"></script>
 </section>'''
