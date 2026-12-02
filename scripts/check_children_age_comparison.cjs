@@ -118,6 +118,34 @@ async function visibleIds(page){
           assert(ids.includes('scout')&&ids.includes('insider-game')&&ids.includes('eggsposed'), '9y 4p should contain all three age-nine games');
           assert.deepEqual(ids.filter(id=>!idsFor(8,4,'20').includes(id)),['scout','insider-game','eggsposed'],'9y must add exactly the three source-catalog age-nine games');
         }
+        if(config.label==='age10-5p-30'){
+          assert(ids.includes('love-letter')&&ids.includes('scout'),'corrected five-player titles must be available');
+          for(const [gid,age,minutes,official] of [
+            ['love-letter',10,5,'https://arclightgames.jp/product/246loveletter/'],
+            ['scout',9,20,'https://oinkgames.com/ja/games/analog/scout/']
+          ]){
+            const row=page.locator('li[data-child-game="'+gid+'"]');
+            assert(await row.isVisible());
+            assert.equal(await row.getAttribute('data-child-age'),String(age));
+            assert.equal(await row.getAttribute('data-child-minutes'),String(minutes));
+            assert.equal(await row.getAttribute('data-child-players'),'2 3 4 5');
+            const detail=await ctx.newPage();
+            try{
+              const response=await detail.goto('http://127.0.0.1:8794'+await row.locator('a').getAttribute('href'),{waitUntil:'domcontentloaded'});
+              assert.equal(response.status(),200);
+              assert.equal(await detail.locator('a[href="'+official+'"]').count(),1);
+              const hero=detail.locator('.game-hero-purchase-link'),panel=detail.locator('.product-panel a.btn.rakuten.large');
+              assert.equal(await hero.getAttribute('href'),await panel.getAttribute('href'));
+              assert.equal(await hero.getAttribute('rel'),await panel.getAttribute('rel'));
+              if(gid==='love-letter')assert((await detail.locator('body').innerText()).includes('アークライト 第2版'));
+              assert(await detail.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+              await detail.screenshot({path:path.join(out,gid+'-detail-'+width+'.png'),animations:'disabled',fullPage:true});
+            }finally{await detail.close();}
+          }
+          await page.locator('li[data-child-game="love-letter"]').screenshot({path:path.join(out,'love-letter-5p-'+width+'.png'),animations:'disabled',style:'.site-header{visibility:hidden!important}'});
+          console.log('VERIFIED_SPEC_BROWSER '+JSON.stringify({width,players:5,age:10,loveLetterMinutes:5,scoutMinutes:20,officialLinks:true,purchaseParity:true}));
+        }
+        if(config.label==='age12-6p-any')assert(!ids.includes('love-letter')&&!ids.includes('scout'),'neither title supports six players');
         if(config.label==='age9-2p-short'){
           assert(ids.includes('scout')&&!ids.includes('insider-game')&&!ids.includes('eggsposed'), '9y 2p excludes games requiring at least three players');
         }
