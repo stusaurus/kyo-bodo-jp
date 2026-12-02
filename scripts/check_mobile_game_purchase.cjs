@@ -6,16 +6,14 @@ const path=require('node:path');
 const http=require('node:http');
 const root=path.resolve('site'),baseline=path.resolve('audit-results/baseline/site'),base='/kyo-bodo-jp/';
 const out=path.resolve('audit-results/mobile-purchase');
-const port=8789;
+const port=8789,baselinePort=8799;
 fs.mkdirSync(out,{recursive:true});
-function server(){
+function server(selected,listenPort){
   return new Promise(resolve=>{
     const s=http.createServer((req,res)=>{
       let p;
       try{p=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);}
       catch(_){res.writeHead(400).end();return;}
-      const selected=p.startsWith('/baseline/')?baseline:root;
-      if(selected===baseline)p=p.slice('/baseline'.length);
       if(!p.startsWith(base)){res.writeHead(404).end();return;}
       let file=path.resolve(selected,p.slice(base.length));
       if(file!==selected&&!file.startsWith(selected+path.sep)){res.writeHead(403).end();return;}
@@ -25,11 +23,12 @@ function server(){
       res.setHeader('Content-Type',type[path.extname(file)]||'application/octet-stream');
       fs.createReadStream(file).pipe(res);
     });
-    s.listen(port,'127.0.0.1',()=>resolve(s));
+    s.listen(listenPort,'127.0.0.1',()=>resolve(s));
   });
 }
 (async()=>{
-  const serve=await server();
+  const serve=await server(root,port);
+  const prior=fs.existsSync(baseline)?await server(baseline,baselinePort):null;
   const browser=await chromium.launch();
   try{
     for(const width of [320,390,1440]){
@@ -86,14 +85,21 @@ function server(){
           assert((await source.boundingBox()).height>=44);
           assert.equal(await page.locator('#expedition-trial').count(),0);
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+          await page.locator('a[href="#lost-cities-official"]').click();
+          assert.equal(new URL(page.url()).hash,'#lost-cities-official');
+          assert(await source.isVisible());
           await guide.screenshot({path:path.join(out,'lost-guide-after-'+width+'.png'),animations:'disabled'});
-          if(fs.existsSync(baseline)){
+          if(prior){
             const before=await ctx.newPage();
             try{
-              const response=await before.goto('http://127.0.0.1:'+port+'/baseline'+rel,{waitUntil:'domcontentloaded'});
+              const response=await before.goto('http://127.0.0.1:'+baselinePort+rel,{waitUntil:'domcontentloaded'});
               assert.equal(response.status(),200);
               assert.equal(await before.locator('.game-hero-purchase-link').getAttribute('href'),info.heroHref);
               assert.equal(await before.locator('.product-panel a.btn.rakuten.large').getAttribute('href'),info.panelHref);
+              const oldCss=await before.locator('link[rel="stylesheet"]').getAttribute('href');
+              const newCss=await page.locator('link[rel="stylesheet"]').getAttribute('href');
+              assert.notEqual(oldCss,newCss,'before/after must load their own stylesheet versions');
+              assert.equal(await before.locator('.lost-score-figure').count(),0);
               await before.locator('#lost-cities-guide').screenshot({path:path.join(out,'lost-guide-before-'+width+'.png'),animations:'disabled'});
             }finally{await before.close();}
           }
@@ -107,5 +113,5 @@ function server(){
       }
       await ctx.close();
     }
-  }finally{await browser.close();await new Promise(resolve=>serve.close(resolve));}
+  }finally{await browser.close();await new Promise(resolve=>serve.close(resolve));if(prior)await new Promise(resolve=>prior.close(resolve));}
 })().catch(e=>{fs.writeFileSync(path.join(out,'failure.txt'),String(e.stack||e));console.error(e);process.exitCode=1;});
