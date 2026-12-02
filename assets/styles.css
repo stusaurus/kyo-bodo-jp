@@ -625,3 +625,15 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   .expedition-disclaimer{margin-top:12px}
 }
 @media(prefers-reduced-motion:reduce){.expedition-choices button:not(:disabled):active{transform:none}}
+
+/* Original valley art shared with the product hero; route overlays remain separate. */
+.expedition-hero .game-hero-card{padding:clamp(16px,3vw,36px);border-radius:18px;gap:clamp(18px,4vw,50px)}
+.expedition-hero .game-hero-art{position:relative;isolation:isolate;overflow:hidden;background:#385d4c var(--expedition-world) center/cover no-repeat;border-radius:12px;padding:32px 26px 44px}
+.expedition-hero .game-hero-art img{position:relative;z-index:1;background:#fffdf4;border:1px solid #e7d7b4;border-radius:9px;padding:12px;box-shadow:0 12px 30px #132e27a0}
+.expedition-hero-caption{position:absolute;z-index:2;left:0;right:0;bottom:0;background:#193d30e8;color:#f8eac9;padding:7px 8px;font-size:11px;text-align:center;line-height:1.5}
+.expedition-map .expedition-landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.expedition-map svg{position:relative;z-index:1}
+.expedition-map>span{z-index:2}
+.expedition-edge{stroke:#ffe19a;stroke-width:5}
+.expedition-node circle{stroke:#fff4cf;stroke-width:3}
+@media(max-width:760px){.expedition-hero .game-hero-card{padding:16px}.expedition-hero .game-hero-art{min-height:0;padding:24px 20px 38px}.expedition-hero .game-hero-art img{height:200px}.expedition-hero .game-hero-copy h1{font-size:clamp(28px,8vw,38px)}}

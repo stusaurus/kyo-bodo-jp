@@ -20,7 +20,7 @@ function server(){
       if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
       if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
       if(!fs.existsSync(file)){res.writeHead(404).end();return;}
-      const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp'};
+      const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp','.svg':'image/svg+xml'};
       res.setHeader('Content-Type',type[path.extname(file)]||'application/octet-stream');
       fs.createReadStream(file).pipe(res);
     });
@@ -78,6 +78,11 @@ function server(){
         }
         if(id==='lost-cities'){
           const trial=page.locator('#expedition-trial');
+          const scene=trial.locator('.expedition-landscape');
+          await scene.evaluate(img=>img.decode());
+          assert(await scene.evaluate(img=>img.complete&&img.naturalWidth===600&&img.naturalHeight===240));
+          assert((await page.locator('.expedition-hero .game-hero-art').evaluate(el=>getComputedStyle(el).backgroundImage)).includes('expedition-world.svg'));
+          assert(await page.locator('.expedition-hero-caption').isVisible());
           await page.locator('.expedition-entry').click();
           await trial.locator('.expedition-controls').waitFor({state:'visible'});
           const seven=trial.locator('[data-expedition-step="7"]'),ten=trial.locator('[data-expedition-step="10"]'),reset=trial.locator('#expedition-reset'),finish=trial.locator('#expedition-finish'),score=trial.locator('#expedition-score');
