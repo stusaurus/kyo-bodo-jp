@@ -40,6 +40,7 @@ def test_age_filter_uses_all_real_catalog_entries_and_only_valid_metadata():
         assert int(row["data-child-age"]) == g["age"]
         assert int(row["data-child-minutes"]) == g["play_time_max"]
         assert int(row["data-child-beginner"]) == int(g["difficulty"] <= 2 and g["beginner"] >= 4)
+        assert int(row["data-child-cooperative"]) == int(g["cooperative"])
         supported = [int(n) for n in row["data-child-players"].split()]
         assert supported == [n for n in range(2, 7) if m.supports_players(g, n)]
         assert f'href="{m.u("games/" + g["game_id"] + "/")}"' in html
@@ -256,3 +257,14 @@ def test_context_links_connect_home_children_and_family_to_existing_comparison()
     for scene in m.SCENES:
         if scene["scene_id"] not in ("children", "family"):
             assert f'href="{family_target}"' not in m.scene_page(scene)
+
+
+def test_children_cooperative_control_is_opt_in_and_static_default_unchanged():
+    html = m.children_age_filter()
+    assert 'id="children-style" name="play_style"' in html
+    assert '<option value="cooperative">協力型のみ</option>' in html
+    assert '協力型は掲載カタログの分類' in html
+    assert '難しさ・遊び方指定なし' in html
+    parser = ChildRows()
+    parser.feed(html)
+    assert {r["data-child-game"] for r in parser.rows if r["data-child-cooperative"] == "1"} == {g["game_id"] for g in eligible() if g["cooperative"]}
