@@ -1,11 +1,12 @@
-/* Real Chromium checks at 320/390/1440px; never click external Rakuten links. */
-const {chromium}=require('playwright');
+/* Real Chromium checks and targeted WebKit checks; never click external Rakuten links. */
+const {chromium,webkit}=require('playwright');
+const engine=process.env.EXPEDITION_WEBKIT==='1'?'webkit':'chromium';
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
 const root=path.resolve('site'),base='/kyo-bodo-jp/';
-const out=path.resolve('audit-results/mobile-purchase');
+const out=path.resolve('audit-results/mobile-purchase',engine==='webkit'?'webkit':'.');
 const port=8789;
 fs.mkdirSync(out,{recursive:true});
 function server(){
@@ -28,12 +29,12 @@ function server(){
 }
 (async()=>{
   const serve=await server();
-  const browser=await chromium.launch();
+  const browser=await (engine==='webkit'?webkit:chromium).launch();
   try{
     for(const width of [320,390,1440]){
       const ctx=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,locale:'ja-JP'});
       await ctx.route(/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|stats\.g\.doubleclick\.net/i,r=>r.abort());
-      for(const id of ['dobble','the-game','splendor-duel','lost-cities']){
+      for(const id of (engine==='webkit'?['lost-cities']:['dobble','the-game','splendor-duel','lost-cities'])){
         const page=await ctx.newPage(),errors=[];
         page.on('pageerror',e=>errors.push(e.message));
         const rel=base+'games/'+id+'/';
@@ -122,7 +123,14 @@ function server(){
             assert(await fp.locator('.expedition-controls').isHidden());
             assert((await fp.locator('#expedition-explanation').innerText()).includes('21−20＝1点'));
           }finally{await fallback.close();}
-          console.log('EXPEDITION_TRIAL '+JSON.stringify({width,paths:3,reset:true,keyboard:true,map:true,spoilerHidden:true,noJS:true}));
+          await page.emulateMedia({reducedMotion:'reduce'});
+          assert.equal(await trial.locator('.expedition-edge').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+          assert.equal(await trial.locator('.expedition-node circle').first().evaluate(el=>getComputedStyle(el).transitionDuration),'0s');
+          await seven.click();
+          assert.equal(await score.innerText(),'−9点');
+          await reset.click();
+          assert.equal(await score.innerText(),'−16点');
+          console.log('EXPEDITION_TRIAL '+JSON.stringify({engine,width,paths:3,reset:true,keyboard:true,map:true,spoilerHidden:true,noJS:true,reducedMotion:true}));
         }
         assert.deepEqual(errors,[]);
         if(width<500 && id==='dobble')await page.screenshot({path:path.join(out,'dobble-'+width+'.png'),animations:'disabled'});
