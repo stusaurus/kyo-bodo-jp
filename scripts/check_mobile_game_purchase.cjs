@@ -88,7 +88,11 @@ function server(selected,listenPort){
           await page.locator('a[href="#lost-cities-official"]').click();
           assert.equal(new URL(page.url()).hash,'#lost-cities-official');
           assert(await source.isVisible());
-          await guide.screenshot({path:path.join(out,'lost-guide-after-'+width+'.png'),animations:'disabled'});
+          await page.waitForFunction(()=>{const header=document.querySelector('.site-header'),target=document.querySelector('#lost-cities-official');return target.getBoundingClientRect().top>=header.getBoundingClientRect().bottom-1;});
+          assert(await page.evaluate(()=>parseFloat(getComputedStyle(document.querySelector('#lost-cities-guide>p')).fontSize)>=14));
+          await page.screenshot({path:path.join(out,'lost-official-anchor-'+width+'.png'),animations:'disabled'});
+          // Hide sticky chrome only for the isolated guide crop, not for the actual anchor check above.
+          await guide.screenshot({path:path.join(out,'lost-guide-after-'+width+'.png'),animations:'disabled',style:'.site-header{visibility:hidden!important}'});
           if(prior){
             const before=await ctx.newPage();
             try{
@@ -100,7 +104,7 @@ function server(selected,listenPort){
               const newCss=await page.locator('link[rel="stylesheet"]').getAttribute('href');
               assert.notEqual(oldCss,newCss,'before/after must load their own stylesheet versions');
               assert.equal(await before.locator('.lost-score-figure').count(),0);
-              await before.locator('#lost-cities-guide').screenshot({path:path.join(out,'lost-guide-before-'+width+'.png'),animations:'disabled'});
+              await before.locator('#lost-cities-guide').screenshot({path:path.join(out,'lost-guide-before-'+width+'.png'),animations:'disabled',style:'.site-header{visibility:hidden!important}'});
             }finally{await before.close();}
           }
           console.log('LOST_EDITORIAL '+JSON.stringify({width,officialSource:true,staticDiagram:true,unchangedOffer:true,noTrial:true}));

@@ -570,3 +570,12 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
 .lost-official-link{display:inline-flex;min-height:44px;align-items:center;gap:6px;padding:8px 12px;border:1px solid #43604c;border-radius:6px;background:#f8f7ed;color:#264d3a;font-size:13px;font-weight:700;line-height:1.5;max-width:100%;text-decoration:underline;text-underline-offset:3px}
 .lost-official-link:focus-visible{outline:3px solid #315e92;outline-offset:3px}
 @media(max-width:500px){.lost-score-figure{padding:12px}.lost-score-label{font-size:13px}}
+
+/* Editorial guide legibility and anchor clearance below the sticky site header. */
+#lost-cities-guide h3{font-size:18px;line-height:1.55;margin-bottom:12px}
+#lost-cities-guide h4{font-size:17px;line-height:1.5;margin:22px 0 10px}
+#lost-cities-guide p{font-size:14px;line-height:1.85;color:#394a43;margin:8px 0 12px}
+#lost-cities-guide p.small{font-size:13px;color:#495951}
+#lost-cities-official{scroll-margin-top:112px}
+.lost-score-label{font-size:14px}
+@media(max-width:500px){#lost-cities-guide h3{font-size:17px}#lost-cities-guide h4{font-size:16px}#lost-cities-guide p{font-size:14px}.lost-score-label{font-size:13px}}
