@@ -553,3 +553,87 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   .today-pick:not(.featured) .card-actions{gap:2px 10px}
   .today-pick .card-actions .text-link{font-size:12px}
 }
+
+/* Lost Cities pilot: original field-journal design, not product artwork. */
+.expedition-hero .game-hero-card{background:linear-gradient(145deg,#f6ead1,#e2d2aa);border:1px solid #bfa77a}
+.expedition-entry{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border:1px solid #476455;border-radius:5px;background:#244539;color:#fff5d9;text-decoration:none;font-weight:800}
+.expedition{scroll-margin-top:90px;color:#f5e9ca;background:radial-gradient(ellipse at 70% 0,#526b54 0,transparent 55%),#1e3831;border-radius:16px;padding:clamp(16px,4vw,48px);overflow:hidden}
+.expedition-intro{position:relative;margin-bottom:24px}
+.expedition-kicker,.expedition-stamp{font-size:12px;letter-spacing:.12em;font-weight:750;color:#e1cda0}
+.expedition h2{font-family:Georgia,"Yu Mincho",serif;font-weight:700;font-size:clamp(30px,5vw,58px);line-height:1.2;margin:8px 0;color:#fff4d9}
+.expedition-intro p{font-size:15px;line-height:1.8;max-width:45em}
+.expedition-stamp{display:inline-block;border:1px solid #c9b383;border-radius:3px;padding:4px 10px}
+.expedition-board{border:1px solid #d8c398;border-radius:12px;background:#f4e9ce;color:#22372d;overflow:hidden;box-shadow:0 12px 28px #0b1c1940}
+.expedition-map{position:relative;background:#274a3d;aspect-ratio:600/240;max-height:360px;overflow:hidden}
+.expedition-edge{fill:none;stroke:#f7d67c;stroke-width:5;stroke-linecap:round;opacity:0;transition:opacity .25s ease}
+.expedition-edge.is-active{opacity:1}
+.expedition-node circle{fill:#254437;stroke:#f2dfaf;stroke-width:2.5;transition:fill .2s,stroke .2s}
+.expedition-node text{font:700 22px Georgia,serif;text-anchor:middle;fill:#f8e8be}
+.expedition-node.is-visited circle{fill:#f4d482;stroke:#fff0c8}
+.expedition-node.is-visited text{fill:#24392e}
+.expedition-node.is-current circle{stroke:#fff9e6;stroke-width:4}
+.expedition-node.is-skipped{opacity:.45}
+.expedition.is-ended #expedition-score{font-weight:800}
+.expedition-static{background:#fbf5e5;border:1px solid #b7a581;border-radius:6px;padding:12px}
+.expedition-static p{margin:4px 0 0}
+@media(max-width:500px){.expedition-intro{margin-bottom:14px}.expedition-choices button{min-height:76px}#expedition-feedback{min-height:2em}.expedition-map>span{font-size:10px;top:6px;left:6px}}
+@media(prefers-reduced-motion:reduce){.expedition-edge,.expedition-node circle{transition:none}}
+.expedition-map svg{width:100%;height:100%;display:block}
+.expedition-map>span{position:absolute;top:10px;left:12px;background:#243a30;color:#fff2d4;padding:4px 8px;font-size:11px;letter-spacing:.08em}
+.expedition-content{padding:clamp(14px,3vw,32px);min-width:0}
+.expedition-instructions{font-size:15px;line-height:1.8;margin:0 0 16px}
+.expedition-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.expedition-ledger>div{border:1px solid #b7a581;padding:12px;background:#fbf5e5;border-radius:6px;min-width:0}
+.expedition-ledger span{display:block;font-size:12px;color:#465d4b}
+.expedition-ledger strong{display:block;font-variant-numeric:tabular-nums;font-size:clamp(18px,4vw,32px);overflow-wrap:anywhere}
+.expedition-label{font-size:13px;font-weight:800;margin:20px 0 8px}
+.expedition-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.expedition-choices button{min-height:88px;border:2px solid #8d7752;background:#fdf6e3;color:#243a30;border-radius:8px;font-family:Georgia,serif;font-size:36px;line-height:1.1;transition:background .12s,transform .12s}
+.expedition-choices button span{display:block;font:700 12px/1.5 "Yu Gothic",sans-serif;margin-top:6px}
+.expedition-choices button:not(:disabled):hover{background:#dfebd4;transform:translateY(-2px)}
+.expedition-choices button:disabled{opacity:.55;cursor:default}
+#expedition-feedback{font-size:14px;min-height:3em;font-weight:700;margin:12px 0}
+.expedition-actions{display:flex;flex-wrap:wrap;gap:8px}
+.expedition-actions button{min-height:44px;border:1px solid #506b58;background:#244539;color:#fff7e3;border-radius:6px;padding:8px 12px;font-size:13px;font-weight:700}
+.expedition-actions button:disabled{opacity:.5;cursor:default}
+#expedition-reset{background:transparent;color:#244539}
+.expedition-static,.expedition-disclaimer{font-size:12px;line-height:1.8;margin:16px 0 0;color:#455449}
+.expedition-disclaimer{border-top:1px solid #baa988;padding-top:12px}
+@media(prefers-reduced-motion:reduce){.expedition-choices button{transition:none;transform:none!important}}
+
+/* Expedition: compact field notes, more legible route feedback on narrow screens. */
+.expedition-map{isolation:isolate}
+.expedition-map>span{border:1px solid #cbb988;border-radius:2px;letter-spacing:.045em}
+.expedition-ledger small{display:block;color:#52634e;font-size:12px;line-height:1.5;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.expedition.is-negative #expedition-score{color:#87422d}
+.expedition.is-profitable #expedition-score{color:#286044}
+.expedition-disclaimer p{margin:0}
+.expedition-disclaimer details summary{padding:10px 0;min-height:44px;cursor:pointer;font-weight:700}
+.expedition-disclaimer details p{padding-bottom:6px}
+.expedition-choices button:not(:disabled):active{transform:translateY(1px)}
+.expedition-choices button:focus-visible,.expedition-actions button:focus-visible,.expedition-entry:focus-visible{outline:3px solid #315e92;outline-offset:3px}
+@media(max-width:500px){
+  .expedition{padding:14px}
+  .expedition h2{font-size:27px}
+  .expedition-intro p{font-size:13px;line-height:1.65;margin:8px 0}
+  .expedition-content{padding:12px}
+  .expedition-instructions{font-size:13px;line-height:1.65;margin-bottom:10px}
+  .expedition-ledger>div{padding:8px}
+  .expedition-label{margin:12px 0 6px}
+  .expedition-choices{gap:8px}
+  #expedition-feedback{min-height:2em;margin:8px 0;font-size:13px}
+  .expedition-disclaimer{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){.expedition-choices button:not(:disabled):active{transform:none}}
+
+/* Original valley art shared with the product hero; route overlays remain separate. */
+.expedition-hero .game-hero-card{padding:clamp(16px,3vw,36px);border-radius:18px;gap:clamp(18px,4vw,50px)}
+.expedition-hero .game-hero-art{position:relative;isolation:isolate;overflow:hidden;background:#385d4c var(--expedition-world) center/cover no-repeat;border-radius:12px;padding:32px 26px 44px}
+.expedition-hero .game-hero-art img{position:relative;z-index:1;background:#fffdf4;border:1px solid #e7d7b4;border-radius:9px;padding:12px;box-shadow:0 12px 30px #132e27a0}
+.expedition-hero-caption{position:absolute;z-index:2;left:0;right:0;bottom:0;background:#193d30e8;color:#f8eac9;padding:7px 8px;font-size:11px;text-align:center;line-height:1.5}
+.expedition-map .expedition-landscape{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.expedition-map svg{position:relative;z-index:1}
+.expedition-map>span{z-index:2}
+.expedition-edge{stroke:#ffe19a;stroke-width:5}
+.expedition-node circle{stroke:#fff4cf;stroke-width:3}
+@media(max-width:760px){.expedition-hero .game-hero-card{padding:16px}.expedition-hero .game-hero-art{min-height:0;padding:24px 20px 38px}.expedition-hero .game-hero-art img{height:200px}.expedition-hero .game-hero-copy h1{font-size:clamp(28px,8vw,38px)}}

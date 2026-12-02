@@ -28,3 +28,24 @@ def test_lost_cities_rules_and_version_are_clear():
     for source in ("game_detail_hero", "game_detail"):
         assert 'data-source="' + source + '"' in html
     assert '<link rel="canonical" href="' + m.canon("games/lost-cities/") + '"' in html
+
+
+def test_expedition_is_isolated_and_has_static_fallback():
+    html = m.game_page(m.BY_ID["lost-cities"])
+    assert html.count('id="expedition-trial"') == 1
+    assert 'href="#expedition-trial"' in html
+    assert 'expedition-trial.js' in html
+    assert 'class="expedition-controls" hidden' in html
+    assert '21−20＝1点' in html and '14−20＝−6点' in html
+    assert '公式デジタル版や本編の試合ではありません' in html
+    for game in m.GAMES:
+        if game["game_id"] != "lost-cities":
+            assert 'id="expedition-trial"' not in m.game_page(game)
+
+
+def test_expedition_original_art_is_scoped():
+    html = m.game_page(m.BY_ID["lost-cities"])
+    assert html.count('expedition-world.svg') == 2
+    assert '商品と独自の遠征イメージ' in html
+    assert 'expedition-world.svg' not in m.game_page(m.BY_ID["dobble"])
+    assert (m.ROOT / "assets" / "expedition-world.svg").stat().st_size < 90000

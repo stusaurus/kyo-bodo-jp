@@ -77,6 +77,16 @@ jobs:
           NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_gift_guide.cjs
           NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_mobile_game_purchase.cjs
           NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_note_referral_funnel.cjs
+      - name: Verify expedition in WebKit when its implementation changes
+        env:
+          SCENE_BASE_SHA: ${{ github.event.pull_request.base.sha || github.sha }}
+        run: |
+          if git diff --name-only "$SCENE_BASE_SHA" HEAD | grep -Fxq 'assets/expedition-trial.js'; then
+            /tmp/scene-qa/node_modules/.bin/playwright install --with-deps webkit
+            EXPEDITION_WEBKIT=1 NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_mobile_game_purchase.cjs
+          else
+            echo "Expedition script unchanged; targeted WebKit check not required."
+          fi
       - name: Save unpublished scene evidence
         if: always()
         uses: actions/upload-artifact@v4
