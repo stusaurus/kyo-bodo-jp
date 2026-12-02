@@ -4,7 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const http=require('node:http');
-const root=path.resolve('site'),base='/kyo-bodo-jp/';
+const root=path.resolve('site'),baseline=path.resolve('audit-results/baseline/site'),base='/kyo-bodo-jp/';
 const out=path.resolve('audit-results/mobile-purchase');
 const port=8789;
 fs.mkdirSync(out,{recursive:true});
@@ -14,9 +14,11 @@ function server(){
       let p;
       try{p=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);}
       catch(_){res.writeHead(400).end();return;}
+      const selected=p.startsWith('/baseline/')?baseline:root;
+      if(selected===baseline)p=p.slice('/baseline'.length);
       if(!p.startsWith(base)){res.writeHead(404).end();return;}
-      let file=path.resolve(root,p.slice(base.length));
-      if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
+      let file=path.resolve(selected,p.slice(base.length));
+      if(file!==selected&&!file.startsWith(selected+path.sep)){res.writeHead(403).end();return;}
       if(fs.existsSync(file)&&fs.statSync(file).isDirectory())file=path.join(file,'index.html');
       if(!fs.existsSync(file)){res.writeHead(404).end();return;}
       const type={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.webp':'image/webp'};
@@ -33,7 +35,7 @@ function server(){
     for(const width of [320,390,1440]){
       const ctx=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,locale:'ja-JP'});
       await ctx.route(/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|stats\.g\.doubleclick\.net/i,r=>r.abort());
-      for(const id of ['dobble','the-game','splendor-duel']){
+      for(const id of ['dobble','the-game','splendor-duel','lost-cities']){
         const page=await ctx.newPage(),errors=[];
         page.on('pageerror',e=>errors.push(e.message));
         const rel=base+'games/'+id+'/';
@@ -74,6 +76,28 @@ function server(){
           assert(!info.heroRel.includes('sponsored'));
           assert(info.disclosure.includes('検索結果には別作品'));
           assert(info.heroHref.startsWith('https://search.rakuten.co.jp/'));
+        }
+        if(id==='lost-cities'){
+          const guide=page.locator('#lost-cities-guide'),figure=guide.locator('.lost-score-figure'),source=guide.locator('.lost-official-link');
+          assert.equal(await figure.count(),1);
+          assert((await figure.innerText()).includes('17−20＝−3点'));
+          assert((await figure.innerText()).includes('21−20＝1点'));
+          assert.equal(await source.getAttribute('href'),'https://www.groupsne.co.jp/products/bg/lostcities/original.html');
+          assert((await source.boundingBox()).height>=44);
+          assert.equal(await page.locator('#expedition-trial').count(),0);
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2));
+          await guide.screenshot({path:path.join(out,'lost-guide-after-'+width+'.png'),animations:'disabled'});
+          if(fs.existsSync(baseline)){
+            const before=await ctx.newPage();
+            try{
+              const response=await before.goto('http://127.0.0.1:'+port+'/baseline'+rel,{waitUntil:'domcontentloaded'});
+              assert.equal(response.status(),200);
+              assert.equal(await before.locator('.game-hero-purchase-link').getAttribute('href'),info.heroHref);
+              assert.equal(await before.locator('.product-panel a.btn.rakuten.large').getAttribute('href'),info.panelHref);
+              await before.locator('#lost-cities-guide').screenshot({path:path.join(out,'lost-guide-before-'+width+'.png'),animations:'disabled'});
+            }finally{await before.close();}
+          }
+          console.log('LOST_EDITORIAL '+JSON.stringify({width,officialSource:true,staticDiagram:true,unchangedOffer:true,noTrial:true}));
         }
         assert.deepEqual(errors,[]);
         if(width<500 && id==='dobble')await page.screenshot({path:path.join(out,'dobble-'+width+'.png'),animations:'disabled'});

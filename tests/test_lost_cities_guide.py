@@ -28,3 +28,18 @@ def test_lost_cities_rules_and_version_are_clear():
     for source in ("game_detail_hero", "game_detail"):
         assert 'data-source="' + source + '"' in html
     assert '<link rel="canonical" href="' + m.canon("games/lost-cities/") + '"' in html
+
+
+def test_static_editorial_diagram_and_official_source():
+    html = m.game_page(m.BY_ID["lost-cities"])
+    assert html.count('class="lost-score-figure"') == 1
+    assert html.count('class="lost-score-threshold"') == 2
+    assert 'JAN：4580552551602' in html
+    assert '2025年8月29日発売' in html
+    assert 'ゲームデザイン：ライナー・クニツィア' in html
+    assert 'href="https://www.groupsne.co.jp/products/bg/lostcities/original.html" target="_blank" rel="noopener noreferrer"' in html
+    for game in m.GAMES:
+        rendered = m.game_page(game)
+        assert 'expedition-trial' not in rendered
+        if game["game_id"] != "lost-cities":
+            assert 'lost-score-figure' not in rendered

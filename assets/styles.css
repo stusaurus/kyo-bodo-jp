@@ -553,3 +553,20 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   .today-pick:not(.featured) .card-actions{gap:2px 10px}
   .today-pick .card-actions .text-link{font-size:12px}
 }
+
+/* Lost Cities editorial score diagram: no game simulation or unofficial product art. */
+.lost-score-figure{margin:16px 0 20px;padding:16px;border:1px solid #d4c3a3;border-radius:12px;background:#fffaf0;color:#29372e}
+.lost-score-figure figcaption{font-size:14px;line-height:1.6;font-weight:700;margin-bottom:14px}
+.lost-score-scale{display:flex;align-items:baseline;justify-content:space-between;font-size:11px;color:#5e6158;padding-right:9.09%;gap:8px}
+.lost-score-list{list-style:none!important;padding:0!important;margin:0!important;display:grid;gap:12px}
+.lost-score-list li{list-style:none;margin:0!important;padding:0}
+.lost-score-label{display:block;font-size:13px;font-weight:700;line-height:1.65}
+.lost-score-track{height:14px;position:relative;background:#e9dfca;border-radius:3px;margin-top:6px;overflow:hidden}
+.lost-score-fill{display:block;height:100%;border-radius:3px 0 0 3px}
+.lost-score-short{width:77.2727%;background:#956247}
+.lost-score-over{width:95.4545%;background:#3c7357}
+.lost-score-threshold{position:absolute;top:0;bottom:0;left:90.909%;border-left:2px solid #263e33}
+.lost-official{border-top:1px solid #d7c9b0;margin-top:20px;padding-top:12px}
+.lost-official-link{display:inline-flex;min-height:44px;align-items:center;gap:6px;padding:8px 12px;border:1px solid #43604c;border-radius:6px;background:#f8f7ed;color:#264d3a;font-size:13px;font-weight:700;line-height:1.5;max-width:100%;text-decoration:underline;text-underline-offset:3px}
+.lost-official-link:focus-visible{outline:3px solid #315e92;outline-offset:3px}
+@media(max-width:500px){.lost-score-figure{padding:12px}.lost-score-label{font-size:13px}}
