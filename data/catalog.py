@@ -38,7 +38,7 @@ g("nanjamonja","ナンジャモンジャ",2,6,15,15,4,"1124513554455","変な名
 g("hannin-wa-odoru","犯人は踊る",3,8,10,20,8,"1224513444555","犯人カードが誰の手にあるか最後まで読めない。","カードを配る|順番にカード効果を使う|探偵で犯人を当てるか犯人が逃げ切る","友達|大人数|短時間","犯人は踊る ボードゲーム","friends|large_group|party"),
 g("codenames","コードネーム",4,8,15,30,10,"2344512334554","一言ヒントで仲間と頭がつながるチーム戦。","2チームに分かれる|ヒント役が一言と数字を伝える|仲間が正しい単語を当てる","友達|大人数|初対面","コードネーム 日本語版 ボードゲーム","friends|large_group|party"),
 g("codenames-duet","コードネーム：デュエット",2,2,15,30,10,"2343425552224","2人で相談しながら単語を当てる協力型。","2人で盤面を見る|交互に一言ヒントを出す|時間内にすべての正解語を当てる","夫婦|カップル|協力","コードネーム デュエット 日本語版","couple|cooperative"),
-g("love-letter","ラブレター",2,4,10,20,10,"2223424543235","たった16枚級のカードで読み合いが濃い。","カードを1枚引く|1枚使って効果を処理する|最後まで残るか最も強い札で勝つ","2人|短時間|駆け引き","ラブレター ボードゲーム 日本語版","couple|friends|short"),
+g("love-letter","ラブレター",2,5,5,5,10,"2223424543235","手元の1枚をどう使うか、短い手番で読み合いを楽しむカードゲーム。","カードを1枚引く|1枚使って効果を処理する|最後まで残るか最も強い札で勝つ","2人|短時間|駆け引き","ラブレター 第2版 アークライト","couple|friends|short"),
 g("coyote","コヨーテ",2,10,15,30,10,"1234543444554","自分だけ見えない数字を読むハッタリ勝負。","数字カードを額に出す|場の合計を予想して数字を上げる|無理だと思ったらコヨーテを宣言","友達|大人数|笑える","コヨーテ ボードゲーム","friends|large_group|party"),
 g("haa-game","はぁって言うゲーム",3,8,15,30,8,"1125553444554","同じ一言なのに演技だけで意味が変わる。","お題と演技指示を確認する|声と表情だけで演じる|ほかの人がどの意味か当てる","飲み会|友達|初対面","はぁって言うゲーム","friends|large_group|party"),
 g("ubongo","ウボンゴ",1,4,20,30,8,"2322414554233","ピースがハマった瞬間が気持ちいいパズル競争。","問題カードを選ぶ|指定ピースを枠にはめる|早く完成して宝石を得る","家族|小学生|頭を使う","ウボンゴ スタンダード ボードゲーム","family|children|strategy"),
@@ -52,7 +52,7 @@ g("the-mind","ザ・マインド",2,4,20,20,8,"1221534543434","会話なしで�
 g("hanabi","花火",2,5,20,30,8,"2432534443433","自分の手札だけ見えない協力カードゲーム。","自分以外の手札を見る|限られたヒントを伝える|色ごとに数字を順番に並べる","協力|家族|考える","花火 HANABI ボードゲーム","family|cooperative|strategy"),
 g("dixit","ディクシット",3,8,30,45,8,"1125523444542","絵を見て浮かぶ言葉から人柄が見える。","語り手が絵に一言つける|他の人も似た絵を混ぜる|語り手の絵を当てる","家族|友達|会話","ディクシット 日本語版","family|friends|party"),
 g("sushi-go-party","スシゴー パーティ",2,8,20,30,8,"2233434554543","かわいい寿司を回して集めるドラフトゲーム。","手札から1枚選ぶ|残りを隣へ回す|組み合わせで得点する","家族|友達|大人数","Gamewright Sushi Go Party","family|friends|large_group"),
-g("scout","SCOUT",2,5,15,20,9,"2432323543334","手札の並び替え禁止が悩ましいカードゲーム。","配られた手札順を保つ|場より強い組を出すか1枚取る|手札を減らして得点する","友達|短時間|カード好き","SCOUT オインクゲームズ","friends|strategy|short"),
+g("scout","SCOUT",2,5,20,20,9,"2432323543334","手札の並び替え禁止が悩ましいカードゲーム。","配られた手札順を保つ|場より強い組を出すか1枚取る|手札を減らして得点する","友達|短時間|カード好き","SCOUT オインクゲームズ","friends|strategy|short"),
 g("insider-game","インサイダー・ゲーム",4,8,15,20,9,"1225542444554","答えを知る内通者を会話から探す。","マスターがお題を確認|全員で質問して答えを当てる|答えの後でインサイダーを探す","友達|初対面|大人数","インサイダーゲーム オインクゲームズ","friends|large_group|party"),
 g("fake-artist","エセ芸術家ニューヨークへ行く",5,10,20,30,8,"1125552344553","1本ずつ線を描きエセ芸術家を見破る。","お題を共有するが1人だけ知らない|順番に線を1本描く|お題を知らない人を投票する","大人数|友達|笑える","エセ芸術家ニューヨークへ行く","friends|large_group|party"),
 g("cockroach-poker","ごきぶりポーカー",2,6,20,30,8,"1324543444543","嘘をつくか見抜くかだけで笑えるブラフゲーム。","カードを伏せて誰かへ渡す|内容を宣言する|受け手は本当か嘘かを判断する","友達|飲み会|ブラフ","ごきぶりポーカー 日本語版","friends|party"),
@@ -171,6 +171,9 @@ VERIFIED_SPECS_SOURCES = {
     "the-game": "https://arclightgames.jp/product/%E3%82%B6%E3%82%B2%E3%83%BC%E3%83%A0%E7%AC%AC2%E7%89%88/",
     "ito-rainbow": "https://arclightgames.jp/product/705rainbow/",
     "ito": "https://arclightgames.jp/product/ito/",
+    # 2026-12-02: checked official specifications and current retained product titles.
+    "scout": "https://oinkgames.com/ja/games/analog/scout/",
+    "love-letter": "https://arclightgames.jp/product/246loveletter/",
     "zombie-kidz": "https://suppe.sugorokuya.jp/items/190088",
     "the-mind": "https://suppe.sugorokuya.jp/items/180261",
     # Five new editions checked against Japanese publishers/authorized stores on 2026-11-19.
@@ -200,6 +203,8 @@ for game in GAMES:
         game['play_time_min'] = game['play_time_max'] = 15
         game['age'] = 11
         game['rakuten_query'] = 'コードネーム デュエット 2025 日本語版'
+    if game['game_id'] == 'love-letter':
+        game['edition'] = 'アークライト 第2版'
     game['players_label'] = player_label(game)
     game["cooperative"]=game["game_id"] in COOPERATIVE_IDS
     if game["cooperative"]:
