@@ -287,12 +287,22 @@ def lost_cities_experience():
 </div>
 <div class="expedition-board">
 <div class="expedition-map" aria-hidden="true">
-<svg viewBox="0 0 600 160" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 132 60 85 93 111 151 37 207 112 262 60 309 103 367 24 425 115 477 63 536 102 600 49V160H0Z" fill="#536e60"/>
-<path d="M0 151 92 130 164 146 251 112 343 137 415 101 502 130 600 96V160H0Z" fill="#213d37"/>
-<path d="M20 138Q115 65 190 116T340 91T526 46" fill="none" stroke="#dfc99b" stroke-width="3" stroke-dasharray="5 8"/>
-<g fill="#d9c59a"><circle cx="20" cy="138" r="6"/><circle cx="190" cy="116" r="6"/><circle cx="340" cy="91" r="6"/></g>
-<path d="M505 64H570V73H505ZM513 32H562V40H513ZM520 17H555V24H520ZM518 40H526V64H518ZM549 40H557V64H549ZM507 73H568V80H507Z" fill="#e1cc9e"/>
+<svg viewBox="0 0 600 240" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="expedition-sky" x2="0" y2="1"><stop stop-color="#e8d9a6"/><stop offset="1" stop-color="#89977a"/></linearGradient><linearGradient id="expedition-river" x2="1" y2="1"><stop stop-color="#789c90"/><stop offset="1" stop-color="#486e63"/></linearGradient></defs>
+<rect width="600" height="240" fill="url(#expedition-sky)"/>
+<circle cx="467" cy="47" r="30" fill="#fff1ba" opacity=".7"/>
+<path d="M0 146 72 77 112 105 177 41 241 111 293 56 358 122 423 64 487 104 549 51 600 92V240H0Z" fill="#82937b"/>
+<path d="M0 172 69 117 125 162 187 95 250 163 318 114 390 157 470 97 529 155 600 106V240H0Z" fill="#526f60"/>
+<path d="M0 218Q140 164 290 195T600 152V240H0Z" fill="#274a3d"/>
+<path d="M0 229Q144 197 252 216T600 185V240H0Z" fill="url(#expedition-river)"/>
+<g fill="#bca978" stroke="#6f765a" stroke-width="2"><path d="M269 125h56v7h-56z M276 115h42v10h-42z M282 92h9v23h-9z M304 92h9v23h-9z M274 91h46l-23-14z"/><path d="M491 91h79v9h-79z M499 81h63v10h-63z M505 52h10v29h-10z M546 52h10v29h-10z M497 51h66l-33-21z"/></g>
+<g stroke="#eee0b2" stroke-width="3" stroke-dasharray="5 7" stroke-linecap="round" fill="none"><path d="M76 185Q170 115 297 158T530 112"/><path d="M76 185Q320 235 530 112"/></g>
+<path data-expedition-edge="4-7" class="expedition-edge" d="M76 185Q170 115 297 158"/>
+<path data-expedition-edge="7-10" class="expedition-edge" d="M297 158Q414 200 530 112"/>
+<path data-expedition-edge="4-10" class="expedition-edge" d="M76 185Q320 235 530 112"/>
+<g class="expedition-node is-visited is-current" data-expedition-node="4" transform="translate(76 185)"><circle r="20"/><text y="7">4</text></g>
+<g class="expedition-node" data-expedition-node="7" transform="translate(297 158)"><circle r="20"/><text y="7">7</text></g>
+<g class="expedition-node" data-expedition-node="10" transform="translate(530 112)"><circle r="20"/><text y="7">10</text></g>
 </svg>
 <span>探検記録 / 一つの遠征</span>
 </div>
@@ -305,7 +315,7 @@ def lost_cities_experience():
 <p id="expedition-feedback" role="status" aria-live="polite">どちらから探索する？</p>
 <div class="expedition-actions"><button type="button" id="expedition-finish">ここで遠征を終える</button><button type="button" id="expedition-reset">もう一度試す</button></div>
 </div>
-<p class="expedition-static">例：4 → 7 → 10 なら21−20＝1点。4 → 10 なら14−20＝−6点。早く大きな数字を選ぶと途中の数字が使えなくなります。</p>
+<div class="expedition-static" id="expedition-explanation"><strong>遠征を振り返る</strong><p>例：4 → 7 → 10 なら21−20＝1点。4 → 10 なら14−20＝−6点。早く大きな数字を選ぶと途中の数字が使えなくなります。</p></div>
 <p class="expedition-disclaimer">きょうボド独自の操作図解です。数字の順序とコストだけを表現し、対戦相手・手札補充・投資・ボーナスなどは省略しています。公式デジタル版や本編の試合ではありません。作品：ロストシティ：オリジナル／ゲームデザイン：ライナー・クニツィア／国内版：グループSNE。正式なルールは製品の説明書をご確認ください。</p>
 </div></div>
 <script defer src="{asset("expedition-trial.js")}"></script>
