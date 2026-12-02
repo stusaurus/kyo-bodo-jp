@@ -6,11 +6,17 @@ if(!root)return;
 var controls=root.querySelector('.expedition-controls'),routeEl=root.querySelector('#expedition-route'),scoreEl=root.querySelector('#expedition-score'),feedback=root.querySelector('#expedition-feedback'),finish=root.querySelector('#expedition-finish'),reset=root.querySelector('#expedition-reset'),buttons=Array.from(root.querySelectorAll('[data-expedition-step]'));
 var explanation=root.querySelector('#expedition-explanation'),nodes=Array.from(root.querySelectorAll('[data-expedition-node]')),edges=Array.from(root.querySelectorAll('[data-expedition-edge]'));
 if(!controls||!routeEl||!scoreEl||!feedback||!finish||!reset||!explanation||buttons.length!==2||nodes.length!==3||edges.length!==3)return;
+var formula=root.querySelector('#expedition-formula'),mapLabel=root.querySelector('#expedition-map-label');
+if(!formula||!mapLabel)return;
 var route=[4],ended=false;
 function render(message){
 var score=route.reduce(function(sum,n){return sum+n},0)-20,last=route[route.length-1];
 routeEl.textContent=route.join(' → ');
 scoreEl.textContent=(score<0?'−'+Math.abs(score):String(score))+'点';
+formula.textContent=route.join(' + ')+' − 20';
+mapLabel.textContent=ended?'遠征記録 / 探索終了':last===4?'遠征記録 / 出発地点':'遠征記録 / 途中の遺跡';
+root.classList.toggle('is-profitable',score>=0);
+root.classList.toggle('is-negative',score<0);
 buttons.forEach(function(b){b.disabled=ended||Number(b.dataset.expeditionStep)<=last;});
 finish.disabled=ended;
 root.classList.toggle('is-ended',ended);
