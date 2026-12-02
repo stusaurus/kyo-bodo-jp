@@ -134,6 +134,33 @@ async function visibleIds(page){
         }
         console.log(JSON.stringify({width,scenario:config.label,matched:ids.length,errors:0,overflow:0}));
       }
+      for(const age of [7,8,9]){
+        await page.locator('#children-age').selectOption(String(age));
+        await page.locator('#children-players').selectOption('4');
+        await page.locator('#children-time').selectOption('30');
+        await page.locator('#children-style').selectOption('cooperative');
+        const base=idsFor(age,4,'30');
+        const cooperative=eligible.filter(g=>base.includes(g.game_id)&&g.cooperative).map(g=>g.game_id);
+        assert(cooperative.length>0&&cooperative.length<base.length);
+        assert.deepEqual(await visibleIds(page),cooperative);
+        assert.equal((await page.locator('#children-choice-count').innerText()).trim(),cooperative.length+'本');
+        await page.locator('#children-experience').selectOption('beginner');
+        assert.deepEqual(await visibleIds(page),eligible.filter(g=>cooperative.includes(g.game_id)&&g.difficulty<=2&&g.beginner>=4).map(g=>g.game_id));
+        await page.locator('#children-experience').selectOption('any');
+        await page.locator('#children-style').selectOption('any');
+        assert.deepEqual(await visibleIds(page),base);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+        console.log('CHILDREN_COOPERATIVE_BROWSER '+JSON.stringify({width,age,total:base.length,cooperative:cooperative.length}));
+      }
+      await page.locator('#children-style').selectOption('cooperative');
+      await page.locator('button[data-child-example-age="8"]').click();
+      assert.equal(await page.locator('#children-style').inputValue(),'any');
+      await page.locator('#children-style').selectOption('cooperative');
+      await page.locator('#children-nine-quick').click();
+      assert.equal(await page.locator('#children-style').inputValue(),'any');
+      await page.locator('#children-style').selectOption('cooperative');
+      await page.locator('#children-choice-reset').click();
+      assert.equal(await page.locator('#children-style').inputValue(),'any');
       await page.locator('#children-age').selectOption('9');
       await page.locator('#children-players').selectOption('2');
       await page.locator('#children-time').selectOption('20');
