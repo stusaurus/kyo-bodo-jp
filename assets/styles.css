@@ -533,3 +533,22 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
 .children-example-jump[hidden]{display:none!important}
 .children-example-jump:hover{background:#f3f7ff}
 .children-example-jump:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+/* Today’s shopfront: scoped to dynamic recommendation cards. Keep original brand palette and product art. */
+.today-pick .today-pick-body{min-width:0;overflow-wrap:anywhere}
+.today-pick .today-appeal{font-size:14px;line-height:1.75;margin:8px 0 12px}
+.today-pick .card-meta{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;line-height:1.5}
+.today-pick .today-cooperative{color:#245842;background:var(--sage);padding:2px 8px;border-radius:6px;font-weight:700}
+.today-pick .today-play-preview{margin:14px 0 0;padding:10px 12px 10px 14px;border-left:3px solid var(--orange-dark);background:var(--paper);border-radius:0 10px 10px 0}
+.today-pick .today-play-preview>span{display:block;font-size:11px;font-weight:800;color:var(--orange-dark);letter-spacing:.06em}
+.today-pick .today-play-preview p{font-size:13px;line-height:1.7;margin:3px 0 0;color:var(--ink)}
+.today-pick .card-actions{flex-wrap:wrap}
+.today-pick .card-actions .text-link{display:inline-flex;align-items:center;min-height:44px;max-width:100%;white-space:normal}
+@media(max-width:760px){
+  .today-pick.featured{grid-template-columns:minmax(0,1fr);gap:18px}
+  .today-pick.featured .game-media{height:220px;padding:22px}
+  .today-pick.featured .today-appeal{font-size:14px}
+  .today-pick:not(.featured){grid-template-columns:80px minmax(0,1fr);gap:14px;align-items:start}
+  .today-pick:not(.featured) .game-media{height:104px}
+  .today-pick .card-actions .text-link{font-size:12px}
+}
