@@ -14,6 +14,7 @@ EXPECTED = {
     "ito": ("ito-example", "ito-collage", "文庫本を先に出すと？"),
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
+    "the-game": ("tg-example", "tg-meridian", "43から33へ"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -82,3 +83,12 @@ def test_lama_base_game_loop_distinct_penalties_and_final_round():
                    "引いた札は同じ手番には出せません", "もう山札からは引けません",
                    "5 ＋ 10 ＝ 15失点", "誰かが40失点以上", "01907-DE-AmigoRule.pdf"):
         assert phrase in html
+
+
+def test_the_game_japanese_second_edition_is_not_the_original_hand_rule():
+    html = site.RULES_RENDERERS["the-game"](site.shell, site.u, site.asset)
+    assert "1人なら8枚・2人なら7枚ずつ・3〜5人なら6枚ずつ" in html
+    assert "2枚以上" in html and "次の手番から1枚以上" in html
+    assert "43から34は差が9" in html and "＋10" in html and "−10" in html
+    assert "1〜9枚" in html and "10枚以上" in html
+    assert "TheGame2ed_WebRule_JPN.pdf" in html

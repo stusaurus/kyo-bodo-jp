@@ -1,12 +1,12 @@
 const pw=require(process.env.PW_WRAPPER||'playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
 const root=path.resolve('site'),prefix='/kyo-bodo-jp/',eng=process.env.ENGINE||'chromium';
 const out=path.resolve('audit-results/rules-guides');
-const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score']];
+const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example']];
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await pw[eng].launch();try{
- for(const width of [320,390,1440])for(const [id,example] of targets){
+ for(const width of (process.env.ONLY_WIDTH?[Number(process.env.ONLY_WIDTH)]:[320,390,1440]))for(const [id,example] of targets){
  const p=await b.newPage({viewport:{width,height:900},hasTouch:width<500}),errors=[];p.on('pageerror',e=>errors.push(e.message));
  await p.route(/googletagmanager\.com|google-analytics\.com/i,x=>x.abort());
  const origin='http://127.0.0.1:'+server.address().port+prefix;
