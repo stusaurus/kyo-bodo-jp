@@ -21,7 +21,10 @@ def test_home_has_clear_primary_flow():
     assert "ボードゲーム診断とおすすめ" in page
 
 def test_diagnosis_result_presentation_is_decision_focused():
-    assert "今日の条件に合う候補から選ぼう。" in m.DIAGNOSIS
+    assert "選んだ条件に合う作品です。" in m.DIAGNOSIS
+    assert "選んだ時間内の候補はありません" in m.DIAGNOSIS
+    assert "条件をすべて満たす候補はありませんでした" in m.DIAGNOSIS
+    assert "result-facts" in m.DIAGNOSIS and "data-time-fit" in m.DIAGNOSIS
     assert "今日の第一候補" in m.DIAGNOSIS
     assert "1分ルールを見る" in m.DIAGNOSIS
     assert "image_url" in m.DIAGNOSIS
