@@ -15,6 +15,7 @@ EXPECTED = {
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
+    "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -92,3 +93,14 @@ def test_the_game_japanese_second_edition_is_not_the_original_hand_rule():
     assert "43から34は差が9" in html and "＋10" in html and "−10" in html
     assert "1〜9枚" in html and "10枚以上" in html
     assert "TheGame2ed_WebRule_JPN.pdf" in html
+
+
+def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
+    from scripts.rules_coyote import EXACT, FACES, challenger_loses
+    assert EXACT == sum(FACES) == 11
+    assert [challenger_loses(v, EXACT) for v in (10, 11, 12)] == [True, True, False]
+    html = site.RULES_RENDERERS["coyote"](site.shell, site.u, site.asset)
+    for text in ("1以上の整数", "直前より大きい数字", "疑ったCがライフを1", "宣言したBがライフを1",
+                 "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
+                 "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
+        assert text in html
