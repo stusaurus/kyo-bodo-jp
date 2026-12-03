@@ -82,6 +82,9 @@ async function visibleIds(page){
           await page.locator('#short-time-age').selectOption(s.age);
         }
         const shown=await visibleIds(page),want=expected(Number(s.minutes),s.players,s.age);
+        if(s.label==='all')assert(shown.includes('the-crew-deep-sea')&&shown.includes('nine-tiles'));
+        if(s.label==='ten')assert(!shown.includes('the-crew-deep-sea')&&!shown.includes('nine-tiles'));
+        if(s.label==='fifteen-two')assert(shown.includes('nine-tiles')&&!shown.includes('the-crew-deep-sea'));
         assert.deepEqual(shown,want,width+' '+s.label+' mismatch');
         assert.equal((await page.locator('#short-time-count').textContent()).trim(),
                      want.length+'本');
@@ -93,6 +96,27 @@ async function visibleIds(page){
         assert(labels.every(t=>t.includes('対象')&&t.includes('すること：')));
         console.log(JSON.stringify({width,scenario:s.label,count:shown.length,overflow:0,errors:0}));
       }
+      await page.locator('#short-time-minutes').selectOption('20');
+      await page.locator('#short-time-players').selectOption('5');
+      await page.locator('#short-time-age').selectOption('10');
+      const five=await visibleIds(page);
+      assert(five.includes('the-crew-deep-sea')&&!five.includes('nine-tiles'));
+      for(const [gid,minutes,source] of [
+        ['nine-tiles',15,'https://oinkgames.com/ja/games/analog/nine-tiles/'],
+        ['the-crew-deep-sea',20,'https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html']
+      ]){
+        const detail=await ctx.newPage();
+        try{
+          assert.equal((await detail.goto(origin+base+'games/'+gid+'/?test=1',{waitUntil:'domcontentloaded'})).status(),200);
+          assert.equal(await detail.locator('a[href="'+source+'"]').count(),1);
+          assert((await detail.locator('.game-fast-facts').innerText()).includes(minutes+'分'));
+          const hero=detail.locator('.game-hero-purchase-link'),panel=detail.locator('.product-panel a.btn.rakuten.large');
+          for(const attr of ['href','rel','data-affiliate','data-track'])assert.equal(await hero.getAttribute(attr),await panel.getAttribute(attr));
+          assert(await detail.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+          await detail.locator('.game-detail-hero').screenshot({path:path.join(out,gid+'-spec-'+width+'.png'),animations:'disabled',style:'.site-header{visibility:hidden!important}'});
+        }finally{await detail.close();}
+      }
+      console.log('GIFT_DURATION_BROWSER '+JSON.stringify({width,nineTilesMinutes:15,crewMinutes:20,crewFivePlayers:true,nineTilesFivePlayers:false,sourceLinks:true,purchaseParity:true}));
       await page.locator('#short-time-reset').click();
       assert.deepEqual(await visibleIds(page),expected(20,'any','any'));
       assert.equal(await page.locator('#short-time-minutes').inputValue(),'20');

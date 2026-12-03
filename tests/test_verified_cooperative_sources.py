@@ -72,10 +72,20 @@ def test_two_person_cooperative_comparison_shows_sources_without_inventing_other
         not bool(g.get("specs_source")) for g in eligible)
 
 
-def test_no_recategorization_or_time_bucket_change_for_two_player_coops():
+def test_only_reviewed_crew_time_bucket_changes_for_two_player_coops():
     eligible = [g for g in m.GAMES if m.supports_players(g, 2) and g["cooperative"]]
-    assert [sum(predicate(g) for g in eligible) for predicate in [
+    assert len(eligible) == TWO_PLAYER_COOP_COUNT == 16
+    # The December 3 publisher correction moves only The Crew Deep Sea
+    # from 21–30 minutes to 20 minutes or less. Preserve the prior
+    # distribution for every other cooperative title.
+    crew = m.BY_ID["the-crew-deep-sea"]
+    assert crew in eligible
+    assert crew["play_time_min"] == crew["play_time_max"] == 20
+    buckets = [
         lambda g:g["play_time_max"]<=20,
         lambda g:20<g["play_time_max"]<=30,
         lambda g:g["play_time_max"]>30
-    ]] == [8, 6, 2]
+    ]
+    assert [sum(predicate(g) for g in eligible if g is not crew)
+            for predicate in buckets] == [8, 5, 2]
+    assert [sum(predicate(g) for g in eligible) for predicate in buckets] == [9, 5, 2]
