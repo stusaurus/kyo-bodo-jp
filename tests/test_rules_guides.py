@@ -11,6 +11,7 @@ EXPECTED = {
     "scout": ("sc-example", "sc-stage-art", "4・5・6をそろえる"),
     "love-letter": ("example", "ll-cover", "今当てるか。先に確かめるか。"),
     "6nimmt": ("sn-example", "sn-field-art", "相手の46が先に入る"),
+    "ito": ("ito-example", "ito-collage", "文庫本を先に出すと？"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -54,3 +55,11 @@ def test_nimmt_identifies_both_types_of_forced_pickup_and_official_scoring():
     for fact in ("1〜104", "手札10枚", "先にA列", "最初の5枚", "4列から1列を選んで",
                  "累計失点が66以上", "同点なら勝利を分け合います", "mobius-games.co.jp", "04910-GB-AmigoRule.pdf"):
         assert fact in guide
+
+def test_ito_original_cooperative_edition_and_life_rules():
+    from scripts.rules_ito import EXAMPLE
+    assert [n for n, _ in EXAMPLE] == [18, 47, 83]
+    html = site.RULES_RENDERERS["ito"](site.shell, site.u, site.asset)
+    for phrase in ("2019年版・クモノイト", "ライフは3", "2人では回復なし", "モモちゃん",
+                   "ライフが0になれば全員の負け", "47より小さい18", "arclightgames.jp/product/ito/"):
+        assert phrase in html
