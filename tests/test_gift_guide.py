@@ -178,3 +178,26 @@ def test_gift_guide_links_directly_to_existing_child_and_family_filters():
     assert "協力型" in hero and "協力型" in after
     assert 'id="children-age-compare"' in m.children_age_filter()
     assert 'id="family-four-player"' in m.family_four_player_choices()
+
+
+def test_recipient_finder_lists_exact_thirteen_existing_gifts():
+    from scripts.gift_guide import PRESCHOOL_CHOICES
+    from html.parser import HTMLParser
+    class Rows(HTMLParser):
+        def __init__(self):
+            super().__init__(); self.rows=[]
+        def handle_starttag(self, tag, attrs):
+            a=dict(attrs)
+            if tag=="li" and "data-gift-match" in a:self.rows.append(a)
+    html=page()
+    rows=Rows(); rows.feed(html)
+    ids=[gid for gid,_,_,_ in PRESCHOOL_CHOICES]+[gid for group in GIFT_GROUPS for gid in group["ids"]]
+    assert len(rows.rows)==13 and [r["data-gift-match"] for r in rows.rows]==ids
+    for row,gid in zip(rows.rows,ids):
+        g=m.BY_ID[gid]
+        assert int(row["data-gift-age"])==g["age"]
+        assert row["data-gift-players"]==" ".join(str(n) for n in range(2,7) if m.supports_players(g,n))
+        assert "hidden" not in row
+    assert 'id="gift-recipient-form" aria-label="プレゼント候補の絞り込み" hidden' in html
+    assert html.count('data-source="gift_recipient_finder"')==13
+    assert '年齢は保存・送信しません' in html
