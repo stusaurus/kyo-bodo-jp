@@ -633,3 +633,65 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
 .world-patchwork .world-howto li:nth-child(3){background:#f5e9d4;border-color:#d0b68b}
 .world-bandido .world-howto{gap:2px;background:#2b4352;border:5px solid #2b4352;border-radius:6px}
 .world-bandido .world-howto li{background:#edf2f2;border:0;border-left:4px solid #b09b6f;border-radius:2px}
+
+/* Lost Cities: standalone expedition plate and a separate real-product mount. */
+.game-detail-hero.world-lost-cities .game-hero-art{aspect-ratio:auto;background:#f8f1df;border:1px solid #cbbd96;border-radius:9px}
+.world-lost-cities .lc-atlas-plate{position:relative;display:block;width:100%;min-height:clamp(155px,42vw,300px);aspect-ratio:3/2;isolation:isolate;background:#315143}
+.world-lost-cities .world-art-label{top:auto;left:10px;right:auto;bottom:10px;z-index:1;background:#173325f2;max-width:calc(100% - 20px)}
+.world-lost-cities .world-art-label span{font-size:11px}
+.world-lost-cities .lc-catalog-plate{display:grid;align-items:center;grid-template-columns:minmax(0,58%) minmax(0,1fr);gap:9px;padding:10px;background:#f7f0de;border-top:2px solid #81795d}
+.world-lost-cities .lc-catalog-plate .world-product{position:static;width:100%;box-shadow:none;border-radius:4px;padding:6px}
+.world-lost-cities .lc-catalog-plate .world-product img{width:100%;max-width:190px;aspect-ratio:4/3}
+.world-lost-cities .lc-field-index{border-left:1px solid #bfb497;padding-left:8px;color:#294b3d;display:grid;gap:5px}
+.world-lost-cities .lc-field-index span{font-size:9px;letter-spacing:.15em;font-weight:700}
+.world-lost-cities .lc-field-index b{font-size:clamp(12px,2vw,17px);line-height:1.6}
+.world-lost-cities .lc-score-note{margin:0 0 24px;padding:14px 16px;background:#eee5ce;border:1px solid #cbbd96;border-radius:5px}
+.world-lost-cities .lc-score-note figcaption{color:#345845;font-weight:700;margin-bottom:8px}
+.world-lost-cities .lc-score-path{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:clamp(16px,4vw,22px)}
+.world-lost-cities .lc-score-path strong{color:#8b3d2e}
+.world-lost-cities .lc-score-note p{font-size:14px;line-height:1.7;margin:9px 0}
+.world-lost-cities .lc-score-note a{display:inline-flex;min-height:44px;align-items:center;color:#254a3d;text-decoration:underline}
+
+
+/* Patchwork: warm cloth swatches and a sewn editorial margin; no game UI. */
+.world-patchwork .game-hero-art{aspect-ratio:640/575;border:1px solid #b2977f;box-shadow:inset 0 0 0 4px #ecd7bfb3}
+.world-patchwork .world-art-label{left:12px;bottom:12px;background:#533336f5;color:#ffeed2;border:1px solid #f2d2a676;box-shadow:0 0 0 3px #533336c7}
+.world-patchwork .world-product{width:56%;right:5%;top:8%;background:#fff8eb;border-color:#c6a98d;transform:rotate(1.5deg)}
+.world-patchwork .world-howto li{border-style:solid;box-shadow:inset 0 0 0 3px #fbf7ed;position:relative}
+.world-patchwork .world-howto li:after{content:"";position:absolute;inset:4px;border:1px dashed #ab7f68;border-radius:3px 13px 3px 13px;pointer-events:none}
+.pw-sampler{background:#faf2e3;border:1px solid #d4b69b;border-radius:4px 21px 4px 21px;padding:clamp(13px,3vw,24px);margin:0 0 28px;color:#47312c}
+.pw-sampler-kicker{color:#754541;font-weight:800;font-size:12px;letter-spacing:.05em;margin:0 0 2px}
+.pw-sampler h3{color:#543738;margin:0 0 10px;font-size:clamp(19px,2vw,24px)}
+.pw-sampler p{margin:0 0 9px;font-size:14px;line-height:1.75}
+.pw-sampler-flow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.pw-sampler-flow figure{margin:0;padding:12px;background:#fffaf0;border:1px solid #d4b69b;border-top:4px solid #97615b;min-width:0}
+.pw-sampler-flow figure:nth-child(2){border-top-color:#597563}
+.pw-sampler-flow figcaption{font-weight:800;color:#563a34;margin-bottom:4px}
+.pw-sampler-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;margin:8px 0 6px}
+.pw-sampler-track span{display:grid;place-items:center;min-height:28px;background:#f0e6d4;border:1px solid #c2ad91;color:#4f352f;font-weight:800}
+.pw-sampler-track span:nth-child(2){border:2px solid #98605a}
+.pw-sampler-track span:nth-child(4){background:#e1e8d9;border:2px solid #597563}
+.pw-sampler-track span:nth-child(5){background:#704546;color:#fff1de;border-color:#704546}
+.pw-sampler p.pw-sampler-key,.pw-sampler p.pw-sampler-source{font-size:12px;line-height:1.7;margin-bottom:0}
+.pw-sampler-score{padding:9px 10px;border-left:3px solid #a5794f;background:#f3e1cb}
+@media(max-width:760px){
+  .world-patchwork .game-hero-art{aspect-ratio:640/690}
+  .world-patchwork .world-product{width:59%;top:12px;right:11px;transform:rotate(1deg)}
+  .pw-sampler-flow{grid-template-columns:minmax(0,1fr)}
+}
+
+
+/* Bandido: a cutaway plate in slate and lamp brass, not a game-board replica. */
+.world-bandido{--world-ink:#1d3742;--world-wash:#e8eeed;--world-accent:#876239}
+.world-bandido .world-art-label{background:#142a35f5;border-color:#b29469;text-shadow:none;z-index:1}
+.world-bandido .world-art-label span{color:#f3d4a2}
+.world-bandido .world-product{border-color:#e8d0a0;box-shadow:0 8px 26px #0814189e}
+.world-bandido .game-hero-purchase-link{min-height:44px}
+.world-bandido .world-howto{background:#29434b;border-color:#29434b;gap:1px}
+.world-bandido .world-howto li{background:#f0f3ee;border-left:4px solid #ac753d}
+.world-bandido .world-step-no{color:#714828}
+.world-bandido .bandido-rule-source{margin:-11px 0 32px;border-left:3px solid #9b6d43;padding:10px 14px;background:#f0f3ee;color:#223b44;line-height:1.75}
+.world-bandido .bandido-rule-source p{margin:3px 0 6px;font-size:14px}
+.world-bandido .bandido-rule-source a{display:inline-flex;align-items:center;min-height:44px;color:#294f65;text-decoration:underline;text-underline-offset:3px;font-size:14px}
+.world-bandido .game-hero-art{aspect-ratio:640/552}
+@media(max-width:760px){.world-bandido .game-hero-art{aspect-ratio:1}}

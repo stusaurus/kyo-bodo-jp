@@ -4,76 +4,76 @@ Each approved title has its own authored composition, typography and action moti
 Do not fill unreviewed titles with automatically generated generic worlds.
 """
 from html import escape
+from scripts.patchwork_world import ART as PATCHWORK_ART, ICONS as PATCHWORK_ICONS, MOTIFS as PATCHWORK_MOTIFS, field_notes as patchwork_field_notes
 
 WORLDS = {
     "lost-cities": {
         "label": "遠征日誌",
-        "tagline": "まだ見ぬ場所へ。決断を重ねる二人の旅。",
-        "motifs": ("手札から選ぶ", "遠征を進める", "成果を確かめる"),
+        "tagline": "この色の遠征を、始めるなら今？",
+        "motifs": ("置くか、手放すか", "低い数には戻れない", "遠征ごとに収支を比べる"),
         "icons": (
-            '<path d="M22 67L60 24l38 43M60 24v51M43 51h34" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="60" cy="24" r="6" fill="currentColor"/>',
-            '<path d="M17 77q30-9 32-29t49-23" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="5 6"/><circle cx="17" cy="77" r="6" fill="currentColor"/><path d="M90 15l10 10-12 6" fill="none" stroke="currentColor" stroke-width="4"/>',
-            '<path d="M25 73V48h20v25m6 0V36h20v37m6 0V22h20v51M16 78h90" fill="none" stroke="currentColor" stroke-width="4"/>',
+            '<path d="M18 50h27m0 0 30-23m-30 23 30 23" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="20" cy="50" r="9" fill="#f7dfad" stroke="currentColor" stroke-width="2"/><path d="M82 26h20m-20 47h20" stroke="currentColor" stroke-width="3"/><circle cx="78" cy="26" r="5" fill="currentColor"/><circle cx="78" cy="73" r="5" fill="currentColor"/>',
+            '<path d="M17 71q24-4 44-25t40-21" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><g fill="#f5dfad" stroke="currentColor" stroke-width="1.5"><circle cx="23" cy="67" r="14"/><circle cx="60" cy="47" r="14"/><circle cx="98" cy="26" r="14"/></g><g fill="currentColor" font-family="sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="23" y="72">3</text><text x="60" y="52">6</text><text x="98" y="31">9</text></g>',
+            '<path d="M20 62h81m-41 0v18M41 82h38M33 62l-12-18h24Zm54 0L75 44h24Z" fill="none" stroke="currentColor" stroke-width="2.3"/><g fill="currentColor" font-family="sans-serif" font-weight="700" font-size="13" text-anchor="middle"><text x="32" y="35">18</text><text x="87" y="35">−20</text></g>',
         ),
-        "art": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
-<defs><linearGradient id="lc-sky" x2="0" y2="1"><stop stop-color="#b7cebb"/><stop offset=".66" stop-color="#eee0ad"/><stop offset="1" stop-color="#9baf93"/></linearGradient><linearGradient id="lc-water" x2=".18" y2="1"><stop stop-color="#a5ba9e"/><stop offset="1" stop-color="#31584c"/></linearGradient><linearGradient id="lc-stone" x2="1" y2=".2"><stop stop-color="#d8c59a"/><stop offset="1" stop-color="#887e60"/></linearGradient><pattern id="lc-paper" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M1 2h1m4 4h1" stroke="#f5e9c2" opacity=".24" stroke-width=".8"/></pattern></defs>
-<rect width="640" height="400" fill="url(#lc-sky)"/><circle cx="190" cy="74" r="54" fill="#fff1c6" opacity=".82"/>
-<path fill="#a6b69e" d="M0 205L44 142 80 171 128 90 172 139 232 72 290 165 341 108 408 179 470 89 517 152 570 97 640 149V400H0Z"/>
-<path fill="#6f9481" d="M0 249L69 186 104 215 159 152 208 217 265 151 329 212 373 171 432 227 489 144 550 213 600 155 640 191V400H0Z"/>
-<path fill="#d9debd" opacity=".55" d="M0 203Q117 182 237 217T640 190V226Q460 246 300 232T0 246Z"/>
-<path fill="#426a55" d="M0 272Q66 235 125 255T256 240T408 250T640 212V400H0Z"/>
-<path fill="#284d3e" d="M0 315Q90 256 180 289T378 272T640 235V400H0Z"/>
-<path fill="url(#lc-water)" d="M0 348Q162 294 263 320T442 290T640 264V400H0Z"/>
-<g fill="none" stroke="#d3dbc0" opacity=".6" stroke-linecap="round"><path d="M26 366h64m24-10h27m41 15h80m-10-30h51m49 15h54m81-19h44m18-17h25m-181 62h50"/></g>
-<g transform="translate(90 259)"><ellipse rx="83" ry="15" fill="#173a30" opacity=".5"/><path d="M-66 0H55l18-12H-49Z" fill="#b8af84"/><path d="M-56-12H45v-12h-101Z" fill="#8c8d66"/><path d="M-46-24H39v-71h-85Z" fill="url(#lc-stone)"/><path d="M39-24l17-13v-72L39-95Z" fill="#727e60"/><path d="M-13-24v-36q14-20 26 0v36Z" fill="#24483b"/><path d="M-56-95H49l15-12H-43Z" fill="#e2d4a7"/><path d="M-51-107l37-38 67 38Z" fill="#b1a47b"/><path d="M-14-145l22-7 60 35-15 10Z" fill="#d1c396"/><g stroke="#797a61" stroke-width="1.4" fill="none" opacity=".75"><path d="M-45-80h83m-83 16h83m-83 16h83m-83 16h83M-27-95v15m50-15v15M-36-80v16m57-16v16m-40 0v16m43-16v16M-30-48v16m57-16v16"/></g><g fill="#5c7951"><path d="M-45-30q17-10 29 0v7h-29Z"/><path d="M36-84q-10 12-4 33l8-14Z"/></g></g>
-<g fill="#325841"><path d="M0 300v-75l14 26 12-63 16 59 14-35 15 78Z M174 300l13-78 17 35 13-63 22 76 15-31 11 61Z M265 286l14-63 14 22 12-69 24 76 15-42 9 76Z M500 275l13-60 17 28 18-74 20 67 17-32 20 57Z"/></g>
-<g fill="#153e31"><path d="M0 400V310Q35 293 75 335T145 400Z M640 400V263Q599 293 586 324T517 400Z"/><path d="M6 389q1-69 50-89-21 57-50 89m23 11q15-51 83-65-46 48-83 65m607-11q-2-79-58-101 20 60 58 101m-23 11q-11-55-81-75 42 53 81 75"/></g><rect width="640" height="400" fill="url(#lc-paper)"/>
-<g fill="none" stroke="#e7dfba" stroke-width="1.4" opacity=".6"><path d="M22 22h596v356H22Z"/><circle cx="584" cy="57" r="23"/><path d="M584 29v56m-28-28h56m-28-20 5 20-5 20-5-20Z"/></g></svg>''',
+        "art": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 426" aria-hidden="true" focusable="false"><image class="lc-river-plate" width="640" height="426" preserveAspectRatio="xMidYMid slice" href="{river_asset}"/></svg>',
     },
     "patchwork": {
         "label": "布のアトリエ",
-        "tagline": "一枚ずつ選んで、自分だけの模様に。",
-        "motifs": ("布を選ぶ", "組み合わせる", "仕上がりを比べる"),
-        "icons": (
-            '<path d="M21 24h48v19h25v35H21Z" fill="currentColor" opacity=".16"/><path d="M21 24h48v19h25v35H21Z" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="5 3"/><circle cx="49" cy="47" r="9" fill="none" stroke="currentColor" stroke-width="3"/>',
-            '<path d="M16 19h88v65H16Z M45 19v65m30-65v65M16 41h88M16 62h88" fill="none" stroke="currentColor" stroke-width="2"/><path d="M45 19h30v43h29v22H45Z" fill="currentColor" opacity=".25"/>',
-            '<path d="M20 23h80v60H20Z" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 23l40 30-40 30m80-60L60 53l40 30" fill="currentColor" opacity=".2"/><path d="M48 54l9 9 17-19" fill="none" stroke="currentColor" stroke-width="4"/>',
-        ),
-        "art": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
-<defs><pattern id="pw-linen" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 1h7M1 0v7" stroke="#9e725b" stroke-width=".5" opacity=".2"/></pattern><pattern id="pw-dot" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="2.6" fill="#fff4db" opacity=".8"/></pattern><pattern id="pw-stripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0v16" stroke="#fff1d8" stroke-width="5" opacity=".48"/></pattern></defs>
-<rect width="640" height="400" fill="#e9dcc2"/><rect width="640" height="400" fill="url(#pw-linen)"/>
-<g transform="rotate(-10 186 207)"><rect x="30" y="31" width="320" height="335" rx="8" fill="#704e3e" opacity=".2" transform="translate(8 11)"/><rect x="30" y="31" width="320" height="335" rx="8" fill="#faf0db" stroke="#af8c71" stroke-width="2"/>
-<g stroke="#fff5dc" stroke-width="4" stroke-linejoin="round"><path d="M44 45h100v100H44Z" fill="#b76c54"/><path d="M144 45h98v100h-98Z" fill="#6b8a79"/><path d="M242 45h94v100h-94Z" fill="#dab66d"/><path d="M44 145h100v105H44Z" fill="#d3a4a3"/><path d="M144 145h98v105h-98Z" fill="#c0b6a0"/><path d="M242 145h94v105h-94Z" fill="#a86a57"/><path d="M44 250h100v102H44Z" fill="#9aab86"/><path d="M144 250h98v102h-98Z" fill="#d9b875"/><path d="M242 250h94v102h-94Z" fill="#8896a0"/></g>
-<path d="M44 45l100 100H44Z M144 45l98 100h-98Z M242 145l94 105h-94Z M44 250l100 102H44Z" fill="#f5dfad" opacity=".65"/><path d="M242 45h94v100h-94Z M44 145h100v105H44Z M144 250h98v102h-98Z" fill="url(#pw-dot)"/><path d="M144 145h98v105h-98Z M242 250h94v102h-94Z" fill="url(#pw-stripe)"/>
-<g fill="none" stroke="#6c574e" stroke-width="1" stroke-dasharray="3 4" opacity=".65"><rect x="48" y="49" width="284" height="299"/><path d="M144 49v299m98-299v299M48 145h284M48 250h284"/></g></g>
-<g transform="translate(415 60) rotate(17)"><rect x="0" y="0" width="168" height="170" rx="5" fill="#94614b" opacity=".15" transform="translate(7 8)"/><rect width="168" height="170" rx="5" fill="#b77d65"/><rect width="168" height="170" rx="5" fill="url(#pw-dot)"/><rect x="9" y="9" width="150" height="152" rx="3" fill="none" stroke="#f6d9b9" stroke-dasharray="3 4"/></g>
-<g transform="translate(470 319)" fill="#ca9e50" stroke="#886738" stroke-width="2"><circle cx="-36" cy="0" r="23"/><circle cx="26" cy="19" r="18" fill="#7b9b86"/><g fill="#765f46" stroke="none"><circle cx="-43" cy="-6" r="3"/><circle cx="-29" cy="-6" r="3"/><circle cx="-43" cy="7" r="3"/><circle cx="-29" cy="7" r="3"/><circle cx="20" cy="19" r="3"/><circle cx="32" cy="19" r="3"/></g></g>
-<path d="M425 385Q394 345 425 325t71-12q31-14 10-38t-58 6" fill="none" stroke="#a1624f" stroke-width="2.4" stroke-linecap="round"/></svg>''',
+        "tagline": "欲しい形を取るか。時間を残すか。",
+        "motifs": PATCHWORK_MOTIFS,
+        "icons": PATCHWORK_ICONS,
+        "art": PATCHWORK_ART,
+        "field_notes": patchwork_field_notes,
     },
     "bandido": {
-        "label": "地下迷宮の記録",
-        "tagline": "ひとりでは見えない道を、みんなで考える。",
-        "motifs": ("出口を見渡す", "道をつなぐ", "出口をふさぐ"),
+        "label": "地下通路の断面図",
+        "tagline": "ひとつ閉じても、まだ出口がある。声をかけ合い、全ての道を封鎖。",
+        "motifs": ("5本か6本から開始", "手札を見せずに相談", "全部ふさいで全員勝ち"),
         "icons": (
-            '<path d="M15 82V43q0-28 25-28t25 28v39M65 49h38v33" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><circle cx="40" cy="43" r="10" fill="currentColor" opacity=".3"/>',
-            '<path d="M15 73h29q16 0 16-16V27h45M60 57h44" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><circle cx="60" cy="57" r="9" fill="currentColor"/>',
-            '<path d="M15 78h37V31h48M52 54h48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M100 20v22m0 1v22" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+            '<g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"><path d="M56 46V17m-5 31L30 26m36 21 22-22M49 60 21 77m47-16 29 16"/><circle cx="59" cy="54" r="10"/><circle cx="56" cy="14" r="4"/><circle cx="27" cy="23" r="4"/><circle cx="91" cy="22" r="4"/><circle cx="17" cy="79" r="4"/><circle cx="101" cy="80" r="4"/></g>',
+            '<g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"><path d="M10 54h24q9 0 9-9V34m2 23h18m-5-6 6 6-6 6m14-10h16q12 0 12-12V29"/><path d="M47 76h22m-31-1h1m38 0h1" opacity=".62"/><path d="M43 15q16-10 30 0v15l-7 5-3-7H47l-4-4Z"/></g>',
+            '<g fill="none" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"><path d="M19 74h29V32h41M48 55h41"/><path d="M90 23v18m0 5v18m-79 1v18" stroke="#ac753d" stroke-width="5"/><circle cx="76" cy="77" r="12"/><path d="m70 77 4 5 8-9"/></g>',
         ),
-        "art": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" aria-hidden="true" focusable="false">
-<defs><radialGradient id="bd-ground"><stop stop-color="#526778"/><stop offset="1" stop-color="#172d3e"/></radialGradient><radialGradient id="bd-lamp"><stop stop-color="#f5dca1" stop-opacity=".84"/><stop offset="1" stop-color="#f5dca1" stop-opacity="0"/></radialGradient><pattern id="bd-grain" width="27" height="23" patternUnits="userSpaceOnUse"><path d="M4 5l3 1m14 9-3 1M2 19l2-1" stroke="#aab4b5" stroke-width=".8" opacity=".2"/></pattern></defs>
-<rect width="640" height="400" fill="url(#bd-ground)"/><rect width="640" height="400" fill="url(#bd-grain)"/>
-<g stroke="#203a49" stroke-width="62" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-30 320H117Q163 320 163 274V151Q163 97 219 97H346M163 228H292Q342 228 342 276V429M342 228H448Q496 228 496 180V-25M496 229Q496 323 680 323"/></g>
-<g stroke="#77847d" stroke-width="47" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-30 320H117Q163 320 163 274V151Q163 97 219 97H346M163 228H292Q342 228 342 276V429M342 228H448Q496 228 496 180V-25M496 229Q496 323 680 323"/></g>
-<g stroke="#c7b38b" stroke-width="37" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M-30 320H117Q163 320 163 274V151Q163 97 219 97H346M163 228H292Q342 228 342 276V429M342 228H448Q496 228 496 180V-25M496 229Q496 323 680 323"/></g>
-<g fill="none" stroke="#e6d4ac" stroke-width="2" opacity=".5"><path d="M0 312h112q43 0 43-45V157q0-68 63-68h126M177 219h115q50 0 59 56v125M360 219h82q47 0 47-41V0"/></g>
-<g fill="#e5be73"><circle cx="164" cy="228" r="8"/><circle cx="342" cy="230" r="8"/><circle cx="496" cy="183" r="8"/><circle cx="346" cy="97" r="8"/></g><g fill="url(#bd-lamp)"><circle cx="164" cy="228" r="62"/><circle cx="342" cy="230" r="62"/><circle cx="496" cy="183" r="53"/><circle cx="346" cy="97" r="53"/></g>
-<g stroke="#253c47" stroke-width="5" stroke-linecap="round"><path d="M332 79v36m9-36v36m9-36v36m9-36v36M478 7h36m-36 9h36m-36 9h36m-36 9h36"/></g>
-<g stroke="#c8b18a" fill="none" stroke-width="1.2" opacity=".65"><path d="M26 27h588v346H26Z"/><path d="M26 48v-21h21m567 21v-21h-21M26 352v21h21m567-21v21h-21"/></g>
-<g fill="#c8b18a" opacity=".9"><circle cx="49" cy="51" r="3"/><circle cx="60" cy="51" r="3"/><circle cx="71" cy="51" r="3"/></g></svg>''',
+        "art": '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+<defs>
+<linearGradient id="bd-depth" x2="0" y2="1"><stop stop-color="#253b46"/><stop offset="1" stop-color="#101e27"/></linearGradient>
+<linearGradient id="bd-face" x2="1" y2="1"><stop stop-color="#62767a"/><stop offset=".45" stop-color="#435c63"/><stop offset="1" stop-color="#2b454e"/></linearGradient>
+<linearGradient id="bd-floor" x2="1" y2="0"><stop stop-color="#b58c58"/><stop offset=".5" stop-color="#d4b27a"/><stop offset="1" stop-color="#776344"/></linearGradient>
+<linearGradient id="bd-beam" x2="1" y2="0"><stop stop-color="#f5cf84" stop-opacity=".72"/><stop offset="1" stop-color="#f5cf84" stop-opacity="0"/></linearGradient>
+<radialGradient id="bd-gold"><stop stop-color="#fff0ae" stop-opacity=".92"/><stop offset="1" stop-color="#ffbe59" stop-opacity="0"/></radialGradient>
+<pattern id="bd-rock" width="84" height="64" patternUnits="userSpaceOnUse"><path d="M0 12l28-4 9 8 27-7 20 3M8 39l35 3 14-11 27 4M14 60l14-6 9 4m39 0 8-2" fill="none" stroke="#b1b9a6" stroke-opacity=".16"/><path d="M3 23l7-2m8 23 6 2m27-28 4 3m17 31 7-2m-47-29 3-2M55 56l5-2" fill="none" stroke="#132b35" stroke-opacity=".55"/></pattern>
+<pattern id="bd-century" width="22" height="8" patternUnits="userSpaceOnUse"><path d="M0 2h10m5 4h7" fill="none" stroke="#e6b978" stroke-opacity=".31" stroke-width=".8"/></pattern>
+<path id="bd-cut" d="M-35 418 61 437 293 311 439 334 550 272 448 222 554 149 395 89 282 152 121 123 26 183 132 224 0 304Z"/>
+<path id="bd-ways" d="M-17 377 174 271 96 232 258 143 356 170l111-60m-293 161 59 28 112-63 105 24m-105-24 11-66m-123 129 70 35"/>
+</defs>
+<rect width="640" height="470" fill="url(#bd-depth)"/>
+<g fill="none" stroke="#839591" opacity=".20" stroke-width="1"><path d="M3 107 157 31 304 59 387 17l230 92-18 21m-473-56L165 48l142 34 82-42 189 74M2 237l70-43-66-29m0 21 31 13L0 218m586-60 43-34m-38 51 39-19M588 229l47-23m-47 50 50-22M0 442l72 15 158-82"/></g>
+<use href="#bd-cut" transform="translate(13 36)" fill="#0c1b23" opacity=".9"/>
+<path d="M-35 418 61 437 293 311 439 334 550 272v27L440 363 293 341 61 467-35 443Z" fill="#273e47" stroke="#152b35" stroke-width="2"/>
+<path d="M-35 418 61 437 293 311 439 334 550 272v11L438 345 293 323 61 449-35 429Z" fill="#547077" opacity=".59"/>
+<use href="#bd-cut" fill="url(#bd-face)" stroke="#768788" stroke-width="2"/>
+<use href="#bd-cut" fill="url(#bd-rock)"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<use href="#bd-ways" transform="translate(1 6)" stroke="#203641" stroke-width="38"/>
+<use href="#bd-ways" stroke="#526261" stroke-width="36"/>
+<use href="#bd-ways" stroke="#a98e5e" stroke-width="27"/>
+<use href="#bd-ways" stroke="#2e4143" stroke-width="21"/>
+<use href="#bd-ways" transform="translate(0 -1)" stroke="url(#bd-floor)" stroke-width="16"/>
+<use href="#bd-ways" stroke="url(#bd-century)" stroke-width="12"/>
+<path d="M4 366l169-94-76-39m113-63 46-25 100 25 109-58M257 286l88-49 103 23" stroke="#f5d5a2" opacity=".61" stroke-width="1.4"/>
+</g>
+<g stroke="#6c6554" stroke-width="1" fill="none"><path d="m19 374 8 10m13-22 7 9m14-21 7 9m15-21 7 9m14-20 7 9m13-20 7 8m16-22 7 9m2-25 11-7m-27-3 11-7m-23-1 11-7m-32-4 8-6m19-9 8-11m14 0 8-10m16 0 8-10m10 0 9-10m108 0 1-8m19 12 1-8m19 13 1-8m19 13 1-8"/></g>
+<g transform="translate(174 271)"><circle r="72" fill="url(#bd-gold)" opacity=".62"/><path d="M-5-9 85-83l27 24-112 61Z" fill="url(#bd-beam)" opacity=".42"/><path d="M-13-3 -7-22H4l8 12-5 10Z" fill="#18323c" stroke="#eed398" stroke-width="1.4"/><path d="M-4-19v15m5-15v13" stroke="#ffdc82" stroke-width="2"/><circle cy="-20" r="21" fill="url(#bd-gold)"/></g>
+<g transform="translate(466 105)"><circle r="48" fill="url(#bd-gold)" opacity=".38"/><path d="m-15 8-1-12 12-8 11 5 5 10-11 8Z" fill="#273f4b" stroke="#b6a07a" stroke-width="2"/><path d="M-11-1l11 7m-9-12 16 10m-9-14L9-1" stroke="#c3b28a" stroke-width="1.7"/></g>
+<g transform="translate(295 327)"><circle r="26" fill="url(#bd-gold)" opacity=".42"/><path d="m-8 4 15-10m-11 14 17-10m-13 14 15-10" stroke="#273d43" stroke-width="2.3"/></g>
+<g fill="#eed5a0" opacity=".66"><circle cx="114" cy="297" r="1.5"/><circle cx="135" cy="290" r="2"/><circle cx="143" cy="303" r="1"/><circle cx="218" cy="217" r="1.7"/><circle cx="252" cy="196" r="1"/><circle cx="190" cy="235" r="1.2"/><circle cx="138" cy="261" r="1.4"/></g>
+<path d="M25 25h28m-28 0v23m591-23h-25m25 0v23M25 447h30m-30 0v-21m591 21h-25m25 0v-21" stroke="#c9a779" stroke-width="1" opacity=".74" fill="none"/>
+</svg>''',
     },
 }
 
-def world_parts(game, image_html):
+def world_parts(game, image_html, asset_url=None):
     """Return scoped classes and original editorial markup, preserving product image."""
     world = WORLDS.get(game["game_id"])
     if not world:
@@ -86,6 +86,12 @@ def world_parts(game, image_html):
     hero = ('<div class="world-artwork">'+world["art"]+'</div>'
             '<div class="world-art-label"><span>きょうボドの独自イメージ</span><strong>'+label+'</strong></div>'
             '<div class="world-product">'+image_html+'<span>'+product_caption+'</span></div>')
+    if gid == "lost-cities":
+        art = world["art"].format(river_asset=escape(asset_url("lost-cities-river-editorial.webp"), quote=True) if asset_url else "../../assets/lost-cities-river-editorial.webp")
+        hero = ('<div class="lc-atlas-plate"><div class="world-artwork">' + art + '</div>'
+                '<div class="world-art-label"><span>きょうボドの独自イメージ</span><strong>遠征日誌</strong></div></div>'
+                '<div class="lc-catalog-plate"><div class="world-product">' + image_html + '<span>' + product_caption + '</span></div>'
+                '<div class="lc-field-index"><span>FIELD NOTE</span><b>一枚置けば、<br>その遠征が始まる。</b></div></div>')
     steps = game["how_to_play"]
     if len(steps) != len(world["icons"]):
         raise ValueError("Original rule illustration must match the existing catalog steps")
@@ -93,4 +99,19 @@ def world_parts(game, image_html):
         '<li><div class="world-step-art" aria-hidden="true"><svg viewBox="0 0 120 100" focusable="false">'+icon+'</svg></div><div class="world-step-copy"><span class="world-step-no">0'+str(i+1)+'</span><strong>'+escape(motif)+'</strong><p>'+escape(step)+'</p></div></li>'
         for i,(motif,icon,step) in enumerate(zip(world["motifs"],world["icons"],steps))
     ) + '</ol><p class="world-rules-note">独自のイメージ図解です。正式な遊び方は製品の説明書をご確認ください。</p>'
+    if gid == "lost-cities":
+        rules += ('<figure class="lc-score-note"><figcaption>投資カードなしの計算例</figcaption>'
+                  '<div class="lc-score-path" aria-label="3点、6点、9点、合計18点から費用20点を引くとマイナス2点">'
+                  '<span>3 ＋ 6 ＋ 9</span><b>− 20</b><strong>= −2点</strong></div>'
+                  '<p>遠征を始めなければ、その色は0点。手札から途中の数字を出せなくなることもあるから、いつ始めるかが悩みどころ。</p>'
+                  '<a href="#publisher-spec-source">出典：グループSNEの製品・ルール概要</a></figure>')
+    if gid == "bandido":
+        rules += ('<div class="bandido-rule-source"><strong>相談はOK、手札は見せない</strong>'
+                  '<p>最初は中央カードを5本か6本の面で置き、各自3枚を持ちます。 '
+                  '手番では道がぴったり合うように1枚置いて、山札から1枚引きます。 '
+                  '置けないときは手札を山札の下へ戻し、新たに3枚を引けます。 '
+                  '行き止まりを作るだけでなく、道をループにして開いた端を減らすこともできます。</p>'
+                  '<a href="https://helvetiq.com/media/hexaattachment/products/attachments/bandido_rules_WEB.pdf">Helvetiq公式ルール（PDF・英語ほか）</a></div>')
+    if "field_notes" in world:
+        rules += world["field_notes"]()
     return " game-world world-"+gid, '<p class="world-tagline">'+tag+'</p>', hero, rules
