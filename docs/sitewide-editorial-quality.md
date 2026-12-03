@@ -13,3 +13,6 @@ Next: review the integrated direction, improve diagnosis results, scene/list edi
 The selected party size and time limit stay visible at the top. Real merchandise imagery has its own presentation area; below it, verified facts and the reasons for a recommendation are clearly separate. The main action reads the one-minute rules before the less prominent shopping link. Time-fallback cards carry their own qualification, and empty results avoid implying that an exact match exists.
 
 No scoring, ranking, age rules, tracking IDs, merchant URLs or affiliate attributes changed. Compare the prior design and candidate at 320/390/1440 CSS pixels in Chromium and WPE WebKit with the same public catalog and matching product images, checking exact-only, mixed-time, single and empty results, inline rules, detail navigation and two-game comparison. No live GA4 or physical iPhone claim. The GA4 metrics for post-release follow-up are existing detail and purchase click events; an effect cannot be inferred from local checks.
+
+## 作品一覧の第二稿
+通常の閲覧は検索・絞り込みから商品画像へ進み、2作品比較は必要な場合だけ展開。保存作品の比較リンクから来たときは自動で開く。100件の画像参照・作品URL・トラッキング属性は維持。人数・時間・対象年齢は同じ書式に整理。計測用画面（390px）では、1件目のカード上端は Chromium 1,127→633px、WebKit 1,135→631px。実サイトの通信速度や検索順位を示す値ではない。320 / 390 / 1440pxで検索・絞り込み・比較・保存からの遷移・JavaScriptなしの全100リンクを2ブラウザで確認。公開はしていない。
