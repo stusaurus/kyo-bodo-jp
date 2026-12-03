@@ -13,6 +13,7 @@ EXPECTED = {
     "6nimmt": ("sn-example", "sn-field-art", "相手の46が先に入る"),
     "ito": ("ito-example", "ito-collage", "文庫本を先に出すと？"),
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
+    "geistesblitz": ("gb-compare", "gb-art", "取るのは青い本"),
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
 }
 
@@ -82,3 +83,11 @@ def test_lama_base_game_loop_distinct_penalties_and_final_round():
                    "引いた札は同じ手番には出せません", "もう山札からは引けません",
                    "5 ＋ 10 ＝ 15失点", "誰かが40失点以上", "01907-DE-AmigoRule.pdf"):
         assert phrase in html
+
+def test_geistesblitz_has_incompatible_color_and_shape_examples_without_simulation():
+    html = site.RULES_RENDERERS["geistesblitz"](site.shell, site.u, site.asset)
+    assert "取るのは灰色のネズミ" in html
+    assert "青も、本の形も、写真にありません" in html
+    assert "1枚を正解者に渡します" in html
+    assert "601129800_Geistesblitz_Rules" in html
+    assert 'data-affiliate=' not in html
