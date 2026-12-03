@@ -10,6 +10,7 @@ EXPECTED = {
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
     "scout": ("sc-example", "sc-stage-art", "4・5・6をそろえる"),
     "love-letter": ("example", "ll-cover", "今当てるか。先に確かめるか。"),
+    "6nimmt": ("sn-example", "sn-field-art", "相手の46が先に入る"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -43,3 +44,13 @@ def test_wave_two_titles_have_verifiable_rule_examples():
     letter = site.RULES_RENDERERS["love-letter"](site.shell, site.u, site.asset)
     for phrase in ("日本語第2版", "基本カード", "16枚", "兵士", "道化", "arclightgames.jp"):
         assert phrase in letter
+
+def test_nimmt_identifies_both_types_of_forced_pickup_and_official_scoring():
+    from scripts.rules_six_nimmt import FIELD, heads, row_for
+    assert (heads(55), heads(70), heads(45), heads(88), heads(57)) == (7, 3, 2, 5, 1)
+    assert row_for(FIELD, 48) == 0 and row_for(FIELD, 7) is None
+    assert sum(map(heads, FIELD[0] + (46,))) == 5
+    guide = site.RULES_RENDERERS["6nimmt"](site.shell, site.u, site.asset)
+    for fact in ("1〜104", "手札10枚", "先にA列", "最初の5枚", "4列から1列を選んで",
+                 "累計失点が66以上", "同点なら勝利を分け合います", "mobius-games.co.jp", "04910-GB-AmigoRule.pdf"):
+        assert fact in guide
