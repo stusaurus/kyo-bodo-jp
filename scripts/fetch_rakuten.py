@@ -200,6 +200,12 @@ def match_item(g,item):
     if not alias_hit:
         return False,"title_mismatch",-500
     # Exact product identity rules for titles that Rakuten lists in multiple notations.
+    if g["game_id"]=="love-letter":
+        # The 2014 edition has different player counts and duration; require the second edition.
+        if not ((has_term(name,"第2版") or has_term(name,"第二版")) and has_term(name,"アークライト")):
+            return False,"missing_love_letter_second_edition",-450
+        if any(has_term(name,term) for term in ("ラブクラフト","ラブレターストーリーズ","東方","ケンニイムラ")):
+            return False,"different_love_letter_product",-450
     if g["game_id"]=="sushi-go-party":
         jp_exact=has_term(name,"スシゴーパーティ")
         en_exact=has_term(name,"sushigoparty") and has_term(name,"gamewright")

@@ -60,3 +60,19 @@ def test_publisher_specs_do_not_create_a_new_verified_rakuten_offer():
         # The official source is documentation, not an invented affiliate destination.
         assert game["specs_source"].startswith("https://")
         assert not game["specs_source"].startswith("https://hb.afl.rakuten.co.jp/")
+
+
+def test_scout_and_love_letter_second_edition_publisher_specs():
+    for gid,players,age,minutes,source in (
+        ("scout",5,9,20,"https://oinkgames.com/ja/games/analog/scout/"),
+        ("love-letter",5,10,5,"https://arclightgames.jp/product/246loveletter/"),
+    ):
+        g = site.BY_ID[gid]
+        assert g["players_min"] == 2 and g["players_max"] == players
+        assert g["age"] == age and g["play_time_min"] == g["play_time_max"] == minutes
+        assert g["specs_source"] == source
+        assert site.supports_players(g,5) and not site.supports_players(g,6)
+        html = site.game_page(g)
+        assert html.count('href="' + source + '"') == 1
+        assert site.format_play_time(g) == str(minutes) + "分"
+    assert site.BY_ID["love-letter"]["edition"] == "アークライト 第2版"

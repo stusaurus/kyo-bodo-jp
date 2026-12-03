@@ -56,6 +56,8 @@ def test_every_catalog_title_can_match_a_safe_synthetic_listing():
             name+=" アークライト"
         if g["game_id"]=="scout":
             name+=" オインクゲームズ"
+        if g["game_id"]=="love-letter":
+            name+=" 第2版 アークライト"
         if g["game_id"]=="hanabi":
             name="花火 HANABI ボードゲーム"
         if g["game_id"]=="neu":
@@ -436,3 +438,10 @@ def test_variant_only_api_result_fails_closed_without_fake_purchase_url(monkeypa
     assert selected is None
     assert rejected
     assert all(row["reason"].startswith("blocked:") for row in rejected)
+
+
+def test_love_letter_requires_current_second_edition():
+    g = game("love-letter")
+    assert m.match_item(g,item("送料無料［ラブレター 第2版］アークライトボードゲーム パーティーゲーム カードゲーム Love Letter"))[0]
+    for name in ("ラブレター アークライト カードゲーム", "ラブレター 第2版 カードゲーム", "ラブレターストーリーズ 第2版 アークライト", "ケン・ニイムラ版ラブレター 第2版 アークライト"):
+        assert not m.match_item(g,item(name))[0], name
