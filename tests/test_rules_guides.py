@@ -8,9 +8,11 @@ EXPECTED = {
     "lost-cities": ("example", "expedition-plate", "6を先に出す"),
     "patchwork": ("pw-example", "pw-sampler", "残り9個"),
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
+    "scout": ("sc-example", "sc-stage-art", "4・5・6をそろえる"),
+    "love-letter": ("example", "ll-cover", "今当てるか。先に確かめるか。"),
 }
 
-def test_three_distinct_static_guides_have_correct_crosslinks():
+def test_distinct_static_guides_have_correct_crosslinks():
     assert set(site.RULES_GUIDES) == set(EXPECTED) == set(site.RULES_RENDERERS)
     for game, (anchor, illustration, detail) in EXPECTED.items():
         path = site.RULES_GUIDES[game]
@@ -20,6 +22,8 @@ def test_three_distinct_static_guides_have_correct_crosslinks():
         assert site.canon(path) in html
         assert site.u(f"games/{game}/") in html
         assert 'data-affiliate=' not in html
+        article = re.search(r"<article\b.*?</article>", html, re.S).group()
+        assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
         assert len(re.findall(r"<h1(?:\s[^>]*)?>", html)) == 1
         assert f'href="{site.u(path)}"' in site.game_page(site.BY_ID[game])
 
@@ -29,3 +33,13 @@ def test_detailed_rules_status_covers_entire_catalog_without_outrunning_release(
     entries = {line.split("\t")[0] for line in rows}
     assert len(rows) == len(entries) == 100
     assert entries == set(site.BY_ID)
+
+
+def test_wave_two_titles_have_verifiable_rule_examples():
+    scout = site.RULES_RENDERERS["scout"](site.shell, site.u, site.asset)
+    for phrase in ("全部まとめて180度", "左端か右端", "4と6の間", "6・7の2枚",
+                   "まだ自分の番", "残り22枚", "oinkgames.com/ja/games/analog/scout"):
+        assert phrase in scout
+    letter = site.RULES_RENDERERS["love-letter"](site.shell, site.u, site.asset)
+    for phrase in ("日本語第2版", "基本カード", "16枚", "兵士", "道化", "arclightgames.jp"):
+        assert phrase in letter

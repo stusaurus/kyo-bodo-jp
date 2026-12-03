@@ -12,8 +12,23 @@ from scripts.gift_guide import GIFT_GROUPS, render_gift_guide
 from scripts.rules_guides import RULES_GUIDES as EXPEDITION_GUIDES, lost_cities_rules
 from scripts.rules_patchwork import render_patchwork_rules
 from scripts.rules_bandido import render_bandido_rules
-RULES_GUIDES = {**EXPEDITION_GUIDES, "patchwork":"guides/rules/patchwork/", "bandido":"guides/rules/bandido/"}
-RULES_RENDERERS = {"lost-cities":lost_cities_rules, "patchwork":render_patchwork_rules, "bandido":render_bandido_rules}
+from scripts.rules_scout import SCOUT_RULES_PATH, render_scout_rules
+from scripts.rules_love_letter import PATH as LOVE_LETTER_RULES_PATH, render_love_letter_rules
+
+RULES_GUIDES = {
+    **EXPEDITION_GUIDES,
+    "patchwork": "guides/rules/patchwork/",
+    "bandido": "guides/rules/bandido/",
+    "scout": SCOUT_RULES_PATH,
+    "love-letter": LOVE_LETTER_RULES_PATH,
+}
+RULES_RENDERERS = {
+    "lost-cities": lost_cities_rules,
+    "patchwork": render_patchwork_rules,
+    "bandido": render_bandido_rules,
+    "scout": render_scout_rules,
+    "love-letter": render_love_letter_rules,
+}
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
 if not BASE.startswith("/"): BASE="/"+BASE
