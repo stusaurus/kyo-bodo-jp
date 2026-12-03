@@ -77,6 +77,15 @@ jobs:
           NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_gift_guide.cjs
           NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_mobile_game_purchase.cjs
           NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_note_referral_funnel.cjs
+      - name: Verify individually illustrated game worlds
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          SCENE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --name-only "$SCENE_BASE_SHA" HEAD | grep -Eq '(^scripts/game_worlds\.py$|^scripts/check_game_worlds\.cjs$)'; then
+            /tmp/scene-qa/node_modules/.bin/playwright install --with-deps webkit
+            NODE_PATH=/tmp/scene-qa/node_modules node scripts/check_game_worlds.cjs
+          fi
       - name: Save unpublished scene evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,4 +108,5 @@ jobs:
             audit-results/gift-guide/
             audit-results/mobile-purchase/
             audit-results/note-referral-funnel/
+            audit-results/game-worlds/
           retention-days: 14
