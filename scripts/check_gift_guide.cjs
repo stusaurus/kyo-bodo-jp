@@ -181,17 +181,30 @@ function server(){
       console.log(JSON.stringify({width,guide200:true,groups:3,qualifiedGames:9,preschoolGames:4,detailLinks200:13,discoveredFrom:3,ga4Blocked:true,jsErrors:0,overflow:0}));
       // Editorial discovery: home -> journal -> each article, at all three widths.
       await page.goto('http://127.0.0.1:'+port+base,{waitUntil:'domcontentloaded'});
-      await page.locator('#play-journal a[href="'+base+'journal/"]').click();
+      await Promise.all([
+        page.waitForURL('http://127.0.0.1:'+port+base+'journal/',{waitUntil:'domcontentloaded'}),
+        page.locator('#play-journal a[href="'+base+'journal/"]').click()
+      ]);
+      await page.locator('main h1').waitFor({state:'visible'});
       assert.equal(new URL(page.url()).pathname,base+'journal/');
       for(const slug of ['teach-rules','family-game-night']){
-        await page.locator('a[href="'+base+'journal/'+slug+'/"]').click();
+        await Promise.all([
+          page.waitForURL('http://127.0.0.1:'+port+base+'journal/'+slug+'/',{waitUntil:'domcontentloaded'}),
+          page.locator('a[href="'+base+'journal/'+slug+'/"]').click()
+        ]);
+        await page.locator('main h1').waitFor({state:'visible'});
+        await page.locator('article .step-card').last().waitFor({state:'visible'});
         assert.equal(new URL(page.url()).pathname,base+'journal/'+slug+'/');
         assert.equal(await page.locator('h1').count(),1);
         assert.equal(await page.locator('article .step-card').count(),4);
         assert.equal(await page.locator('main [data-affiliate]').count(),0);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
         await page.screenshot({path:path.join(out,'journal-'+slug+'-'+width+'.png'),animations:'disabled',fullPage:true});
-        await page.locator('main a[href="'+base+'journal/"]').last().click();
+        await Promise.all([
+          page.waitForURL('http://127.0.0.1:'+port+base+'journal/',{waitUntil:'domcontentloaded'}),
+          page.locator('main a[href="'+base+'journal/"]').last().click()
+        ]);
+        await page.locator('main h1').waitFor({state:'visible'});
         assert.equal(new URL(page.url()).pathname,base+'journal/');
       }
       assert.deepEqual(errors,[]);

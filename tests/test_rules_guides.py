@@ -10,6 +10,12 @@ EXPECTED = {
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
     "scout": ("sc-example", "sc-stage-art", "4・5・6をそろえる"),
     "love-letter": ("example", "ll-cover", "今当てるか。先に確かめるか。"),
+    "6nimmt": ("sn-example", "sn-field-art", "相手の46が先に入る"),
+    "ito": ("ito-example", "ito-collage", "文庫本を先に出すと？"),
+    "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
+    "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
+    "the-game": ("tg-example", "tg-meridian", "43から33へ"),
+    "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -43,3 +49,58 @@ def test_wave_two_titles_have_verifiable_rule_examples():
     letter = site.RULES_RENDERERS["love-letter"](site.shell, site.u, site.asset)
     for phrase in ("日本語第2版", "基本カード", "16枚", "兵士", "道化", "arclightgames.jp"):
         assert phrase in letter
+
+def test_nimmt_identifies_both_types_of_forced_pickup_and_official_scoring():
+    from scripts.rules_six_nimmt import FIELD, heads, row_for
+    assert (heads(55), heads(70), heads(45), heads(88), heads(57)) == (7, 3, 2, 5, 1)
+    assert row_for(FIELD, 48) == 0 and row_for(FIELD, 7) is None
+    assert sum(map(heads, FIELD[0] + (46,))) == 5
+    guide = site.RULES_RENDERERS["6nimmt"](site.shell, site.u, site.asset)
+    for fact in ("1〜104", "手札10枚", "先にA列", "最初の5枚", "4列から1列を選んで",
+                 "累計失点が66以上", "同点なら勝利を分け合います", "mobius-games.co.jp", "04910-GB-AmigoRule.pdf"):
+        assert fact in guide
+
+def test_ito_original_cooperative_edition_and_life_rules():
+    from scripts.rules_ito import EXAMPLE
+    assert [n for n, _ in EXAMPLE] == [18, 47, 83]
+    html = site.RULES_RENDERERS["ito"](site.shell, site.u, site.asset)
+    for phrase in ("2019年版・クモノイト", "ライフは3", "2人では回復なし", "モモちゃん",
+                   "ライフが0になれば全員の負け", "47より小さい18", "arclightgames.jp/product/ito/"):
+        assert phrase in html
+
+
+def test_the_mind_base_edition_no_fixed_order_shared_hit_points():
+    html = site.RULES_RENDERERS["the-mind"](site.shell, site.u, site.asset)
+    for phrase in ("2〜4人・20分・8歳以上", "自分の手札で一番小さい札", "合図でも伝えません",
+                   "1回の誤りで失うHPは1つ", "全員が同意", "HPが0", "TheMind_GB.pdf"):
+        assert phrase in html
+    for count, last in ((2, 12), (3, 10), (4, 8)):
+        assert f'<th scope="row">{count}人</th><td>{last}</td><td>{count}</td><td>1</td>' in html
+
+
+def test_lama_base_game_loop_distinct_penalties_and_final_round():
+    html = site.RULES_RENDERERS["lama"](site.shell, site.u, site.asset)
+    for phrase in ("2〜6人・20分・8歳以上", "6の上は6かラマ", "ラマの上はラマか1",
+                   "引いた札は同じ手番には出せません", "もう山札からは引けません",
+                   "5 ＋ 10 ＝ 15失点", "誰かが40失点以上", "01907-DE-AmigoRule.pdf"):
+        assert phrase in html
+
+
+def test_the_game_japanese_second_edition_is_not_the_original_hand_rule():
+    html = site.RULES_RENDERERS["the-game"](site.shell, site.u, site.asset)
+    assert "1人なら8枚・2人なら7枚ずつ・3〜5人なら6枚ずつ" in html
+    assert "2枚以上" in html and "次の手番から1枚以上" in html
+    assert "43から34は差が9" in html and "＋10" in html and "−10" in html
+    assert "1〜9枚" in html and "10枚以上" in html
+    assert "TheGame2ed_WebRule_JPN.pdf" in html
+
+
+def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
+    from scripts.rules_coyote import EXACT, FACES, challenger_loses
+    assert EXACT == sum(FACES) == 11
+    assert [challenger_loses(v, EXACT) for v in (10, 11, 12)] == [True, True, False]
+    html = site.RULES_RENDERERS["coyote"](site.shell, site.u, site.asset)
+    for text in ("1以上の整数", "直前より大きい数字", "疑ったCがライフを1", "宣言したBがライフを1",
+                 "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
+                 "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
+        assert text in html

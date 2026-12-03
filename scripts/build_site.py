@@ -15,6 +15,13 @@ from scripts.rules_patchwork import render_patchwork_rules
 from scripts.rules_bandido import render_bandido_rules
 from scripts.rules_scout import SCOUT_RULES_PATH, render_scout_rules
 from scripts.rules_love_letter import PATH as LOVE_LETTER_RULES_PATH, render_love_letter_rules
+from scripts.rules_six_nimmt import PATH as SIX_NIMMT_RULES_PATH, render_six_nimmt_rules
+
+from scripts.rules_ito import PATH as ITO_RULES_PATH, render_ito_rules
+from scripts.rules_the_mind import PATH as MIND_RULES_PATH, render_the_mind_rules
+from scripts.rules_lama import PATH as LAMA_RULES_PATH, render_lama_rules
+from scripts.rules_the_game import PATH as THE_GAME_RULES_PATH, render_the_game_rules
+from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
 
 RULES_GUIDES = {
     **EXPEDITION_GUIDES,
@@ -22,6 +29,12 @@ RULES_GUIDES = {
     "bandido": "guides/rules/bandido/",
     "scout": SCOUT_RULES_PATH,
     "love-letter": LOVE_LETTER_RULES_PATH,
+    "6nimmt": SIX_NIMMT_RULES_PATH,
+    "ito": ITO_RULES_PATH,
+    "the-mind": MIND_RULES_PATH,
+    "lama": LAMA_RULES_PATH,
+    "the-game": THE_GAME_RULES_PATH,
+    "coyote": COYOTE_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -29,6 +42,12 @@ RULES_RENDERERS = {
     "bandido": render_bandido_rules,
     "scout": render_scout_rules,
     "love-letter": render_love_letter_rules,
+    "6nimmt": render_six_nimmt_rules,
+    "ito": render_ito_rules,
+    "the-mind": render_the_mind_rules,
+    "lama": render_lama_rules,
+    "the-game": render_the_game_rules,
+    "coyote": render_coyote_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
