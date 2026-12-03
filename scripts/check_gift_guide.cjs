@@ -34,7 +34,7 @@ function server(){
   const serve=await server(),browser=await chromium.launch();
   try{
     for(const width of [320,390,1440]){
-      const ctx=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,locale:'ja-JP'});
+      const ctx=await browser.newContext({viewport:{width,height:900},isMobile:width<500,hasTouch:width<500,locale:'ja-JP',reducedMotion:'reduce'});
       await ctx.route(/googletagmanager\.com|google-analytics\.com|analytics\.google\.com|stats\.g\.doubleclick\.net/i,r=>r.abort());
       const page=await ctx.newPage(),errors=[];
       page.on('pageerror',e=>errors.push(e.message));
@@ -85,6 +85,54 @@ function server(){
         assert.equal(href,base+'games/'+id+'/');
         assert.equal((await page.request.get('http://127.0.0.1:'+port+href)).status(),200);
       }
+      // Compare exactly the 13 existing gifts; no filter values sent to analytics.
+      const finder=page.locator('#gift-recipient');
+      const candidates=[...preschoolIds,...allIds];
+      assert.equal(await finder.locator('li[data-gift-match]').count(),13);
+      const chosen=async()=>finder.locator('li[data-gift-match]:not([hidden])').evaluateAll(xs=>xs.map(x=>x.dataset.giftMatch));
+      assert.deepEqual(await chosen(),candidates);
+      for(const [age,size] of [[4,4],[5,2],[7,4],[9,5],[10,2],[12,6]]){
+        await finder.locator('#gift-recipient-age').selectOption(String(age));
+        await finder.locator('#gift-recipient-players').selectOption(String(size));
+        const expected=candidates.filter(id=>{const g=games.find(x=>x.game_id===id);
+          return g.age<=age&&g.players_min<=size&&(g.players_max>=size||(g.players_open_ended&&g.players_source))});
+        assert.deepEqual(await chosen(),expected);
+        assert.equal((await finder.locator('#gift-recipient-count').innerText()).trim(),expected.length+'作品');
+        assert.equal(await finder.locator('#gift-recipient-empty').isVisible(),expected.length===0);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+        if(age===4&&size===4){
+          await page.evaluate(async()=>{await document.fonts.ready;document.documentElement.style.scrollBehavior='auto';});
+          const tail=finder.locator('p').last();
+          assert.equal(await tail.locator('a').count(),2);
+          for(const link of await tail.locator('a').all()){
+            assert(await link.isVisible());
+            const href=await link.getAttribute('href');
+            const dest=await page.request.get('http://127.0.0.1:'+port+href.split('#')[0]);
+            assert.equal(dest.status(),200);
+            assert((await dest.text()).includes('id="'+href.split('#')[1]+'"'));
+          }
+          await finder.screenshot({path:path.join(out,'gift-recipient-age4-4p-'+width+'.png'),animations:'disabled',style:'html{scroll-behavior:auto!important}.site-header{visibility:hidden!important}'});
+          await tail.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));
+          await page.waitForFunction(()=>{
+            const root=document.querySelector('#gift-recipient'),tail=root.querySelector('p:last-of-type');
+            const r=tail.getBoundingClientRect(),h=document.querySelector('.site-header').getBoundingClientRect();
+            return r.top>=h.bottom&&r.bottom<=innerHeight;
+          });
+          await page.screenshot({path:path.join(out,'gift-recipient-tail-'+width+'.png'),animations:'disabled'});
+        }
+      }
+      await finder.locator('#gift-recipient-reset').click();
+      assert.deepEqual(await chosen(),candidates);
+      assert.equal(await finder.locator('#gift-recipient-age').inputValue(),'any');
+      assert.equal(await finder.locator('#gift-recipient-players').inputValue(),'any');
+      assert.equal(await finder.locator('#gift-recipient-age').evaluate(el=>el===document.activeElement),true);
+      const nojs=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
+      const fallback=await nojs.newPage();
+      await fallback.goto('http://127.0.0.1:'+port+guidePath,{waitUntil:'domcontentloaded'});
+      assert.equal(await fallback.locator('#gift-recipient-form').isVisible(),false);
+      assert.equal(await fallback.locator('#gift-recipient-results li:visible').count(),13);
+      await nojs.close();
+      console.log('GIFT_RECIPIENT '+JSON.stringify({width,scenarios:6,reset:true,staticFallback:13,overflow:0}));
       await nav.first().click();
       assert.equal(new URL(page.url()).hash,'#gift-preschool');
       await nav.nth(1).click();
