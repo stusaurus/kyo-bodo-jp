@@ -124,7 +124,10 @@ async function inspectOffer(page,gid,width,route){
               'competitive recommendation invalid '+id);
             const text=await card.innerText();
             assert(text.includes(String(g.age)+'歳〜'),'age missing '+id);
-            assert(text.includes(g.play_time_min+'〜'+g.play_time_max+'分'),'time missing '+id);
+            const timeLabel=g.play_time_min===g.play_time_max
+              ? g.play_time_max+'分' : g.play_time_min+'〜'+g.play_time_max+'分';
+            const timeFact=card.locator('.result-facts > div').filter({has:page.getByText('遊ぶ時間',{exact:true})}).locator('dd');
+            assert.equal(await timeFact.textContent(),timeLabel,'time fact mismatch '+id);
             const outbound=card.locator('a[data-affiliate], a[data-track="rakuten_search_click"]');
             assert.equal(await outbound.count(),1,'one product outbound '+id);
             assert.equal(await outbound.getAttribute('data-game-id'),id);
