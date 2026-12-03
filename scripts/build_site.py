@@ -258,9 +258,16 @@ def lost_cities_decision_guide():
         '同じ色の列には直前より大きな数字しか出せません。出さずに捨てる選択もあり、'
         '捨て札からの補充は相手に利用されることもあります。</p>'
         '<h4>得点例（数字カードだけの遠征）</h4>'
-        '<ul><li>遠征を始めない：0点</li>'
-        '<li>3・5・9を出す：17−20＝−3点</li>'
-        '<li>4・7・10を出す：21−20＝1点</li></ul>'
+        '<figure class="lost-score-figure" aria-labelledby="lost-score-caption">'
+        '<figcaption id="lost-score-caption">数字の合計と遠征コストを見比べる</figcaption>'
+        '<div class="lost-score-scale" aria-hidden="true"><span>0</span><span>20点のコスト</span></div>'
+        '<ul class="lost-score-list">'
+        '<li><span class="lost-score-label">遠征を始めない：0点</span></li>'
+        '<li><span class="lost-score-label">3・5・9を出す：17−20＝−3点</span>'
+        '<div class="lost-score-track" aria-hidden="true"><span class="lost-score-fill lost-score-short"></span><span class="lost-score-threshold"></span></div></li>'
+        '<li><span class="lost-score-label">4・7・10を出す：21−20＝1点</span>'
+        '<div class="lost-score-track" aria-hidden="true"><span class="lost-score-fill lost-score-over"></span><span class="lost-score-threshold"></span></div></li>'
+        '</ul></figure>'
         '<p class="small">上記は数字カードのみの例です。投資カードやボーナスを含む正式な得点計算は説明書を確認してください。</p>'
         '<h4>どんな2人に向いている？</h4>'
         '<p>短い手順で駆け引きを楽しみたい2人に。'
@@ -269,8 +276,12 @@ def lost_cities_decision_guide():
         '<p>2025年発売の国内版「ロストシティ：オリジナル」は2人・30分・10歳以上。'
         '追加ルール「マイルストーン」が同梱されています。'
         'ダイスゲームなどの別作品とは区別し、販売ページで商品名と版を確認してください。</p>'
-        '<p class="small">参照：ページ上部「取扱元の商品情報」（グループSNE公式製品情報）。'
-        '在庫や販売価格は販売店で確認してください。</p>'
+        '<div class="lost-official" id="lost-cities-official"><h4>公式情報で作品をもっと知る</h4>'
+        '<p>ゲームデザイン：ライナー・クニツィア。国内版の制作・販売：グループSNE。</p>'
+        '<p class="small">ロストシティ：オリジナル（2025年8月29日発売）／JAN：4580552551602。'
+        '購入前に商品名とJANを照合する際の参考にしてください。</p>'
+        '<a class="lost-official-link" href="https://www.groupsne.co.jp/products/bg/lostcities/original.html" target="_blank" rel="noopener noreferrer">グループSNE公式の製品紹介へ <span aria-hidden="true">↗</span></a>'
+        '<p class="small">公式ページには作品概要・紹介動画への案内があります。販売店で最新の在庫・価格をご確認ください。</p></div>'
         '</section>'
     )
 
@@ -313,6 +324,8 @@ def game_page(g):
     source_note = (f'<p class="small">人数・所要時間・対象年齢の確認元：'
                    f'<a href="{e(g["specs_source"])}" target="_blank" rel="noopener noreferrer">'
                    f'取扱元の商品情報</a></p>') if g.get("specs_source") else ""
+    if g["game_id"] == "lost-cities":
+        source_note = '<p class="small">人数・所要時間・対象年齢の確認元：<a href="#lost-cities-official">公式の製品紹介・動画の案内</a></p>'
     body=f'''<section class="game-detail-hero"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section><section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
     game_url=canon("games/"+g["game_id"]+"/")
     schema=json.dumps({"@context":"https://schema.org","@graph":[
