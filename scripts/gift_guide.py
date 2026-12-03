@@ -96,7 +96,7 @@ def gift_recipient_finder(by_id, selections, supports_players, e, u, player_labe
         supported = " ".join(str(n) for n in range(2, 7) if supports_players(g, n))
         gid = g["game_id"]
         rows.append(
-            f'<li data-gift-match="{e(gid)}" data-gift-age="{g["age"]}" data-gift-players="{supported}">'
+            f'<li data-gift-match="{e(gid)}" data-gift-age="{g["age"]}" data-gift-players="{supported}" data-gift-minutes="{g["play_time_max"]}">'
             f'<a href="{u("games/" + gid + "/")}" data-track="game_detail_click" '
             f'data-game-id="{e(gid)}" data-source="gift_recipient_finder">'
             f'<strong>{e(g["title"])}</strong><span>{g["age"]}歳〜 ／ {e(player_label(g))} ／ {format_play_time(g)}</span></a></li>'
@@ -105,19 +105,22 @@ def gift_recipient_finder(by_id, selections, supports_players, e, u, player_labe
         f'<option value="{n}">{n}歳</option>' for n in range(4, 13))
     player_options = '<option value="any">指定なし</option>' + "".join(
         f'<option value="{n}">{n}人</option>' for n in range(2, 7))
+    time_options = '<option value="any">指定なし</option>' + "".join(
+        f'<option value="{n}">{n}分以内</option>' for n in (10, 15, 20, 30, 45, 60))
     return (
         '<section class="section gift-recipient" id="gift-recipient" aria-labelledby="gift-recipient-title">'
-        '<h2 id="gift-recipient-title">贈る相手の年齢と、一緒に遊ぶ人数で選ぶ</h2>'
+        '<h2 id="gift-recipient-title">年齢・人数・遊べる時間で選ぶ</h2>'
         '<p>クリスマスや誕生日に贈る相手が、家族や友達と何人で遊ぶかを想像してみましょう。'
-        'このガイドで紹介する13作品から、対象年齢と人数の両方に合う候補を絞れます。</p>'
+        'このガイドで紹介する13作品から、対象年齢・人数・所要時間の条件に合う候補を絞れます。</p>'
         '<form id="gift-recipient-form" aria-label="プレゼント候補の絞り込み" hidden>'
         '<label for="gift-recipient-age">一緒に遊ぶ最年少の年齢<select id="gift-recipient-age">'+age_options+'</select></label>'
         '<label for="gift-recipient-players">実際に遊ぶ人数（大人も含む）<select id="gift-recipient-players">'+player_options+'</select></label>'
+        '<label for="gift-recipient-minutes">1回の遊べる時間<select id="gift-recipient-minutes">'+time_options+'</select></label>'
         '<button type="button" id="gift-recipient-reset">指定を解除</button></form>'
         '<p role="status" aria-live="polite" aria-atomic="true">候補 <strong id="gift-recipient-count">13作品</strong> ／ 掲載順</p>'
         '<ul id="gift-recipient-results">'+''.join(rows)+'</ul>'
-        '<p id="gift-recipient-empty" hidden>この13作品には条件に合う候補がありません。人数を変えるか、下の全作品比較へ進んでください。</p>'
-        '<p class="small">対象年齢は掲載版の目安です。年齢は保存・送信しません。価格・在庫・配送日は販売店で確認してください。</p>'
+        '<p id="gift-recipient-empty" hidden>この13作品には条件に合う候補がありません。時間や人数の条件を広げるか、下の全作品比較へ進んでください。</p>'
+        '<p class="small">対象年齢は掲載版の目安です。年齢は保存・送信しません。時間は掲載所要時間の上限で判定し、説明や準備には別途余裕を見てください。価格・在庫・配送日は販売店で確認してください。</p>'
         '<noscript><p class="small">JavaScriptが無効なため、13作品すべてを表示しています。</p></noscript>'
         f'<p><a href="{u("scenes/children/")}#children-age-compare">6〜12歳：全掲載候補を年齢・人数・時間で比較</a> ／ '
         f'<a href="{u("scenes/family/")}#family-four-player">4〜12歳：家族4人の候補を比較</a></p></section>'
@@ -126,21 +129,22 @@ def gift_recipient_finder(by_id, selections, supports_players, e, u, player_labe
           const root=document.getElementById('gift-recipient');
           if(!root)return;
           const form=root.querySelector('form'),age=root.querySelector('#gift-recipient-age'),
-            players=root.querySelector('#gift-recipient-players'),count=root.querySelector('#gift-recipient-count'),
+            players=root.querySelector('#gift-recipient-players'),minutes=root.querySelector('#gift-recipient-minutes'),count=root.querySelector('#gift-recipient-count'),
             empty=root.querySelector('#gift-recipient-empty'),reset=root.querySelector('#gift-recipient-reset'),
             rows=Array.from(root.querySelectorAll('[data-gift-match]'));
           function render(){
             let n=0;
             rows.forEach(row=>{
               row.hidden=!( (age.value==='any'||Number(row.dataset.giftAge)<=Number(age.value)) &&
-                (players.value==='any'||row.dataset.giftPlayers.split(' ').includes(players.value)) );
+                (players.value==='any'||row.dataset.giftPlayers.split(' ').includes(players.value)) &&
+                (minutes.value==='any'||Number(row.dataset.giftMinutes)<=Number(minutes.value)) );
               if(!row.hidden)n++;
             });
             count.textContent=n+'作品';empty.hidden=n!==0;
           }
           form.addEventListener('submit',event=>event.preventDefault());
-          age.addEventListener('change',render);players.addEventListener('change',render);
-          reset.addEventListener('click',()=>{age.value='any';players.value='any';render();age.focus();});
+          age.addEventListener('change',render);players.addEventListener('change',render);minutes.addEventListener('change',render);
+          reset.addEventListener('click',()=>{age.value='any';players.value='any';minutes.value='any';render();age.focus();});
           render();form.hidden=false;
         })();</script>"""
     )
