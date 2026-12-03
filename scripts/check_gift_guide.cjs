@@ -121,10 +121,31 @@ function server(){
           await page.screenshot({path:path.join(out,'gift-recipient-tail-'+width+'.png'),animations:'disabled'});
         }
       }
+      // Time filtering uses the conservative upper endpoint, with exact boundaries.
+      const durationCases=[[6,2,10],[6,2,15],[10,5,15],[10,5,20],[8,4,20],[4,4,10],[12,6,30]];
+      for(const [age,size,minutes] of durationCases){
+        await finder.locator('#gift-recipient-age').selectOption(String(age));
+        await finder.locator('#gift-recipient-players').selectOption(String(size));
+        await finder.locator('#gift-recipient-minutes').selectOption(String(minutes));
+        const expected=candidates.filter(id=>{const g=games.find(x=>x.game_id===id);
+          return g.age<=age&&g.players_min<=size&&(g.players_max>=size||(g.players_open_ended&&g.players_source))&&g.play_time_max<=minutes;});
+        assert.deepEqual(await chosen(),expected);
+        assert.equal((await finder.locator('#gift-recipient-count').innerText()).trim(),expected.length+'作品');
+        assert.equal(await finder.locator('#gift-recipient-empty').isVisible(),expected.length===0);
+        const ids=await chosen();
+        if(age===6&&size===2)assert.equal(ids.includes('nine-tiles'),minutes>=15);
+        if(age===10&&size===5)assert.equal(ids.includes('the-crew-deep-sea'),minutes>=20);
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+        if(age===10&&size===5&&minutes===20){
+          await page.evaluate(async()=>{await document.fonts.ready;document.documentElement.style.scrollBehavior='auto';});
+          await finder.screenshot({path:path.join(out,'gift-recipient-duration20-'+width+'.png'),animations:'disabled',style:'html{scroll-behavior:auto!important}.site-header{visibility:hidden!important}'});
+        }
+      }
       await finder.locator('#gift-recipient-reset').click();
       assert.deepEqual(await chosen(),candidates);
       assert.equal(await finder.locator('#gift-recipient-age').inputValue(),'any');
       assert.equal(await finder.locator('#gift-recipient-players').inputValue(),'any');
+      assert.equal(await finder.locator('#gift-recipient-minutes').inputValue(),'any');
       assert.equal(await finder.locator('#gift-recipient-age').evaluate(el=>el===document.activeElement),true);
       const nojs=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
       const fallback=await nojs.newPage();
@@ -132,7 +153,7 @@ function server(){
       assert.equal(await fallback.locator('#gift-recipient-form').isVisible(),false);
       assert.equal(await fallback.locator('#gift-recipient-results li:visible').count(),13);
       await nojs.close();
-      console.log('GIFT_RECIPIENT '+JSON.stringify({width,scenarios:6,reset:true,staticFallback:13,overflow:0}));
+      console.log('GIFT_RECIPIENT '+JSON.stringify({width,scenarios:13,durationCases:7,reset:true,staticFallback:13,overflow:0}));
       await nav.first().click();
       assert.equal(new URL(page.url()).hash,'#gift-preschool');
       await nav.nth(1).click();
