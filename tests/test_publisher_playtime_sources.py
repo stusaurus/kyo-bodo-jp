@@ -76,3 +76,24 @@ def test_scout_and_love_letter_second_edition_publisher_specs():
         assert html.count('href="' + source + '"') == 1
         assert site.format_play_time(g) == str(minutes) + "分"
     assert site.BY_ID["love-letter"]["edition"] == "アークライト 第2版"
+
+
+def test_nine_tiles_and_crew_publisher_estimates_and_short_filter():
+    for gid, pmax, age, duration, source in (
+        ("nine-tiles", 4, 6, 15, "https://oinkgames.com/ja/games/analog/nine-tiles/"),
+        ("the-crew-deep-sea", 5, 10, 20, "https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html"),
+    ):
+        g = site.BY_ID[gid]
+        assert (g["players_min"],g["players_max"],g["age"]) == (2,pmax,age)
+        assert (g["play_time_min"],g["play_time_max"]) == (duration,duration)
+        assert g["specs_source"] == source
+        assert site.format_play_time(g) == str(duration)+"分"
+        detail = site.game_page(g)
+        assert detail.count('href="'+source+'"') == 1
+        assert '<span><small>時間</small>'+str(duration)+'分</span>' in detail
+        assert 'data-short-game="'+gid+'"' in site.short_time_finder()
+    assert site.BY_ID["the-crew-deep-sea"]["cooperative"]
+    assert not site.supports_players(site.BY_ID["nine-tiles"],5)
+    guide = site.two_player_cooperative_guide()
+    short_group = guide.split("20分以内（",1)[1].split("</section>",1)[0]
+    assert 'data-cooperative-game="the-crew-deep-sea"' in short_group

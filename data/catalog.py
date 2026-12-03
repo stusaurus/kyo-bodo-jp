@@ -64,11 +64,11 @@ g("jaipur","ジャイプル",2,2,30,30,12,"3432314531113","商品を集めて売
 g("lost-cities","ロストシティ",2,2,30,30,10,"3432314531113","出すか捨てるかの悩みが濃い2人カードゲーム。","カードを遠征に出すか捨てて、手札を補充する|各色の数字カードを小さい順に並べる|開始した遠征ごとに20点のコストを引いて得点を計算する","夫婦|2人|カード","ロストシティ ボードゲーム","couple|strategy"),
 g("azul","アズール",2,4,30,45,8,"2431214543122","美しいタイルを取り合う見た目も強い戦略ゲーム。","中央から同色タイルを取る|自分の列へためる|完成列を壁へ移し得点する","夫婦|家族|見た目重視","アズール 日本語版 ボードゲーム","couple|family|strategy"),
 g("pandemic","パンデミック",2,4,45,60,8,"3432543443221","世界を救うため役割分担する王道協力ゲーム。","都市を移動する|感染を治療しカードを集める|4つの治療薬を完成させる","家族|友達|協力","パンデミック 新たなる試練 日本語版","family|friends|cooperative"),
-g("the-crew-deep-sea","ザ・クルー 深海に眠る遺跡",2,5,20,30,10,"3442542333233","相談制限のある協力トリックテイキング。","ミッション条件を確認する|順番にカードを出す|指定条件を全員で達成する","友達|協力|カード好き","ザ クルー 深海に眠る遺跡 日本語版","friends|cooperative|strategy"),
+g("the-crew-deep-sea","ザ・クルー 深海に眠る遺跡",2,5,20,20,10,"3442542333233","相談制限のある協力トリックテイキング。","ミッション条件を確認する|順番にカードを出す|指定条件を全員で達成する","友達|協力|カード好き","ザ クルー 深海に眠る遺跡 日本語版","friends|cooperative|strategy"),
 g("heat","ヒート",1,6,45,60,10,"3432313333121","スピードを上げすぎると曲がれないレースゲーム。","速度カードを選ぶ|車を進める|カーブの速度制限と熱管理をしながらゴールを目指す","友達|家族|じっくり","ヒート ボードゲーム 日本語版","friends|family|strategy"),
 g("challengers","チャレンジャーズ！",1,8,45,60,8,"2332423434441","デッキを強くして自動バトルする大会型ゲーム。","カードを選びデッキを強化する|相手とバトルする|複数試合の成績で決勝を目指す","友達|大人数|じっくり","チャレンジャーズ ボードゲーム 日本語版","friends|large_group"),
 g("dorfromantik","ドーフロマンティック",1,6,30,60,8,"2431434552322","みんなで穏やかな景色を作る協力タイル配置。","タイルを引く|地形がつながるよう置く|目標を達成しハイスコアを狙う","家族|協力|ゆっくり","ドーフロマンティック ボードゲーム 日本語版","family|cooperative"),
-g("nine-tiles","ナインタイル",2,4,10,15,6,"1112514554555","9枚のタイルをお題通りに並べる超直感パズル。","お題カードをめくる|自分の9枚を表裏使って並べる|最速で同じ模様にする","子ども|家族|短時間","ナインタイル ボードゲーム","children|family|short"),
+g("nine-tiles","ナインタイル",2,4,15,15,6,"1112514554555","9枚のタイルをお題通りに並べる超直感パズル。","お題カードをめくる|自分の9枚を表裏使って並べる|最速で同じ模様にする","子ども|家族|短時間","ナインタイル ボードゲーム","children|family|short"),
 g("machi-koro","街コロ（新装版）",2,5,30,30,7,"2333434543232","サイコロで収入を増やし街を育てる。","サイコロを振る|出目に対応した施設から収入を得る|建物を買いランドマークを完成する","家族|初心者|街づくり","街コロ 新装版 グランディング ボードゲーム","family|beginner"),
 g("kingdomino","キングドミノ",2,4,20,30,8,"2431324543233","ドミノ感覚で王国を広げる軽量戦略。","地形タイルを選ぶ|同じ地形につなげて置く|王冠数と土地面積で得点する","家族|初心者|30分","キングドミノ 日本語版","family|beginner|strategy"),
 g("take-it-easy","テイク・イット・イージー",1,6,30,45,10,"2421214543332","全員同条件で六角タイルを置くパズル競争。","同じタイルを全員受け取る|自分の盤面へ配置する|線をつなげて得点する","家族|大人数|頭を使う","テイクイットイージー 日本語版","family|strategy"),
@@ -135,6 +135,9 @@ g("magic-maze-pocket","マジックメイズ・ポケット",2,8,15,15,8,"223145
 # game into a cooperative recommendation.
 COOPERATIVE_IDS={"magic-maze-pocket","ito","ito-rainbow","codenames-duet","just-one","the-mind","hanabi","pandemic","the-crew-deep-sea","dorfromantik","sky-team","the-game","bandido","zombie-kidz","forbidden-island","mysterium-park","bomb-busters"}
 VERIFIED_SPECS_SOURCES = {
+    # 2026-12-03: primary maker/distributor and retained Japanese product titles.
+    "nine-tiles": "https://oinkgames.com/ja/games/analog/nine-tiles/",
+    "the-crew-deep-sea": "https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html",
     "mandala": "https://hobbyjapan.games/mandala/",
     "ticket-ride-europe": "https://hobbyjapan.games/ttr_euro/",
     # Japanese distributor/publisher specifications checked 2026-11-27.
