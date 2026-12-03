@@ -197,7 +197,15 @@ def test_recipient_finder_lists_exact_thirteen_existing_gifts():
         g=m.BY_ID[gid]
         assert int(row["data-gift-age"])==g["age"]
         assert row["data-gift-players"]==" ".join(str(n) for n in range(2,7) if m.supports_players(g,n))
+        assert int(row["data-gift-minutes"])==g["play_time_max"]
         assert "hidden" not in row
     assert 'id="gift-recipient-form" aria-label="プレゼント候補の絞り込み" hidden' in html
     assert html.count('data-source="gift_recipient_finder"')==13
     assert '年齢は保存・送信しません' in html
+
+
+def test_gift_time_options_use_maximum_published_duration():
+    html = page()
+    section = html.split('id="gift-recipient-minutes"', 1)[1].split("</select>", 1)[0]
+    assert re.findall(r'<option value="([^"]+)"', section) == ["any", "10", "15", "20", "30", "45", "60"]
+    assert "時間は掲載所要時間の上限で判定" in html
