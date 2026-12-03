@@ -17,6 +17,7 @@ from scripts.rules_love_letter import PATH as LOVE_LETTER_RULES_PATH, render_lov
 from scripts.rules_six_nimmt import PATH as SIX_NIMMT_RULES_PATH, render_six_nimmt_rules
 
 from scripts.rules_ito import PATH as ITO_RULES_PATH, render_ito_rules
+from scripts.rules_the_mind import PATH as MIND_RULES_PATH, render_the_mind_rules
 
 RULES_GUIDES = {
     **EXPEDITION_GUIDES,
@@ -26,6 +27,7 @@ RULES_GUIDES = {
     "love-letter": LOVE_LETTER_RULES_PATH,
     "6nimmt": SIX_NIMMT_RULES_PATH,
     "ito": ITO_RULES_PATH,
+    "the-mind": MIND_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -35,6 +37,7 @@ RULES_RENDERERS = {
     "love-letter": render_love_letter_rules,
     "6nimmt": render_six_nimmt_rules,
     "ito": render_ito_rules,
+    "the-mind": render_the_mind_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
