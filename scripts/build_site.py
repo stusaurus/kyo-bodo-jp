@@ -18,6 +18,7 @@ from scripts.rules_six_nimmt import PATH as SIX_NIMMT_RULES_PATH, render_six_nim
 
 from scripts.rules_ito import PATH as ITO_RULES_PATH, render_ito_rules
 from scripts.rules_the_mind import PATH as MIND_RULES_PATH, render_the_mind_rules
+from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
 from scripts.rules_lama import PATH as LAMA_RULES_PATH, render_lama_rules
 
 RULES_GUIDES = {
@@ -30,6 +31,7 @@ RULES_GUIDES = {
     "ito": ITO_RULES_PATH,
     "the-mind": MIND_RULES_PATH,
     "lama": LAMA_RULES_PATH,
+    "geistesblitz": GEISTESBLITZ_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -41,6 +43,7 @@ RULES_RENDERERS = {
     "ito": render_ito_rules,
     "the-mind": render_the_mind_rules,
     "lama": render_lama_rules,
+    "geistesblitz": render_geistesblitz_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
