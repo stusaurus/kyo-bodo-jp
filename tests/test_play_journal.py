@@ -1,0 +1,25 @@
+import importlib.util
+from pathlib import Path
+from scripts.play_journal import JOURNAL, journal_paths, render_journal, render_article
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("build_journal", ROOT / "scripts/build_site.py")
+m = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(m)
+
+def test_journal_is_discoverable_and_each_article_has_four_original_tips():
+    assert len(set(journal_paths())) == 3
+    hub = render_journal(m.shell, m.u, m.e)
+    assert m.u("journal/") in m.home()
+    for article in JOURNAL:
+        path = "journal/" + article["slug"] + "/"
+        assert m.u(path) in hub and m.u(path) in m.home()
+        html = render_article(article, m.shell, m.u, m.e)
+        assert html.count("<h1>") == 1
+        assert html.count('class="step-card"') == 4
+        assert m.canon(path) in html
+        assert m.u("journal/") in html
+        assert "公式ルールを変更するものではありません" in html
+        assert 'data-affiliate=' not in html
+        for target, label in article["links"]:
+            assert m.u(target) in html
