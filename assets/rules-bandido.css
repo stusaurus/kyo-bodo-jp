@@ -41,3 +41,18 @@
 .bd-sources ul{margin:0;padding-left:1.25em}
 .bd-sources a{display:inline-flex;align-items:center;min-height:44px;color:#25444b;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:460px){.bd-pair{gap:6px}.bd-guide figcaption{padding:7px;font-size:.82rem}.bd-outcome,.bd-protocol{grid-template-columns:1fr}.bd-mast .bd-lead br,.bd-section h2 br{display:none}.bd-guide h1{font-size:1.95rem}}
+
+/* A card-edge inspection panel: contrast comes from line patterns and marks, not color alone. */
+.bd-join-check{margin:1.4rem 0 1rem;padding:clamp(10px,2.7vw,20px);border:1px solid #557176;background:#e9eee8}
+.bd-guide .bd-join-check>p,.bd-guide .bd-edition,.bd-guide .bd-example-note{font-size:0.89rem;margin:9px 0 0}
+.bd-join-check .bd-pair{margin:10px 0 3px}
+.bd-joint-seam{stroke:#f0e0ba;stroke-width:2;stroke-dasharray:3 5;fill:none}
+.bd-joint-route{stroke:#f6d59d;stroke-width:6;stroke-linecap:round;fill:none}
+.bd-joint-status{stroke-width:3;stroke-linecap:round;fill:none}
+.bd-joint-yes{stroke:#aee5d3}
+.bd-joint-no{stroke:#ffad97}
+.bd-guide .bd-example-key{font-size:.86rem;margin:0 0 20px}
+.bd-example-key span{display:inline-block;width:24px;border-top:2px dashed #2d7166;margin-right:5px;vertical-align:middle}
+
+.bd-mast{--bd-mast-pad:clamp(23px,6vw,76px);padding-bottom:0;overflow:hidden}
+.bd-guide .bd-cutaway{width:calc(100% + 2 * var(--bd-mast-pad));max-width:none;margin:16px calc(-1 * var(--bd-mast-pad)) 0;border-top:1px solid #9c8560}

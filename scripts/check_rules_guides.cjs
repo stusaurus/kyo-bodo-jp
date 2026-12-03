@@ -14,7 +14,11 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  const link=p.locator('nav a[href="#'+example+'"]').first();const box=await link.boundingBox();A.ok(box&&box.height>=44,JSON.stringify({id,eng,width,box}));
  await link.click();A.equal(new URL(p.url()).hash,'#'+example);
  await p.locator('#'+example).screenshot({path:out+'/'+eng+'-'+id+'-example-'+width+'.png',animations:'disabled'});
- await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:out+'/'+eng+'-'+id+'-hero-'+width+'.png',animations:'disabled'});
+ await p.goto(origin+'guides/rules/'+id+'/',{waitUntil:'domcontentloaded'});
+ await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
+ await p.waitForFunction(()=>Math.abs(window.scrollY)<2);
+ A.equal(new URL(p.url()).hash,'');
+ await p.screenshot({path:out+'/'+eng+'-'+id+'-hero-'+width+'.png',animations:'disabled'});
  await p.locator('main a[href="'+prefix+'games/'+id+'/"]').first().click();await p.waitForURL('**/games/'+id+'/');A.ok(p.url().endsWith('/games/'+id+'/'));A.deepEqual(errors,[]);await p.close();
  console.log(eng,id,width,'actual entry, example, return; overflow and console clean');
  }

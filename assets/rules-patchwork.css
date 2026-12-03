@@ -80,3 +80,34 @@
  .pw-ring ol{gap:3px}
  .pw-score-row{font-size:.76rem}
 }
+
+/* Stitched shelf and a side-by-side tally: two kinds of button income are visible. */
+.pw-rules .pw-first-read{margin-top:12px;padding:8px 10px;border-left:3px solid #886175;background:#fff8eb;color:#513345;font-size:.84rem;line-height:1.55}
+.pw-first-read b,.pw-first-read span{display:block}
+.pw-setting .pw-center>span.pw-setup-start{color:#2f5445;letter-spacing:0;margin:3px 0 5px;font-size:.79rem;font-weight:750}
+.pw-setting .pw-start-rim{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr);align-items:stretch;gap:4px;min-height:0;padding:0;font-size:.8rem}
+.pw-start-rim>span{padding:5px 3px;min-width:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 3px}
+.pw-start-direction{color:#68473c;font-weight:750}
+.pw-start-chip{background:#f3e1d1;border:1px dashed #ba9880}
+.pw-start-pin{background:#653d4b;color:#fff7ef;font-weight:750;border:1px solid #653d4b}
+.pw-ledger{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:13px}
+.pw-ledger>div{min-width:0;background:#fff7ed;border:1px solid #d5b1a0;border-top:4px solid #875367;border-radius:3px 3px 12px 3px;padding:10px}
+.pw-ledger>div+div{background:#f1f5ec;border-color:#a6b6a3;border-top-color:#58806a}
+.pw-ledger h3{margin:0 0 4px;font-size:1rem}
+.pw-ledger p{font-size:.9rem;line-height:1.55}
+.pw-ledger p strong{color:#5d3046}
+.pw-ledger .pw-calc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:7px}
+.pw-calc span{padding:2px 4px;background:#efdfd3;white-space:nowrap;font-size:.76rem}
+.pw-ledger>div+div .pw-calc span{background:#e3eadb}
+@media(max-width:620px){
+ .pw-mast> :not(.pw-hem){max-width:88%}
+ .pw-hem{right:-19px;transform:rotate(5deg);opacity:.54}
+ .pw-setting{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pw-setting .pw-center{grid-column:1/-1;grid-row:2}
+ .pw-setting .pw-start-rim{grid-row:3}
+ .pw-setting>div:not(.pw-start-rim){min-height:75px}
+ .pw-ledger{grid-template-columns:minmax(0,1fr)}
+}
+
+.pw-mast .pw-title-term{white-space:nowrap;display:inline-block}
+.pw-mast>.pw-sampler{width:min(100%,470px);max-width:100%;height:auto;display:block;margin:5px 0 -4px}

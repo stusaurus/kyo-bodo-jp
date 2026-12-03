@@ -28,6 +28,22 @@ def _start(key, count):
                  paths[:count], ends[:count])
 
 
+
+def _join(key, fits):
+    """Board-space alignment, not a depiction of two real cards."""
+    title = "境目で道が合う" if fits else "境目で道がずれる"
+    desc = ("左右の通路が境目の同じ位置にあり、一本につながります。" if fits else
+            "左の通路は境目の上、右の通路は境目の下にあり、つながりません。")
+    right_y = 50 if fits else 76
+    status = ('<circle cx="100" cy="50" r="9"/>' if fits else
+              '<path d="M94 45l12 12m0-12L94 57M94 70l12 12m0-12L94 82"/>')
+    return f'''<svg viewBox="0 0 200 105" role="img" aria-labelledby="{key}-title">
+<title id="{key}-title">{title}</title><desc>{desc}</desc>
+<path d="M100 12v81" class="bd-joint-seam"/>
+<path d="M21 50h79M100 {right_y}h79" class="bd-joint-route"/>
+<g class="bd-joint-status {'bd-joint-yes' if fits else 'bd-joint-no'}">{status}</g>
+</svg>'''
+
 def render_bandido_rules(shell, u, asset):
     fork_before = _plan("bd-fork-a", "分岐の手前", "左の通路の右端が1か所開いています。",
                         ["M40 80h110"], [(150, 80)])
@@ -52,7 +68,18 @@ def render_bandido_rules(shell, u, asset):
  <p class="bd-number">地下通路 記録 01 <span>協力ゲームの遊び方</span></p>
  <h1>バンディドの遊び方</h1>
  <p class="bd-lead">全員で通路をつなぎ、開いている出口をなくす。<br>カードを足すほど出口が増えることもある、脱走阻止の協力ゲームです。</p>
- <p class="bd-meta">1〜4人・約15分・6歳から ／ 基本ゲームの解説</p>
+ <p class="bd-meta">1〜4人・約15分・6歳から ／ 日本向け基本版の解説</p>
+ <svg class="bd-cutaway" viewBox="0 0 620 158" role="img" aria-label="地層をくぐる地下通路のイメージ。遊び方の図ではなく、このページのために描いた断面。">
+  <defs><linearGradient id="bd-geode" x2="0" y2="1"><stop stop-color="#345d5e"/><stop offset="1" stop-color="#101e29"/></linearGradient><pattern id="bd-strata" width="29" height="16" patternUnits="userSpaceOnUse"><path d="M0 8h13l4-4h12M0 15h9" fill="none" stroke="#80ada4" stroke-opacity=".18"/></pattern></defs>
+  <rect width="620" height="158" fill="url(#bd-geode)"/><rect width="620" height="158" fill="url(#bd-strata)"/>
+  <path d="M0 18q45-10 105 0t116 6 128-10 138 7 133-8v30q-71 14-132 0t-115 4-104-3-132 10T0 42Z" fill="#d5b585" opacity=".67"/>
+  <path d="M0 49q72 17 138 5t141 0 133-4 115 2 93-2m-620 70q63 15 119 0t132 6 143-2 98 10 128 1" fill="none" stroke="#9d9b7a" stroke-width="2" opacity=".66"/>
+  <path d="M125 31v45q0 14 15 14h114q12 0 19-9l15-19q9-8 21-8h102m-157 36 24 27q10 11 23 11h79q12 0 22-10l41-44q11-12 29-12h40" fill="none" stroke="#102f38" stroke-width="20" stroke-linejoin="round"/>
+  <path d="M125 31v45q0 14 15 14h114q12 0 19-9l15-19q9-8 21-8h102m-157 36 24 27q10 11 23 11h79q12 0 22-10l41-44q11-12 29-12h40" fill="none" stroke="#ecd2a0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 6"/>
+  <circle cx="411" cy="54" r="8" fill="#162d34" stroke="#eccf99" stroke-width="2.5"/><circle cx="512" cy="62" r="8" fill="#162d34" stroke="#eccf99" stroke-width="2.5"/>
+  <path d="M103 24h44m-40 5h35m-31 10h27m-27 8h27m-27 8h27M559 14v132" stroke="#edd09b" stroke-width="2"/>
+  <path d="M550 22h17m-17 19h13m-13 19h17m-17 19h13m-13 19h17m-17 19h13m-13 19h17" stroke="#edd09b" stroke-width="2"/>
+ </svg>
 </header>
 <nav class="bd-toc" aria-label="このページの目次"><a href="#setup">準備</a><a href="#turn">手番</a><a href="#example">図で見る一手</a><a href="#finish">勝敗</a><a href="#pitfalls">よくある間違い</a></nav>
 <section class="bd-section" id="setup"><p class="bd-number">01 / 準備</p><h2>中央にスタートカード。<br>手札は1人3枚。</h2>
@@ -65,16 +92,25 @@ def render_bandido_rules(shell, u, asset):
 </section>
 <section class="bd-section" id="turn"><p class="bd-number">02 / 手番</p><h2>1枚つなぐ。置いたら1枚引く。</h2>
  <ol class="bd-protocol"><li><strong>手札から1枚を場へ</strong>少なくとも一つ、すでにある通路とぴったりつながる向き・場所に置きます。接する辺に通路が来るなら、向こう側にも同じ位置に通路が必要です。</li><li><strong>山札から1枚を補充</strong>置いたあと、山札から1枚引きます。まだ勝敗が決まっていなければ次の人の番です。</li></ol>
+ <div class="bd-join-check">
+ <h3>カードの境目で道を確認</h3>
+ <div class="bd-pair">
+  <figure>{_join("bd-join-yes", True)}<figcaption><strong>置ける例</strong> 点線の同じ位置で合う</figcaption></figure>
+  <figure>{_join("bd-join-no", False)}<figcaption><strong>置けない例</strong> 出口が相手の壁に当たる</figcaption></figure>
+ </div>
+ <p>点線が2枚の境目。実際は、接する辺をひとつずつすべて確認します。</p>
+ </div>
  <aside class="bd-note"><h3>場に置けるカードがないとき</h3><p>手札を山札のいちばん下に戻し、新しく3枚を引きます。どこを閉じるかの相談はできますが、手札そのものはほかの人に見せません。</p></aside>
 </section>
 <section class="bd-section" id="example"><p class="bd-number">03 / 図で見る一手</p><h2>どの出口を閉じる？<br>置く前に、開いた端を数える。</h2>
- <div class="bd-example"><h3>例A｜つなげたのに、出口が増える</h3><p>残り1か所を閉じたいところで分岐をつなぐと、元の端はつながる一方で、新しい端が2か所できます。</p>
+ <div class="bd-example"><h3>例A｜つなげたのに、出口が増える</h3><p>開いた端が1つの場所に分岐をつなぎます。元の端はつながりますが、新しい端が2つできます。</p>
  <div class="bd-pair"><figure>{fork_before}<figcaption><strong>置く前</strong> この部分の開いた端：1</figcaption></figure><figure>{fork_after}<figcaption><strong>置いたあと</strong> この部分の開いた端：2</figcaption></figure></div></div>
- <div class="bd-example"><h3>例B｜行き止まり以外でも閉じられる</h3><p>二つの端を同時につなげて輪にできれば、この部分の開いた端はなくなります。図は通路のつながりだけを抜き出した例で、実在するカードの絵や組み合わせを示すものではありません。</p>
- <div class="bd-pair"><figure>{loop_before}<figcaption><strong>つなぐ前</strong> この部分の開いた端：2</figcaption></figure><figure>{loop_after}<figcaption><strong>輪にすると</strong> この部分の開いた端：0</figcaption></figure></div></div>
+ <p class="bd-example-key"><span aria-hidden="true"></span>点線は今回足した道、白い丸は開いた端です。</p><div class="bd-example"><h3>例B｜出口同士をつなぎ、輪にする</h3><p>出口同士を道でつないで輪にすると、この部分に開いた端は残りません。場全体にほかの出口が残っていないか、最後に確認します。</p>
+ <div class="bd-pair"><figure>{loop_before}<figcaption><strong>つなぐ前</strong> この部分の開いた端：2</figcaption></figure><figure>{loop_after}<figcaption><strong>輪にすると</strong> この部分の開いた端：0</figcaption></figure></div><p class="bd-example-note">図は道のつながりだけを抜き出した模式図です。点線は道の追加を表し、1枚で必ずこの形を置けるという意味ではありません。</p></div>
 </section>
 <section class="bd-section" id="finish"><p class="bd-number">04 / 勝敗</p><h2>開いた通路を探す。<br>残り0なら、全員で勝ち。</h2>
- <div class="bd-outcome"><div><strong>全員の勝ち</strong><p>どの通路にも開いた端がない。行き止まりと輪を組み合わせても構いません。</p></div><div><strong>全員の負け</strong><p>出口を残したまま山札が尽きる、またはどうしても続けられない。日本向け販売元の説明に沿っています。</p></div></div>
+ <div class="bd-outcome"><div><strong>全員の勝ち</strong><p>どの通路にも開いた端がない。行き止まりと輪を組み合わせても構いません。</p></div><div><strong>全員の負け</strong><p>出口を残したまま山札が尽きるか、どうしても通路をつなげられなくなったら、バンディドが脱走します。</p></div></div>
+ <p class="bd-edition">終了条件は日本向け販売元（すごろくや）の案内に沿っています。別の版で遊ぶときは、同梱の説明書を優先してください。</p>
 </section>
 <section class="bd-section" id="pitfalls"><p class="bd-number">05 / よくある間違い</p><h2>置ける向きと、よい一手は別。</h2>
  <figure class="bd-mismatch">{mismatch}<figcaption>通路同士がぴったり合わない例。このままでは置けません。</figcaption></figure>
