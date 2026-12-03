@@ -1,0 +1,21 @@
+const pw=require(process.env.PW_WRAPPER||'playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
+const root=path.resolve('site'),prefix='/kyo-bodo-jp/',eng=process.env.ENGINE||'chromium';
+const out=path.resolve('audit-results/rules-guides');fs.mkdirSync(out,{recursive:true});
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await pw[eng].launch();try{
+ for(const width of [320,390,1440])for(const [id,example] of [['lost-cities','example'],['patchwork','pw-example'],['bandido','example']]){
+ const p=await b.newPage({viewport:{width,height:900},hasTouch:width<500}),errors=[];p.on('pageerror',e=>errors.push(e.message));
+ await p.route(/googletagmanager\.com|google-analytics\.com/i,x=>x.abort());
+ const origin='http://127.0.0.1:'+server.address().port+prefix;
+ await p.goto(origin+'games/'+id+'/',{waitUntil:'domcontentloaded'});
+ const entry=p.getByRole('link',{name:'遊び方を詳しく見る'});await entry.click();await p.waitForURL('**/guides/rules/'+id+'/');
+ A.ok(p.url().endsWith('/guides/rules/'+id+'/'));A.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));A.equal(await p.locator('h1').count(),1);
+ A.equal(await p.locator('a[data-affiliate]').count(),0);
+ const link=p.locator('nav a[href="#'+example+'"]').first();const box=await link.boundingBox();A.ok(box&&box.height>=44,JSON.stringify({id,eng,width,box}));
+ await link.click();A.equal(new URL(p.url()).hash,'#'+example);
+ await p.locator('#'+example).screenshot({path:out+'/'+eng+'-'+id+'-example-'+width+'.png',animations:'disabled'});
+ await p.evaluate(()=>window.scrollTo(0,0));await p.screenshot({path:out+'/'+eng+'-'+id+'-hero-'+width+'.png',animations:'disabled'});
+ await p.locator('main a[href="'+prefix+'games/'+id+'/"]').first().click();await p.waitForURL('**/games/'+id+'/');A.ok(p.url().endsWith('/games/'+id+'/'));A.deepEqual(errors,[]);await p.close();
+ console.log(eng,id,width,'actual entry, example, return; overflow and console clean');
+ }
+}finally{await b.close();server.close();}})().catch(e=>{console.error(e);process.exit(1)});

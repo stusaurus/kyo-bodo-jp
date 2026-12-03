@@ -9,7 +9,11 @@ from data.catalog import GAMES, supports_players, player_label
 from scripts.fetch_rakuten import match_item, valid_url
 from scripts.two_player_quick_filter import format_play_time, render_two_player_quick_filter
 from scripts.gift_guide import GIFT_GROUPS, render_gift_guide
-from scripts.rules_guides import RULES_GUIDES, lost_cities_rules
+from scripts.rules_guides import RULES_GUIDES as EXPEDITION_GUIDES, lost_cities_rules
+from scripts.rules_patchwork import render_patchwork_rules
+from scripts.rules_bandido import render_bandido_rules
+RULES_GUIDES = {**EXPEDITION_GUIDES, "patchwork":"guides/rules/patchwork/", "bandido":"guides/rules/bandido/"}
+RULES_RENDERERS = {"lost-cities":lost_cities_rules, "patchwork":render_patchwork_rules, "bandido":render_bandido_rules}
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
 if not BASE.startswith("/"): BASE="/"+BASE
@@ -1190,7 +1194,8 @@ def main():
     if SITE.exists(): shutil.rmtree(SITE)
     (SITE/"assets").mkdir(parents=True);(SITE/"data").mkdir(parents=True)
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
-    shutil.copy2(ROOT/"assets/rules-expedition.css",SITE/"assets/rules-expedition.css")
+    for filename in ("rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
+        shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
     write("assets/styles.css",CSS);write("assets/analytics.js",ANALYTICS);write("assets/diagnosis.js",DIAGNOSIS);write("assets/today.js",TODAY)
     shutil.copy2(ROOT/"assets/decision-insights.js", SITE/"assets/decision-insights.js")
@@ -1206,7 +1211,8 @@ def main():
     write("data/rakuten.json",json.dumps(RAKUTEN,ensure_ascii=False,separators=(",",":")))
     write("index.html",home());write("diagnosis/index.html",diagnosis());write("games/index.html",games_index());write("scenes/index.html",scenes_index())
     for g in GAMES: write("games/"+g["game_id"]+"/index.html",game_page(g))
-    write(RULES_GUIDES["lost-cities"]+"index.html",lost_cities_rules(shell,u,asset))
+    for gid, render in RULES_RENDERERS.items():
+        write(RULES_GUIDES[gid]+"index.html",render(shell,u,asset))
     for s in SCENES: write("scenes/"+s["scene_id"]+"/index.html",scene_page(s))
     write("guides/three-player/index.html",three_player_guide())
     write("guides/two-player-cooperative/index.html",two_player_cooperative_guide())

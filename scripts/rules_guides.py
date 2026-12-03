@@ -20,7 +20,12 @@ def lost_cities_rules(shell, u, asset):
 </nav>
 <section class="rules-leg" id="setup"><p class="rules-mark">01　準備</p><h2>場の中央は共有。遠征は自分の側。</h2>
  <ol><li>中央にボードを置き、色別の捨て札の場所を用意します。</li><li>基本の5色のカードを混ぜ、それぞれに伏せて8枚ずつ配ります。</li><li>残りは裏向きの山札に。二人の手札は互いに見せません。</li></ol>
- <figure class="rules-table"><div>相手の側 <small>相手の遠征列</small></div><div>共有 <small>5色の捨て札・山札</small></div><div>自分の側 <small>自分の遠征列</small></div><figcaption>机の上の位置関係だけを表した模式図</figcaption></figure>
+ <figure class="rules-diagram-board">
+ <div class="rules-diagram-side"><b>相手の遠征列</b><div class="rules-diagram-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+ <div class="rules-diagram-middle"><b>共有の捨て札</b><div class="rules-diagram-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><span class="rules-deck-chip">山札</span></div>
+ <div class="rules-diagram-side"><b>自分の遠征列</b><div class="rules-diagram-colors" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
+ <figcaption>同じ色の列でも、二人の遠征は別々。捨て札だけを共有します。</figcaption>
+</figure>
 </section>
 <section class="rules-leg" id="turn"><p class="rules-mark">02　手番</p><h2>先に1枚出す。あとで1枚引く。</h2>
  <div class="rules-turn"><div><h3>出す：どちらか</h3><p>自分の同じ色の列を始める・伸ばすか、同じ色の共有の捨て札に置きます。列に追加できるのは、直前に置いた数字より大きい数字です。</p></div>
