@@ -29,7 +29,13 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert site.u(f"games/{game}/") in html
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
-        assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
+        assert not re.search(r"<(?:button|canvas|iframe|script)\b", article)
+        images = re.findall(r"<img\b[^>]*>", article)
+        if game == "coyote":
+            assert len(images) == 1 and 'data-editorial-art="coyote"' in images[0]
+            assert 'rules-coyote-editorial-640.webp' in images[0] and 'https://' not in images[0]
+        else:
+            assert not images
         assert len(re.findall(r"<h1(?:\s[^>]*)?>", html)) == 1
         assert f'href="{site.u(path)}"' in site.game_page(site.BY_ID[game])
 

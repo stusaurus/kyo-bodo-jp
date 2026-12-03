@@ -1,10 +1,8 @@
 """Coyote NG Order Japanese base rules, original editorial figures only."""
-from pathlib import Path
-
 PATH = "guides/rules/coyote/"
 JP = "https://www.newgamesorder.jp/games/coyote"
 RULES = "https://drive.google.com/file/d/1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT/view"
-ART = (Path(__file__).resolve().parent.parent / "assets" / "rules-coyote-dusk.svg").read_text(encoding="utf-8").replace("<svg ", '<svg class="cy-dusk" ', 1)
+
 FACES = (5, 3, 2, 1)
 EXACT = sum(FACES)
 
@@ -22,10 +20,16 @@ CSS = """
 """
 
 def render_coyote_rules(shell, u, asset):
+    art = (f'<img class="cy-dusk" data-editorial-art="coyote" '
+           f'src="{asset("rules-coyote-editorial-640.webp")}" '
+           f'srcset="{asset("rules-coyote-editorial-640.webp")} 640w, {asset("rules-coyote-editorial-1120.webp")} 1120w" '
+           'sizes="(max-width:760px) 100vw, 610px" width="1120" height="747" '
+           'alt="月明かりを背にしたコヨーテ。ゲームの雰囲気を描いた独自のイラスト。" '
+           'fetchpriority="high" decoding="async">')
     return shell("コヨーテの遊び方｜数字の宣言・コヨーテの判定を図解",
         "ニューゲームズオーダー日本語版『コヨーテ』の基本ルール。額の数字、宣言を上げるか疑うか、同点の判定、特殊札とライフを独自の図で説明します。",
         f'''<article class="cy-guide">
-<header class="cy-hero"><div><p class="cy-kicker">月明かりの読み合い / 日本語版・基本</p><h1>コヨーテの遊び方</h1><p><strong>自分の額の数字だけが見えない。</strong> 全員の札の合計を予想し、数字を上げるか、直前の宣言を疑うか。最後までライフを残した人が勝ちです。</p><p class="cy-meta">2〜10人・15〜30分・10歳以上</p></div>{ART}</header>
+<header class="cy-hero"><div><p class="cy-kicker">月明かりの読み合い / 日本語版・基本</p><h1>コヨーテの遊び方</h1><p><strong>自分の額の数字だけが見えない。</strong> 全員の札の合計を予想し、数字を上げるか、直前の宣言を疑うか。最後までライフを残した人が勝ちです。</p><p class="cy-meta">2〜10人・15〜30分・10歳以上</p></div>{art}</header>
 <nav aria-label="ページ内の目次" class="cy-nav"><a href="#cy-setup">準備</a><a href="#cy-turn">手番</a><a href="#cy-example">判定の図解</a><a href="#cy-special">特殊札</a><a href="#cy-end">終了</a></nav>
 <section id="cy-setup"><p class="cy-kicker">01 / 準備</p><h2>数字札は自分に見えない向きで額へ</h2><ol class="cy-prep"><li>ライフカードを1人1枚。基本ゲームではライフは3から始め、仮面カードは使いません。</li><li>ナンバーカードを混ぜて1人に1枚ずつ伏せて配ります。残りは山札。手に取ったら表を見ず、ほかの全員だけが読める向きで額に当てます。</li><li>説明書では、いちばんうまくコヨーテの鳴きまねをした人が最初です。</li></ol></section>
 <section id="cy-turn"><p class="cy-kicker">02 / 手番</p><h2>上げるか、直前の人を疑うか</h2><p>最初の人が「この場に少なくともこれだけいる」と<strong>1以上の整数</strong>を宣言します。上限はありません。時計回りに、次の人は<strong>直前より大きい数字</strong>を宣言するか、「コヨーテ！」と宣言します。</p><p>「コヨーテ！」が出たら、その回はそこで止まり、全員の札を公開します。疑うのは卓の誰かではなく、直前に数字を言った人です。</p></section>
