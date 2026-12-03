@@ -1200,7 +1200,8 @@ def main():
     shutil.copy2(ROOT/"assets/catalog-search.js", SITE/"assets/catalog-search.js")
     shutil.copy2(ROOT/"assets/catalog-compare.js", SITE/"assets/catalog-compare.js")
     if HERO_ASSET.exists(): shutil.copy2(HERO_ASSET,SITE/"assets"/HERO_ASSET.name)
-    shutil.copy2(ROOT/"assets/lost-cities-river-editorial.webp",SITE/"assets/lost-cities-river-editorial.webp")
+    for illustration in ("lost-cities-river-editorial.webp", "lost-cities-river-mobile.webp"):
+        shutil.copy2(ROOT/"assets"/illustration,SITE/"assets"/illustration)
     if SCENE_ASSET.exists(): shutil.copy2(SCENE_ASSET,SITE/"assets"/SCENE_ASSET.name)
     write("data/games.json",json.dumps(public_game_data(),ensure_ascii=False,separators=(",",":")))
     write("data/rakuten.json",json.dumps(RAKUTEN,ensure_ascii=False,separators=(",",":")))

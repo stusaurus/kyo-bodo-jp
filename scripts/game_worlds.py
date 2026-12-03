@@ -16,7 +16,8 @@ WORLDS = {
             '<path d="M17 71q24-4 44-25t40-21" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/><g fill="#f5dfad" stroke="currentColor" stroke-width="1.5"><circle cx="23" cy="67" r="14"/><circle cx="60" cy="47" r="14"/><circle cx="98" cy="26" r="14"/></g><g fill="currentColor" font-family="sans-serif" font-weight="700" font-size="15" text-anchor="middle"><text x="23" y="72">3</text><text x="60" y="52">6</text><text x="98" y="31">9</text></g>',
             '<path d="M20 62h81m-41 0v18M41 82h38M33 62l-12-18h24Zm54 0L75 44h24Z" fill="none" stroke="currentColor" stroke-width="2.3"/><g fill="currentColor" font-family="sans-serif" font-weight="700" font-size="13" text-anchor="middle"><text x="32" y="35">18</text><text x="87" y="35">−20</text></g>',
         ),
-        "art": '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 426" aria-hidden="true" focusable="false"><image class="lc-river-plate" width="640" height="426" preserveAspectRatio="xMidYMid slice" href="{river_asset}"/></svg>',
+        "art": ('<picture class="lc-river-plate" aria-hidden="true"><source media="(max-width:760px)" srcset="{river_mobile}"/>'
+                '<img src="{river_asset}" alt="" width="1020" height="680" decoding="async" fetchpriority="high"/></picture>'),
     },
     "patchwork": {
         "label": "布のアトリエ",
@@ -87,7 +88,8 @@ def world_parts(game, image_html, asset_url=None):
             '<div class="world-art-label"><span>きょうボドの独自イメージ</span><strong>'+label+'</strong></div>'
             '<div class="world-product">'+image_html+'<span>'+product_caption+'</span></div>')
     if gid == "lost-cities":
-        art = world["art"].format(river_asset=escape(asset_url("lost-cities-river-editorial.webp"), quote=True) if asset_url else "../../assets/lost-cities-river-editorial.webp")
+        url = asset_url or (lambda n: "../../assets/" + n)
+        art = world["art"].format(river_asset=escape(url("lost-cities-river-editorial.webp"), quote=True), river_mobile=escape(url("lost-cities-river-mobile.webp"), quote=True))
         hero = ('<div class="lc-atlas-plate"><div class="world-artwork">' + art + '</div>'
                 '<div class="world-art-label"><span>きょうボドの独自イメージ</span><strong>遠征日誌</strong></div></div>'
                 '<div class="lc-catalog-plate"><div class="world-product">' + image_html + '<span>' + product_caption + '</span></div>'

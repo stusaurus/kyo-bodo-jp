@@ -695,3 +695,4 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
 .world-bandido .bandido-rule-source a{display:inline-flex;align-items:center;min-height:44px;color:#294f65;text-decoration:underline;text-underline-offset:3px;font-size:14px}
 .world-bandido .game-hero-art{aspect-ratio:640/552}
 @media(max-width:760px){.world-bandido .game-hero-art{aspect-ratio:1}}
+.world-lost-cities .lc-river-plate,.world-lost-cities .lc-river-plate img{display:block;width:100%;height:100%;object-fit:cover}

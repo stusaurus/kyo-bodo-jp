@@ -33,7 +33,7 @@ function serve(root,port){
           for(const id of ids){
             const page=await ctx.newPage(),before=await ctx.newPage(),errors=[];
             const loadedArt=[];let confirmedArtBytes;
-            page.on('response',r=>{if(r.url().includes('river-editorial.webp'))loadedArt.push(r.status());});
+            page.on('response',r=>{if(r.url().match(/river-(editorial|mobile)\.webp/))loadedArt.push(r.status());});
             const qaOffer=require(path.resolve('site/data/rakuten.json'))[id];
             if(fixtureDir&&qaOffer?.image_url){
               const url=new URL(qaOffer.image_url); url.searchParams.set('_ex','320x320');
@@ -50,12 +50,13 @@ function serve(root,port){
               if(id==='lost-cities'){
                 const plate=hero.locator('.lc-atlas-plate'),box=await plate.boundingBox();
                 assert(box&&box.height>=150,'the expedition illustration needs a visible plot');
-                const uri=await plate.locator('svg image').getAttribute('href');
+                const uri=await plate.locator('picture img').evaluate(n=>n.currentSrc);
+                assert(uri.includes(width<500?'river-mobile.webp':'river-editorial.webp'));
                 const art=await page.request.get(new URL(uri,page.url()).href);
                 assert.equal(art.status(),200);confirmedArtBytes=(await art.body()).length;
                 assert.equal(await page.locator('.lc-score-path strong').innerText(),'= −2点');
               }
-              assert.equal(await hero.locator('.world-artwork svg').count(),1);
+              assert.equal(await hero.locator(id==='lost-cities'?'.world-artwork picture img':'.world-artwork svg').count(),1);
               assert.equal(await rules.locator('li').count(),3);
               assert.equal(await hero.locator('.world-product').count(),1);
               const copy=await rules.locator('.world-step-copy p').allTextContents();
@@ -95,12 +96,12 @@ function serve(root,port){
               if(await supplemental.count())await supplemental.screenshot({...opts,path:path.join(out,engine+'-'+id+'-after-example-'+width+'.png')});
               const perf=await page.evaluate(()=>({
                 html:performance.getEntriesByType('navigation')[0]?.encodedBodySize,
-                artwork:performance.getEntriesByType('resource').filter(r=>r.name.includes('river-editorial.webp')).map(r=>({bytes:r.encodedBodySize,durationMs:Math.round(r.duration)})),
+                artwork:performance.getEntriesByType('resource').filter(r=>r.name.match(/river-(editorial|mobile)\.webp/)).map(r=>({bytes:r.encodedBodySize,durationMs:Math.round(r.duration)})),
                 scripts:[...document.querySelectorAll('script[src]')].map(n=>new URL(n.src).pathname)
               }));
               const priorScripts=await before.evaluate(()=>[...document.querySelectorAll('script[src]')].map(n=>new URL(n.src).pathname));
               assert.deepEqual(perf.scripts,priorScripts,'No new JS for artwork');
-              if(id==='lost-cities')assert(loadedArt.length===1&&loadedArt[0]===200&&confirmedArtBytes>1000&&confirmedArtBytes<=170000,'local editorial art must arrive in one request within budget');
+              if(id==='lost-cities')assert(loadedArt.length===1&&loadedArt[0]===200&&confirmedArtBytes>1000&&confirmedArtBytes<=(width<500?70000:170000),'local editorial art must arrive in one request within budget');
               perf.confirmedArtBytes=confirmedArtBytes;
               console.log('GAME_WORLD '+JSON.stringify({engine,width,id,ruleText:true,purchaseParity:true,seoParity:true,noOverflow:true,perf}));
             }finally{await page.close();await before.close();}
