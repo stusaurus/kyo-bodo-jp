@@ -13,6 +13,7 @@ EXPECTED = {
     "6nimmt": ("sn-example", "sn-field-art", "相手の46が先に入る"),
     "ito": ("ito-example", "ito-collage", "文庫本を先に出すと？"),
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
+    "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -73,3 +74,11 @@ def test_the_mind_base_edition_no_fixed_order_shared_hit_points():
         assert phrase in html
     for count, last in ((2, 12), (3, 10), (4, 8)):
         assert f'<th scope="row">{count}人</th><td>{last}</td><td>{count}</td><td>1</td>' in html
+
+
+def test_lama_base_game_loop_distinct_penalties_and_final_round():
+    html = site.RULES_RENDERERS["lama"](site.shell, site.u, site.asset)
+    for phrase in ("2〜6人・20分・8歳以上", "6の上は6かラマ", "ラマの上はラマか1",
+                   "引いた札は同じ手番には出せません", "もう山札からは引けません",
+                   "5 ＋ 10 ＝ 15失点", "誰かが40失点以上", "01907-DE-AmigoRule.pdf"):
+        assert phrase in html
