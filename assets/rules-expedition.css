@@ -23,3 +23,30 @@
 .rules-card-run i{font-style:normal;font-size:12px}
 .rules-fork-grid figcaption{grid-column:1/-1;font-size:13px;line-height:1.65}
 @media(max-width:350px){.rules-fork-panel strong{font-size:15px}.rules-card-run{gap:3px}.rules-card-run b{font-size:17px}.rules-fork-panel p{font-size:12px}}
+
+/* A field ledger, not a card replica. The order reads without colour or scripts. */
+.expedition-ledger{margin:1.25rem 0;padding:clamp(.85rem,3vw,1.65rem);color:#273d34;background:#f9f0dc;border:1px solid #d9c6a1;border-radius:3px;box-shadow:inset 0 0 0 4px #f2e5cb,0 12px 24px #2d352017}
+.expedition-ledger-cap{padding:0 0 .6rem;border-bottom:1px solid #a59167;margin:0 0 .7rem}
+.expedition-ledger-cap>span,.expedition-case-ref{font:700 .69rem/1.4 system-ui,sans-serif;letter-spacing:.14em;color:#695131}
+.expedition-ledger-cap h3{font:700 clamp(1.2rem,2.7vw,1.65rem)/1.42 serif;margin:.12rem 0;color:#283c30}
+.rules-leg .expedition-ledger-steps{counter-reset:score;list-style:none;padding:0;margin:.4rem 0 1rem;display:grid;gap:.35rem}
+.expedition-ledger-steps li{counter-increment:score;position:relative;padding:.5rem .15rem .5rem 2.25rem;border-bottom:1px solid #dcd1b8;margin:0;min-width:0}
+.expedition-ledger-steps li::before{content:counter(score);position:absolute;left:0;top:.53rem;width:1.65rem;aspect-ratio:1;display:grid;place-items:center;border:1px solid #88744f;border-radius:100%;color:#3a4a34;font:700 .76rem/1 system-ui,sans-serif}
+.expedition-ledger-steps span,.expedition-ledger-steps strong{display:block}
+.expedition-ledger-steps span,.expedition-ledger-case p,.expedition-ledger figcaption{font-size:.88rem;line-height:1.65;color:#4c493a}
+.expedition-ledger-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.expedition-ledger-case{min-width:0;padding:.85rem;background:#fffaeb;border:1px solid #d5c5a3;border-top:3px solid #7f6247}
+.expedition-ledger-gain{border-top-color:#4c6e59}
+.expedition-ledger-case h4{font-size:1.02rem;margin:.24rem 0 .55rem}
+.expedition-ledger-case .expedition-case-ref{margin:0;font-size:.67rem;letter-spacing:.12em}
+.expedition-ledger-case dl,.expedition-ledger-case dl div{margin:0}
+.expedition-ledger-case dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem;border-top:1px dotted #a18465;padding:.35rem 0}
+.expedition-ledger-case dt{font-size:.84rem;font-weight:600}
+.expedition-ledger-case dd{color:#803d32;font-weight:750;margin:0}
+.rules-leg .expedition-ledger-strip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.19rem;list-style:none;margin:.4rem 0 .6rem;padding:0}
+.expedition-ledger-strip li{margin:0;min-width:0;display:grid;place-items:center;aspect-ratio:1;border:1px solid #9b9e7d;border-radius:50%;color:#243a2f;background:#edf0d9;font-size:.71rem;font-weight:700}
+.expedition-ledger-strip .expedition-stake{background:#f5e0a9;border-style:double;border-color:#95753e;color:#593f27}
+.expedition-ledger-case .expedition-ledger-math{border-top:1px dotted #a18465;padding-top:.35rem;margin-bottom:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .5rem;font-variant-numeric:tabular-nums}
+.expedition-ledger-math strong{color:#284c3c;font-size:1.13rem}
+.expedition-ledger>figcaption{margin:.65rem 0 0}
+@media(max-width:650px){.expedition-ledger-cases{grid-template-columns:minmax(0,1fr)}}

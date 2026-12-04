@@ -187,9 +187,9 @@ function server(){
       ]);
       await page.locator('main h1').waitFor({state:'visible'});
       assert.equal(new URL(page.url()).pathname,base+'journal/');
-      assert.equal(await page.locator('.journal-card .journal-art').count(),3);
+      assert.equal(await page.locator('.journal-card .journal-art').count(),4);
       await page.screenshot({path:path.join(out,'journal-index-'+width+'.png'),animations:'disabled',fullPage:true});
-      for(const slug of ['teach-rules','family-game-night','winter-game-gathering']){
+      for(const slug of ['teach-rules','family-game-night','winter-game-gathering','two-dice-probability']){
         await Promise.all([
           page.waitForURL('http://127.0.0.1:'+port+base+'journal/'+slug+'/',{waitUntil:'domcontentloaded'}),
           page.locator('a[href="'+base+'journal/'+slug+'/"]').click()
@@ -200,11 +200,40 @@ function server(){
         assert.equal(await page.locator('h1').count(),1);
         assert.equal(await page.locator('article .step-card').count(),4);
         assert.equal(await page.locator('.journal-hero .journal-art').count(),1);
-        assert.equal(await page.locator('.journal-related .journal-card-link').count(),2);
+        assert.equal(await page.locator('.journal-related .journal-card-link').count(),3);
         assert(await page.locator('.journal-hero .journal-art').isVisible());
         assert(await page.locator('.journal-body .step-card p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15));
         assert.equal(await page.locator('main [data-affiliate]').count(),0);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+        if(slug==='two-dice-probability'){
+          const lab=page.locator('#dice-lab');
+          assert.equal(await lab.locator('tr[data-sum]').count(),11);
+          assert.equal(await lab.locator('[data-sum="7"] td').nth(0).textContent(),'6/36');
+          // Inject a deterministic independent face sequence: 1,6,1,6...
+          await page.evaluate(()=>{window.__originalRandom=Math.random;let i=0;Math.random=()=>i++%2?0.99:0;});
+          await lab.locator('[data-roll="1"]').click();
+          assert.equal(await lab.locator('[data-sum="7"] [data-observed]').textContent(),'1');
+          await lab.locator('[data-roll="100"]').click();
+          assert.equal(await lab.locator('[data-sum="7"] [data-observed]').textContent(),'101');
+          assert.equal(await lab.locator('[data-sum="7"] [data-share]').textContent(),'100.0%');
+          await page.evaluate(()=>{Math.random=window.__originalRandom;delete window.__originalRandom;});
+          await lab.locator('[data-reset]').click();
+          assert.equal(await lab.locator('[data-sum="7"] [data-observed]').textContent(),'0');
+          assert.equal(await lab.locator('[data-sum="7"] [data-share]').textContent(),'—');
+          await lab.locator('[data-roll="100"]').click();
+          assert.equal(await lab.locator('[data-observed]').evaluateAll(els=>els.reduce((sum,e)=>sum+Number(e.textContent),0)),100);
+          assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+          await lab.screenshot({path:path.join(out,'journal-dice-lab-'+width+'.png'),animations:'disabled'});
+          await lab.locator('[data-reset]').click();
+          const staticContext=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
+          try{
+            const staticPage=await staticContext.newPage();
+            await staticPage.goto('http://127.0.0.1:'+port+base+'journal/two-dice-probability/',{waitUntil:'domcontentloaded'});
+            assert.equal(await staticPage.locator('#dice-controls').isVisible(),false);
+            assert.equal(await staticPage.locator('#dice-lab tr[data-sum]').count(),11);
+            assert.equal(await staticPage.locator('#dice-lab [data-sum="7"] td').nth(0).textContent(),'6/36');
+          }finally{await staticContext.close();}
+        }
         await page.screenshot({path:path.join(out,'journal-'+slug+'-'+width+'.png'),animations:'disabled',fullPage:true});
         await Promise.all([
           page.waitForURL('http://127.0.0.1:'+port+base+'journal/',{waitUntil:'domcontentloaded'}),
@@ -214,7 +243,7 @@ function server(){
         assert.equal(new URL(page.url()).pathname,base+'journal/');
       }
       assert.deepEqual(errors,[]);
-      console.log('PLAY_JOURNAL '+JSON.stringify({width,articles:3,overflow:0,errors:0}));
+      console.log('PLAY_JOURNAL '+JSON.stringify({width,articles:4,overflow:0,errors:0}));
       await ctx.close();
     }
   }finally{await browser.close();await new Promise(resolve=>serve.close(resolve));}

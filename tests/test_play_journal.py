@@ -8,7 +8,7 @@ m = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(m)
 
 def test_journal_is_discoverable_and_each_article_has_four_original_tips():
-    assert len(set(journal_paths())) == 4
+    assert len(set(journal_paths())) == 5
     hub = render_journal(m.shell, m.u, m.e)
     assert m.u("journal/") in m.home()
     for article in JOURNAL:
@@ -27,13 +27,13 @@ def test_journal_is_discoverable_and_each_article_has_four_original_tips():
 def test_editorial_art_and_related_links_are_independent_of_product_offers():
     from scripts.play_journal import journal_art
     hub = render_journal(m.shell, m.u, m.e)
-    assert hub.count('class="journal-art"') == 3
-    assert len({journal_art(a) for a in JOURNAL}) == 3
+    assert hub.count('class="journal-art"') == 4
+    assert len({journal_art(a) for a in JOURNAL}) == 4
     for article in JOURNAL:
         html = render_article(article, m.shell, m.u, m.e)
         assert 'class="section journal-body"' in html
         assert 'role="img" aria-label=' in html
-        assert html.count('class="journal-art"') == 3
+        assert html.count('class="journal-art"') == 4
         for other in JOURNAL:
             if other != article:
                 assert m.u("journal/" + other["slug"] + "/") in html
@@ -64,3 +64,17 @@ def test_winter_gathering_has_practical_time_budget_and_group_links():
     assert all(term in article["sections"][0][1] for term in ("準備5分", "15分", "休憩5分", "25分", "余裕10分"))
     assert {path for path, _ in article["links"]} == {"scenes/large-group/", "scenes/short/", "scenes/family/"}
     assert "2セットや別作品" in article["sections"][1][1]
+
+
+def test_two_dice_exact_distribution_and_static_fallback():
+    from scripts.play_journal import dice_counts, dice_experiment
+    counts = dice_counts()
+    assert counts == (1,2,3,4,5,6,5,4,3,2,1)
+    assert sum(counts) == 36
+    assert counts[5] / 36 == 1/6
+    html = dice_experiment()
+    assert html.count('data-sum="') == 11
+    assert '<th scope="row">7</th><td>6/36</td><td>16.7%</td>' in html
+    assert '<th scope="row">12</th><td>1/36</td><td>2.8%</td>' in html
+    assert '<noscript>' in html
+    assert 'id="dice-controls" hidden' in html

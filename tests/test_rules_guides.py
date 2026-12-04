@@ -214,3 +214,12 @@ def test_carcassonne21_explains_scoring_without_reusing_official_components():
     detail = site.game_page(site.BY_ID['carcassonne'])
     assert site.CARCASSONNE_PREVIEW == ('carcassonne' in site.RULES_GUIDES)
     assert site.CARCASSONNE_PREVIEW == (site.u(PATH) in detail)
+
+
+def test_lost_cities_score_ledger_multiply_before_bonus_and_count_wagers():
+    from scripts.rules_guides import lost_cities_rules
+    h = lost_cities_rules(lambda title, desc, body, path, extra: body, str, str)
+    assert h.index('遠征費を引く') < h.index('賭けの倍率を掛ける') < h.index('8枚以上なら20点を足す')
+    assert '賭けカードも枚数に含める' in h
+    assert '−4点' in h and '（27 − 20）× 3 ＋ 20' in h and '＝ 41点' in h
+    assert h.count('class="expedition-stake"') == 2

@@ -20,6 +20,19 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  A.equal(await p.locator('a[data-affiliate]').count(),0);
  A.ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/guides/rules/'+id+'/'));
  A.equal(await p.locator('article canvas,article iframe,article button').count(),0);
+ if(id==="lost-cities"){
+  const jump=p.locator('.rules-toc a[href="#score"]');const rect=await jump.boundingBox();
+  A.ok(rect&&rect.height>=44,JSON.stringify({eng,width,rect}));
+  await jump.click();await p.waitForURL('**/#score');
+  const score=p.locator('.expedition-ledger');await score.waitFor({state:'visible'});
+  A.equal(await score.locator('.expedition-ledger-steps li').count(),3);
+  A.equal(await score.locator('.expedition-ledger-strip li').count(),8);
+  A.equal(await score.locator('.expedition-stake').count(),2);
+  A.match(await score.locator('.expedition-ledger-loss').innerText(),/−2点[\s\S]*−4点/);
+  A.match(await score.locator('.expedition-ledger-gain').innerText(),/（27 − 20）× 3 ＋ 20[\s\S]*41点/);
+  A.ok(await score.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await score.screenshot({path:out+'/'+eng+'-lost-cities-score-'+width+'.png',animations:'disabled'});
+ }
  if(id==="codenames"){for(const key of ["cn-setup","cn-example","cn-end","cn-clues"]){const link=p.locator(".cn-toc a[href='#"+key+"']");const bounds=await link.boundingBox();A.ok(bounds&&bounds.height>=44,key);}}
  if(id==="word-basket"){
   const tabs=p.locator(".wb-toc a");A.equal(await tabs.count(),4);
