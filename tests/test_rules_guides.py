@@ -16,6 +16,7 @@ EXPECTED = {
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
+    "dobble": ("db-example", "db-cover", "カードの行き先が逆になる。"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -110,3 +111,14 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
                  "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
                  "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
         assert text in html
+
+
+def test_dobble_standard_card_routing_and_japanese_primary_source():
+    from scripts.rules_dobble import JP_RULES, HJ_EDITION
+    result = site.RULES_RENDERERS["dobble"](site.shell, site.u, site.asset)
+    for fact in ("55枚", "8つのマーク", "大きさが違っても", "ザ・タワー", "井戸掘り",
+                 'aria-label="中央から自分へ"', 'aria-label="自分から中央へ"',
+                 "アツアツポテト", "毒された贈り物", "スリーカード", "8枚以下",
+                 "最初に自分の山をなくした人", "最も多く取った人",
+                 "図は仕組みの説明用で、実物のカードではありません", JP_RULES, HJ_EDITION):
+        assert fact in result
