@@ -568,3 +568,28 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
 #gift-recipient-results a strong{font-size:15px;line-height:1.5;text-decoration:underline;text-underline-offset:3px}
 #gift-recipient-results a span{font-size:13px;line-height:1.6}
 @media(max-width:760px){#gift-recipient-form{grid-template-columns:1fr 1fr}#gift-recipient-form button{grid-column:auto}#gift-recipient-results{grid-template-columns:1fr}}
+
+/* Play Journal: scoped editorial styles, independent of game detail and diagnosis. */
+.journal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:24px}
+.journal-card{min-width:0;border:1px solid #ddcbb6;border-radius:16px;overflow:hidden;background:#fffdf7}
+.journal-card-link{display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none}
+.journal-art{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.journal-card-copy{display:flex;flex:1;flex-direction:column;padding:20px 22px;gap:10px}
+.journal-card-copy h3{font-size:clamp(17px,2vw,23px);line-height:1.55;margin:0}
+.journal-card-copy p{font-size:14px;line-height:1.85;color:var(--muted);margin:0}
+.journal-read{font-size:14px;font-weight:700;color:#365f53;margin-top:auto;padding-top:8px}
+.journal-card-link:hover h3{text-decoration:underline;text-underline-offset:4px}
+.journal-card-link:focus-visible{outline:3px solid #365f53;outline-offset:-5px}
+.journal-hero,.journal-index-hero{max-width:900px}
+.journal-hero h1{font-size:clamp(28px,4vw,44px);line-height:1.45}
+.journal-hero p,.journal-index-hero p{font-size:16px;line-height:1.9;max-width:none}
+.journal-hero .journal-art{margin-top:26px;border-radius:16px;border:1px solid #ddcbb6}
+.journal-body,.journal-related{max-width:900px;margin-inline:auto}
+.journal-tips{display:flex;flex-direction:column;gap:28px}
+.journal-tips .step-card{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px 18px;border-top:1px solid #dfcdb5;padding:22px 0 4px}
+.journal-tips .step-no{grid-row:span 2;color:#365f53;font-weight:800}
+.journal-tips .step-card h2{font-size:clamp(20px,2.8vw,27px);line-height:1.55;margin:0}
+.journal-tips .step-card p{grid-column:2;font-size:16px;line-height:1.95;color:var(--ink)}
+.journal-body>.small{margin-top:30px;font-size:13px;line-height:1.8}
+.journal-related .journal-grid{max-width:480px;grid-template-columns:minmax(0,1fr)}
+@media(max-width:760px){.journal-grid{grid-template-columns:minmax(0,1fr);gap:18px}.journal-card-copy{padding:17px}.journal-hero p,.journal-index-hero p{font-size:15px}.journal-tips .step-card{grid-template-columns:30px minmax(0,1fr);gap:8px 12px}.journal-tips .step-card p{font-size:15px}.journal-tips{gap:22px}}

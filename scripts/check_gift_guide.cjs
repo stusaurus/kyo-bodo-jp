@@ -187,6 +187,8 @@ function server(){
       ]);
       await page.locator('main h1').waitFor({state:'visible'});
       assert.equal(new URL(page.url()).pathname,base+'journal/');
+      assert.equal(await page.locator('.journal-card .journal-art').count(),2);
+      await page.screenshot({path:path.join(out,'journal-index-'+width+'.png'),animations:'disabled',fullPage:true});
       for(const slug of ['teach-rules','family-game-night']){
         await Promise.all([
           page.waitForURL('http://127.0.0.1:'+port+base+'journal/'+slug+'/',{waitUntil:'domcontentloaded'}),
@@ -197,6 +199,10 @@ function server(){
         assert.equal(new URL(page.url()).pathname,base+'journal/'+slug+'/');
         assert.equal(await page.locator('h1').count(),1);
         assert.equal(await page.locator('article .step-card').count(),4);
+        assert.equal(await page.locator('.journal-hero .journal-art').count(),1);
+        assert.equal(await page.locator('.journal-related .journal-card-link').count(),1);
+        assert(await page.locator('.journal-hero .journal-art').isVisible());
+        assert(await page.locator('.journal-body .step-card p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15));
         assert.equal(await page.locator('main [data-affiliate]').count(),0);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
         await page.screenshot({path:path.join(out,'journal-'+slug+'-'+width+'.png'),animations:'disabled',fullPage:true});

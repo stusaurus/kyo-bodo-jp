@@ -23,3 +23,17 @@ def test_journal_is_discoverable_and_each_article_has_four_original_tips():
         assert 'data-affiliate=' not in html
         for target, label in article["links"]:
             assert m.u(target) in html
+
+def test_editorial_art_and_related_links_are_independent_of_product_offers():
+    from scripts.play_journal import journal_art
+    hub = render_journal(m.shell, m.u, m.e)
+    assert hub.count('class="journal-art"') == 2
+    assert len({journal_art(a) for a in JOURNAL}) == 2
+    for article in JOURNAL:
+        html = render_article(article, m.shell, m.u, m.e)
+        assert 'class="section journal-body"' in html
+        assert 'role="img" aria-label=' in html
+        assert html.count('class="journal-art"') == 2
+        for other in JOURNAL:
+            if other != article:
+                assert m.u("journal/" + other["slug"] + "/") in html
