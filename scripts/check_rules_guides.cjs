@@ -20,6 +20,19 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  A.equal(await p.locator('a[data-affiliate]').count(),0);
  A.ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/guides/rules/'+id+'/'));
  A.equal(await p.locator('article canvas,article iframe,article button').count(),0);
+ if(id==="scout"){
+  const jump=p.locator('.sc-nav a[href="#sc-two"]'),rect=await jump.boundingBox();
+  A.ok(rect&&rect.width>=44&&rect.height>=44);
+  await jump.click();await p.waitForURL('**/#sc-two');
+  const fig=p.locator('.sc-duet');await fig.waitFor({state:'visible'});
+  A.equal(await fig.getByRole('heading',{name:/最後の場札を取ったら、\s*誰の番？/}).count(),1);
+  A.match(await fig.locator('.sc-duet-live').innerText(),/場札は0枚[\s\S]*まだ自分の番[\s\S]*手札から4/);
+  A.match(await fig.locator('.sc-duet-stop').innerText(),/8を取れない[\s\S]*この場でラウンド終了/);
+  const cols=await fig.locator('.sc-duet-split').evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length);
+  A.equal(cols,width<511?1:2);
+  A.ok(await fig.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await fig.screenshot({path:out+'/'+eng+'-scout-two-'+width+'.png',animations:'disabled'});
+ }
  if(id==="patchwork"){
   const jump=p.locator('a[href="#pw-score"]');const rect=await jump.boundingBox();
   A.ok(rect&&rect.height>=44&&rect.width>=44);

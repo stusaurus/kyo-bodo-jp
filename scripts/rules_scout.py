@@ -70,7 +70,25 @@ def render_scout_rules(shell, u, asset):
 <section id="sc-two"><p class="sc-eye">2人だけの進行表</p><h2>スカウトしても、<br>まだ自分の番。</h2>
 <ol><li>9と10の1枚を抜きます。1人に11枚を配り、残り22枚は第2ラウンド用に取り分けます。各ラウンド、各自にスカウトチップを3枚。スカウト＆ショーは使いません。</li>
 <li>スカウトするたび、自分のチップを1枚中央へ支払います。相手には渡しません。スカウト後も同じ人の番で、ショーするか、もう一度スカウトします。</li>
-<li>ショーで手札を出し切るか、ショーもスカウトもできなくなったら終了。残ったスカウトチップは1枚1点です。開始役を交代して第2ラウンドを遊び、2回の合計点を比べます。</li></ol>
+<li>ショーで手札を出し切るか、相手のショーに対してショーもスカウトもできないと、そのラウンドは終了。残ったスカウトチップは1枚1点です。開始役を交代して第2ラウンドを遊び、2回の合計点を比べます。</li></ol>
+<figure class="sc-duet" aria-labelledby="sc-duet-title">
+<header class="sc-duet-heading"><p class="sc-eye">2人の舞台裏</p><h3 id="sc-duet-title"><span>最後の場札を取ったら、</span><span>誰の番？</span></h3>
+<p>相手は「8」1枚を出した。こちらは左から2・4・7。今は上回れない。</p></header>
+<div class="sc-duet-field"><span>舞台の場札</span><b aria-label="場札は8が1枚">8</b><span>1枚だけ</span></div>
+<div class="sc-duet-split">
+<section class="sc-duet-pane sc-duet-live" aria-label="チップが1枚ある場合">
+<p class="sc-duet-cue"><span aria-hidden="true">◎</span> チップあり</p>
+<ol><li><strong>1枚払う</strong><small>場の8を取り、手札の右端に。場札は0枚。</small></li>
+<li><strong>まだ自分の番</strong><small>場が空なので、手札から4を出せます。</small></li></ol>
+</section>
+<section class="sc-duet-pane sc-duet-stop" aria-label="チップが0枚の場合">
+<p class="sc-duet-cue"><span aria-hidden="true">○</span> チップなし</p>
+<ol><li><strong>8を取れない</strong><small>支払えないのでスカウトは不可。</small></li>
+<li><strong>この場でラウンド終了</strong><small>8に勝てないので、相手に番を返さず集計へ。</small></li></ol>
+</section>
+</div>
+<figcaption>チップが0枚でも、ショーできるなら続行。両方できないときだけ終了です。</figcaption>
+</figure>
 </section>
 <footer class="sc-sources"><p>出典はオインクゲームズ版です。旧版「SCOUT!」とは対象人数や用具が異なります。版ごとの細部は同梱の説明書をご確認ください。</p><a href="https://oinkgames.com/ja/games/analog/scout/">オインクゲームズ：日本語の公式作品情報</a><a href="{SCOUT_MANUAL}">オインクゲームズ発行の説明書 v1.1（英語PDF・SpellenLab所蔵）</a></footer>
 </article>'''
@@ -113,5 +131,21 @@ _STYLE = """
 .sc-tally{background:#513042;color:#ffefd5;display:flex;align-items:center;justify-content:space-around;text-align:center;gap:7px;line-height:1.2;padding:12px 8px;margin:12px 0;font-size:.85rem}
 .sc-tally b{color:#ffd28a;font-size:1.22rem}.sc-guide .sc-sources{background:#f4e3d7;color:#44233a;margin:14px 0 0;padding:16px;font-size:.89rem;border:1px solid #bd8d85}
 .sc-guide .sc-sources p{color:inherit;font-size:inherit;max-width:none}.sc-sources a{display:flex;align-items:center;min-height:44px;color:#5c2849;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.sc-duet{margin:25px 0 0;border-radius:7px;overflow:hidden;background:#301b28;color:#fff2d9;border:1px solid #522c39}
+.sc-duet-heading{padding:clamp(16px,3.5vw,29px);background:radial-gradient(ellipse at 70% -40%,#99584b,transparent 66%),repeating-linear-gradient(101deg,#522736 0px,#522736 19px,#4b2634 20px,#4b2634 34px);border-bottom:1px solid #a77167}
+.sc-duet .sc-eye{color:#ffd99c}.sc-duet h3{font-size:clamp(1.25rem,3.6vw,1.82rem);line-height:1.4;margin-bottom:6px}.sc-duet h3 span{display:inline-block}.sc-duet-heading>p:last-child{font-size:.93rem;max-width:42em}
+.sc-duet-field{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,21px);min-height:62px;padding:9px 12px;font-size:.83rem;color:#ffe1a3;background:linear-gradient(90deg,transparent,#69394a,transparent)}
+.sc-duet-field b{display:grid;place-items:center;color:#3b2430;background:#ffe0a4;border:3px double #a16a50;min-width:42px;aspect-ratio:1;border-radius:50%;font:800 1.4rem/1 monospace}
+.sc-duet-split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#895460}
+.sc-guide .sc-duet-pane{padding:clamp(13px,3vw,21px);margin:0;border:0;background:#382635;color:#fbefd8}
+.sc-guide .sc-duet-live{background:#243636}.sc-guide .sc-duet-cue{margin:0 0 6px;color:#ffe0a5;font-size:.91rem;font-weight:800;letter-spacing:.07em}
+.sc-duet-cue span{font-size:1.15rem;margin-right:.2em}
+.sc-duet-pane ol{padding:0;margin:0;list-style:none;counter-reset:sc-duet-path}
+.sc-duet-pane li{position:relative;padding:6px 0 5px 1.9rem;counter-increment:sc-duet-path}
+.sc-duet-pane li+li{border-top:1px solid #b2978980}
+.sc-duet-pane li::before{content:counter(sc-duet-path,decimal-leading-zero);font:700 .78rem/1.4 monospace;position:absolute;inset:.65rem auto auto 0;color:#f0c383}
+.sc-guide .sc-duet-pane strong{display:block;color:#fff0ca;font-size:1rem}.sc-duet-pane small{display:block;color:#f5e5d4;font-size:.86rem}
+.sc-duet figcaption{background:#efe2cb;color:#382432;padding:12px clamp(14px,3vw,23px);font-size:.9rem;font-weight:650}
+@media(max-width:510px){.sc-duet-split{grid-template-columns:1fr}.sc-duet-pane li{padding-top:5px;padding-bottom:4px}}
 @media(max-width:620px){.sc-mast{grid-template-columns:1fr}.sc-stage-art{max-height:155px;object-fit:cover}.sc-story{grid-template-columns:1fr}.sc-actions{display:block}.sc-actions dt{padding:11px 12px 1px;margin-top:6px}.sc-actions dd{padding:1px 12px 11px}}
 """

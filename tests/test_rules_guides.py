@@ -62,6 +62,16 @@ def test_wave_two_titles_have_verifiable_rule_examples():
     for phrase in ("日本語第2版", "基本カード", "16枚", "兵士", "道化", "arclightgames.jp"):
         assert phrase in letter
 
+def test_scout_two_player_uses_the_last_chip_without_passing_the_turn():
+    guide = site.RULES_RENDERERS["scout"](site.shell, site.u, site.asset)
+    for phrase in ("場札は8が1枚", "左から2・4・7", "場札は0枚",
+                   "手札から4を出せます", "チップが0枚でも、ショーできるなら続行",
+                   "この場でラウンド終了"):
+        assert phrase in guide
+    assert guide.count('class="sc-duet-pane ') == 2
+    assert '<button' not in guide[guide.index('<figure class="sc-duet"'):guide.index('<footer class="sc-sources"')]
+
+
 def test_nimmt_identifies_both_types_of_forced_pickup_and_official_scoring():
     from scripts.rules_six_nimmt import FIELD, heads, row_for
     assert (heads(55), heads(70), heads(45), heads(88), heads(57)) == (7, 3, 2, 5, 1)
