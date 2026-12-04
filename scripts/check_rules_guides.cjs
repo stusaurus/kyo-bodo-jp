@@ -4,6 +4,7 @@ const out=path.resolve('audit-results/rules-guides');
 const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example'],['coyote','cy-example'],['dobble','db-example'],['codenames','cn-example'],['word-basket','wb-example'],['geistesblitz','gb-example'],['saboteur','sa-example']];
 if(process.env.KYO_EDITORIAL_SKYTEAM_PREVIEW==='1')all.push(['sky-team','sky-example']);
 if(process.env.KYO_EDITORIAL_CATAN_PREVIEW==='1')all.push(['catan','ct-example']);
+if(process.env.KYO_EDITORIAL_SPLENDOR_PREVIEW==='1')all.push(['splendor','sp-example']);
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -32,6 +33,20 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await tabs.last().click();const help=p.locator('#gb-end details');await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
   A.match(await p.locator('.gb-answer').textContent(),/白いおばけ/);
+ }
+ if(id==="splendor"){
+  const nav=p.locator('.sp-index a');A.equal(await nav.count(),4);
+  for(const a of await nav.all()){const b=await a.boundingBox();A.ok(b&&b.width>=44&&b.height>=44,JSON.stringify({eng,width,b}));}
+  A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  A.ok(await p.locator('.sp-engraving').isVisible());
+  A.equal(await p.locator('.sp-choices li').count(),4);
+  A.match(await p.locator('.sp-paid').innerText(),/白 1\s+緑 1/);
+  const faq=p.locator('#sp-win details');
+  await faq.locator('summary').press('Enter');A.equal(await faq.getAttribute('open'),'');
+  A.match(await faq.innerText(),/購入した発展カードが少ない/);
+  await faq.locator('summary').press('Enter');A.equal(await faq.getAttribute('open'),null);
+  const xml=await (await p.request.get(origin+'sitemap.xml')).text();
+  A.ok(!xml.includes('/guides/rules/splendor/'));A.ok(xml.includes('/journal/winter-game-gathering/'));
  }
  if(id==="catan"){
   const nav=p.locator('.ct-toc a');A.equal(await nav.count(),4);

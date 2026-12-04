@@ -30,6 +30,7 @@ from scripts.rules_word_basket import PATH as WORD_BASKET_RULES_PATH, render_wor
 from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
 
 from scripts.rules_catan import PATH as CATAN_PROOF_PATH, render_catan_rules
+from scripts.rules_splendor import PATH as SPLENDOR_PROOF_PATH, render_splendor_rules
 from scripts.rules_sky_team import ART as SKY_TEAM_PROOF_ART, PATH as SKY_TEAM_PROOF_PATH, render_sky_team_rules
 
 from scripts.rules_library import ENTRY_STYLE as RULES_LIBRARY_ENTRY_STYLE, PATH as RULES_LIBRARY_PATH, render_rules_library
@@ -79,6 +80,10 @@ CATAN_PREVIEW = os.environ.get("KYO_EDITORIAL_CATAN_PREVIEW") == "1"
 if CATAN_PREVIEW:
     RULES_GUIDES["catan"] = CATAN_PROOF_PATH
     RULES_RENDERERS["catan"] = render_catan_rules
+SPLENDOR_PREVIEW = os.environ.get("KYO_EDITORIAL_SPLENDOR_PREVIEW") == "1"
+if SPLENDOR_PREVIEW:
+    RULES_GUIDES["splendor"] = SPLENDOR_PROOF_PATH
+    RULES_RENDERERS["splendor"] = render_splendor_rules
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
 if not BASE.startswith("/"): BASE="/"+BASE
@@ -401,7 +406,7 @@ def game_page(g):
                    f'<a href="{e(g["specs_source"])}" target="_blank" rel="noopener noreferrer">'
                    f'取扱元の商品情報</a></p>') if g.get("specs_source") else ""
     rules_path = RULES_GUIDES.get(g["game_id"])
-    rules_rel = ' rel="nofollow"' if rules_path in (SKY_TEAM_PROOF_PATH, CATAN_PROOF_PATH) else ""
+    rules_rel = ' rel="nofollow"' if rules_path in (SKY_TEAM_PROOF_PATH, CATAN_PROOF_PATH, SPLENDOR_PROOF_PATH) else ""
     rules_more = (f'<p class="rules-detail-link"><a class="btn secondary" href="{u(rules_path)}"{rules_rel}>遊び方を詳しく見る</a></p>'
                   if rules_path else "")
     body=f'''<section class="game-detail-hero"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}{exact_hero_link}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section><section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}{rules_more}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
@@ -1357,7 +1362,7 @@ def main():
         write("journal/"+article["slug"]+"/index.html",render_article(article,shell,u,e))
     paths.extend(journal_paths())
     paths.append(RULES_LIBRARY_PATH)
-    paths.extend(p for p in RULES_GUIDES.values() if p not in (SKY_TEAM_PROOF_PATH, CATAN_PROOF_PATH))
+    paths.extend(p for p in RULES_GUIDES.values() if p not in (SKY_TEAM_PROOF_PATH, CATAN_PROOF_PATH, SPLENDOR_PROOF_PATH))
     xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join("<url><loc>"+e(canon(p))+"</loc></url>" for p in paths)+"</urlset>"
     write("sitemap.xml",xml);write("robots.txt","User-agent: *\nAllow: /\nSitemap: "+canon("sitemap.xml")+"\n")
     write("404.html",shell("ページが見つかりません","ページが見つかりません。",'<section class="page-hero"><h1>ページが見つかりません</h1><a class="btn primary" href="'+u()+'">トップへ</a></section>',extra='<meta name="robots" content="noindex">'))

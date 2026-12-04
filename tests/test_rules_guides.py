@@ -24,7 +24,7 @@ EXPECTED = {
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
-    optional = {gid for gid in ("catan", "sky-team") if gid in site.RULES_GUIDES}
+    optional = {gid for gid in ("catan", "sky-team", "splendor") if gid in site.RULES_GUIDES}
     assert set(site.RULES_GUIDES) == set(EXPECTED) | optional == set(site.RULES_RENDERERS)
     for game, (anchor, illustration, detail) in EXPECTED.items():
         path = site.RULES_GUIDES[game]
@@ -188,3 +188,16 @@ def test_catan_preview_trades_one_wool_and_does_not_claim_japanese_manual_verifi
     assert site.CATAN_PREVIEW == ('catan' in site.RULES_GUIDES)
     if not site.CATAN_PREVIEW:
         assert site.u(PATH) not in site.game_page(site.BY_ID['catan'])
+
+
+def test_splendor_preview_shows_real_discount_conditions_without_public_route():
+    from scripts.rules_splendor import EN, JP, PATH, SKU, render_splendor_rules
+    html = render_splendor_rules(site.shell, site.u, site.asset)
+    for term in (EN, JP, SKU, 'sp-art-title', '白 −2', '緑 −1', '白 1', '緑 1', '取る前に場に4枚以上', '手札に3枚まで', '10枚を超えたら', 'それも同じなら', '日本語版の同梱説明書は未照合'):
+        assert term in html
+    assert 'noindex, nofollow' in html and 'data-affiliate=' not in html
+    article = re.search(r'<article\b.*?</article>', html, re.S).group()
+    assert not re.search(r'<(?:button|canvas|iframe|script)\b', article)
+    assert site.SPLENDOR_PREVIEW == ('splendor' in site.RULES_GUIDES)
+    if not site.SPLENDOR_PREVIEW:
+        assert site.u(PATH) not in site.game_page(site.BY_ID['splendor'])

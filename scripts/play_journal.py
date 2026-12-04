@@ -26,6 +26,19 @@ JOURNAL = (
         ),
         "links": (("scenes/family/", "家族で遊べる作品を探す"), ("guides/two-player-cooperative/", "2人で協力する作品を探す")),
     },
+    {
+        "slug": "winter-game-gathering",
+        "title": "年末年始のボードゲーム会｜人数が変わっても楽しめる準備と進め方",
+        "label": "季節の特集",
+        "intro": "親戚や友人が集まる冬の休日。食事やおしゃべりの合間でも楽しめるように、時間と参加人数に余裕のある遊び方を考えてみましょう。",
+        "sections": (
+            ("60分の集まりなら、遊ぶ時間は40分を目安に", "例えば準備5分、短いゲーム15分、休憩5分、次のゲーム25分、片付けと余裕10分という組み立てなら、予定が前後しても調整できます。所要時間は説明や慣れによって変わるので、次の予定が迫っている場合は最後のゲームを短いものに替えましょう。"),
+            ("人数が変わることを見越して、2種類を用意する", "今いる人で始められる作品と、全員がそろった時の作品を手持ちから選びます。途中参加は説明書で認められている場合だけにし、難しければ次のラウンドから。例えば8人で4人用の作品を2卓に分ける場合は、別々に遊べる2セットや別作品を用意します。"),
+            ("年齢も経験も違う人が楽しめる席にする", "最も年少の参加者に合う対象年齢を確認し、カードの文字が読みやすいか、細かな駒の操作が負担にならないかも考えます。ルールの説明役を決め、初参加の人には見学や休憩を選べるようにしましょう。小さな部品は対象年齢未満の子どもの手の届かない場所に置きます。"),
+            ("食事の時間に合わせて区切りをつくる", "飲食物はカードや盤面と別の場所に置き、手を拭いてから遊びます。次の予定が決まっているなら、終了時刻を最初に共有。最後まで遊べる作品を選び、終了条件を勝手に変えず、片付けまでみんなで楽しめる時間にしましょう。"),
+        ),
+        "links": (("scenes/large-group/", "大人数で遊べる作品を探す"), ("scenes/short/", "短時間で遊べる作品を探す"), ("scenes/family/", "家族向けの作品を探す")),
+    },
 )
 
 def journal_paths():
@@ -45,7 +58,7 @@ def journal_art(article):
         <g transform="translate(350 254) rotate(12)"><rect width="38" height="38" rx="8" fill="#f4f0db" stroke="#947453" stroke-width="2"/><g fill="#615144"><circle cx="11" cy="11" r="3"/><circle cx="19" cy="19" r="3"/><circle cx="27" cy="27" r="3"/></g></g>
         <path d="M0 298c40-35 66-52 100-56l67-15c11-3 19 13 8 20l-31 18 36 3c14 2 14 20 1 23l-80 13L40 360H0z" fill="#bf8060" stroke="#a66d53" stroke-width="2"/>
         <path d="M640 30c-49 1-83 13-109 35l-49 41c-11 10 0 23 12 17l41-24-18 27c-7 12 6 22 16 13l48-49 59-8z" fill="#deb08a" stroke="#bd8a68" stroke-width="2"/>'''
-    else:
+    elif article["slug"] == "family-game-night":
         label = "木のテーブルで家族の手がカードや駒を囲む様子"
         art = '''<rect width="640" height="360" fill="#d8b58c"/><path d="M0 54H640M0 160H640M0 278H640" stroke="#a27a53" stroke-opacity=".3" stroke-width="3"/>
         <rect x="158" y="56" width="324" height="248" rx="30" fill="#b48d65" opacity=".45" transform="rotate(-5 320 180)"/><rect x="158" y="48" width="324" height="248" rx="30" fill="#f8e5ba" stroke="#947b55" stroke-width="2" transform="rotate(-5 320 180)"/>
@@ -58,6 +71,30 @@ def journal_art(article):
         <g transform="translate(493 186) rotate(14)"><rect width="68" height="93" rx="8" fill="#658a80" stroke="#3e655b" stroke-width="2"/><path d="M34 22l19 24-19 24-19-24z" fill="#efca85"/></g>
         <path d="M0 235l62-23 61-11c13-2 18 15 5 20l-26 12 46 4c12 1 14 19 0 22l-63 6-50 36H0z" fill="#c78766" stroke="#a36a51" stroke-width="2"/><path d="M640 71l-55 6-50 26c-11 6-6 21 6 18l29-8-25 24c-8 10 3 22 13 15l49-34 33-1z" fill="#e8b88d" stroke="#bd8b66" stroke-width="2"/>
         <path d="M270 360l11-43 17-26c6-9 18-3 15 8l-6 15 31-32c11-10 21 1 14 12l-24 37-1 29z" fill="#db9b72" stroke="#ad7555" stroke-width="2"/><path d="M325 0l-11 42-20 24c-7 10-20 4-15-7l8-17-30 27c-11 10-22-3-14-13l31-38 1-18z" fill="#e5b38b" stroke="#b88765" stroke-width="2"/>'''
+    elif article["slug"] == "winter-game-gathering":
+        label = "冬の窓辺、暖かな照明の下に時計と二組のボードゲームを用意したテーブル"
+        art = '''<rect width="640" height="360" fill="#d6b78f"/>
+        <rect x="0" y="0" width="640" height="132" fill="#eae3d2"/>
+        <rect x="28" y="14" width="252" height="118" rx="6" fill="#6a8791" stroke="#91775b" stroke-width="10"/>
+        <path d="M33 113l44-34 35 23 48-57 43 52 32-24 39 29v25H33z" fill="#dfe7df"/>
+        <path d="M153 19v108M34 72h240" stroke="#c6b397" stroke-width="7"/>
+        <g fill="#f7f4e8"><circle cx="60" cy="39" r="3"/><circle cx="120" cy="50" r="4"/><circle cx="197" cy="28" r="3"/><circle cx="251" cy="54" r="4"/><circle cx="96" cy="94" r="3"/><circle cx="223" cy="90" r="3"/></g>
+        <circle cx="480" cy="72" r="48" fill="#baa68a"/><circle cx="478" cy="68" r="44" fill="#fff7df" stroke="#97764f" stroke-width="3"/>
+        <g stroke="#866c52" stroke-width="3" stroke-linecap="round"><path d="M478 32v7M478 97v7M442 68h7M507 68h7M478 68l-14-16M478 68l23 1"/></g><circle cx="478" cy="68" r="4" fill="#a05d40"/>
+        <path d="M0 133h640v227H0z" fill="#c49a70"/><path d="M0 205h640M0 289h640" stroke="#9d734e" stroke-opacity=".4" stroke-width="3"/>
+        <ellipse cx="315" cy="246" rx="300" ry="107" fill="#e6cda2"/>
+        <g transform="translate(76 164) rotate(-8 94 65)">
+        <rect x="5" y="8" width="188" height="130" rx="10" fill="#9c7855" opacity=".4"/><rect width="188" height="130" rx="10" fill="#f2e4bc" stroke="#947b55" stroke-width="2"/>
+        <path d="M18 18h152v94H18z" fill="#d9bd86"/><path d="M18 49h152M18 80h152M56 18v94M94 18v94M132 18v94" stroke="#f5e9c6" stroke-width="3"/>
+        <g stroke="#45685b" stroke-width="2" fill="#6f9380"><path d="M37 44l5-16a9 9 0 1 1 10 0l5 16z"/><path d="M113 105l5-16a9 9 0 1 1 10 0l5 16z"/></g>
+        <g fill="#b96645"><circle cx="110" cy="34" r="11"/><circle cx="72" cy="65" r="11"/></g></g>
+        <g transform="translate(338 173) rotate(7 80 70)"><rect x="4" y="7" width="160" height="142" rx="12" fill="#9c7855" opacity=".4"/><rect width="160" height="142" rx="12" fill="#557a70" stroke="#395b50" stroke-width="3"/>
+        <g transform="translate(17 20) rotate(-9 30 50)"><rect width="61" height="98" rx="6" fill="#fff0cb" stroke="#a28359" stroke-width="2"/><circle cx="30" cy="49" r="16" fill="#ca8a50"/></g>
+        <g transform="translate(82 22) rotate(10 30 49)"><rect width="61" height="98" rx="6" fill="#dba96c" stroke="#916541" stroke-width="2"/><path d="M30 25l18 24-18 24-18-24z" fill="#f9eccb"/></g></g>
+        <g transform="translate(551 200)"><ellipse cx="0" cy="45" rx="38" ry="14" fill="#8e694e" opacity=".28"/><ellipse rx="28" ry="24" fill="#faf2dd" stroke="#947252" stroke-width="2"/><ellipse rx="22" ry="18" fill="#966047"/><path d="M29-7q27-5 25 12t-26 13" fill="none" stroke="#faf2dd" stroke-width="8"/><path d="M-8-35q-12-14 0-24M9-35q12-14 0-24" stroke="#f8f2de" stroke-width="3" opacity=".8" fill="none"/></g>
+        <g fill="#77917a" stroke="#526b55" stroke-width="1.5"><path d="M0 344q50-32 95-24l-31 18 36 11-43 4-21 7H0z"/><path d="M640 318q-43-12-78 15l36 2-19 21 30-8 31 12z"/></g><g fill="#a85642"><circle cx="38" cy="342" r="7"/><circle cx="52" cy="349" r="6"/><circle cx="607" cy="337" r="7"/></g>'''
+    else:
+        raise ValueError("Missing original journal artwork: " + article["slug"])
     return f'<svg class="journal-art" viewBox="0 0 640 360" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">{art}</svg>'
 
 
@@ -79,9 +116,9 @@ def journal_home(u, e):
 def render_journal(shell, u, e):
     body = ('<section class="page-hero journal-index-hero"><div class="eyebrow">PLAY JOURNAL</div>'
             '<h1>遊びの読み物</h1><p>家にあるゲームをもっと楽しむための工夫。'
-            'ルール説明や家族で遊ぶ時間について、今日から試せる方法を紹介します。</p></section>'
+            'ルール説明、家族で遊ぶ時間、季節の集まりなど、今日から試せる方法を紹介します。</p></section>'
             '<section class="section"><h2>読み物一覧</h2>' + journal_cards(u, e) + '</section>')
-    return shell("ボードゲームの楽しみ方｜遊びの読み物", "初めての人へのルール説明や、家族のボードゲーム時間を楽しむ工夫。", body, "journal/")
+    return shell("ボードゲームの楽しみ方｜遊びの読み物", "初めての人へのルール説明、家族のボードゲーム時間、年末年始の集まりを楽しむ工夫。", body, "journal/")
 
 def render_article(article, shell, u, e):
     body = (f'<section class="page-hero journal-hero"><div class="breadcrumb"><a href="{u()}">ホーム</a> / '
