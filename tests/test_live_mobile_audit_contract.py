@@ -20,6 +20,7 @@ EXPECTED_PATHS = {
     "games/pig-10/", "games/zogen/", "games/king-of-tokyo-new/",
     "games/geister/", "games/penguin-party/", "games/magic-maze-pocket/",
     "scenes/family/", "scenes/large-group/",
+    "journal/", "journal/teach-rules/", "journal/family-game-night/",
 }
 
 
@@ -114,3 +115,23 @@ def test_inline_playwright_audit_script_parses_as_javascript():
     result = subprocess.run(["node", "--check", "-"], input=audit_js(),
                             text=True, capture_output=True, timeout=15)
     assert result.returncode == 0, result.stderr
+
+
+def test_live_audit_covers_journal_hub_and_article_content():
+    from scripts.play_journal import journal_paths
+    journal = {path for path in EXPECTED_PATHS if path.startswith("journal/")}
+    assert journal == set(journal_paths())
+    assert len(EXPECTED_PATHS - journal) == 29
+    assert (len(EXPECTED_PATHS) + 1) * 3 == 99
+    script = audit_js()
+    for check in (
+        "if(p.startsWith('journal/'))",
+        "if(actual!==2)issues.push('journal artwork count inconsistent')",
+        "if(p==='journal/')",
+        ".journal-card-link').count()!==2",
+        ".journal-body .step-card').count()!==4",
+        ".journal-related .journal-card-link').count()!==1",
+        "unexpected direct journal affiliate link",
+        "if(width<500||p.startsWith('journal/'))await page.screenshot",
+    ):
+        assert check in script
