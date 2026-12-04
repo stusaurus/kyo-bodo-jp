@@ -223,3 +223,17 @@ def test_lost_cities_score_ledger_multiply_before_bonus_and_count_wagers():
     assert '賭けカードも枚数に含める' in h
     assert '−4点' in h and '（27 − 20）× 3 ＋ 20' in h and '＝ 41点' in h
     assert h.count('class="expedition-stake"') == 2
+
+
+def test_bandido_proposed_placement_compares_both_shared_edges():
+    from scripts.rules_bandido import _join
+
+    good, bad = _join("good", True), _join("bad", False)
+    for chart in (good, bad):
+        assert chart.count('class="bd-joint-old"') == 1
+        assert chart.count('class="bd-joint-new"') == 1
+        assert chart.count('class="bd-joint-seam"') == 1
+        assert 'aria-describedby=' in chart
+        assert chart.count('class="bd-joint-badge"') == 1
+    assert 'bd-joint-no' not in good and 'bd-joint-no' in bad
+    assert '上の通路が壁に当たる' in bad
