@@ -200,6 +200,17 @@ def test_saboteur_uses_japanese_standard_role_deal_and_prevents_disconnected_ext
         tuple(map(str,row)) for row in [(3,3,1,6),(4,4,1,6),(5,4,2,6),(6,5,2,5),(7,5,3,5),(8,6,3,4),(9,7,3,4),(10,7,4,4)]
     ]
 
+def test_saboteur_goal_cards_reveal_only_on_reaching_and_have_a_specific_exception():
+    html = site.RULES_RENDERERS["saboteur"](site.shell, site.u, site.asset)
+    section = re.search(r'<aside class="sa-goals".*?</aside>', html, re.S).group()
+    for text in ("上だけをめくる", "上下の両方をめくる", "下は伏せたまま",
+                 "どちらか一方に金塊", "表にしたゴール札だけの例外",
+                 "手札から出す通路札にはこの例外を使えません"):
+        assert text in section
+    assert section.count('role="img"') == 2
+    assert not re.search(r'<(?:button|canvas|iframe|script)\b', section)
+
+
 def test_sky_team_preview_is_gated_unindexed_and_distinguishes_sum_and_difference():
     from scripts.rules_sky_team import ART, PATH, render_sky_team_rules
     html = render_sky_team_rules(site.shell, site.u, site.asset)

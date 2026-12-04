@@ -198,6 +198,14 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   A.equal(await help.locator('tbody tr').count(),8);const tb=await help.locator('table').boundingBox();A.ok(tb&&tb.x+tb.width<=width+1);
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
   A.ok(await p.locator('svg[aria-labelledby="sa-illustration"]').isVisible());
+  const survey=p.locator('.sa-goals'),single=survey.locator('[data-goal-example="single"]'),double=survey.locator('[data-goal-example="double"]');
+  A.match(await single.innerText(),/下は伏せたまま/); A.match(await double.innerText(),/上下の両方をめくる/);
+  const [s1,s2]=await survey.locator('figure').evaluateAll(figures=>figures.map(x=>x.getBoundingClientRect().toJSON()));
+  A.ok(s1&&s2&&s1.x+s1.width<=width+1&&s2.x+s2.width<=width+1);
+  A.ok(width<=640?s2.y>s1.y+s1.height-2:s2.x>s1.x+s1.width-2,JSON.stringify({eng,width,s1,s2}));
+  A.equal(await survey.getByRole('img').count(),2);
+  A.match(await survey.innerText(),/手札から出す通路札にはこの例外を使えません/);
+  await survey.screenshot({path:out+'/'+eng+'-saboteur-goals-'+width+'.png',animations:'disabled'});
  }
  const link=p.locator('nav a[href="#'+example+'"]').first();await link.waitFor({state:"visible"});const box=await link.boundingBox();A.ok(box&&box.height>=44,JSON.stringify({id,eng,width,box}));
  await link.click();A.equal(new URL(p.url()).hash,'#'+example);

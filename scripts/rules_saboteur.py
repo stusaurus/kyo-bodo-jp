@@ -42,6 +42,31 @@ MAP = """<svg viewBox="0 0 380 162" role="img" aria-labelledby="sa-map-title" xm
 <text x="23" y="24" fill="#294735" font-family="sans-serif" font-size="15">つながる</text><text x="23" y="146" fill="#70342c" font-family="sans-serif" font-size="15">切れている</text>
 </svg>"""
 
+def goal_survey(both):
+    """Abstract mine profile; the station boxes are not reproduced cards."""
+    key = "double" if both else "single"
+    a11y = ("入口からの道が上下に伸び、伏せたゴール2枚に到達" if both else
+            "入口からの道が上だけに伸び、下の伏せたゴールは壁に接している")
+    lower = ('<path d="M161 86v29q0 11 10 11h27" class="sa-survey-route"/>'
+             '<circle cx="198" cy="126" r="6" fill="#eec77a"/>') if both else (
+             '<path d="M195 115v23" stroke="#754b3a" stroke-width="4" stroke-linecap="round"/>'
+             '<path d="M168 126h21" stroke="#8a6b59" stroke-width="2" stroke-dasharray="2 3"/>')
+    return f"""<svg viewBox="0 0 286 160" role="img" aria-labelledby="sa-survey-{key}" class="sa-goal-survey" xmlns="http://www.w3.org/2000/svg">
+<title id="sa-survey-{key}">{a11y}</title>
+<path d="M1 1h284v158H1z" fill="#e9d9b6" stroke="#b59358"/>
+<path d="M2 57l28-10 36 7 33-13 24 6 38-8 42 11 40-13 42 11v97l-45-6-40 11-37-7-49 10-31-6-33 5-48-12Z" fill="#c3af81"/>
+<path d="M2 68l29-9 33 5 38-10 32 6 25-4 48 6 31-7 46 5M2 112l31 9 35-7 34 13 22-7m-48 23 24-7 27 5 36-7 23 9 31-5" fill="none" stroke="#ab9366" stroke-width="1.5"/>
+<path d="M2 73h37m6 0h46m6 0h43m4 0h44m5 0h90M82 30v14m0 67v33m104-118v106" fill="none" stroke="#987e51" stroke-width="1" stroke-dasharray="3 5"/>
+<rect x="142" y="31" width="56" height="111" rx="4" fill="#6a6445" stroke="#534537" stroke-width="2"/>
+<rect x="198" y="18" width="67" height="35" rx="3" fill="#38413a" stroke="#624a2e" stroke-width="2"/>
+<rect x="198" y="109" width="67" height="35" rx="3" fill="#38413a" stroke="#624a2e" stroke-width="2"/>
+<path d="M38 86h119q4 0 4-8V46q0-11 10-11h27" class="sa-survey-route"/>
+<circle cx="198" cy="35" r="6" fill="#eec77a"/>{lower}
+<path d="M13 100V79l7-10h24l7 10v21Z" fill="#304138" stroke="#63442d" stroke-width="2"/>
+<text x="33" y="90" text-anchor="middle" fill="#fbefd0" font-size="12" font-weight="700">入口</text>
+<g fill="#fbefd0" font-size="13" font-weight="700" text-anchor="middle"><text x="232" y="40">上のゴール</text><text x="232" y="132">下のゴール</text></g>
+</svg>"""
+
 CSS = """
 .sa{--sa-ink:#e9e3ca;--sa-dark:#16251e;--sa-gold:#edc781;--sa-line:#5b694b;background:var(--sa-dark);color:var(--sa-ink);max-width:1090px;margin:26px auto 50px;border:1px solid var(--sa-line);font-size:16px;line-height:1.7}
 .sa a{color:#f4d593;text-underline-offset:.22em}.sa a:hover,.sa a:focus-visible{color:#fff4d9}.sa a:focus-visible,.sa summary:focus-visible{outline:3px solid #ffd983;outline-offset:2px}
@@ -56,8 +81,14 @@ CSS = """
 .sa .sa-worksheet{display:grid;grid-template-columns:1.2fr 1fr;gap:19px}.sa-actions{display:grid;gap:7px;margin:0}.sa-actions div{border-bottom:1px solid #6b7555;padding:0 0 6px}.sa-actions dt{font-weight:800;color:#efd194}.sa-actions dd{margin:0}
 .sa summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;gap:.35em;align-items:center;color:#ffdc93}.sa summary::before{content:'＋'}.sa details[open] summary::before{content:'－'}
 .sa table{width:100%;max-width:460px;border-collapse:collapse;margin-bottom:.65em}.sa td,.sa th{padding:4px;text-align:center;border-bottom:1px solid var(--sa-line)}.sa th{color:#f1d99d}
+.sa-goals{margin:1.25em 0;padding:clamp(12px,2.6vw,24px);border:1px solid #7c7853;background:#22352a}
+.sa-goals .sa-goal-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.75em 0}
+.sa-goals .sa-goal-pair figure{padding:10px;background:#18291f;border:1px solid #73704e}
+.sa-goals figcaption strong{display:block;color:#f2cf84;font-size:16px;margin-bottom:3px}
+.sa-goals .sa-survey-route{fill:none;stroke:#f1cb7c;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.sa-goals .sa-goal-fine{padding:.7em .8em;border-left:2px solid #b69a62;background:#2f3c2c;font-size:14px}
 .sa .sa-links{display:flex;flex-wrap:wrap;gap:0 16px}.sa-links a{min-height:44px;display:inline-flex;align-items:center;font-size:13px}
-@media(max-width:640px){.sa{margin:12px auto 30px}.sa-cover,.sa .sa-worksheet{grid-template-columns:minmax(0,1fr)}.sa-cover svg{max-height:177px}.sa-roles>div{padding:9px}.sa-roles h3{font-size:16px}.sa th,.sa td{font-size:13px}}
+@media(max-width:640px){.sa-goals .sa-goal-pair{grid-template-columns:minmax(0,1fr)}.sa{margin:12px auto 30px}.sa-cover,.sa .sa-worksheet{grid-template-columns:minmax(0,1fr)}.sa-cover svg{max-height:177px}.sa-roles>div{padding:9px}.sa-roles h3{font-size:16px}.sa th,.sa td{font-size:13px}}
 """
 
 def render_saboteur_rules(shell, u, asset):
@@ -84,6 +115,16 @@ def render_saboteur_rules(shell, u, asset):
 <details><summary>道具が壊れても、手番は飛ばさない</summary><p>壊れた道具が1枚でも自分の前にあれば通路は置けません。アクションや捨て札は選べます。修理は対応する道具1つだけ。落石で入口やゴールは取り除けません。</p></details></section>
 <section id="sa-ending" class="sa-zone"><p class="sa-kicker">03 / 3ラウンドの採掘記録</p><h2>ラウンドは陣営ごと、最後は個人で勝負。</h2>
 <p>入口から続く通路がゴールにつながったら、その札をめくります。石なら続行、金塊なら金鉱掘り側が勝ち。山札が尽きて全員の手札もなくなるまで金塊に届かなければ、お邪魔者側が勝ちます。勝敗が決まったら全員が役割札を公開します。</p>
+<aside class="sa-goals" aria-labelledby="sa-goals-heading">
+<p class="sa-kicker">坑道の断面記録 / ゴールをめくる判定</p>
+<h3 id="sa-goals-heading">接しただけでは、めくらない。</h3>
+<p>スタートから途切れずに続き、最後の通路がゴールの辺に向いていることを確かめます。</p>
+<div class="sa-goal-pair">
+<figure data-goal-example="single">{goal_survey(False)}<figcaption><strong>上だけをめくる</strong>下のゴールに接していても、壁でふさがっているので下は伏せたまま。</figcaption></figure>
+<figure data-goal-example="double">{goal_survey(True)}<figcaption><strong>上下の両方をめくる</strong>一手で2枚に到達。どちらか一方に金塊があれば、そこでラウンド終了。</figcaption></figure>
+</div>
+<p class="sa-goal-fine"><strong>表にしたゴール札だけの例外：</strong>周囲の道と壁がどうしても全部合わないときは、一部がつながらなくても置けます。手札から出す通路札にはこの例外を使えません。</p>
+</aside>
 <p>金鉱掘りが勝つと、人数分の金カード（10人では9枚）を用意。金塊に道をつないだ人から反時計回りに、金鉱掘りだけで1枚ずつ選び、残りを右へ渡します。金カードがなくなるまで続けます。お邪魔者が勝つと、実際のお邪魔者が1人なら4個、2〜3人なら各3個、4人なら各2個。お邪魔者がいない回で金塊に届かなければ配分はありません。役割は毎回配り直し、3ラウンド後、獲得した金塊の合計が最多の人が勝ち。同点は該当者全員の勝ちです。</p>
 <p class="sa-links"><a href="{LOCAL}">国内発売元の説明</a><a href="{JP}">日本語説明書（PDF）</a><a href="{EDITION}">日本語版の製品識別情報</a><a href="{game}">作品情報と購入先に戻る</a></p></section></article>""",
       PATH, extra=f"<style>{CSS}</style>")
