@@ -237,3 +237,16 @@ def test_bandido_proposed_placement_compares_both_shared_edges():
         assert chart.count('class="bd-joint-badge"') == 1
     assert 'bd-joint-no' not in good and 'bd-joint-no' in bad
     assert '上の通路が壁に当たる' in bad
+
+
+def test_patchwork_contiguity_not_area_earns_bonus():
+    from scripts.rules_patchwork import bonus_patch_cells
+
+    def possible(covered):
+        return any(all((dx + x, dy + y) in covered for x in range(7) for y in range(7))
+                   for dx in range(3) for dy in range(3))
+
+    yes, no = bonus_patch_cells(True), bonus_patch_cells(False)
+    assert len(yes) == len(no) == 49
+    assert possible(yes) and not possible(no)
+    assert yes - no == {(3, 3)} and no - yes == {(7, 3)}

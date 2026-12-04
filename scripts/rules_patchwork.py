@@ -6,6 +6,37 @@ JP_PRODUCT = "https://hobbyjapan.games/patchwork/"
 PUBLISHER_REVISED = "https://www.lookout-spiele.de/en/games/patchworkre.html"
 
 
+def bonus_patch_cells(complete):
+    """Illustration of covered squares, not an assertion about available pieces."""
+    block = {(x, y) for x in range(7) for y in range(7)}
+    return block if complete else (block - {(3, 3)}) | {(7, 3)}
+
+
+def _bonus_swatch(kind, complete):
+    covered = bonus_patch_cells(complete)
+    title = "49マスがひとつの7×7" if complete else "同じ49マスでも真ん中に穴"
+    desc = ("9×9の布のうち、枠の内側に穴がありません。" if complete else
+            "枠の中心が一マス空いています。枠の外に一マス縫っても、内側の穴は埋まりません。")
+    paths = {i: [] for i in range(4)}
+    for x, y in sorted(covered):
+        color = ((x // 2) + (y // 2) * 3) % 4
+        paths[color].append(f"M{9 + 14*x} {9 + 14*y}h13v13h-13Z")
+    seams = "".join(f'<path class="pw-square-fabric pw-square-fabric-{n}" d="{"".join(ds)}"/>' for n, ds in paths.items())
+    miss = ("" if complete else '<path class="pw-square-cross" d="M54 53l8 8m0-8-8 8"/>'
+                                '<rect class="pw-square-extra" x="107" y="51" width="13" height="13"/>')
+    return f'''<svg viewBox="0 0 142 142" role="img" aria-labelledby="{kind}-title" aria-describedby="{kind}-desc" data-pw-covered="{len(covered)}">
+<title id="{kind}-title">{title}</title><desc id="{kind}-desc">{desc}</desc>
+<defs>
+ <pattern id="{kind}-grid" patternUnits="userSpaceOnUse" x="8" y="8" width="14" height="14"><path d="M0 14V0h14" fill="none" stroke="#bca78f" stroke-width="1.25"/></pattern>
+ <pattern id="{kind}-weave" patternUnits="userSpaceOnUse" width="4" height="4"><path d="M0 1h4M1 0v4" fill="none" stroke="#fff3df" stroke-opacity=".19" stroke-width=".65"/></pattern>
+</defs>
+<rect class="pw-square-cloth" x="8" y="8" width="126" height="126"/>
+<rect x="8" y="8" width="126" height="126" fill="url(#{kind}-grid)"/>
+{seams}<rect x="8" y="8" width="126" height="126" fill="url(#{kind}-weave)"/>
+<rect class="pw-square-frame" x="8" y="8" width="98" height="98"/>
+{miss}</svg>'''
+
+
 def render_patchwork_rules(shell, u, asset):
     """Static complete-enough reference guide; no play state or scripted interactions."""
     ring = "".join(
@@ -116,6 +147,14 @@ def render_patchwork_rules(shell, u, asset):
 <section class="pw-section" id="pw-score" aria-labelledby="pw-score-title">
  <p class="pw-label">04 / 縫い終わったら</p><h2 id="pw-score-title">空きマス1つにつき、2点引く。</h2>
  <p>二人とも時間ボードのゴールに到達したら終了。手元のボタン1個分が1点、空きマス1つが−2点です。先に<strong>連続した7×7の正方形</strong>を埋めた人だけが特別タイルを受け取り、最後に7点を足します。</p>
+ <div class="pw-square-check">
+  <h3>49マスあっても、穴があると完成しない</h3>
+  <div class="pw-square-pair">
+   <figure>{_bonus_swatch("pw-seven-full", True)}<figcaption><strong>7×7が完成</strong><span>点線の中は全部埋まっている。</span></figcaption></figure>
+   <figure>{_bonus_swatch("pw-seven-broken", False)}<figcaption><strong>まだ完成しない</strong><span>外に布を足しても、中の穴は残る。</span></figcaption></figure>
+  </div>
+  <p>どちらも布で覆ったのは49マス。点線のような穴のない正方形を、相手より先に作るのが条件です。位置は盤のどこでも構いません。</p>
+ </div>
  <figure class="pw-score-table">
   <div class="pw-score-row"><span>手元のボタン15</span><span>特別タイル ＋7</span><span>空き4 × −2</span><strong>14点</strong></div>
   <div class="pw-score-row"><span>手元のボタン18</span><span>特別タイルなし</span><span>空き3 × −2</span><strong>12点</strong></div>

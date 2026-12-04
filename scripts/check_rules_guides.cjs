@@ -20,6 +20,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  A.equal(await p.locator('a[data-affiliate]').count(),0);
  A.ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/guides/rules/'+id+'/'));
  A.equal(await p.locator('article canvas,article iframe,article button').count(),0);
+ if(id==="patchwork"){
+  const jump=p.locator('a[href="#pw-score"]');const rect=await jump.boundingBox();
+  A.ok(rect&&rect.height>=44&&rect.width>=44);
+  await jump.click();await p.waitForURL('**/#pw-score');
+  const score=p.locator('.pw-square-check');await score.waitFor({state:'visible'});
+  A.equal(await score.locator('svg[data-pw-covered="49"]').count(),2);
+  A.equal(await score.getByRole('img',{name:'49マスがひとつの7×7'}).count(),1);
+  A.equal(await score.getByRole('img',{name:'同じ49マスでも真ん中に穴'}).count(),1);
+  A.equal(await score.locator('.pw-square-cross').count(),1);
+  A.ok(await score.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+  await score.screenshot({path:out+'/'+eng+'-patchwork-seven-'+width+'.png',animations:'disabled'});
+ }
  if(id==="bandido"){
   const jump=p.locator('.bd-toc a[href="#turn"]'),rect=await jump.boundingBox();
   A.ok(rect&&rect.height>=44&&rect.width>=44);

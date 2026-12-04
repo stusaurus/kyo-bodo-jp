@@ -111,3 +111,19 @@
 
 .pw-mast .pw-title-term{white-space:nowrap;display:inline-block}
 .pw-mast>.pw-sampler{width:min(100%,470px);max-width:100%;height:auto;display:block;margin:5px 0 -4px}
+
+/* Two original sewn swatches, with the same area but different continuity. */
+.pw-square-check{margin:16px 0;padding:clamp(9px,2.3vw,17px);border:1px solid #c4a690;background:#f8ebdb;border-radius:3px 14px 3px 14px}
+.pw-square-check h3{margin:0 0 9px}
+.pw-square-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(6px,2.3vw,16px)}
+.pw-rules .pw-square-pair figure{background:#fff7e8;border:1px solid #d2b6a1;margin:0;padding:clamp(4px,1.4vw,10px);text-align:center;border-radius:3px 9px 3px 9px;min-width:0}
+.pw-square-pair svg{display:block;width:min(100%,222px);height:auto;margin-inline:auto}
+.pw-square-pair figcaption{line-height:1.45}
+.pw-square-pair figcaption strong,.pw-square-pair figcaption span{display:block}
+.pw-square-pair figcaption strong{color:#623c4c}
+.pw-rules .pw-square-check>p{font-size:.87rem;margin:9px 0 0}
+.pw-square-cloth{fill:#f3dfc5;stroke:#9d826a;stroke-width:1}
+.pw-square-fabric-0{fill:#9e6071}.pw-square-fabric-1{fill:#6f8f7c}.pw-square-fabric-2{fill:#bd9564}.pw-square-fabric-3{fill:#698796}
+.pw-square-frame{stroke:#472e38;fill:none;stroke-width:2.2;stroke-dasharray:4.5 2}
+.pw-square-cross{fill:none;stroke:#923c49;stroke-width:2.5;stroke-linecap:round}
+.pw-square-extra{fill:none;stroke:#513643;stroke-width:1.8;stroke-dasharray:2 2}
