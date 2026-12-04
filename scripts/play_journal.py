@@ -108,7 +108,7 @@ def journal_art(article):
         <g fill="#77917a" stroke="#526b55" stroke-width="1.5"><path d="M0 344q50-32 95-24l-31 18 36 11-43 4-21 7H0z"/><path d="M640 318q-43-12-78 15l36 2-19 21 30-8 31 12z"/></g><g fill="#a85642"><circle cx="38" cy="342" r="7"/><circle cx="52" cy="349" r="6"/><circle cx="607" cy="337" r="7"/></g>'''
     elif article["slug"] == "two-dice-probability":
         label = "二色のサイコロと、合計7を頂点とする36通りの分布"
-        bars = "".join(f'<rect x="{326+i*23}" y="{274-n*22}" width="17" height="{n*22}" rx="4" fill="{"#bd724b" if i==5 else "#577d70"}"/>' for i,n in enumerate((1,2,3,4,5,6,5,4,3,2,1)))
+        bars = "".join(f'<rect x="{326+i*23}" y="{274-n*22}" width="17" height="{n*22}" rx="4" fill="{"#bd724b" if i==5 else "#577d70"}"/>' for i,n in enumerate(dice_counts()))
         art = '''<rect width="640" height="360" fill="#e8cda6"/><path d="M0 85h640M0 210h640M0 335h640" stroke="#b68c62" stroke-opacity=".3" stroke-width="3"/>
         <rect x="27" y="29" width="586" height="302" rx="24" fill="#fff1d6" stroke="#ac8965" stroke-width="2"/>
         <ellipse cx="161" cy="266" rx="115" ry="30" fill="#c8ad87" opacity=".45"/>
