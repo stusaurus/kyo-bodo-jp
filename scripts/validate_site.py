@@ -32,7 +32,12 @@ for path in SITE.rglob('*.html'):
     expected=ORIGIN+BASE+(rel[:-10] if rel.endswith('index.html') else rel)
     if rel=='404.html':continue
     assert p.canonical==[expected],(rel,p.canonical,expected)
-    if os.environ.get('KYO_EDITORIAL_SKYTEAM_PREVIEW') == '1' and rel=="guides/rules/sky-team/index.html":
+    preview_flags = {
+        "guides/rules/sky-team/index.html": "KYO_EDITORIAL_SKYTEAM_PREVIEW",
+        "guides/rules/catan/index.html": "KYO_EDITORIAL_CATAN_PREVIEW",
+    }
+    if rel in preview_flags:
+        assert os.environ.get(preview_flags[rel]) == "1", (rel, "draft-only route leaked into a default build")
         assert '<meta name="robots" content="noindex, nofollow">' in path.read_text()
     else:
         urls.add(expected)

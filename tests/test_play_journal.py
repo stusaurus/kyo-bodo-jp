@@ -40,13 +40,17 @@ def test_editorial_art_and_related_links_are_independent_of_product_offers():
 
 def test_generated_sitemap_includes_journal_and_rules_library_but_not_proof(tmp_path, monkeypatch):
     from xml.etree import ElementTree
-    monkeypatch.setattr(m, "SITE", tmp_path)
     monkeypatch.delenv("KYO_EDITORIAL_SKYTEAM_PREVIEW", raising=False)
-    m.main()
+    monkeypatch.delenv("KYO_EDITORIAL_CATAN_PREVIEW", raising=False)
+    fresh = importlib.util.module_from_spec(SPEC)
+    SPEC.loader.exec_module(fresh)
+    monkeypatch.setattr(fresh, "SITE", tmp_path)
+    fresh.main()
     xml = ElementTree.parse(tmp_path / "sitemap.xml")
     urls = {i.text for i in xml.findall(".//{*}loc")}
     for path in [*journal_paths(), m.RULES_LIBRARY_PATH]:
         assert m.canon(path) in urls
         assert (tmp_path / path / "index.html").is_file()
-    assert m.canon(m.SKY_TEAM_PROOF_PATH) not in urls
-    assert not (tmp_path / m.SKY_TEAM_PROOF_PATH / "index.html").exists()
+    for preview in (m.SKY_TEAM_PROOF_PATH, m.CATAN_PROOF_PATH):
+        assert m.canon(preview) not in urls
+        assert not (tmp_path / preview / "index.html").exists()

@@ -3,6 +3,7 @@ const root=path.resolve('site'),prefix='/kyo-bodo-jp/',eng=process.env.ENGINE||'
 const out=path.resolve('audit-results/rules-guides');
 const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example'],['coyote','cy-example'],['dobble','db-example'],['codenames','cn-example'],['word-basket','wb-example'],['geistesblitz','gb-example'],['saboteur','sa-example']];
 if(process.env.KYO_EDITORIAL_SKYTEAM_PREVIEW==='1')all.push(['sky-team','sky-example']);
+if(process.env.KYO_EDITORIAL_CATAN_PREVIEW==='1')all.push(['catan','ct-example']);
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -31,6 +32,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await tabs.last().click();const help=p.locator('#gb-end details');await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
   A.match(await p.locator('.gb-answer').textContent(),/白いおばけ/);
+ }
+ if(id==="catan"){
+  const nav=p.locator('.ct-toc a');A.equal(await nav.count(),4);
+  for(const a of await nav.all()){const box=await a.boundingBox();A.ok(box&&box.height>=44&&box.width>=44);}
+  A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  A.ok(await p.locator('.ct-map').isVisible());A.ok(await p.locator('.ct-road').isVisible());
+  A.match(await p.locator('.ct-exchange').innerText(),/羊毛 2/);
+  A.match(await p.locator('.ct-exchange').innerText(),/レンガ 1/);
+  const faq=p.locator('#ct-turn details');await faq.locator('summary').press('Enter');A.equal(await faq.getAttribute('open'),'');
+  A.match(await faq.innerText(),/端数は切り捨て/);
+  await faq.locator('summary').press('Enter');A.equal(await faq.getAttribute('open'),null);
+  const xml=await (await p.request.get(origin+'sitemap.xml')).text();A.ok(!xml.includes('/guides/rules/catan/'));
  }
  if(id==="sky-team"){
   const tabs=p.locator('.sky-toc a');A.equal(await tabs.count(),4);

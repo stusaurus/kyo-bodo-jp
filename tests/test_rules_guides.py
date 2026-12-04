@@ -24,7 +24,8 @@ EXPECTED = {
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
-    assert set(site.RULES_GUIDES) == set(EXPECTED) == set(site.RULES_RENDERERS)
+    optional = {gid for gid in ("catan", "sky-team") if gid in site.RULES_GUIDES}
+    assert set(site.RULES_GUIDES) == set(EXPECTED) | optional == set(site.RULES_RENDERERS)
     for game, (anchor, illustration, detail) in EXPECTED.items():
         path = site.RULES_GUIDES[game]
         html = site.RULES_RENDERERS[game](site.shell, site.u, site.asset)
@@ -175,3 +176,15 @@ def test_sky_team_preview_is_gated_unindexed_and_distinguishes_sum_and_differenc
     assert site.SKY_TEAM_PREVIEW == ("sky-team" in site.RULES_GUIDES)
     if not site.SKY_TEAM_PREVIEW:
         assert f'href="{site.u(PATH)}"' not in site.game_page(site.BY_ID["sky-team"])
+
+def test_catan_preview_trades_one_wool_and_does_not_claim_japanese_manual_verified():
+    from scripts.rules_catan import EN, FAQ, JP, PATH, render_catan_rules
+    html = render_catan_rules(site.shell, site.u, site.asset)
+    assert all(k in html for k in [EN, FAQ, JP, 'noindex, nofollow', '約60分', '8歳以上',
+        '羊毛 2', 'レンガ 1', '隣の交点に建物', '自分の手番で、10点', '日本語基本説明書の現物は未照合'])
+    article = re.search(r'<article\b.*?</article>', html, re.S)
+    assert article and re.search(r'<svg[^>]+id|<svg[^>]+role="img"', article.group())
+    assert not re.search(r'<(?:canvas|iframe|button|script)\b|data-affiliate=', article.group())
+    assert site.CATAN_PREVIEW == ('catan' in site.RULES_GUIDES)
+    if not site.CATAN_PREVIEW:
+        assert site.u(PATH) not in site.game_page(site.BY_ID['catan'])
