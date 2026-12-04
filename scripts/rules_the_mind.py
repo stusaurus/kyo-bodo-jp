@@ -35,6 +35,18 @@ STYLE = """
 .mind-run{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:14px}.mind-run h3{font-size:1rem;color:#522b48}.mind-run ol{padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:7px 0 8px}.mind-run li{display:flex;flex-direction:column;align-items:center;justify-content:center;border:1px solid #76516b;background:#fffaf0;border-radius:50%;min-width:48px;width:48px;height:48px;font-weight:790;line-height:1}.mind-run li small{font-size:.65rem;color:#5f3653;margin-top:4px}.mind-run .mind-stop{border-style:dashed;background:#ecdce5}
 .mind-note{font-size:.84rem;color:#654b5a;margin-top:12px!important}
 .mind-end{padding:clamp(12px,2.6vw,22px);border-left:4px solid #87607b;background:#efe5ea}
+/* The table pauses, but the level never rewinds. The split rail separates the two hand destinations. */
+.mind-recovery{margin-top:20px!important;padding:clamp(12px,3vw,25px);color:#fff1d4;background:#302237;border-radius:7px 24px 7px 7px;border:1px solid #725268}
+.mind-recovery .mind-kicker{color:#e8be86}.mind-recovery h3{font-size:clamp(1.13rem,2.2vw,1.52rem);line-height:1.4;margin:.32em 0}
+.mind-pause{display:flex;gap:9px 15px;align-items:center;flex-wrap:wrap;padding:9px 0;margin:8px 0;border-block:1px solid #9e7d87;color:#ffe1a7}
+.mind-pause code{font:inherit;font-weight:790;background:#f1d19b;color:#352234;padding:1px 8px;border-radius:5px}
+.mind-destinations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0;padding:0;list-style:none}
+.mind-destinations>li{padding:9px 10px;border:1px dashed #baa0aa;border-radius:5px;line-height:1.5}
+.mind-destinations>li+li{border-style:solid;border-color:#d8ba83}.mind-destinations strong{display:block;margin-bottom:4px}
+.mind-steps{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0;color:#ffe3ae;font-variant-numeric:tabular-nums}
+.mind-steps b{display:grid;place-items:center;width:31px;height:30px;border:1px solid currentColor;border-radius:50%;font-size:.91rem}
+.mind-recovery figcaption{margin-top:10px;font-size:.86rem;color:#f1d8b9}
+@media(max-width:470px){.mind-destinations{grid-template-columns:minmax(0,1fr)}}
 .mind-foot{margin-top:26px;padding-top:12px;border-top:1px solid #a88792;font-size:.88rem}.mind-foot a{min-height:44px;display:inline-flex;align-items:center;margin-right:14px}
 @media(max-width:670px){.mind-night,.mind-run{grid-template-columns:minmax(0,1fr)}.mind-copy{padding:19px 15px 0}.mind-portrait{max-height:230px}.mind-score{font-size:.82rem}.mind-run{gap:15px}}
 """
@@ -50,7 +62,16 @@ def render_the_mind_rules(shell, u, asset):
 <section class="mind-section" id="mind-play"><p class="mind-kicker">02 / 出し方</p><h2>時計回りには進まない</h2><p>全員が手のひらを卓上に置き、そろったら離して開始。出す人は決まっていません。自分が出すときは、自分の手札で一番小さい札を1枚、中央の山に表向きで重ねます。</p><p>目標は<strong>全員の手札を通して小さい順</strong>に出すこと。数字や出すタイミングは言葉でも合図でも伝えません。仕切り直しはできても、札を置く順番の相談はできません。</p></section>
 <section class="mind-section mind-example" id="mind-example"><p class="mind-kicker">03 / 卓上の二つの例</p><h2>41を出すのが早すぎたら？</h2><p>3人でレベル1。Aは16、Bは41、Cは73を持っています。相手の数字は実際には見えません。</p><div class="mind-run">
 <div><h3>全員の札を小さい順に</h3><ol aria-label="16、41、73の順"><li>16<small>A</small></li><li>41<small>B</small></li><li>73<small>C</small></li></ol><p>16 → 41 → 73。全員が出し切り、次のレベルへ。</p></div>
-<div><h3>先に41を出してしまった</h3><ol aria-label="41を出し、16を脇に置き、73で続ける"><li>41<small>B</small></li><li class="mind-stop">16<small>脇へ</small></li><li>73<small>C</small></li></ol><p>16を持つAが止めます。チームのHPを1つ失い、手札に残った41未満をすべて脇へ。HPが残れば、同じレベルを続けます。</p></div></div><p class="mind-note">飛ばした札が複数でも、1回の誤りで失うHPは1つ。図は説明用で、公式カードの絵や実物ではありません。</p></section>
+<div><h3>先に41を出してしまった</h3><ol aria-label="41を出し、16を脇に置き、73で続ける"><li>41<small>B</small></li><li class="mind-stop">16<small>脇へ</small></li><li>73<small>C</small></li></ol><p>16を持つAが止めます。チームのHPを1つ失い、手札に残った41未満をすべて脇へ。HPが残れば、同じレベルを続けます。</p></div></div><p class="mind-note">飛ばした札が複数でも、1回の誤りで失うHPは1つ。図は説明用で、公式カードの絵や実物ではありません。</p>
+<figure class="mind-recovery" aria-labelledby="mind-recovery-title">
+<p class="mind-kicker">3人・レベル2の途中</p><h3 id="mind-recovery-title">2枚飛ばしても、減るHPは1</h3>
+<p>すでに13が場に出ています。仲間が24と37をまだ持っているのに、先に49が出ました。</p>
+<div class="mind-pause"><strong>いったん止める</strong><span>チームのHP <code>2 → 1</code></span></div>
+<ul class="mind-destinations">
+<li class="mind-set-aside"><strong>49より小さい札は脇へ</strong><span class="mind-steps"><b>24</b><b>37</b></span><span>持ち主が違っても両方外す</span></li>
+<li class="mind-keep"><strong>残った手札で再開</strong><span class="mind-steps"><b>62</b><b>89</b></span><span>49は場に残したまま</span></li>
+</ul>
+<figcaption>全員で集中し直し、手札を配り直さず同じレベルを続けます。<br>HPが0なら再開せず、全員の負けです。</figcaption></figure></section>
 <section class="mind-section" id="mind-star"><p class="mind-kicker">04 / 手裏剣</p><h2>全員の一番小さい札を、1枚ずつ外す</h2><p>誰でも挙手して提案できます。全員が同意したら手裏剣を1つ消費し、手札が残っている人は自分の最小の札を1枚ずつ表にして脇へ置きます。それから集中し直して続けます。</p></section>
 <section class="mind-section mind-end" id="mind-finish"><p class="mind-kicker">05 / 勝敗</p><h2>最後のレベルを越えれば、全員の勝ち</h2><p>HPを残したまま全員が手札をなくせばレベルクリア。指定のレベルではカードの表示に従い、HPか手裏剣を受け取ります。最後のレベルをクリアすれば全員の勝ち。HPが0になれば全員の負けです。</p></section>
 <footer class="mind-foot"><p>対象：2018年発売のアークライト日本語版の基本ルール。『エクストリーム』や追加のブラインドモードは含めません。</p><a href="{u('games/the-mind/')}">ザ・マインドの作品情報</a><a href="{JP}">アークライト公式</a><a href="{NSV}">NSV公式ルール（英語PDF）</a></footer>

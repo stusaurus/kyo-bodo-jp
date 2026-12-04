@@ -20,6 +20,21 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  A.equal(await p.locator('a[data-affiliate]').count(),0);
  A.ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/guides/rules/'+id+'/'));
  A.equal(await p.locator('article canvas,article iframe,article button').count(),0);
+ if(id==="the-mind"){
+  const jump=p.locator('.mind-nav a[href="#mind-example"]'),rect=await jump.boundingBox();
+  A.ok(rect&&rect.height>=44&&rect.width>=44);
+  await jump.click();await p.waitForURL('**/#mind-example');
+  const f=p.locator('.mind-recovery');await f.waitFor({state:'visible'});
+  A.equal(await f.getByRole('heading',{name:'2枚飛ばしても、減るHPは1'}).count(),1);
+  A.match(await f.locator('.mind-pause').textContent(),/HP 2 → 1/);
+  A.deepEqual(await f.locator('.mind-set-aside b').allTextContents(),['24','37']);
+  A.deepEqual(await f.locator('.mind-keep b').allTextContents(),['62','89']);
+  A.match(await f.locator('figcaption').textContent(),/配り直さず同じレベル.*HPが0なら再開せず/);
+  const cols=await f.locator('.mind-destinations').evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length);
+  A.equal(cols,width<471?1:2);
+  A.ok(await f.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await f.screenshot({path:out+'/'+eng+'-the-mind-recovery-'+width+'.png',animations:'disabled'});
+ }
  if(id==="scout"){
   const jump=p.locator('.sc-nav a[href="#sc-two"]'),rect=await jump.boundingBox();
   A.ok(rect&&rect.width>=44&&rect.height>=44);

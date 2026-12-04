@@ -94,7 +94,8 @@ def test_ito_original_cooperative_edition_and_life_rules():
 def test_the_mind_base_edition_no_fixed_order_shared_hit_points():
     html = site.RULES_RENDERERS["the-mind"](site.shell, site.u, site.asset)
     for phrase in ("2〜4人・20分・8歳以上", "自分の手札で一番小さい札", "合図でも伝えません",
-                   "1回の誤りで失うHPは1つ", "全員が同意", "HPが0", "TheMind_GB.pdf"):
+                   "1回の誤りで失うHPは1つ", "全員が同意", "HPが0", "TheMind_GB.pdf",
+                   "mind-recovery-title", "2 → 1", "49は場に残したまま", "配り直さず同じレベル"):
         assert phrase in html
     for count, last in ((2, 12), (3, 10), (4, 8)):
         assert f'<th scope="row">{count}人</th><td>{last}</td><td>{count}</td><td>1</td>' in html
