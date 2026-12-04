@@ -24,7 +24,7 @@ EXPECTED = {
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
-    optional = {gid for gid in ("catan", "sky-team", "splendor", "carcassonne") if gid in site.RULES_GUIDES}
+    optional = {gid for gid in ("catan", "sky-team", "splendor", "carcassonne", "nanjamonja") if gid in site.RULES_GUIDES}
     assert set(site.RULES_GUIDES) == set(EXPECTED) | optional == set(site.RULES_RENDERERS)
     for game, (anchor, illustration, detail) in EXPECTED.items():
         path = site.RULES_GUIDES[game]
@@ -300,3 +300,13 @@ def test_patchwork_contiguity_not_area_earns_bonus():
     assert len(yes) == len(no) == 49
     assert possible(yes) and not possible(no)
     assert yes - no == {(3, 3)} and no - yes == {(7, 3)}
+
+def test_nanjamonja_keeps_basic_and_optional_modes_separate_and_preview_only():
+    from scripts.rules_nanjamonja import render_nanjamonja_rules, PATH, WHITE, GREEN
+    h = render_nanjamonja_rules(site.shell, site.u, site.asset)
+    assert all(x in h for x in [WHITE, GREEN, "中央の3枚全部", "誰が先か決められない", "別のルール", '<meta name="robots" content="noindex, nofollow">'])
+    assert all(x not in h for x in ["<canvas", "<iframe", "1124513554455"])
+    detail = site.game_page(site.BY_ID["nanjamonja"])
+    assert (site.u(PATH) in detail) == site.NANJAMONJA_PREVIEW
+    if site.NANJAMONJA_PREVIEW:
+        assert f'href="{site.u(PATH)}" rel="nofollow"' in detail

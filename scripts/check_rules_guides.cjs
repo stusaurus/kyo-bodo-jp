@@ -6,6 +6,7 @@ if(process.env.KYO_EDITORIAL_SKYTEAM_PREVIEW==='1')all.push(['sky-team','sky-exa
 if(process.env.KYO_EDITORIAL_CATAN_PREVIEW==='1')all.push(['catan','ct-example']);
 if(process.env.KYO_EDITORIAL_SPLENDOR_PREVIEW==='1')all.push(['splendor','sp-example']);
 if(process.env.KYO_EDITORIAL_CARCASSONNE_PREVIEW==='1')all.push(['carcassonne','ca-example']);
+if(process.env.KYO_EDITORIAL_NANJAMONJA_PREVIEW==='1')all.push(['nanjamonja','nn-example']);
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -190,6 +191,17 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
   A.match(await help.innerText(),/同じでは止まりきれず敗北/);
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
+ }
+ if(id==="nanjamonja"){
+  A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  const seq=p.locator('.nn-lanes'),cards=seq.locator('li');
+  A.deepEqual(await cards.evaluateAll(a=>a.map(i=>i.dataset.namePhase)),['name','new','call']);
+  A.equal(await cards.nth(0).locator('svg').innerHTML(),await cards.nth(2).locator('svg').innerHTML());
+  A.notEqual(await cards.nth(0).locator('svg').innerHTML(),await cards.nth(1).locator('svg').innerHTML());
+  A.match(await cards.nth(2).innerText(),/そよたこ！[\s\S]*中央の3枚全部/);
+  A.equal(await seq.evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length),width<=640?1:3);
+  A.ok(await seq.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  const sm=await p.evaluate(async()=>await (await fetch('../../../sitemap.xml')).text());A.ok(!sm.includes('/rules/nanjamonja/'));
  }
  if(id==="saboteur"){
   const tabs=p.locator('.sa nav a');A.equal(await tabs.count(),3);
