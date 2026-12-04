@@ -105,7 +105,8 @@ def test_lama_base_game_loop_distinct_penalties_and_final_round():
     html = site.RULES_RENDERERS["lama"](site.shell, site.u, site.asset)
     for phrase in ("2〜6人・20分・8歳以上", "6の上は6かラマ", "ラマの上はラマか1",
                    "引いた札は同じ手番には出せません", "もう山札からは引けません",
-                   "5 ＋ 10 ＝ 15失点", "誰かが40失点以上", "01907-DE-AmigoRule.pdf"):
+                   "5 ＋ 10 ＝ 15失点", "誰かが40失点以上", "01907-DE-AmigoRule.pdf",
+                   "手札は4・5・2", "次の手番に5", "山札が残っていても引けない", "2を残して終了し、2失点"):
         assert phrase in html
 
 

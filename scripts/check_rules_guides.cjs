@@ -20,6 +20,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  A.equal(await p.locator('a[data-affiliate]').count(),0);
  A.ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/guides/rules/'+id+'/'));
  A.equal(await p.locator('article canvas,article iframe,article button').count(),0);
+ if(id==="lama"){
+  const jump=p.locator('.lama-nav a[href="#lama-turn"]'),r=await jump.boundingBox();
+  A.ok(r&&r.width>=44&&r.height>=44);await jump.click();await p.waitForURL('**/#lama-turn');
+  const f=p.locator('.lama-solo');await f.waitFor({state:'visible'});
+  A.deepEqual(await f.locator('li b').allTextContents(),['出発：場は3','進む：4 → 5','行き止まり：2']);
+  A.deepEqual(await f.locator('.lama-solo-path i').allTextContents(),['3','4','5','2']);
+  A.match(await f.locator('li').last().textContent(),/山札が残っていても引けない/);
+  A.match(await f.locator('figcaption').textContent(),/2失点/);
+  A.ok(await f.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  A.equal(await f.locator('ol').evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length),width<=640?1:3);
+  await f.screenshot({path:out+'/'+eng+'-lama-solo-'+width+'.png',animations:'disabled'});
+ }
  if(id==="the-mind"){
   const jump=p.locator('.mind-nav a[href="#mind-example"]'),rect=await jump.boundingBox();
   A.ok(rect&&rect.height>=44&&rect.width>=44);
