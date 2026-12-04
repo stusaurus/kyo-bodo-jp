@@ -1,7 +1,7 @@
 const pw=require(process.env.PW_WRAPPER||'playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
 const root=path.resolve('site'),prefix='/kyo-bodo-jp/',eng=process.env.ENGINE||'chromium';
 const out=path.resolve('audit-results/rules-guides');
-const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example'],['coyote','cy-example'],['dobble','db-example'],['codenames','cn-example']];
+const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example'],['coyote','cy-example'],['dobble','db-example'],['codenames','cn-example'],['word-basket','wb-example']];
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -17,6 +17,14 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  A.ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/guides/rules/'+id+'/'));
  A.equal(await p.locator('article canvas,article iframe,article button').count(),0);
  if(id==="codenames"){for(const key of ["cn-setup","cn-example","cn-end","cn-clues"]){const link=p.locator(".cn-toc a[href='#"+key+"']");const bounds=await link.boundingBox();A.ok(bounds&&bounds.height>=44,key);}}
+ if(id==="word-basket"){
+  const tabs=p.locator(".wb-toc a");A.equal(await tabs.count(),4);
+  for(const a of await tabs.all()){const box=await a.boundingBox();A.ok(box&&box.height>=44&&box.width>=44,JSON.stringify({width,box}));}
+  await tabs.last().click();const help=p.locator('#wb-rules details').first();
+  await help.locator("summary").press("Enter");A.equal(await help.getAttribute("open"),"");
+  await help.locator("summary").press("Enter");A.equal(await help.getAttribute("open"),null);
+  A.ok(await p.locator('svg[aria-labelledby="wb-ill"]').isVisible());
+ }
  const link=p.locator('nav a[href="#'+example+'"]').first();await link.waitFor({state:"visible"});const box=await link.boundingBox();A.ok(box&&box.height>=44,JSON.stringify({id,eng,width,box}));
  await link.click();A.equal(new URL(p.url()).hash,'#'+example);
  await p.locator('#'+example).screenshot({path:out+'/'+eng+'-'+id+'-example-'+width+'.png',animations:'disabled'});

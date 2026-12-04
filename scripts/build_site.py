@@ -24,6 +24,8 @@ from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
 from scripts.rules_dobble import PATH as DOBBLE_RULES_PATH, render_dobble_rules
 from scripts.rules_codenames import PATH as CODENAMES_RULES_PATH, render_codenames_rules
 
+from scripts.rules_word_basket import PATH as WORD_BASKET_RULES_PATH, render_word_basket_rules
+
 RULES_GUIDES = {
     **EXPEDITION_GUIDES,
     "patchwork": "guides/rules/patchwork/",
@@ -38,6 +40,7 @@ RULES_GUIDES = {
     "coyote": COYOTE_RULES_PATH,
     "dobble": DOBBLE_RULES_PATH,
     "codenames": CODENAMES_RULES_PATH,
+    "word-basket": WORD_BASKET_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -53,6 +56,7 @@ RULES_RENDERERS = {
     "coyote": render_coyote_rules,
     "dobble": render_dobble_rules,
     "codenames": render_codenames_rules,
+    "word-basket": render_word_basket_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")

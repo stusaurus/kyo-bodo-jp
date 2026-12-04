@@ -17,6 +17,7 @@ EXPECTED = {
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
     "dobble": ("db-example", "db-cover", "カードの行き先が逆になる。"),
+    "word-basket": ("wb-example", "wb-cover", "順番はない。言葉を見つけた人から。"),
     "codenames": ("cn-example", "cn-cover", "一言で、味方を何人見つけられる？"),
 }
 
@@ -130,3 +131,12 @@ def test_codenames_standard_turn_and_edition_sources():
     for expected in (HJ, EDITION, CGE, "少なくとも1回", "数字＋1回まで", "先攻", "相手の最後の1枚", "選んだチームが即敗北"):
         assert expected in result
     assert '<canvas' not in result
+
+
+def test_word_basket_standard_end_and_publisher():
+    from scripts.rules_word_basket import PUBLISHER, RULEBOOK
+    result = site.RULES_RENDERERS["word-basket"](site.shell, site.u, site.asset)
+    for expected in (PUBLISHER, RULEBOOK, "こたつ", "つくえ", "えんぴつ", "リーチ", "4文字以上", "ちょうど5文字", "最初に箱の中に入った1枚", "ワイルドが一番上にならない"):
+        assert expected in result
+    assert result.count("<details>") == 4
+    assert "商品画像ではありません" in result
