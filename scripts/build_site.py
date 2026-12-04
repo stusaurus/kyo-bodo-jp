@@ -28,6 +28,8 @@ from scripts.rules_word_basket import PATH as WORD_BASKET_RULES_PATH, render_wor
 
 from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
 
+from scripts.rules_saboteur import PATH as SABOTEUR_RULES_PATH, render_saboteur_rules
+
 RULES_GUIDES = {
     **EXPEDITION_GUIDES,
     "patchwork": "guides/rules/patchwork/",
@@ -44,6 +46,7 @@ RULES_GUIDES = {
     "codenames": CODENAMES_RULES_PATH,
     "word-basket": WORD_BASKET_RULES_PATH,
     "geistesblitz": GEISTESBLITZ_RULES_PATH,
+    "saboteur": SABOTEUR_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -61,6 +64,7 @@ RULES_RENDERERS = {
     "codenames": render_codenames_rules,
     "word-basket": render_word_basket_rules,
     "geistesblitz": render_geistesblitz_rules,
+    "saboteur": render_saboteur_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")

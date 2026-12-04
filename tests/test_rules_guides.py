@@ -17,6 +17,7 @@ EXPECTED = {
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
     "dobble": ("db-example", "db-cover", "カードの行き先が逆になる。"),
+    "saboteur": ("sa-example", "sa-cover", "新しい道は、入口とつながる？"),
     "geistesblitz": ("gb-example", "gb-hero", "同じコマを取る？ 写っていないコマを探す？"),
     "word-basket": ("wb-example", "wb-cover", "順番はない。言葉を見つけた人から。"),
     "codenames": ("cn-example", "cn-cover", "一言で、味方を何人見つけられる？"),
@@ -148,3 +149,13 @@ def test_geistesblitz_standard_distinguishes_match_and_absent_candidates():
     result = site.RULES_RENDERERS["geistesblitz"](site.shell, site.u, site.asset)
     for word in (JP, PDF, "青い本 ＋ 白いネズミ", "赤い本 ＋ 緑のネズミ", "白いおばけ", "色も形も写っていない", "色も形も同じ", "コマを取らずに答えを声に出します"):
         assert word in result
+
+def test_saboteur_uses_japanese_standard_role_deal_and_prevents_disconnected_extensions():
+    from scripts.rules_saboteur import JP
+    html = site.RULES_RENDERERS["saboteur"](site.shell, site.u, site.asset)
+    assert JP in html and "分断の先だけには置けない" in html
+    assert "90度回転は不可" in html and "手番は飛ばさない" in html
+    assert "役割は1枚余らせる" in html and "3ラウンド後" in html
+    assert re.findall(r"<tr><th scope='row'>(\d+)</th><td>(\d+)</td><td>(\d+)</td><td>(\d+)</td>",html) == [
+        tuple(map(str,row)) for row in [(3,3,1,6),(4,4,1,6),(5,4,2,6),(6,5,2,5),(7,5,3,5),(8,6,3,4),(9,7,3,4),(10,7,4,4)]
+    ]
