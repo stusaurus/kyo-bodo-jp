@@ -159,3 +159,19 @@ def test_saboteur_uses_japanese_standard_role_deal_and_prevents_disconnected_ext
     assert re.findall(r"<tr><th scope='row'>(\d+)</th><td>(\d+)</td><td>(\d+)</td><td>(\d+)</td>",html) == [
         tuple(map(str,row)) for row in [(3,3,1,6),(4,4,1,6),(5,4,2,6),(6,5,2,5),(7,5,3,5),(8,6,3,4),(9,7,3,4),(10,7,4,4)]
     ]
+
+def test_sky_team_preview_is_gated_unindexed_and_distinguishes_sum_and_difference():
+    from scripts.rules_sky_team import ART, PATH, render_sky_team_rules
+    html = render_sky_team_rules(site.shell, site.u, site.asset)
+    for key in ("エンジンは合計。傾きは差。", "滑走路へ1マス", "今の傾きのまま",
+                "ブレーキ値<strong>未満", "同じでは止まりきれず敗北", "noindex, nofollow",
+                "英語PDF", "スカイチームの作品情報"):
+        assert key in html
+    assert f'src="{site.asset(ART)}"' in html
+    assert site.canon(PATH) in html and 'data-affiliate=' not in html
+    article = re.search(r"<article\b.*?</article>", html, re.S)
+    assert article and "data-editorial-art" in article.group()
+    assert not re.search(r"<(?:button|canvas|iframe|script)\b", article.group())
+    assert site.SKY_TEAM_PREVIEW == ("sky-team" in site.RULES_GUIDES)
+    if not site.SKY_TEAM_PREVIEW:
+        assert f'href="{site.u(PATH)}"' not in site.game_page(site.BY_ID["sky-team"])

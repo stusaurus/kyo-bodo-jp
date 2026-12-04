@@ -2,9 +2,10 @@ const pw=require(process.env.PW_WRAPPER||'playwright'),http=require('node:http')
 const root=path.resolve('site'),prefix='/kyo-bodo-jp/',eng=process.env.ENGINE||'chromium';
 const out=path.resolve('audit-results/rules-guides');
 const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example'],['coyote','cy-example'],['dobble','db-example'],['codenames','cn-example'],['word-basket','wb-example'],['geistesblitz','gb-example'],['saboteur','sa-example']];
+if(process.env.KYO_EDITORIAL_SKYTEAM_PREVIEW==='1')all.push(['sky-team','sky-example']);
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
-const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
+const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const b=await pw[eng].launch();try{
  for(const width of (process.env.ONLY_WIDTH?[Number(process.env.ONLY_WIDTH)]:[320,390,1440]))for(const [id,example] of targets){
  const p=await b.newPage({viewport:{width,height:900},hasTouch:width<500}),errors=[];p.on('pageerror',e=>errors.push(e.message));
@@ -30,6 +31,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await tabs.last().click();const help=p.locator('#gb-end details');await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
   A.match(await p.locator('.gb-answer').textContent(),/白いおばけ/);
+ }
+ if(id==="sky-team"){
+  const tabs=p.locator('.sky-toc a');A.equal(await tabs.count(),4);
+  for(const a of await tabs.all()){await a.waitFor({state:'visible'});const rect=await a.boundingBox();A.ok(rect&&rect.height>=44&&rect.width>=44,JSON.stringify({eng,width,rect}));}
+  await p.locator('.sky-canvas').evaluate(img=>img.decode());
+  A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  A.match(await p.locator('.sky-demo').innerText(),/＝ 7/);
+  const url=await p.evaluate(async()=>{const r=await fetch('../../../sitemap.xml');if(!r.ok)throw Error('sitemap '+r.status);return r.text();});A.ok(!url.includes('/rules/sky-team/'));
+  await tabs.last().click();const help=p.locator('#sky-end details');
+  await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
+  A.match(await help.innerText(),/同じでは止まりきれず敗北/);
+  await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
  }
  if(id==="saboteur"){
   const tabs=p.locator('.sa nav a');A.equal(await tabs.count(),3);

@@ -28,6 +28,8 @@ from scripts.rules_word_basket import PATH as WORD_BASKET_RULES_PATH, render_wor
 
 from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
 
+from scripts.rules_sky_team import ART as SKY_TEAM_PROOF_ART, PATH as SKY_TEAM_PROOF_PATH, render_sky_team_rules
+
 from scripts.rules_saboteur import PATH as SABOTEUR_RULES_PATH, render_saboteur_rules
 
 RULES_GUIDES = {
@@ -66,6 +68,10 @@ RULES_RENDERERS = {
     "geistesblitz": render_geistesblitz_rules,
     "saboteur": render_saboteur_rules,
 }
+SKY_TEAM_PREVIEW = os.environ.get("KYO_EDITORIAL_SKYTEAM_PREVIEW") == "1"
+if SKY_TEAM_PREVIEW:
+    RULES_GUIDES["sky-team"] = SKY_TEAM_PROOF_PATH
+    RULES_RENDERERS["sky-team"] = render_sky_team_rules
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
 if not BASE.startswith("/"): BASE="/"+BASE
@@ -1309,6 +1315,8 @@ def main():
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
     for art_path in sorted((ROOT/"assets").glob("*editorial*.webp")):
         shutil.copy2(art_path,SITE/"assets"/art_path.name)
+    if SKY_TEAM_PREVIEW:
+        shutil.copy2(ROOT/"assets"/SKY_TEAM_PROOF_ART,SITE/"assets"/SKY_TEAM_PROOF_ART)
     for filename in ("rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
@@ -1334,7 +1342,7 @@ def main():
     write("guides/gift-board-games/index.html",render_gift_guide(
         BY_ID, supports_players, card, shell, e, u, canon, player_label, format_play_time))
     paths=["", "diagnosis/","games/","scenes/","guides/two-player-cooperative/","guides/three-player/","guides/gift-board-games/"]+["games/"+g["game_id"]+"/" for g in GAMES]+["scenes/"+s["scene_id"]+"/" for s in SCENES]
-    paths.extend(RULES_GUIDES.values())
+    paths.extend(p for p in RULES_GUIDES.values() if p != SKY_TEAM_PROOF_PATH)
     xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join("<url><loc>"+e(canon(p))+"</loc></url>" for p in paths)+"</urlset>"
     write("sitemap.xml",xml);write("robots.txt","User-agent: *\nAllow: /\nSitemap: "+canon("sitemap.xml")+"\n")
     write("404.html",shell("ページが見つかりません","ページが見つかりません。",'<section class="page-hero"><h1>ページが見つかりません</h1><a class="btn primary" href="'+u()+'">トップへ</a></section>',extra='<meta name="robots" content="noindex">'))
