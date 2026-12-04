@@ -1,7 +1,7 @@
 const pw=require(process.env.PW_WRAPPER||'playwright');
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve('site'), prefix='/kyo-bodo-jp/', engine=process.env.ENGINE||'chromium', width=+process.env.ONLY_WIDTH||390;
-const out=path.resolve('../kyo-rules-library-audit/shots');fs.mkdirSync(out,{recursive:true});
+const out=path.resolve(process.env.SHOT_DIR||'../kyo-rules-library-audit/shots');fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((rq,rs)=>{
  const url=new URL(rq.url,'http://127.0.0.1'),p=path.resolve(root,url.pathname.slice(prefix.length));if(!url.pathname.startsWith(prefix)||!(p===root||p.startsWith(root+path.sep)))return rs.writeHead(404).end();
  const f=p+(url.pathname.endsWith('/')?'/index.html':'');if(!fs.existsSync(f))return rs.writeHead(404).end();rs.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.webp':'image/webp','.xml':'application/xml'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(rs);
@@ -11,6 +11,17 @@ const server=http.createServer((rq,rs)=>{
  p.on('pageerror',e=>errors.push(e.message));await p.route(/^https?:\/\/(?!127\.0\.0\.1:)/,r=>r.abort());
  const base='http://127.0.0.1:'+server.address().port+prefix;
  const goto=async(target)=>p.goto(base+target,{waitUntil:'domcontentloaded'});
+ await goto('');const journal=p.locator('#play-journal');assert.equal(await journal.locator('.journal-card .journal-art').count(),2);
+ await journal.getByRole('link',{name:/読み物一覧/}).click();await p.waitForURL('**/journal/');
+ const journalPaths=await p.locator('main .journal-card-link').evaluateAll(nodes=>nodes.map(a=>a.pathname));
+ assert.equal(new Set(journalPaths).size,2);
+ for(const target of journalPaths){
+  await p.locator('main .journal-card-link[href="'+target+'"]').click();await p.waitForURL(u=>u.pathname===target);
+  assert.ok(await p.locator('.journal-hero .journal-art').isVisible());
+  assert.equal(await p.locator('.journal-body .step-card').count(),4);
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.locator('.journal-hero .breadcrumb a[href="'+prefix+'journal/"]').click();await p.waitForURL('**/journal/');
+ }
  await goto(process.env.OFFLINE_READ?'games/':'');await p.locator('.rules-library-entry').click();
  await p.waitForURL('**/guides/rules/');assert.equal(await p.locator('.rules-library h1').textContent(),'遊び方の図解棚');
  const main=p.locator('.rules-library');

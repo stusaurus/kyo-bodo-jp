@@ -9,6 +9,7 @@ from data.catalog import GAMES, supports_players, player_label
 from scripts.fetch_rakuten import SKULL_ITEM_PATH, match_cached_item, valid_url
 from scripts.two_player_quick_filter import format_play_time, render_two_player_quick_filter
 from scripts.gift_guide import GIFT_GROUPS, render_gift_guide
+from scripts.play_journal import JOURNAL, journal_paths, journal_home, render_journal, render_article
 from scripts.rules_guides import RULES_GUIDES as EXPEDITION_GUIDES, lost_cities_rules
 from scripts.rules_patchwork import render_patchwork_rules
 from scripts.rules_bandido import render_bandido_rules
@@ -294,6 +295,7 @@ def home():
 <section class="today-section" id="today-games" aria-label="今日のおすすめ商品"><div class="today-inner"><div class="section-lead"><div><div class="eyebrow">TODAY'S PICKS</div><h2>今日のおすすめ3本</h2></div><p class="section-sub">いつもの時間に、ひとつ遊びを。</p></div><div id="todayChoiceControls" hidden aria-label="今日の遊び方で絞り込む"></div><div id="todayGames" aria-live="polite"><p class="small">本日のおすすめを更新中。まずは定番の3本から選べます。</p><div class="grid popular-grid">{pop}</div></div><section class="today-saved-games" id="todaySavedGames" hidden aria-label="あとで比べるゲーム"></section></div></section>
 <section class="section scene-section" id="scenes"><div class="section-lead"><div><div class="eyebrow">PLAY TOGETHER</div><h2>今日は、誰と遊ぶ？</h2></div><a class="text-link" href="{u("scenes/")}">すべてのシーン <span class="arrow" aria-hidden="true">→</span></a></div>{scene_navigation()}<div class="scene-link-rail" aria-label="条件別の選び方"><p class="scene-growth-link">ひとりで遊ぶ日には、<a href="{u("scenes/solo/")}">1人対応の全{solo_count}本を遊び方・時間から見比べる</a>こともできます。ソロ用ルールは購入する版で確認してください。</p><p class="scene-growth-link">2人で遊ぶ予定なら、<a href="{u("scenes/two-player/")}">2人用ボードゲームの対戦・協力と遊び方を比べる</a>ところから。</p><p class="scene-growth-link">2人で同じ目標を目指すなら、<a href="{u("guides/two-player-cooperative/")}">協力ゲームを会話のしかた・時間から比べる</a>こともできます。</p><p class="scene-growth-link">家族で遊ぶなら、<a href="{u("scenes/family/")}#family-four-player">4人・30分以内の作品を4〜12歳から比較</a>。人数や時間を変えたい小学生の家族は、<a href="{u("scenes/children/")}#children-age-compare">6〜12歳・2〜6人の条件別比較</a>へ。</p><p class="scene-growth-link">クリスマスや誕生日の贈り物なら、<a href="{u("guides/gift-board-games/")}">年齢・人数からボードゲームのプレゼントを選ぶ</a>ガイドもあります。</p></div></section>
 <section class="section"><div class="section-lead"><div><div class="eyebrow">FIND YOUR GAME</div><h2>「選ぶ」時間を短くする</h2></div></div><div class="steps"><div class="step-card"><span class="step-no">01</span><h3>今のメンバーを教えて</h3><p>人数・時間・気分を基本6問で。家族・子どもは年齢も確認。</p></div><div class="step-card"><span class="step-no">02</span><h3>今日に合う候補が見つかる</h3><p>あなたたちに合う5本をご提案。</p></div><div class="step-card"><span class="step-no">03</span><h3>1分ルールで、遊ぶ姿を想像</h3><p>楽しそうと思ったら、その1本を。</p></div></div><div class="steps-action"><a class="text-link" href="{u("diagnosis/?src=how_it_works")}">今日の1本を診断する <span class="arrow" aria-hidden="true">→</span></a> <a class="text-link rules-library-entry" href="{u(RULES_LIBRARY_PATH)}">遊び方の図解棚へ <span aria-hidden="true">→</span></a></div></section>
+{journal_home(u,e)}
 <section class="section"><div class="section-lead"><div><div class="eyebrow">TIMELESS FAVORITES</div><h2>迷ったら、この定番から</h2></div><a class="text-link" href="{u("games/")}">{len(GAMES)}本のゲーム <span class="arrow" aria-hidden="true">→</span></a></div><div class="grid popular-grid">{pop}</div></section><script defer src="{asset("decision-insights.js")}"></script><script defer src="{asset("today.js")}"></script>'''
     return shell("きょうボド","ボードゲーム選びに迷ったら。人数・気分・時間の基本6問（家族・子どもは年齢も確認）から、今日の候補を診断。1分ルールで遊び方まで分かります。",body,extra=RULES_LIBRARY_ENTRY_STYLE)
 
@@ -1344,6 +1346,10 @@ def main():
     write("guides/gift-board-games/index.html",render_gift_guide(
         BY_ID, supports_players, card, shell, e, u, canon, player_label, format_play_time))
     paths=["", "diagnosis/","games/","scenes/","guides/two-player-cooperative/","guides/three-player/","guides/gift-board-games/"]+["games/"+g["game_id"]+"/" for g in GAMES]+["scenes/"+s["scene_id"]+"/" for s in SCENES]
+    write("journal/index.html",render_journal(shell,u,e))
+    for article in JOURNAL:
+        write("journal/"+article["slug"]+"/index.html",render_article(article,shell,u,e))
+    paths.extend(journal_paths())
     paths.append(RULES_LIBRARY_PATH)
     paths.extend(p for p in RULES_GUIDES.values() if p != SKY_TEAM_PROOF_PATH)
     xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join("<url><loc>"+e(canon(p))+"</loc></url>" for p in paths)+"</urlset>"
