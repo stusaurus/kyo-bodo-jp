@@ -377,12 +377,49 @@ def game_page(g):
     return shell(seo_title,seo_desc,body,"games/"+g["game_id"]+"/",'<script type="application/ld+json">'+schema+'</script>')
 
 
-def scenes_index():
-    selected={sid for sid,_,_,_ in MAIN_SCENES}
-    more="".join(f'<a class="scene-directory-card" href="{u("scenes/"+x["scene_id"]+"/")}"><span><h3>{e(x["title"])}</h3><p>{e(x["intro"].split("。")[0])}。</p></span><span class="scene-arrow" aria-hidden="true">→</span></a>' for x in SCENES if x["scene_id"] not in selected)
-    body=f'''<section class="page-hero"><div class="breadcrumb"><a href="{u()}">ホーム</a> / シーン</div><div class="eyebrow">PLAY TOGETHER</div><h1>今日は、どんな集まり？</h1><p>一緒に遊ぶ人から。今日の気分から。ぴったりの入口を選ぼう。</p></section><section class="section">{scene_navigation()}<div class="scene-more-list">{more}</div></section><section class="section"><div class="eyebrow">CAN'T DECIDE?</div><h2>どれも気になるなら、診断で。</h2><p class="small">人数・気分・時間から、今日に合う候補を選びます。</p><a class="btn primary" href="{u("diagnosis/?src=scenes_index")}">今のメンバーで診断する <span aria-hidden="true">→</span></a></section>'''
-    return shell("シーンから探す","2人、夫婦、家族、小学生、大人数、初心者、短時間、盛り上がる、協力などシーン別に探せます。",body,"scenes/")
+SCENE_DIRECTORY = (
+    ("people","遊ぶ相手から","人数や、いちばん年下の人を起点に。",
+     (
+        ("two-player","2人で遊ぶ","2人専用・2人対応を、時間や年齢で比較。"),
+        ("solo","1人で遊ぶ","ソロ対応が確認できる作品から。"),
+        ("family","家族で遊ぶ","家族4人なら、30分以内の候補を年齢別に。"),
+        ("children","小学生と遊ぶ","6〜12歳と大人を含む人数を指定して探す。"),
+        ("couple","夫婦・カップル","会話・協力・対戦。二人でどう過ごしたいか。"),
+        ("friends","友達と遊ぶ","会話も駆け引きも楽しめる候補を。"),
+        ("large-group","大人数で遊ぶ","4〜8人、実際に集まる人数で比較。"),
+     )),
+    ("time","遊べる時間から","説明や片づけの時間は、少し別に取って。",
+     (
+        ("short","短時間で遊ぶ","上限10・15・20分と参加人数から。"),
+        ("long","じっくり遊ぶ","手を考えたり相談したりする時間も楽しむ。"),
+     )),
+    ("mood","したいことから","競うだけじゃない。どんな時間にしたい？",
+     (
+        ("cooperative","一緒にクリアする","同じ目標を追う協力ゲーム。"),
+        ("think","考える時間を楽しむ","先読みや配置、組み合わせを工夫。"),
+        ("laugh","声を出して笑う","上手さより、会話とリアクション。"),
+     )),
+    ("welcome","初めての人がいるとき","最初の一手を説明しやすい作品から。",
+     (
+        ("beginner","ルールが簡単なものから","一度遊んで覚えやすい、初心者向け。"),
+        ("first-meeting","まだお互いを知らない","自然に会話が始まる、最初の一箱。"),
+        ("drinking","会話が中心の集まり","途中でも入りやすい短い遊びから。"),
+     )),
+)
 
+
+def scenes_index():
+    sections=[]
+    access=[]
+    for n,(key,title,tip,items) in enumerate(SCENE_DIRECTORY,1):
+        access.append(f'<a href="#scene-by-{key}">{e(title)}</a>')
+        cards=[]
+        for sid,label,detail in items:
+            cards.append(f'<li><a data-scene-link="{sid}" href="{u("scenes/"+sid+"/")}"><span><strong>{e(label)}</strong><small>{e(detail)}</small></span><span aria-hidden="true">↗</span></a></li>')
+        sections.append(f'<section class="scene-directory-group" id="scene-by-{key}" aria-labelledby="scene-dir-{key}"><div class="scene-directory-heading"><span class="scene-directory-chapter" aria-hidden="true">0{n}</span><h2 id="scene-dir-{key}">{e(title)}</h2><p>{e(tip)}</p></div><ul>{"".join(cards)}</ul></section>')
+    stage=f'''<section class="scene-directory-cover section"><div class="breadcrumb"><a href="{u()}">ホーム</a> / シーン</div><div class="scene-directory-masthead"><div class="scene-directory-intro"><div class="eyebrow">AT YOUR TABLE</div><h1>今日は、誰と、<br>どう遊ぶ？</h1><p>相手、空き時間、その日の気分。もう決まっていることから、遊びたい一箱を探せます。</p><nav aria-label="シーンの選び方" class="scene-directory-jumps">{"".join(access)}</nav></div><picture><source media="(max-width:680px)" srcset="{asset("scene-directory-table-560.webp")}"><img src="{asset("scene-directory-table-1000.webp")}" width="1000" height="667" alt="" fetchpriority="high"></picture></div></section>'''
+    tail=f'''<section class="section scene-directory-next"><div><p class="eyebrow">PLAY FINDER</p><h2>条件をまとめて比べたいときは</h2><p>人数と時間を一度に指定して、今日の候補を絞れます。</p></div><a class="btn primary" href="{u("diagnosis/?src=scenes_index")}">今のメンバーで診断する <span aria-hidden="true">→</span></a></section>'''
+    return shell("シーンから探す","2人、夫婦、家族、小学生、大人数、初心者、短時間、盛り上がる、協力などシーン別に探せます。",stage+f'<div class="section scene-directory-body">{"".join(sections)}</div>'+tail,"scenes/")
 
 def scene_selection_guide(s, ranked):
     """Explain why real catalog titles were shortlisted, linking only existing pages."""
@@ -1020,7 +1057,12 @@ def scene_page(s):
         choice_link += '<p><a class="text-link" href="#group-size-comparison">4〜8人の人数別候補を比較 →</a></p>'
 
     scene_h1 = ("2人用・2人でも遊べる" if s["scene_id"] == "two-player" else s["title"])
-    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p><a class="text-link" href="{u("diagnosis/?src=scene_page")}">{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>{choice_link}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
+    diagnosis_link = (f'<a class="text-link" href="{u("diagnosis/?src=scene_page")}">'
+                      f'{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>')
+    filter_scene = s["scene_id"] in {"two-player", "children"}
+    entry_links = (f'<div class="scene-task-entry">{choice_link}<div class="scene-task-alternative">{diagnosis_link}</div></div>'
+                   if filter_scene else diagnosis_link+choice_link)
+    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p>{entry_links}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
     schema=json.dumps({"@context":"https://schema.org","@type":"ItemList","name":s["title"]+"ボードゲーム","itemListElement":[{"@type":"ListItem","position":i+1,"url":canon("games/"+g["game_id"]+"/"),"name":g["title"]} for i,g in enumerate(ranked)]},ensure_ascii=False)
     seo={
         "two-player":("2人用ボードゲームおすすめ比較｜2人専用と2人対応の違い", "2人でできるボードゲームを2人専用と複数人数対応に分けて紹介。カップル・友人・夫婦で、遊べる時間・対戦か協力か・対象年齢を確認。人気順位ではありません。"),
@@ -1233,6 +1275,8 @@ def main():
     (SITE/"assets").mkdir(parents=True);(SITE/"data").mkdir(parents=True)
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     shutil.copy2(ROOT/"assets/editorial.css",SITE/"assets/editorial.css")
+    for filename in ("scene-directory-table-560.webp","scene-directory-table-1000.webp"):
+        shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
     for art_path in sorted((ROOT/"assets").glob("*editorial*.webp")):
         shutil.copy2(art_path,SITE/"assets"/art_path.name)
     for filename in ("rules-expedition.css","rules-patchwork.css","rules-bandido.css"):

@@ -128,12 +128,17 @@ def test_scene_selection_guide_uses_actual_catalog_and_related_existing_scenes()
         assert m.u("games/" + game["game_id"] + "/") in page
 
 
-def test_scene_directory_uses_visual_tiles():
-    page=m.scenes_index()
+def test_scene_directory_has_grouped_static_choices_and_responsive_art():
+    page = m.scenes_index()
+    assert page.count('class="scene-directory-group"') == 4
     for scene in m.SCENES:
-        assert f'href="{m.u("scenes/" + scene["scene_id"] + "/")}"' in page
-    assert page.count('class="scene-card"') == 6
-    assert page.count('class="scene-directory-card"') == len(m.SCENES) - len(m.MAIN_SCENES)
+        sid = scene["scene_id"]
+        assert page.count(f'data-scene-link="{sid}" href="{m.u("scenes/" + sid + "/")}"') == 1
+    for key in ("people", "time", "mood", "welcome"):
+        assert f'href="#scene-by-{key}"' in page and f'id="scene-by-{key}"' in page
+    for filename in ("scene-directory-table-560.webp", "scene-directory-table-1000.webp"):
+        assert filename in page and (m.ROOT / "assets" / filename).is_file()
+    assert "diagnosis/?src=scenes_index" in page
 
 
 def test_game_catalog_uses_visual_cards():

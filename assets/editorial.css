@@ -238,3 +238,57 @@ main .catalog-shelf .catalog-compare{padding:0;margin:12px 0 22px;border-radius:
 /* WebKit may otherwise transfer an intrinsic image width to the flex item. */
 .catalog-shelf .catalog-media{width:100%;min-width:0;max-width:100%;align-self:stretch;overflow:hidden}
 .catalog-shelf .catalog-media img{display:block;min-width:0;max-width:100%}
+
+/* Scene directory: separate who is coming from time, mood and first games. */
+.scene-directory-cover.section{padding-top:31px;padding-bottom:0}
+.scene-directory-cover .breadcrumb{margin:0 0 15px}
+.scene-directory-masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);background:#eeeade;border:1px solid #d9d0bd;border-radius:8px;overflow:hidden}
+.scene-directory-intro{padding:clamp(24px,4.5vw,64px);align-self:center;min-width:0}
+.scene-directory-intro h1{font:700 clamp(32px,5vw,65px)/1.16 var(--heading);letter-spacing:-.06em;margin:10px 0 13px;color:var(--editorial-green)}
+.scene-directory-intro p{max-width:28ch;font-size:.96rem;line-height:1.73;color:#3d483f;margin:0 0 16px}
+.scene-directory-masthead picture{display:block;min-width:0;background:#302c26}
+.scene-directory-masthead img{width:100%;height:100%;min-height:100%;display:block;object-fit:cover;object-position:center 62%}
+.scene-directory-jumps{display:flex;flex-wrap:wrap;gap:0 15px}
+.scene-directory-jumps a{display:inline-flex;align-items:center;min-height:44px;color:#723826;font-size:.82rem;font-weight:700;text-underline-offset:3px}
+.scene-directory-body.section{padding-top:clamp(27px,4vw,54px)}
+.scene-directory-group{display:grid;grid-template-columns:minmax(180px,.6fr) minmax(0,1.4fr);gap:15px 34px;border-top:1px solid #cbc4b3;padding:20px 0 36px;scroll-margin-top:100px}
+.scene-directory-heading h2,.scene-directory-next h2{font:700 clamp(22px,3vw,37px)/1.33 var(--heading);color:var(--editorial-green);margin:4px 0 8px}
+.scene-directory-chapter{color:#804736;font:600 1rem/1 Georgia,serif;letter-spacing:.12em}
+.scene-directory-heading p,.scene-directory-next p{font-size:.85rem;line-height:1.55;margin:0}
+.scene-directory-group ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 21px;list-style:none;margin:0;padding:0}
+.scene-directory-group a{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:65px;padding:6px 4px;border-bottom:1px solid #d4cdbf;text-decoration:none}
+.scene-directory-group a:hover,.scene-directory-group a:focus-visible{background:#f0ebdf}
+.scene-directory-group strong{display:block;font:700 1.03rem/1.35 var(--heading);color:#233a30}
+.scene-directory-group small{display:block;color:#50584e;font-size:.77rem;line-height:1.45;margin-top:4px}
+.scene-directory-group a>span:last-child{color:#813c29}
+.scene-directory-next.section{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;padding-top:0;padding-bottom:45px}
+.scene-task-entry>.scene-task-alternative{margin-top:7px;border-top:1px solid #cac6b5;padding-top:5px}
+.scene-task-entry a{display:inline-flex;align-items:center;min-height:44px}
+.scene-task-entry .btn{background:#32483c;color:#fffaf1;border-color:#32483c;margin:0 0 6px;text-align:center}
+.scene-task-entry .btn:hover{background:#25382e;color:#fffaf1}
+.scene-task-entry p{margin:0}
+.scene-task-entry nav{margin-top:4px}
+@media(max-width:680px){
+ .scene-directory-cover.section,.scene-directory-body.section,.scene-directory-next.section{padding-left:14px;padding-right:14px}
+ .scene-directory-masthead{grid-template-columns:minmax(0,1fr)}
+ .scene-directory-intro{padding:19px 18px 5px}
+ .scene-directory-intro p{margin-bottom:6px}
+ .scene-directory-jumps{gap:0 9px}
+ .scene-directory-jumps a{font-size:.76rem}
+ .scene-directory-masthead picture{height:128px;overflow:hidden}
+ .scene-directory-masthead img{max-height:128px}
+ .scene-directory-group{grid-template-columns:1fr;gap:8px;padding:16px 0 26px;scroll-margin-top:75px}
+ .scene-directory-group ul{gap:5px 10px}
+ .scene-directory-group a{min-height:75px;align-items:start}
+ .scene-directory-group strong{font-size:.92rem;overflow-wrap:anywhere}
+ .scene-directory-group small{font-size:.74rem;overflow-wrap:anywhere}
+ .scene-directory-group a>span:last-child{font-size:.75rem}
+ .scene-task-entry :is(a,p){font-size:.82rem}
+}
+@media(max-width:350px){.scene-directory-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.scene-directory-group a{min-height:84px}}
+/* The legacy mobile header selector hid the third link in any nav. Keep all
+   four scene sections reachable and in a stable two-by-two mobile layout. */
+.scene-directory-jumps a:nth-child(n){display:inline-flex}
+@media(max-width:680px){
+ .scene-directory-jumps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+}
