@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from data.catalog import GAMES, supports_players, player_label
-from scripts.fetch_rakuten import match_item, valid_url
+from scripts.fetch_rakuten import SKULL_ITEM_PATH, match_cached_item, valid_url
 from scripts.two_player_quick_filter import format_play_time, render_two_player_quick_filter
 from scripts.gift_guide import GIFT_GROUPS, render_gift_guide
 from scripts.rules_guides import RULES_GUIDES as EXPEDITION_GUIDES, lost_cities_rules
@@ -77,7 +77,7 @@ SCENES=json.loads((ROOT/"data/scenes.json").read_text(encoding="utf-8"))
 CACHE_PATH=ROOT/"data/rakuten_cache.json"
 RAKUTEN=json.loads(CACHE_PATH.read_text(encoding="utf-8")) if CACHE_PATH.exists() else {}
 # Revalidate fetched data at the publishing boundary as well as at acquisition.
-RAKUTEN={gid:x for gid,x in RAKUTEN.items() if gid in {g["game_id"] for g in GAMES} and valid_url(x.get("url")) and valid_url(x.get("item_url")) and match_item(next(g for g in GAMES if g["game_id"]==gid),{"itemName":x.get("item_name","")})[0]}
+RAKUTEN={gid:x for gid,x in RAKUTEN.items() if gid in {g["game_id"] for g in GAMES} and valid_url(x.get("url")) and valid_url(x.get("item_url")) and match_cached_item(next(g for g in GAMES if g["game_id"]==gid),x)[0]}
 HERO_ASSET=ROOT/"assets"/"hero-kyo-bodo.webp"
 SCENE_ASSET=ROOT/"assets"/"scene-sprite.webp"
 BY_ID={g["game_id"]:g for g in GAMES}
@@ -354,11 +354,23 @@ def game_page(g):
         if verified_offer else
         "掲載作品と一致する販売商品を確認できていません。楽天市場の通常検索へ移動します。"
     )
+    exact_untracked_skull = g["game_id"] == "skull" and not verified_offer
+    if exact_untracked_skull:
+        availability = (
+            f'<a href="https://item.rakuten.co.jp{e(SKULL_ITEM_PATH)}/" target="_blank" rel="noopener noreferrer">'
+            'あみあみ楽天市場店で2023年新版を確認（通常リンク）</a>。'
+            '在庫・価格は販売店でご確認ください。'
+        )
     purchase_notice = (
         "PR：購入前に販売ページで版・対象年齢・在庫を確認してください。"
         if verified_offer else
         "検索結果には別作品・拡張版・中古品が含まれる場合があります。"
         "作品名・版・商品の状態・対象年齢を確認してください。"
+    )
+    exact_hero_link = (
+        f'<p><a href="https://item.rakuten.co.jp{e(SKULL_ITEM_PATH)}/" class="text-link" target="_blank" rel="noopener noreferrer">'
+        '2023年新版の商品ページを見る（通常リンク）</a></p>'
+        if exact_untracked_skull else ""
     )
     scenes=' ／ '.join(f'<a href="{u("scenes/"+z["scene_id"]+"/")}">{e(z["title"])}</a>' for z in SCENES if scene_score(g,z)>=80)
     # Link only the nine curated gift games back to their real comparison guide.
@@ -377,7 +389,7 @@ def game_page(g):
     rules_path = RULES_GUIDES.get(g["game_id"])
     rules_more = (f'<p class="rules-detail-link"><a class="btn secondary" href="{u(rules_path)}">遊び方を詳しく見る</a></p>'
                   if rules_path else "")
-    body=f'''<section class="game-detail-hero"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section><section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}{rules_more}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
+    body=f'''<section class="game-detail-hero"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}{exact_hero_link}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section><section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}{rules_more}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
     game_url=canon("games/"+g["game_id"]+"/")
     schema=json.dumps({"@context":"https://schema.org","@graph":[
         {"@type":"WebPage","name":g["title"]+"｜きょうボド","description":g["description"],"url":game_url,"isPartOf":{"@type":"WebSite","name":"きょうボド","url":SITE_URL}},

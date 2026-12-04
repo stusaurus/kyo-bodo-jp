@@ -189,6 +189,47 @@ def is_blocked(g,item_name):
             return True,term
     return False,""
 
+# Publisher's 2023 Japanese edition (JAN 3558380108337), verified against
+# AmiAmi's Rakuten SKU metadata (itemId 12952697, manageNumber below).
+SKULL_ITEM_PATH = "/amiami/toy-021416-s006"
+SKULL_MOBILE_PATH = "/amiami/i/12952697"
+SKULL_ITEM_CODE = "amiami:12952697"
+
+def _exact_skull_product_url(url, *, mobile=False):
+    try:
+        u = urllib.parse.urlsplit(url or "")
+        if u.username or u.password or u.port is not None or u.fragment:
+            return False
+        path = u.path.rstrip("/")
+        if u.scheme == "https" and u.netloc == "item.rakuten.co.jp":
+            return path == SKULL_ITEM_PATH
+        return mobile and u.scheme in ("https", "http") and u.netloc == "m.rakuten.co.jp" and path == SKULL_MOBILE_PATH
+    except (TypeError, ValueError):
+        return False
+
+def _exact_skull_outbound(url, *, affiliate_only=False):
+    if _exact_skull_product_url(url):
+        return not affiliate_only
+    try:
+        u = urllib.parse.urlsplit(url or "")
+        if u.scheme != "https" or u.netloc != "hb.afl.rakuten.co.jp" or not u.path.startswith("/hgc/") or u.fragment:
+            return False
+        query = urllib.parse.parse_qs(u.query, keep_blank_values=True)
+        pc = query.get("pc", [])
+        mobile = query.get("m", [])
+        return (len(pc) == 1 and _exact_skull_product_url(pc[0])
+                and (not mobile or (len(mobile) == 1 and _exact_skull_product_url(mobile[0], mobile=True))))
+    except (TypeError, ValueError):
+        return False
+
+def match_cached_item(g,hit):
+    return match_item(g, {
+        "itemName": hit.get("item_name"),
+        "itemCode": hit.get("item_code"),
+        "itemUrl": hit.get("item_url"),
+        "affiliateUrl": hit.get("url"),
+    })
+
 def match_item(g,item):
     name=item.get("itemName","") or ""
     if not name:
@@ -200,6 +241,16 @@ def match_item(g,item):
     if not alias_hit:
         return False,"title_mismatch",-500
     # Exact product identity rules for titles that Rakuten lists in multiple notations.
+    if g["game_id"] == "skull":
+        if (any(has_term(name, token) for token in ("スカルキング", "skullking")) or
+                not all(has_term(name, token) for token in ("2023年新版", "日本語版", "ホビージャパン"))):
+            return False,"skull_edition_unconfirmed",-450
+        item_url=item.get("itemUrl")
+        affiliate=item.get("affiliateUrl") or item_url
+        if (item.get("itemCode") != SKULL_ITEM_CODE or
+                not _exact_skull_outbound(item_url) or not _exact_skull_outbound(affiliate, affiliate_only=True)):
+            return False,"skull_sku_unconfirmed",-450
+
     if g["game_id"]=="love-letter":
         # The 2014 edition has different player counts and duration; require the second edition.
         if not ((has_term(name,"第2版") or has_term(name,"第二版")) and has_term(name,"アークライト")):
@@ -390,6 +441,7 @@ def query_variants(g):
         "mandala":"4981932024578",
         "quiz-iisen":"4542325120033",
         "nmbr9":"4580215110306",
+        "skull":"3558380108337",
     }
     if g["game_id"] in jan_queries:
         variants=[jan_queries[g["game_id"]]]+variants
@@ -521,7 +573,7 @@ def main():
     for g in GAMES:
         hit=out.get(g["game_id"])
         if not hit: continue
-        ok,reason,_=match_item(g,{"itemName":hit["item_name"],"affiliateUrl":hit["url"]})
+        ok,reason,_=match_cached_item(g,hit)
         if not ok or not valid_url(hit["url"]) or not valid_url(hit["item_url"]):
             bad.append((g["game_id"],reason))
     for game_id,reason in bad:
