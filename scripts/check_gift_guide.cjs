@@ -223,7 +223,16 @@ function server(){
           await lab.locator('[data-roll="100"]').click();
           assert.equal(await lab.locator('[data-observed]').evaluateAll(els=>els.reduce((sum,e)=>sum+Number(e.textContent),0)),100);
           assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+          await lab.screenshot({path:path.join(out,'journal-dice-lab-'+width+'.png'),animations:'disabled'});
           await lab.locator('[data-reset]').click();
+          const staticContext=await browser.newContext({viewport:{width,height:900},javaScriptEnabled:false});
+          try{
+            const staticPage=await staticContext.newPage();
+            await staticPage.goto('http://127.0.0.1:'+port+base+'journal/two-dice-probability/',{waitUntil:'domcontentloaded'});
+            assert.equal(await staticPage.locator('#dice-controls').isVisible(),false);
+            assert.equal(await staticPage.locator('#dice-lab tr[data-sum]').count(),11);
+            assert.equal(await staticPage.locator('#dice-lab [data-sum="7"] td').nth(0).textContent(),'6/36');
+          }finally{await staticContext.close();}
         }
         await page.screenshot({path:path.join(out,'journal-'+slug+'-'+width+'.png'),animations:'disabled',fullPage:true});
         await Promise.all([
