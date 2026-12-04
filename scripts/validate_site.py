@@ -36,6 +36,7 @@ for path in SITE.rglob('*.html'):
         "guides/rules/sky-team/index.html": "KYO_EDITORIAL_SKYTEAM_PREVIEW",
         "guides/rules/catan/index.html": "KYO_EDITORIAL_CATAN_PREVIEW",
         "guides/rules/splendor/index.html": "KYO_EDITORIAL_SPLENDOR_PREVIEW",
+        "guides/rules/carcassonne/index.html": "KYO_EDITORIAL_CARCASSONNE_PREVIEW",
     }
     if rel in preview_flags:
         assert os.environ.get(preview_flags[rel]) == "1", (rel, "draft-only route leaked into a default build")

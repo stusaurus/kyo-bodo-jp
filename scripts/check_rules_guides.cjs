@@ -5,6 +5,7 @@ const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','exam
 if(process.env.KYO_EDITORIAL_SKYTEAM_PREVIEW==='1')all.push(['sky-team','sky-example']);
 if(process.env.KYO_EDITORIAL_CATAN_PREVIEW==='1')all.push(['catan','ct-example']);
 if(process.env.KYO_EDITORIAL_SPLENDOR_PREVIEW==='1')all.push(['splendor','sp-example']);
+if(process.env.KYO_EDITORIAL_CARCASSONNE_PREVIEW==='1')all.push(['carcassonne','ca-example']);
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -33,6 +34,20 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await tabs.last().click();const help=p.locator('#gb-end details');await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
   A.match(await p.locator('.gb-answer').textContent(),/白いおばけ/);
+ }
+ if(id==="carcassonne"){
+  const nav=p.locator('.ca-jump a');A.equal(await nav.count(),4);
+  for(const a of await nav.all()){const b=await a.boundingBox();A.ok(b&&b.width>=44&&b.height>=44,JSON.stringify({eng,width,b}));}
+  A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  A.ok(await p.locator('.ca-hero svg').isVisible());
+  A.equal(await p.locator('.ca-steps li').count(),3);
+  A.match(await p.locator('.ca-example').innerText(),/タイル3枚 → 3点/);
+  A.equal(await p.locator('.ca-score tbody tr').count(),3);
+  const faq=p.locator('#ca-turn details');await faq.locator('summary').press('Enter');A.equal(await faq.getAttribute('open'),'');
+  A.match(await faq.innerText(),/同数最多なら全員が満点/);
+  await faq.locator('summary').press('Enter');A.equal(await faq.getAttribute('open'),null);
+  const xml=await (await p.request.get(origin+'sitemap.xml')).text();
+  A.ok(!xml.includes('/guides/rules/carcassonne/'));A.ok(xml.includes('/journal/winter-game-gathering/'));
  }
  if(id==="splendor"){
   const nav=p.locator('.sp-index a');A.equal(await nav.count(),4);

@@ -24,7 +24,7 @@ EXPECTED = {
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
-    optional = {gid for gid in ("catan", "sky-team", "splendor") if gid in site.RULES_GUIDES}
+    optional = {gid for gid in ("catan", "sky-team", "splendor", "carcassonne") if gid in site.RULES_GUIDES}
     assert set(site.RULES_GUIDES) == set(EXPECTED) | optional == set(site.RULES_RENDERERS)
     for game, (anchor, illustration, detail) in EXPECTED.items():
         path = site.RULES_GUIDES[game]
@@ -201,3 +201,16 @@ def test_splendor_preview_shows_real_discount_conditions_without_public_route():
     assert site.SPLENDOR_PREVIEW == ('splendor' in site.RULES_GUIDES)
     if not site.SPLENDOR_PREVIEW:
         assert site.u(PATH) not in site.game_page(site.BY_ID['splendor'])
+
+
+def test_carcassonne21_explains_scoring_without_reusing_official_components():
+    from scripts.rules_carcassonne import JP, PATH, SUPPLEMENT, render_carcassonne_rules
+    html = render_carcassonne_rules(site.shell, site.u, site.asset)
+    assert 'noindex, nofollow' in html and '1枚1点' in html and '同数最多なら全員が満点' in html
+    assert 'タイル3枚 → 3点' in html and '周囲8枚' in html and '同梱の日本語説明書は未照合' in html
+    assert JP in html and SUPPLEMENT in html
+    article = re.search(r"<article\b.*?</article>", html, re.S).group()
+    assert not re.search(r"<(?:img|button|iframe|canvas|script)\b", article)
+    detail = site.game_page(site.BY_ID['carcassonne'])
+    assert site.CARCASSONNE_PREVIEW == ('carcassonne' in site.RULES_GUIDES)
+    assert site.CARCASSONNE_PREVIEW == (site.u(PATH) in detail)

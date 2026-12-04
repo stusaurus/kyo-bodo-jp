@@ -43,6 +43,7 @@ def test_generated_sitemap_includes_journal_and_rules_library_but_not_proof(tmp_
     monkeypatch.delenv("KYO_EDITORIAL_SKYTEAM_PREVIEW", raising=False)
     monkeypatch.delenv("KYO_EDITORIAL_CATAN_PREVIEW", raising=False)
     monkeypatch.delenv("KYO_EDITORIAL_SPLENDOR_PREVIEW", raising=False)
+    monkeypatch.delenv("KYO_EDITORIAL_CARCASSONNE_PREVIEW", raising=False)
     fresh = importlib.util.module_from_spec(SPEC)
     SPEC.loader.exec_module(fresh)
     monkeypatch.setattr(fresh, "SITE", tmp_path)
