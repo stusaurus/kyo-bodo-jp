@@ -17,6 +17,7 @@ EXPECTED = {
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
     "dobble": ("db-example", "db-cover", "カードの行き先が逆になる。"),
+    "codenames": ("cn-example", "cn-cover", "一言で、味方を何人見つけられる？"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -122,3 +123,10 @@ def test_dobble_standard_card_routing_and_japanese_primary_source():
                  "最初に自分の山をなくした人", "最も多く取った人",
                  "図は仕組みの説明用で、実物のカードではありません", JP_RULES, HJ_EDITION):
         assert fact in result
+
+def test_codenames_standard_turn_and_edition_sources():
+    from scripts.rules_codenames import HJ, EDITION, CGE
+    result = site.RULES_RENDERERS["codenames"](site.shell, site.u, site.asset)
+    for expected in (HJ, EDITION, CGE, "少なくとも1回", "数字＋1回まで", "先攻", "相手の最後の1枚", "選んだチームが即敗北"):
+        assert expected in result
+    assert '<canvas' not in result
