@@ -118,6 +118,19 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
         assert text in html
 
 
+def test_tied_maximum_fox_example_zeroes_a_single_card():
+    from scripts.rules_coyote import FOX_TIE_NUMBERS, FOX_TIE_TOTAL, challenger_loses
+    assert FOX_TIE_NUMBERS.count(max(FOX_TIE_NUMBERS)) == 2
+    assert FOX_TIE_TOTAL == 7
+    assert challenger_loses(7, FOX_TIE_TOTAL) and not challenger_loses(8, FOX_TIE_TOTAL)
+    html = site.RULES_RENDERERS["coyote"](site.shell, site.u, site.asset)
+    figure = re.search(r'<figure class="cy-fox-ledger".*?</figure>', html, re.S).group()
+    assert figure.count("<li") == 4 and figure.count('class="cy-fox-zero"') == 1
+    assert re.search(r'<del>5</del>[^<]*</small><strong>0</strong>', figure)
+    assert "0 ＋ 5 ＋ 2 ＝ <strong>7</strong>" in figure
+    assert "実物のカードではありません" in figure
+
+
 def test_dobble_standard_card_routing_and_japanese_primary_source():
     from scripts.rules_dobble import JP_RULES, HJ_EDITION
     result = site.RULES_RENDERERS["dobble"](site.shell, site.u, site.asset)

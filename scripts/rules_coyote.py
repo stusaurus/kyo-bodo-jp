@@ -6,6 +6,9 @@ RULES = "https://drive.google.com/file/d/1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT/view"
 FACES = (5, 3, 2, 1)
 EXACT = sum(FACES)
 
+FOX_TIE_NUMBERS = (5, 5, 2)
+FOX_TIE_TOTAL = sum(FOX_TIE_NUMBERS) - max(FOX_TIE_NUMBERS)
+
 def challenger_loses(guess, total):
     return guess <= total
 
@@ -16,6 +19,20 @@ CSS = """
 .cy-prep{list-style:none;padding:0;counter-reset:cy-step;display:grid;gap:9px;margin-top:12px!important}.cy-prep li{counter-increment:cy-step;position:relative;padding:0 0 5px 39px}.cy-prep li::before{content:counter(cy-step);position:absolute;left:0;top:0;width:29px;height:29px;display:grid;place-items:center;background:#e9d3ca;color:#61394a;border-radius:50%;font-weight:800}
 .cy-example{background:#2b2942;color:#fff3e4;border:1px solid #806477;border-radius:12px;padding:clamp(10px,3vw,20px)}.cy-ring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;align-items:center;justify-items:center;gap:4px;max-width:640px;margin:auto;background:radial-gradient(ellipse,#6a4655 0%,#48364e 51%,#312b46 52%,transparent 68%);padding:7px 0}.cy-face{min-width:50px;min-height:52px;display:grid;justify-items:center;align-content:center;padding:3px 2px;color:#f9e4cb;font-weight:750;font-size:.8rem}.cy-face strong{display:grid;place-items:center;margin:0;font-size:1.12rem;border-radius:50%;height:30px;width:30px;background:#ffd5a2;color:#402e42}.cy-face:nth-child(1){grid-column:2;grid-row:3}.cy-face:nth-child(1) strong{background:#675574;color:#fff5ee;border:1px dashed #fcceae}.cy-face:nth-child(2){grid-column:1;grid-row:2}.cy-face:nth-child(3){grid-column:2;grid-row:1}.cy-face:nth-child(4){grid-column:3;grid-row:2}.cy-ring p{grid-column:2;grid-row:2;text-align:center;font-size:.81rem;line-height:1.3;color:#ffead9}.cy-ring p strong{display:block;font-size:1.17rem}.cy-example figcaption{margin-top:10px;font-size:.86rem;color:#f4d9ce}
 .cy-reckon{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}.cy-reckon>div{background:#f4e3db;border-top:3px solid #895267;padding:10px}.cy-reckon>div+div{background:#e8dce9;border-color:#654970}.cy-reckon h3{line-height:1.3;margin-bottom:5px}.cy-special{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:10px 0}.cy-special>div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;border-bottom:1px solid #baa0a0;padding:6px 0}.cy-special dt{font-weight:800;color:#733d45}.cy-special dd{margin:0}.cy-guide aside{background:#f4e2d6;border-inline-start:4px solid #a36559;padding:10px 12px;margin-top:13px}.cy-guide footer{margin-top:25px;padding-top:12px;border-top:1px solid #a4888d;font-size:.88rem}.cy-guide footer a{min-height:44px;display:inline-flex;align-items:center;margin-right:13px}
+.cy-fox-ledger{position:relative;margin-top:16px!important;padding:clamp(12px,3vw,25px);border:1px solid #baa78d;border-radius:5px;background:#f3ead9;color:#272d27;overflow:hidden}
+.cy-fox-ledger .cy-fox-title{display:flex;gap:11px;align-items:center;margin:0 0 12px;line-height:1.35;font-size:clamp(1.04rem,2.5vw,1.3rem)}
+.cy-fox-mark{color:#853b28;background:#ead8bb;border:1px solid #c9ae8e;padding:4px;border-radius:50%;width:35px;height:35px;flex:0 0 auto}
+.cy-fox-ledger .cy-fox-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;gap:6px;margin:0;max-width:38rem}
+.cy-fox-slots li{min-width:0;display:grid;justify-items:center;align-content:center;gap:1px;background:#fff8e9;border:1px solid #c5b595;min-height:67px;padding:3px 1px;line-height:1.22;text-align:center}
+.cy-fox-slots strong{display:block;color:#202822;font-size:clamp(1.38rem,4vw,2.05rem);font-variant-numeric:tabular-nums}
+.cy-fox-slots small{font-size:.72rem;font-weight:700;color:#524439}
+.cy-fox-slots .cy-fox-zero{color:#812f25;background:#efddc9;border:2px solid #a35c45}
+.cy-fox-zero del{color:#553727;text-decoration-thickness:2px;font-size:.95rem;font-weight:750}
+.cy-fox-slots .cy-fox-trigger{background:#e5e8dc;border-style:dashed}
+.cy-fox-trigger b{color:#38443a;font-size:.88rem}
+.cy-fox-ledger .cy-fox-total{margin:10px 0 0;max-width:38rem;padding:8px 10px;background:#334137;color:#fcf4e5;border-radius:2px;font-weight:700;line-height:1.5}
+.cy-fox-total strong{color:#ffe9ba;font-size:1.18rem}
+.cy-fox-ledger figcaption{font-size:.86rem;color:#534a3c;margin-top:9px;max-width:37rem}
 @media(max-width:625px){.cy-hero,.cy-reckon,.cy-special{grid-template-columns:1fr}.cy-hero>div{padding:16px 13px 10px}.cy-dusk{min-height:0;height:auto;aspect-ratio:680/390}.cy-nav a{flex:1 1 30%;justify-content:center}.cy-reckon{gap:6px}.cy-face{min-width:48px}}
 """
 
@@ -38,7 +55,19 @@ def render_coyote_rules(shell, u, asset):
 <div class="cy-reckon"><div><h3>Bの宣言が11なら</h3><p>合計{EXACT}と同じなので、Bはオーバーしていません。疑ったCがライフを1失います。</p></div><div><h3>もしBの宣言が12なら</h3><p>合計{EXACT}を超えています。疑いが当たり、宣言したBがライフを1失います。</p></div></div>
 </section>
 <section id="cy-special"><p class="cy-kicker">04 / 公開後の計算</p><h2>見えた数字を足すだけとは限らない</h2>
-<dl class="cy-special"><div><dt>兵隊</dt><dd>−5や−10も符号どおり足します。</dd></div><div><dt>おばけ／夜</dt><dd>どちらも合計に加えません。夜が出た回が終わったら、すべてのナンバーカードを混ぜ直します。</dd></div><div><dt>酋長</dt><dd>基本カードの数値を2倍にします。マイナスも倍になります。</dd></div><div><dt>キツネ</dt><dd>この回の最大のコヨーテカードを0に。同じ最大値が複数でも、0になるのは1枚だけです。</dd></div><div><dt>ほらあな</dt><dd>公開後の計算で、持ち主が山札から1枚引き、その数を加えます。</dd></div></dl><aside><strong>計算例：</strong>20、2、−5と酋長の札なら、（20＋2−5）×2＝34。仮面カードを使う追加ルールは、基本に慣れてから公式説明書で確認できます。</aside></section>
+<dl class="cy-special"><div><dt>兵隊</dt><dd>−5や−10も符号どおり足します。</dd></div><div><dt>おばけ／夜</dt><dd>どちらも合計に加えません。夜が出た回が終わったら、すべてのナンバーカードを混ぜ直します。</dd></div><div><dt>酋長</dt><dd>基本カードの数値を2倍にします。マイナスも倍になります。</dd></div><div><dt>キツネ</dt><dd>この回の最大のコヨーテカードを0に。同じ最大値が複数でも、0になるのは1枚だけです。</dd></div><div><dt>ほらあな</dt><dd>公開後の計算で、持ち主が山札から1枚引き、その数を加えます。</dd></div></dl>
+<figure class="cy-fox-ledger" aria-labelledby="cy-fox-title">
+<h3 id="cy-fox-title" class="cy-fox-title"><svg class="cy-fox-mark" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l9 7h4l9-7-2 13-9 7-9-7zM10 17l2 1m8-1-2 1m-5 4 2 1 2-1"/></svg>最大値が2枚。片方だけ0</h3>
+<ol class="cy-fox-slots" aria-label="4人の公開札と計算に使う数字">
+<li class="cy-fox-zero"><small><del>{FOX_TIE_NUMBERS[0]}</del> →</small><strong>0</strong><small>片方だけ</small></li>
+<li><small>もう片方</small><strong>{FOX_TIE_NUMBERS[1]}</strong><small>そのまま</small></li>
+<li><small>別の数字</small><strong>{FOX_TIE_NUMBERS[2]}</strong><small>そのまま</small></li>
+<li class="cy-fox-trigger"><b>キツネ</b><small>数字は<br>足さない</small></li>
+</ol>
+<p class="cy-fox-total">0 ＋ {FOX_TIE_NUMBERS[1]} ＋ {FOX_TIE_NUMBERS[2]} ＝ <strong>{FOX_TIE_TOTAL}</strong> <span>（公開後の合計）</span></p>
+<figcaption>この例で宣言が7なら、同じなので疑った人が失点。8なら合計を超えたので、宣言した人が失点。数字の枠は計算用で、実物のカードではありません。</figcaption>
+</figure>
+<aside><strong>別の計算例：</strong>20、2、−5と酋長の札なら、（20＋2−5）×2＝34。仮面カードを使う追加ルールは、基本に慣れてから公式説明書で確認できます。</aside></section>
 <section id="cy-end"><p class="cy-kicker">05 / 次の回と終了</p><h2>3回の負けで脱落。最後の1人が勝ち</h2><p>使った数字札は捨て、全員に新しい札を1枚ずつ。足りなければ捨て札を混ぜ直します。次の回は直前に負けた人から。負けた人が脱落した場合は、その回の勝者から始まります。</p><p>ライフが0になると脱落し、最後まで残った1人が勝ちです。3〜4人で遊ぶときは、公式説明書にライフを増やす遊び方も載っています。</p></section>
 <footer><p>ニューゲームズオーダーの日本語版・基本ゲーム。商品画像や購入先は作品情報ページで確認できます。</p><a href="{u('games/coyote/')}">コヨーテの作品情報に戻る</a><a href="{JP}">出版社の製品案内とFAQ</a><a href="{RULES}">出版社公開の日本語説明書</a></footer>
 </article>''', PATH, extra=f"<style>{CSS}</style>")

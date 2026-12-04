@@ -32,6 +32,20 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   A.ok(await score.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   await score.screenshot({path:out+'/'+eng+'-patchwork-seven-'+width+'.png',animations:'disabled'});
  }
+ if(id==="coyote"){
+  const jump=p.locator('.cy-nav a[href="#cy-special"]'),rect=await jump.boundingBox();
+  A.ok(rect&&rect.height>=44&&rect.width>=44);
+  await jump.click();await p.waitForURL('**/#cy-special');
+  const fox=p.locator('.cy-fox-ledger');await fox.waitFor({state:'visible'});
+  A.equal(await fox.getByRole('heading',{name:'最大値が2枚。片方だけ0'}).count(),1);
+  A.equal(await fox.locator('.cy-fox-slots li').count(),4);
+  A.equal(await fox.locator('.cy-fox-zero').count(),1);
+  A.deepEqual(await fox.locator('.cy-fox-slots strong').allTextContents(),['0','5','2']);
+  A.match(await fox.locator('.cy-fox-total').textContent(),/0 ＋ 5 ＋ 2 ＝ 7/);
+  A.match(await fox.locator('figcaption').textContent(),/宣言が7なら.*8なら/);
+  A.ok(await fox.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await fox.screenshot({path:out+'/'+eng+'-coyote-fox-'+width+'.png',animations:'disabled'});
+ }
  if(id==="bandido"){
   const jump=p.locator('.bd-toc a[href="#turn"]'),rect=await jump.boundingBox();
   A.ok(rect&&rect.height>=44&&rect.width>=44);
