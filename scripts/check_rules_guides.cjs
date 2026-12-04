@@ -1,7 +1,7 @@
 const pw=require(process.env.PW_WRAPPER||'playwright'),http=require('node:http'),fs=require('node:fs'),path=require('node:path'),A=require('node:assert/strict');
 const root=path.resolve('site'),prefix='/kyo-bodo-jp/',eng=process.env.ENGINE||'chromium';
 const out=path.resolve('audit-results/rules-guides');
-const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example'],['coyote','cy-example'],['dobble','db-example'],['codenames','cn-example'],['word-basket','wb-example']];
+const all=[['lost-cities','example'],['patchwork','pw-example'],['bandido','example'],['scout','sc-example'],['love-letter','example'],['the-mind','mind-example'],['lama','lama-score'],['the-game','tg-example'],['coyote','cy-example'],['dobble','db-example'],['codenames','cn-example'],['word-basket','wb-example'],['geistesblitz','gb-example']];
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -24,6 +24,12 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await help.locator("summary").press("Enter");A.equal(await help.getAttribute("open"),"");
   await help.locator("summary").press("Enter");A.equal(await help.getAttribute("open"),null);
   A.ok(await p.locator('svg[aria-labelledby="wb-ill"]').isVisible());
+ }
+ if(id==="geistesblitz"){
+  const tabs=p.locator('.gb-tabs a');A.equal(await tabs.count(),3);for(const a of await tabs.all()){const rect=await a.boundingBox();A.ok(rect&&rect.height>=44&&rect.width>=44);}
+  await tabs.last().click();const help=p.locator('#gb-end details');await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
+  await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
+  A.match(await p.locator('.gb-answer').textContent(),/白いおばけ/);
  }
  const link=p.locator('nav a[href="#'+example+'"]').first();await link.waitFor({state:"visible"});const box=await link.boundingBox();A.ok(box&&box.height>=44,JSON.stringify({id,eng,width,box}));
  await link.click();A.equal(new URL(p.url()).hash,'#'+example);

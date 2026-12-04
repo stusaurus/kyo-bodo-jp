@@ -26,6 +26,8 @@ from scripts.rules_codenames import PATH as CODENAMES_RULES_PATH, render_codenam
 
 from scripts.rules_word_basket import PATH as WORD_BASKET_RULES_PATH, render_word_basket_rules
 
+from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
+
 RULES_GUIDES = {
     **EXPEDITION_GUIDES,
     "patchwork": "guides/rules/patchwork/",
@@ -41,6 +43,7 @@ RULES_GUIDES = {
     "dobble": DOBBLE_RULES_PATH,
     "codenames": CODENAMES_RULES_PATH,
     "word-basket": WORD_BASKET_RULES_PATH,
+    "geistesblitz": GEISTESBLITZ_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -57,6 +60,7 @@ RULES_RENDERERS = {
     "dobble": render_dobble_rules,
     "codenames": render_codenames_rules,
     "word-basket": render_word_basket_rules,
+    "geistesblitz": render_geistesblitz_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")

@@ -17,6 +17,7 @@ EXPECTED = {
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
     "dobble": ("db-example", "db-cover", "カードの行き先が逆になる。"),
+    "geistesblitz": ("gb-example", "gb-hero", "同じコマを取る？ 写っていないコマを探す？"),
     "word-basket": ("wb-example", "wb-cover", "順番はない。言葉を見つけた人から。"),
     "codenames": ("cn-example", "cn-cover", "一言で、味方を何人見つけられる？"),
 }
@@ -140,3 +141,10 @@ def test_word_basket_standard_end_and_publisher():
         assert expected in result
     assert result.count("<details>") == 4
     assert "商品画像ではありません" in result
+
+
+def test_geistesblitz_standard_distinguishes_match_and_absent_candidates():
+    from scripts.rules_geistesblitz import JP, PDF
+    result = site.RULES_RENDERERS["geistesblitz"](site.shell, site.u, site.asset)
+    for word in (JP, PDF, "青い本 ＋ 白いネズミ", "赤い本 ＋ 緑のネズミ", "白いおばけ", "色も形も写っていない", "色も形も同じ", "コマを取らずに答えを声に出します"):
+        assert word in result
