@@ -20,6 +20,19 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  A.equal(await p.locator('a[data-affiliate]').count(),0);
  A.ok((await p.locator('link[rel=canonical]').getAttribute('href')).endsWith('/guides/rules/'+id+'/'));
  A.equal(await p.locator('article canvas,article iframe,article button').count(),0);
+ if(id==="dobble"){
+  const jump=p.locator('.db-toc a[href="#db-modes"]'),r=await jump.boundingBox();A.ok(r&&r.height>=44&&r.width>=44);
+  await jump.click();await p.waitForURL('**/#db-modes');
+  const f=p.locator('.db-proof');await f.waitFor({state:'visible'});
+  const panels=f.locator('.db-proof-panel');A.equal(await panels.count(),2);
+  A.deepEqual(await panels.first().locator('[data-symbol]').evaluateAll(n=>n.map(e=>e.dataset.symbol)),['wave','diamond','wave','ring','diamond','ring']);
+  A.deepEqual(await panels.last().locator('[data-symbol]').evaluateAll(n=>n.map(e=>e.dataset.symbol)),['wave','wave','wave']);
+  A.equal(await f.getByRole('heading',{name:'不成立：組ごとに印が違う'}).count(),1);
+  A.equal(await f.getByRole('heading',{name:'成立：同じ印が3枚にある'}).count(),1);
+  A.ok(await f.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  A.equal(await f.locator('.db-proof-pair').evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length),width<=580?1:2);
+  await f.screenshot({path:out+'/'+eng+'-dobble-three-'+width+'.png',animations:'disabled'});
+ }
  if(id==="lama"){
   const jump=p.locator('.lama-nav a[href="#lama-turn"]'),r=await jump.boundingBox();
   A.ok(r&&r.width>=44&&r.height>=44);await jump.click();await p.waitForURL('**/#lama-turn');

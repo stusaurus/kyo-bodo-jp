@@ -21,6 +21,41 @@ MATCH=f'''<svg role="img" aria-label="色と形が同じ青い三本波だけが
  <g stroke="#fff2c1" stroke-width="2"><path d="M233 40v20m-10-10h20m-28 113v18m-9-9h18m21-28v12m-6-6h12"/></g>
 </svg>'''
 
+# Each diagram shows only the relevant markers, not all eight printed symbols.
+THREE_MARKS = {
+    "wave": ("青い三本波", '<path d="M2 5q4-5 8 0t8 0 M2 10q4-5 8 0t8 0 M2 15q4-5 8 0t8 0" stroke="#2454a6" stroke-width="2" fill="none" stroke-linecap="round"/>'),
+    "diamond": ("赤いひし形", '<path d="M10 1 19 10 10 19 1 10Z" fill="#a24545"/><path d="M10 5 15 10 10 15 5 10Z" fill="none" stroke="#fff4e5"/>'),
+    "ring": ("金色の二重輪", '<path d="M10 1a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" fill="#86601b" fill-rule="evenodd"/>'),
+}
+THREE_MISMATCH = (("wave", "diamond"), ("wave", "ring"), ("diamond", "ring"))
+THREE_MATCH = (("wave",), ("wave",), ("wave",))
+
+
+def _three_mark(key):
+    name, drawing = THREE_MARKS[key]
+    return f'<svg class="db-proof-mark" data-symbol="{key}" role="img" aria-label="{name}" viewBox="0 0 20 20">{drawing}</svg>'
+
+
+def _three_sample(rows):
+    return '<ol class="db-proof-rows" aria-label="関連する印だけを抜き出した3枚の見本">' + ''.join(
+        f'<li><b>{label}</b><span>{"".join(_three_mark(key) for key in keys)}</span></li>'
+        for label, keys in zip("ABC", rows)
+    ) + '</ol>'
+
+
+def _three_proof():
+    return f"""<figure class="db-proof" aria-labelledby="db-proof-title">
+<h3 id="db-proof-title">「2枚ずつ一致」と「3枚すべてで一致」は別</h3>
+<div class="db-proof-pair">
+<section class="db-proof-panel"><h4>不成立：組ごとに印が違う</h4>{_three_sample(THREE_MISMATCH)}
+<ul class="db-proof-links"><li>AとB：青い三本波</li><li>AとC：赤いひし形</li><li>BとC：金色の二重輪</li></ul>
+<p><strong>どの印も3枚すべてにはない</strong>ので、札は取りません。</p></section>
+<section class="db-proof-panel"><h4>成立：同じ印が3枚にある</h4>{_three_sample(THREE_MATCH)}
+<p class="db-proof-result">A・B・C：青い三本波</p>
+<p><strong>青い三本波は3枚すべてにある</strong>ので、声に出して3枚を取ります。</p></section>
+</div><figcaption>比べる印だけを抜き出しています。実物の札や実際の図柄ではありません。</figcaption></figure>"""
+
+
 CSS="""
 .db-guide{--db-ink:#322339;--db-invert:#fff9ef;--db-purple:#563f67;--db-blue:#224f9f;--db-edge:#cdb9cb;margin:26px auto 55px;max-width:1010px;padding:0 clamp(10px,3.2vw,32px);font-size:16px;line-height:1.66;color:var(--db-ink)}
 .db-guide *{box-sizing:border-box}.db-guide :is(h1,h2,h3,p,figure,dl,dd){margin:0}
@@ -46,6 +81,19 @@ CSS="""
 .db-other{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.db-other>div{padding:10px 0 10px 10px;border-left:3px solid #a987a9}
 .db-other .db-flow{border-block-start:0;margin:6px 0;font-size:.79rem;min-height:38px}.db-other h3{color:#563d67;margin-bottom:4px}.db-guide .db-sources{padding:14px 0;background:none;border:0;font-size:.84rem;color:#473951}
 .db-sources a{display:inline-flex;align-items:center;min-height:44px;margin-right:12px}.db-note{margin-top:10px!important;color:#53415b}.db-guide summary{min-height:44px;display:list-item;padding-block:8px;cursor:pointer;text-decoration:underline;text-underline-offset:.2em}.db-guide summary:focus-visible{outline:3px solid #245cb2;outline-offset:2px}
+.db-proof{margin:20px 0 0!important;padding:clamp(11px,2.5vw,24px);border:1px solid #cab3cb;background:#f5edf3;border-radius:4px 23px 4px 4px}
+.db-proof h3{margin:0 0 12px}.db-proof-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.db-proof-panel{padding:12px;background:#fffaf2;border-top:3px solid #a24545;min-width:0}
+.db-proof-panel+.db-proof-panel{border-color:#365d9b;background:#f6f8fd}
+.db-proof h4{font-size:1rem;line-height:1.4;margin:0 0 10px;color:#593548}
+.db-proof-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:0;padding:0;gap:5px}
+.db-proof-rows li{border-bottom:2px solid #ccc1c8;background:#fff;display:grid;justify-items:center;min-width:0;padding:4px 2px 7px}
+.db-proof-rows b{font-size:.8rem;text-align:center}.db-proof-rows span{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;min-height:24px}
+.db-proof-mark{display:block;width:clamp(14px,4.8vw,22px);height:clamp(14px,4.8vw,22px);flex:0 0 auto}
+.db-proof-panel+.db-proof-panel li:nth-child(2) svg{transform:scale(.74)}.db-proof-panel+.db-proof-panel li:nth-child(3) svg{transform:scale(.86) rotate(-6deg)}
+.db-proof-links{font-size:.875rem;padding-left:1.25em;margin:8px 0}.db-proof-result{margin:8px 0!important;font-weight:770;color:#254e99}.db-proof-panel p{font-size:.95rem}
+.db-proof figcaption{font-size:.82rem;margin-top:9px;color:#534052}
+@media(max-width:580px){.db-proof-pair{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:580px){.db-guide{margin-top:14px}.db-cover{grid-template-columns:minmax(0,1fr)}.db-cover svg{max-height:165px}.db-cover figcaption{margin-top:-4px}.db-move,.db-other{grid-template-columns:minmax(0,1fr)}.db-toc{gap:0 11px}.db-toc a:nth-child(n){font-size:.83rem}.db-section{scroll-margin-top:93px}.db-guide .db-mast{padding:13px}}
 """
 def render_dobble_rules(shell,u,asset):
@@ -78,7 +126,7 @@ def render_dobble_rules(shell,u,asset):
  <div><h3>毒された贈り物</h3><div class="db-flow" aria-label="中央から相手の上へ"><span>中央</span><i aria-hidden="true">→</i><span>相手の上へ</span></div><p>各自1枚を裏向き、残りは中央に表向き。合図で手元の札を表にします。自分の札ではなく、中央と相手の一番上を見ます。宣言できたら中央の札をその相手に重ねます。中央が空になった時、目の前の枚数が最少なら勝ち。</p></div>
  <div><h3>スリーカード</h3><div class="db-flow" aria-label="場の3枚を自分の得点へ"><span>場の3枚</span><i aria-hidden="true">→</i><span>自分の得点へ</span></div><p>裏向きの山から9枚を表に並べます。同じ印がある3枚を見つけて宣言し、確認してから3枚を取って補充。表の札が8枚以下になった時、または共通する3枚がなくなった時に終了。最も多く取った人が勝ち。</p></div>
 </div>
-<p class="db-note">スリーカードでは、2枚ずつで別の印が一致しても得点にはなりません。同じ1種類が3枚すべてにあることを確かめます。</p>
+{_three_proof()}
 </section>
 <section id="db-finish" class="db-section" aria-labelledby="db-end-title"><p class="db-kicker">04 / 判定に迷ったら</p><h2 id="db-end-title">声が重なったら？</h2>
 <p>宣言が同時なら、その遊び方で先に札を取る・置く動作をした人が優先です。5種すべてを順に遊ぶ必要はありません。</p>

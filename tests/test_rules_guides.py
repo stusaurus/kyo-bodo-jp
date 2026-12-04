@@ -153,6 +153,20 @@ def test_dobble_standard_card_routing_and_japanese_primary_source():
                  "図は仕組みの説明用で、実物のカードではありません", JP_RULES, HJ_EDITION):
         assert fact in result
 
+def test_dobble_three_cards_require_one_symbol_shared_by_all_three():
+    from itertools import combinations
+    from scripts.rules_dobble import THREE_MISMATCH, THREE_MATCH
+    bad, good = (list(map(set, rows)) for rows in (THREE_MISMATCH, THREE_MATCH))
+    assert all(len(a & b) == 1 for a, b in combinations(bad, 2))
+    assert not set.intersection(*bad)
+    assert set.intersection(*good) == {"wave"}
+    result = site.RULES_RENDERERS["dobble"](site.shell, site.u, site.asset)
+    for text in ("不成立：組ごとに印が違う", "成立：同じ印が3枚にある", "AとC：赤いひし形",
+                 "青い三本波は3枚すべてにある", "比べる印だけを抜き出しています"):
+        assert text in result
+    assert '<button' not in result.split('<article class="db-guide"', 1)[1].split("</article>", 1)[0]
+
+
 def test_codenames_standard_turn_and_edition_sources():
     from scripts.rules_codenames import HJ, EDITION, CGE
     result = site.RULES_RENDERERS["codenames"](site.shell, site.u, site.asset)
