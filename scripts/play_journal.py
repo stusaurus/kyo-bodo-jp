@@ -39,6 +39,19 @@ JOURNAL = (
         ),
         "links": (("scenes/large-group/", "大人数で遊べる作品を探す"), ("scenes/short/", "短時間で遊べる作品を探す"), ("scenes/family/", "家族向けの作品を探す")),
     },
+    {
+        "slug": "two-dice-probability",
+        "title": "サイコロ2個の不思議｜なぜ合計7が出やすい？",
+        "label": "ゲームの豆知識",
+        "intro": "2個のサイコロを振ると、合計2から12までの出やすさは同じではありません。36通りの組み合わせと、実際に振る実験で確かめてみましょう。",
+        "sections": (
+            ("2個なら、組み合わせは36通り", "偏りのない6面サイコロを独立に振ると、1個目の6通りそれぞれに2個目の6通りがあるので36通り。赤の1・青の6と、赤の6・青の1は別の組み合わせです。"),
+            ("合計7は6通り、合計2は1通り", "合計7になるのは1と6、2と5、3と4、4と3、5と2、6と1の6通り。確率は6/36、約16.7%です。合計2と12はそれぞれ1/36、約2.8%。合計の確率を並べると7を頂点に左右対称になります。"),
+            ("出やすさと、次の1回は別の話", "何回も振ると実測の割合は理論値に近づく傾向がありますが、少ない回数では偏ることがあります。直前に7が何度出ても、独立な次の1回で7が出る確率は変わりません。"),
+            ("ゲームで使うなら、得られるものも考える", "例えば、合計7で1点、合計12で10点という架空のルールなら、1回あたりの平均得点はそれぞれ6/36点と10/36点。出やすさだけでなく、成功時の得点、失敗の影響、残り手番などを合わせて考えると選択の面白さが見えてきます。実際のゲームではその作品のルールを確認してください。"),
+        ),
+        "links": (("games/catan/", "カタンの作品情報を見る"), ("scenes/family/", "家族で遊べる作品を探す")),
+    },
 )
 
 def journal_paths():
@@ -93,6 +106,17 @@ def journal_art(article):
         <g transform="translate(82 22) rotate(10 30 49)"><rect width="61" height="98" rx="6" fill="#dba96c" stroke="#916541" stroke-width="2"/><path d="M30 25l18 24-18 24-18-24z" fill="#f9eccb"/></g></g>
         <g transform="translate(551 200)"><ellipse cx="0" cy="45" rx="38" ry="14" fill="#8e694e" opacity=".28"/><ellipse rx="28" ry="24" fill="#faf2dd" stroke="#947252" stroke-width="2"/><ellipse rx="22" ry="18" fill="#966047"/><path d="M29-7q27-5 25 12t-26 13" fill="none" stroke="#faf2dd" stroke-width="8"/><path d="M-8-35q-12-14 0-24M9-35q12-14 0-24" stroke="#f8f2de" stroke-width="3" opacity=".8" fill="none"/></g>
         <g fill="#77917a" stroke="#526b55" stroke-width="1.5"><path d="M0 344q50-32 95-24l-31 18 36 11-43 4-21 7H0z"/><path d="M640 318q-43-12-78 15l36 2-19 21 30-8 31 12z"/></g><g fill="#a85642"><circle cx="38" cy="342" r="7"/><circle cx="52" cy="349" r="6"/><circle cx="607" cy="337" r="7"/></g>'''
+    elif article["slug"] == "two-dice-probability":
+        label = "二色のサイコロと、合計7を頂点とする36通りの分布"
+        bars = "".join(f'<rect x="{326+i*23}" y="{274-n*22}" width="17" height="{n*22}" rx="4" fill="{"#bd724b" if i==5 else "#577d70"}"/>' for i,n in enumerate(dice_counts()))
+        art = '''<rect width="640" height="360" fill="#e8cda6"/><path d="M0 85h640M0 210h640M0 335h640" stroke="#b68c62" stroke-opacity=".3" stroke-width="3"/>
+        <rect x="27" y="29" width="586" height="302" rx="24" fill="#fff1d6" stroke="#ac8965" stroke-width="2"/>
+        <ellipse cx="161" cy="266" rx="115" ry="30" fill="#c8ad87" opacity=".45"/>
+        <g transform="translate(72 83) rotate(-12 52 52)"><rect x="5" y="10" width="104" height="104" rx="19" fill="#986348"/><rect width="104" height="104" rx="19" fill="#cb7954" stroke="#945638" stroke-width="2"/><circle cx="52" cy="52" r="10" fill="#fff4dc"/><path d="M15 30V17H30" stroke="#f8bd8f" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(159 155) rotate(10 52 52)"><rect x="5" y="10" width="104" height="104" rx="19" fill="#355a51"/><rect width="104" height="104" rx="19" fill="#648d7e" stroke="#345b50" stroke-width="2"/><g fill="#fff4dc"><circle cx="29" cy="25" r="7"/><circle cx="75" cy="25" r="7"/><circle cx="29" cy="52" r="7"/><circle cx="75" cy="52" r="7"/><circle cx="29" cy="79" r="7"/><circle cx="75" cy="79" r="7"/></g></g>
+        <path d="M316 274h260M316 230h260M316 186h260M316 142h260" stroke="#d5bc98" stroke-width="2"/>
+        <g fill="#6c5340" font-family="sans-serif" font-size="24" font-weight="bold"><text x="322" y="88">36</text><text x="372" y="88" font-size="15">通り</text></g>
+        ''' + bars + '''<path d="M316 274h260" stroke="#92785a" stroke-width="2"/><g fill="#6c5340" font-family="sans-serif" font-size="13" text-anchor="middle"><text x="335" y="294">2</text><text x="450" y="294">7</text><text x="565" y="294">12</text></g>'''
     else:
         raise ValueError("Missing original journal artwork: " + article["slug"])
     return f'<svg class="journal-art" viewBox="0 0 640 360" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">{art}</svg>'
@@ -116,9 +140,37 @@ def journal_home(u, e):
 def render_journal(shell, u, e):
     body = ('<section class="page-hero journal-index-hero"><div class="eyebrow">PLAY JOURNAL</div>'
             '<h1>遊びの読み物</h1><p>家にあるゲームをもっと楽しむための工夫。'
-            'ルール説明、家族で遊ぶ時間、季節の集まりなど、今日から試せる方法を紹介します。</p></section>'
+            'ルール説明、家族で遊ぶ時間、季節の集まり、ゲームの豆知識など、今日から試せる方法を紹介します。</p></section>'
             '<section class="section"><h2>読み物一覧</h2>' + journal_cards(u, e) + '</section>')
-    return shell("ボードゲームの楽しみ方｜遊びの読み物", "初めての人へのルール説明、家族のボードゲーム時間、年末年始の集まりを楽しむ工夫。", body, "journal/")
+    return shell("ボードゲームの楽しみ方｜遊びの読み物", "初めての人へのルール説明、家族のボードゲーム時間、季節の集まり、ゲームの豆知識。", body, "journal/")
+
+def dice_counts():
+    return tuple(sum(a+b == total for a in range(1, 7) for b in range(1, 7)) for total in range(2, 13))
+
+
+def dice_experiment():
+    # Static exact probabilities are available with or without JS.
+    rows = "".join(
+        f'<tr data-sum="{total}"><th scope="row">{total}</th><td>{n}/36</td>'
+        f'<td>{n/36*100:.1f}%</td><td data-observed>0</td><td data-share>—</td></tr>'
+        for total, n in enumerate(dice_counts(), 2)
+    )
+    return '''<section id="dice-lab" aria-labelledby="dice-lab-title" style="margin:32px 0;padding:16px;border:1px solid #ddcbb6;border-radius:16px;background:#fffdf7">
+    <h2 id="dice-lab-title">実験：2個のサイコロを振ってみよう</h2>
+    <p>理論値と実験結果を比べましょう。結果はこのページ内だけに記録されます。</p>
+    <div id="dice-controls" hidden>
+      <p style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-roll="1">1回振る</button><button class="btn secondary" type="button" data-roll="100">100回振る</button><button class="btn secondary" type="button" data-reset>リセット</button></p>
+      <p role="status" id="dice-status">まだ振っていません（0回）</p>
+    </div>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px;text-align:right;table-layout:fixed"><caption>合計ごとの理論値と実測値（理論値の割合は小数第1位に丸めています）</caption><thead><tr><th scope="col">合計</th><th scope="col">通り数</th><th scope="col">理論%</th><th scope="col">回数</th><th scope="col">実測%</th></tr></thead><tbody>''' + rows + '''</tbody></table></div>
+    <noscript><p>JavaScriptを有効にすると実験できます。理論値は上の表で確認できます。</p></noscript>
+    <script>
+    (()=>{const lab=document.getElementById('dice-lab'),controls=lab.querySelector('#dice-controls'),status=lab.querySelector('#dice-status'),rows=[...lab.querySelectorAll('tr[data-sum]')];let count=0;const observed=Array(11).fill(0);
+    const draw=()=>{rows.forEach((row,i)=>{row.querySelector('[data-observed]').textContent=observed[i];row.querySelector('[data-share]').textContent=count?(observed[i]*100/count).toFixed(1)+'%':'—';});};
+    controls.querySelectorAll('[data-roll]').forEach(button=>button.addEventListener('click',()=>{let a,b;const n=Number(button.dataset.roll);for(let i=0;i<n;i++){a=1+Math.floor(Math.random()*6);b=1+Math.floor(Math.random()*6);observed[a+b-2]++;count++;}draw();status.textContent='合計 '+count+'回 ／ 最後の出目 '+a+' + '+b+' = '+(a+b);}));
+    controls.querySelector('[data-reset]').addEventListener('click',()=>{count=0;observed.fill(0);draw();status.textContent='まだ振っていません（0回）';});controls.hidden=false;})();
+    </script></section>'''
+
 
 def render_article(article, shell, u, e):
     body = (f'<section class="page-hero journal-hero"><div class="breadcrumb"><a href="{u()}">ホーム</a> / '
@@ -128,7 +180,7 @@ def render_article(article, shell, u, e):
             '<article class="section journal-body"><div class="journal-tips">' + "".join(
                 f'<section class="step-card"><span class="step-no">{i:02}</span><h2>{e(title)}</h2><p>{e(body)}</p></section>'
                 for i, (title, body) in enumerate(article["sections"], 1)
-            ) + '</div><p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
+            ) + '</div>' + (dice_experiment() if article["slug"] == "two-dice-probability" else "") + '<p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
             '</article><section class="section"><h2>次に遊ぶ作品を探すなら</h2><p>' +
             ' ／ '.join(f'<a class="text-link" href="{u(path)}">{e(label)}</a>' for path,label in article["links"]) +
             '</p></section><section class="section journal-related"><h2>次に読みたい記事</h2>' +
