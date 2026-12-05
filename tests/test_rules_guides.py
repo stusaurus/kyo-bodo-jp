@@ -104,3 +104,9 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
                  "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
                  "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
         assert text in html
+    assert html.index('A：最初の宣言') < html.index('B：さらに上げる') < html.index('C：Bを疑う')
+    assert html.index('C：Bを疑う') < html.index('全員の札を公開</b>') < html.index('疑ったCがライフを1')
+    assert '<strong>5</strong> ＋ 3 ＋ 2 ＋ 1 ＝ <strong>11</strong>' in html
+    assert '<del>5</del> →</small><strong>0</strong>' in html
+    assert '0 ＋ 5 ＋ 2 ＝ <strong>7</strong>' in html
+    assert 'cy-dusk' in html and 'data-editorial-art=' not in html
