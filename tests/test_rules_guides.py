@@ -130,6 +130,16 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
         assert text in html
 
 
+def test_coyote_reading_order_tells_hidden_from_revealed_and_outcomes():
+    html = site.RULES_RENDERERS["coyote"](site.shell, site.u, site.asset)
+    sequence = re.search(r'<ol class="cy-sequence".*?</ol>', html, re.S).group()
+    assert re.findall(r'<strong>(.*?)</strong>', sequence) == ["8", "11", "コヨーテ！"]
+    assert sequence.index("A：") < sequence.index("B：") < sequence.index("C：")
+    assert "5</strong> ＋ 3 ＋ 2 ＋ 1 ＝ <strong>11" in html
+    assert "11 ＝ 11 ｜ 同じ" in html and "12 ＞ 11 ｜ 超えた" in html
+    assert "C：直前のBを疑う" in html
+
+
 def test_tied_maximum_fox_example_zeroes_a_single_card():
     from scripts.rules_coyote import FOX_TIE_NUMBERS, FOX_TIE_TOTAL, challenger_loses
     assert FOX_TIE_NUMBERS.count(max(FOX_TIE_NUMBERS)) == 2

@@ -89,6 +89,15 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await score.screenshot({path:out+'/'+eng+'-patchwork-seven-'+width+'.png',animations:'disabled'});
  }
  if(id==="coyote"){
+  const start=p.locator('.cy-nav a[href="#cy-example"]'),startBox=await start.boundingBox();
+  A.ok(startBox&&startBox.height>=44&&startBox.width>=44);
+  await start.click();await p.waitForURL('**/#cy-example');
+  const scene=p.locator('#cy-example');
+  A.deepEqual(await scene.locator('.cy-sequence strong').allTextContents(),['8','11','コヨーテ！']);
+  A.match(await scene.locator('.cy-reveal-line').textContent(),/5 ＋ 3 ＋ 2 ＋ 1 ＝ 11/);
+  A.deepEqual(await scene.locator('.cy-reckon .cy-role strong').allTextContents(),['疑ったCがライフを1','宣言したBがライフを1']);
+  A.ok(await scene.evaluate(x=>x.scrollWidth<=x.clientWidth+1));
+  await scene.screenshot({path:out+'/'+eng+'-coyote-declaration-flow-'+width+'.png',animations:'disabled'});
   const jump=p.locator('.cy-nav a[href="#cy-special"]'),rect=await jump.boundingBox();
   A.ok(rect&&rect.height>=44&&rect.width>=44);
   await jump.click();await p.waitForURL('**/#cy-special');
