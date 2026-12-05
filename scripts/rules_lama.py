@@ -10,7 +10,7 @@ STYLE = """
 .lama-guide{--ink:#30251c;--paper:#f7efdc;--clay:#8d462f;--fur:#d6b17d;--moss:#4c573d;max-width:1130px;margin:16px auto 58px;padding:0 clamp(10px,3.7vw,28px);font-size:1rem;line-height:1.68;color:var(--ink)}
 .lama-guide *{box-sizing:border-box}.lama-guide :is(h1,h2,h3,figure,p,ol){margin:0}.lama-guide a{color:#783a29;text-underline-offset:.21em}.lama-guide a:focus-visible{outline:3px solid #7d462b;outline-offset:3px}
 .lama-head{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.28fr);background:#f3e4ca;border:1px solid #d2b897;border-radius:6px 6px 32px 6px;overflow:hidden;align-items:center}
-.lama-head section{padding:clamp(17px,4vw,40px)}.lama-head h1{font-size:clamp(31px,5vw,66px);line-height:1.05;margin:.22em 0 .35em}.lama-kicker{font-size:.78rem;font-weight:800;letter-spacing:.11em;color:#793d29}
+.lama-head section{padding:clamp(17px,4vw,40px)}.lama-head h1{font-size:clamp(31px,4.5vw,56px);line-height:1.05;margin:.22em 0 .35em}.lama-kicker{font-size:.78rem;font-weight:800;letter-spacing:.11em;color:#793d29}
 .lama-scene{display:block;width:100%;height:auto;aspect-ratio:540/290;object-fit:contain}
 .lama-nav{display:flex;flex-wrap:wrap;gap:0 19px;border-bottom:2px solid #b48c66}.lama-guide .lama-nav a{min-height:44px;display:inline-flex;align-items:center;font-size:.87rem;font-weight:790}
 .lama-leg{margin-top:24px;scroll-margin-top:22px}.lama-guide h2{font-size:clamp(22px,3.4vw,37px);line-height:1.24;margin:6px 0 12px}.lama-leg>p+p{margin-top:8px}
