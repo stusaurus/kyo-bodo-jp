@@ -39,6 +39,7 @@ for path in SITE.rglob('*.html'):
         "guides/rules/carcassonne/index.html": "KYO_EDITORIAL_CARCASSONNE_PREVIEW",
     }
     preview_flags["guides/rules/nanjamonja/index.html"] = "KYO_EDITORIAL_NANJAMONJA_PREVIEW"
+    preview_flags["guides/rules/geister/index.html"] = "KYO_EDITORIAL_GEISTER_PREVIEW"
     if rel in preview_flags:
         assert os.environ.get(preview_flags[rel]) == "1", (rel, "draft-only route leaked into a default build")
         assert '<meta name="robots" content="noindex, nofollow">' in path.read_text()

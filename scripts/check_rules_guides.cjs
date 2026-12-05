@@ -7,6 +7,7 @@ if(process.env.KYO_EDITORIAL_CATAN_PREVIEW==='1')all.push(['catan','ct-example']
 if(process.env.KYO_EDITORIAL_SPLENDOR_PREVIEW==='1')all.push(['splendor','sp-example']);
 if(process.env.KYO_EDITORIAL_CARCASSONNE_PREVIEW==='1')all.push(['carcassonne','ca-example']);
 if(process.env.KYO_EDITORIAL_NANJAMONJA_PREVIEW==='1')all.push(['nanjamonja','nn-example']);
+if(process.env.KYO_EDITORIAL_GEISTER_PREVIEW==='1')all.push(['geister','ge-example']);
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -192,6 +193,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   A.match(await help.innerText(),/同じでは止まりきれず敗北/);
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
  }
+ if(id==="geister"){
+  A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  A.equal(await p.locator(".ge-nav a:visible").count(),3);
+  for(const el of await p.locator(".ge-nav a").all()){const b=await el.boundingBox();A.ok(b&&b.height>=44&&b.width>=44);}
+  A.equal(await p.locator('#ge-setup svg rect').count(),36);
+  A.equal(await p.locator('#ge-setup svg circle').count(),16);
+  const wins=p.locator('.ge-win li');
+  A.deepEqual(await wins.evaluateAll(es=>es.map(x=>x.dataset.goal)),['capture','sacrifice','escape']);
+  A.match(await wins.last().innerText(),/角に着くだけでは勝ちではありません[\s\S]*盤の外/);
+  A.equal(await p.locator('.ge-example').evaluate(e=>getComputedStyle(e).gridTemplateColumns.split(/\s+/).length),width<=650?1:2);
+  await p.locator('#ge-win').screenshot({path:out+'/'+eng+'-geister-winning-'+width+'.png',animations:'disabled'});
+ }
  if(id==="nanjamonja"){
   A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
   const editions=p.locator('.nn-editions');
@@ -229,6 +242,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  await link.click();A.equal(new URL(p.url()).hash,'#'+example);
  await p.locator('#'+example).screenshot({path:out+'/'+eng+'-'+id+'-example-'+width+'.png',animations:'disabled'});
  await p.goto(origin+'guides/rules/'+id+'/',{waitUntil:'domcontentloaded'});
+ await p.locator('main h1').waitFor({state:'visible'});
  await p.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
  await p.waitForFunction(()=>Math.abs(window.scrollY)<2);
  A.equal(new URL(p.url()).hash,'');

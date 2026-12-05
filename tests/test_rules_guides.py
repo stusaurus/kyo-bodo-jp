@@ -24,7 +24,7 @@ EXPECTED = {
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
-    optional = {gid for gid in ("catan", "sky-team", "splendor", "carcassonne", "nanjamonja") if gid in site.RULES_GUIDES}
+    optional = {gid for gid in ("catan", "sky-team", "splendor", "carcassonne", "nanjamonja", "geister") if gid in site.RULES_GUIDES}
     assert set(site.RULES_GUIDES) == set(EXPECTED) | optional == set(site.RULES_RENDERERS)
     for game, (anchor, illustration, detail) in EXPECTED.items():
         path = site.RULES_GUIDES[game]
@@ -313,3 +313,11 @@ def test_nanjamonja_keeps_basic_and_optional_modes_separate_and_preview_only():
     assert (site.u(PATH) in detail) == site.NANJAMONJA_PREVIEW
     if site.NANJAMONJA_PREVIEW:
         assert f'href="{site.u(PATH)}" rel="nofollow"' in detail
+
+def test_geister_three_conditions_and_staged_route():
+    from scripts.rules_geister import PATH, render_geister_rules
+    h = render_geister_rules(site.shell, site.u, site.asset)
+    assert 'noindex, nofollow' in h
+    assert h.index('data-goal="capture"') < h.index('data-goal="sacrifice"') < h.index('data-goal="escape"')
+    assert '角に着くだけでは勝ちではありません' in h and '矢印の向きに盤の外' in h
+    assert (site.u(PATH) in site.game_page(site.BY_ID["geister"])) == site.GEISTER_PREVIEW
