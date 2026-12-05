@@ -24,7 +24,7 @@ EXPECTED = {
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
-    optional = {gid for gid in ("catan", "sky-team", "splendor", "carcassonne", "nanjamonja", "geister") if gid in site.RULES_GUIDES}
+    optional = {gid for gid in ("catan", "sky-team", "splendor", "carcassonne", "nanjamonja", "geister", "blokus") if gid in site.RULES_GUIDES}
     assert set(site.RULES_GUIDES) == set(EXPECTED) | optional == set(site.RULES_RENDERERS)
     for game, (anchor, illustration, detail) in EXPECTED.items():
         path = site.RULES_GUIDES[game]
@@ -321,3 +321,17 @@ def test_geister_three_conditions_and_staged_route():
     assert h.index('data-goal="capture"') < h.index('data-goal="sacrifice"') < h.index('data-goal="escape"')
     assert '角に着くだけでは勝ちではありません' in h and '矢印の向きに盤の外' in h
     assert (site.u(PATH) in site.game_page(site.BY_ID["geister"])) == site.GEISTER_PREVIEW
+
+
+def test_blokus_corner_edges_cells_and_preview_boundary():
+    from scripts.rules_blokus import PATH, RULEBOOK, OLD, CASES, render_blokus_rules
+    h = render_blokus_rules(site.shell, site.u, site.asset)
+    side = lambda p, q: abs(p[0]-q[0])+abs(p[1]-q[1]) == 1
+    corner = lambda p, q: abs(p[0]-q[0]) == abs(p[1]-q[1]) == 1
+    for key,_,_,cells,_,_ in CASES:
+        assert not set(cells).intersection(OLD)
+        assert any(side(p,q) for p in cells for q in OLD) == (key == "own-edge")
+        assert any(corner(p,q) for p in cells for q in OLD)
+    assert "残り6マスで勝ち" in h and "3ピース" in h and RULEBOOK in h
+    assert "noindex, nofollow" in h and "data-affiliate=" not in h
+    assert (site.u(PATH) in site.game_page(site.BY_ID["blokus"])) == site.BLOKUS_PREVIEW

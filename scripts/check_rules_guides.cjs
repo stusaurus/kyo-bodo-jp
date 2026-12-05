@@ -8,6 +8,7 @@ if(process.env.KYO_EDITORIAL_SPLENDOR_PREVIEW==='1')all.push(['splendor','sp-exa
 if(process.env.KYO_EDITORIAL_CARCASSONNE_PREVIEW==='1')all.push(['carcassonne','ca-example']);
 if(process.env.KYO_EDITORIAL_NANJAMONJA_PREVIEW==='1')all.push(['nanjamonja','nn-example']);
 if(process.env.KYO_EDITORIAL_GEISTER_PREVIEW==='1')all.push(['geister','ge-example']);
+if(process.env.KYO_EDITORIAL_BLOKUS_PREVIEW==='1')all.push(['blokus','bk-example']);
 const only=process.argv.slice(2),targets=only.length?all.filter(([id])=>only.includes(id)):all;
 A.ok(targets.length&&(!only.length||targets.length===only.length));fs.mkdirSync(out,{recursive:true});
 const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0.0.1'),v=path.resolve(root,u.pathname.slice(prefix.length));if(!u.pathname.startsWith(prefix)||!(v===root||v.startsWith(root+path.sep)))return res.writeHead(404).end();const f=fs.existsSync(v)&&fs.statSync(v).isDirectory()?path.join(v,'index.html'):v;if(!fs.existsSync(f))return res.writeHead(404).end();res.writeHead(200,{'Content-Type':{'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.webp':'image/webp'}[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(res);});
@@ -192,6 +193,18 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),'');
   A.match(await help.innerText(),/同じでは止まりきれず敗北/);
   await help.locator('summary').press('Enter');A.equal(await help.getAttribute('open'),null);
+ }
+ if(id==="blokus"){
+  A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  const cases=p.locator('.bk-cases li');A.deepEqual(await cases.evaluateAll(v=>v.map(x=>x.dataset.bkCase)),['corner','own-edge','other-edge']);
+  A.equal(await p.locator('.bk-cases svg').count(),3);
+  A.equal(await p.locator('.bk-cases').evaluate(x=>getComputedStyle(x).gridTemplateColumns.trim().split(/\s+/).length),width<=650?1:3);
+  for(const x of await p.locator('.bk-nav a').all()){const r=await x.boundingBox();A.ok(r&&r.height>=44&&r.width>=44);}
+  const wins=p.locator('#bk-score'),adv=wins.locator('details').first();
+  await p.locator('.bk-nav a[href="#bk-score"]').click();await p.waitForURL('**/#bk-score');await adv.locator('summary').press('Enter');
+  A.equal(await adv.getAttribute('open'),'');A.match(await adv.innerText(),/＋15点[\s\S]*さらに＋5点/);
+  A.match(await wins.innerText(),/残り6マスで勝ち[\s\S]*3ピース/);
+  await wins.screenshot({path:out+'/'+eng+'-blokus-scoring-'+width+'.png',animations:'disabled'});
  }
  if(id==="geister"){
   A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
