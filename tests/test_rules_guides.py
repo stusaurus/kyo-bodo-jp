@@ -16,6 +16,7 @@ EXPECTED = {
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
+    "dobble": ("db-move", "db-optics", "中央が空になったら"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -115,3 +116,12 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+
+def test_dobble_distinguishes_static_match_and_top_card_transition():
+    from scripts.rules_dobble import A, B, JP, CLASSIC
+    a, b = ({p[0] for p in layout} for layout in (A, B))
+    assert len(a) == len(b) == 8 and a & b == {2}
+    html = site.RULES_RENDERERS["dobble"](site.shell, site.u, site.asset)
+    for detail in ("形と色が同じなら一致", "名前を言ってから取る", "取った札は手元の一番上へ", "中央が空になったら", JP, CLASSIC):
+        assert detail in html
