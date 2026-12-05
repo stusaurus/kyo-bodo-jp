@@ -14,6 +14,8 @@ APP_ID=os.environ.get("RAKUTEN_APPLICATION_ID","").strip()
 ACCESS_KEY=os.environ.get("RAKUTEN_ACCESS_KEY","").strip()
 AFFILIATE_ID=os.environ.get("RAKUTEN_AFFILIATE_ID","").strip()
 ENDPOINT="https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701"
+# Group SNE: https://www.groupsne.co.jp/products/bg/lostcities/original.html
+LOST_CITIES_ORIGINAL_JAN="4580552551602"
 
 GENERIC_BLOCK_TERMS=[
     "英語版","英語バージョン","english edition","english version","並行輸入","輸入版","中古","used","ユーズド","拡張","拡張版","拡張セット","エキスパンション","expansion",
@@ -118,6 +120,9 @@ PER_GAME_BLOCK={
                  "マーベル","marvel","ピクチャーズ","pictures"],
     "quarto":["ミニ","mini"],
     "patchwork":["ドゥードゥル","doodle"],
+    # Separate Group SNE tile/dice games share this catalog title prefix.
+    "lost-cities":["タイルゲーム","ダイスゲーム","tile game","dice game",
+                   "2個セット","セット販売","選べる","種類からお選び"],
     "challengers":["ビーチカップ","beachcup"],
     "nine-tiles":["ポケモン","pokemon","ムーミン","サンリオ","パニック","ミッキー","mickey"],
     "machi-koro":["街コロ通","街コロ2","街コロツー","街コロプラス","街コロシャープ","街コロライフ","旧版","旧装版","セット販売","まとめ買い"],
@@ -218,6 +223,8 @@ def match_item(g,item):
         has_context=any(has_term(name,t) for t in CONTEXT_RULES["take-it-easy"])
         if not (exact_jp or has_context):
             return False,"missing_take_it_easy_identity",-450
+    if g["game_id"]=="lost-cities" and not has_term(name,"ロストシティ：オリジナル"):
+        return False,"lost_cities_original_edition_unconfirmed",-450
     if g["game_id"]=="patchwork":
         exact_jp=has_term(name,"パッチワーク") and has_term(name,"日本語版")
         has_context=any(has_term(name,t) for t in CONTEXT_RULES["patchwork"])
@@ -264,7 +271,7 @@ def match_item(g,item):
     if g["game_id"]=="machi-koro" and not (has_term(name,"街コロ") and has_term(name,"新装版") and (has_term(name,"グランディング") or has_term(name,"Grounding"))):
         return False,"missing_machi_koro_new_edition_identity",-450
     required=CONTEXT_RULES.get(g["game_id"])
-    if required and g["game_id"] not in ("sushi-go-party","take-it-easy","patchwork","the-game") and not any(has_term(name,t) for t in required):
+    if required and g["game_id"] not in ("sushi-go-party","take-it-easy","patchwork","the-game","lost-cities") and not any(has_term(name,t) for t in required):
         return False,"missing_product_context",-400
     # Special-case sibling distinction.
     if g["game_id"]=="ito-rainbow" and not has_term(name,"レインボー"):
@@ -345,6 +352,8 @@ def query_variants(g):
             "3558380134831",
             "パッチワーク 2025年新版 日本語版",
         ]+variants
+    if g["game_id"]=="lost-cities":
+        variants=["ロストシティ オリジナル グループSNE", "ロストシティ：オリジナル ボードゲーム"]+variants
     if g["game_id"]=="qwirkle":
         # Official Japanese retail names alternate クワークル and クゥワークル.
         variants=["クゥワークル 日本語版", "クゥワークル QWIRKLE 日本語版",
@@ -360,6 +369,7 @@ def query_variants(g):
     if g["game_id"]=="ticket-ride-europe":
         variants=["ホビージャパン チケット トゥ ライド ヨーロッパ 日本語版", "チケット トゥ ライド ヨーロッパ 日本語版"]+variants
     jan_queries={
+        "lost-cities":LOST_CITIES_ORIGINAL_JAN,
         "ticket-ride-europe":"0824968617137",
         "machi-koro":"4560463140249",
         "geister":"4580215110153",

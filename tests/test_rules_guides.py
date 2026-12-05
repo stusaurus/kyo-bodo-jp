@@ -104,3 +104,14 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
                  "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
                  "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
         assert text in html
+
+
+def test_lost_cities_ledger_counts_wagers_toward_eight_but_never_multiplies_bonus():
+    from scripts.rules_guides import _expedition_ledger
+    assert _expedition_ledger((), 0) == (0, 0, 0, 0, 0)
+    assert _expedition_ledger((), 1) == (1, -20, -40, 0, -40)
+    assert _expedition_ledger((3, 6, 9), 1) == (4, -2, -4, 0, -4)
+    assert _expedition_ledger((2, 3, 4, 5, 6, 7, 9), 1) == (8, 16, 32, 20, 52)
+    html = site.RULES_RENDERERS["lost-cities"](site.shell, site.u, site.asset)
+    for phrase in ("賭けも枚数に数えます", "32 ＋ 20 ＝ 52点", "ボーナスの20点は、賭けで倍にしません"):
+        assert phrase in html
