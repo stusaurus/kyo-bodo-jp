@@ -104,3 +104,15 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
                  "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
                  "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
         assert text in html
+
+
+def test_bandido_same_open_count_has_two_different_table_margins():
+    from scripts.rules_bandido import _margin_map
+    for tight in (True, False):
+        panel = _margin_map("test-edge", tight)
+        assert panel.count('class="bd-inspect-tip"') == 2
+        assert ('class="bd-inspect-tight"' in panel) is tight
+    html = site.RULES_RENDERERS["bandido"](site.shell, site.u, site.asset)
+    for phrase in ('href="#bd-margin"', '出口は同じ2つ', '斜線は机の端',
+                   'すごろくや国内版（2024年）', '手札そのものはほかの人に見せません'):
+        assert phrase in html

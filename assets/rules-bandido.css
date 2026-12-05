@@ -56,3 +56,16 @@
 
 .bd-mast{--bd-mast-pad:clamp(23px,6vw,76px);padding-bottom:0;overflow:hidden}
 .bd-guide .bd-cutaway{width:calc(100% + 2 * var(--bd-mast-pad));max-width:none;margin:16px calc(-1 * var(--bd-mast-pad)) 0;border-top:1px solid #9c8560}
+
+/* Survey spread: same number of exits, different room to build. */
+.bd-map-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:17px 0 11px}
+.bd-inspect-grid{fill:none;stroke:#4e7474;stroke-width:.7}
+.bd-inspect-clear,.bd-inspect-tight{fill:#264e4d;stroke:#a8d2bd;stroke-width:1.5;stroke-dasharray:4 3}
+.bd-inspect-tight{fill:#5b4039;stroke:#f8bba2}
+.bd-inspect-edge{stroke:#eed6a1;stroke-width:1.5}
+.bd-inspect-route{fill:none;stroke:#f0d19b;stroke-width:5;stroke-linecap:round}
+.bd-inspect-tip{fill:#17323b;stroke:#fff1cd;stroke-width:2.5}
+.bd-guide .bd-map-key{font-size:.85rem}
+.bd-guide .bd-map-talk{margin-top:14px;padding:12px 15px;color:#1a3c3c;background:#e8eee2;border-left:3px solid #52766b}
+@media(max-width:530px){.bd-map-pair{grid-template-columns:1fr;gap:13px}.bd-map-pair svg{aspect-ratio:273/139}}
+@media(max-width:460px){.bd-guide .bd-margin h2 br{display:initial}}
