@@ -64,6 +64,8 @@ def test_every_catalog_title_can_match_a_safe_synthetic_listing():
             name="ノイ NEU カードゲーム"
         if g["game_id"]=="patchwork":
             name="ホビージャパン パッチワーク 日本語版 ボードゲーム"
+        if g["game_id"]=="lost-cities":
+            name="グループSNE ロストシティ：オリジナル ボードゲーム"
         if g["game_id"]=="the-game":
             name="ザ・ゲーム 第2版 完全日本語版 アークライト ボードゲーム"
         if g["game_id"]=="terraforming-mars":
@@ -174,6 +176,25 @@ def test_patchwork_2025_exact_japanese_title_without_publisher_is_allowed():
         item("パッチワーク 2025年新版 日本語版")
     )
     assert ok,reason
+
+def test_lost_cities_original_search_and_edition_gate():
+    g=game("lost-cities")
+    assert m.query_variants(g)[0]=="4580552551602"
+    ordinary="https://item.rakuten.co.jp/baton-store/sbga-08731/"
+    assert m.match_item(g,item("【送料無料】ロストシティ：オリジナル ボードゲーム（ボードゲームまとめ買いで最大15％オフクーポン対象）",ordinary))[0]
+    assert m.match_item(g,item("ロストシティ オリジナル",ordinary))[0]
+    for title in (
+        "ロストシティ 日本語版 カードゲーム",
+        "ロストシティ：タイルゲーム グループSNE ボードゲーム",
+        "ロストシティ：ダイスゲーム グループSNE ボードゲーム",
+        "ロストシティ：オリジナル＋タイルゲーム 2個セット",
+        "ロストシティ：オリジナル 選べるダイス・カードゲーム",
+        "ロストシティ：オリジナル 英語版",
+    ):
+        assert not m.match_item(g,item(title))[0],title
+    assert m.query_variants(game("patchwork"))[0]=="3558380134831"
+    assert "4580552551602" not in m.query_variants(game("jaipur"))
+
 
 def test_exact_jan_queries_are_present_for_hard_to_find_games():
     assert "4573591300034" in m.query_variants(game("take-it-easy"))
