@@ -16,6 +16,7 @@ EXPECTED = {
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
+    "blokus": ("bk-example", "bk-paper-art", "残り6マスで勝ち"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
