@@ -15,7 +15,7 @@ EXPECTED = {
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
-    "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
+    "coyote": ("cy-example", "cy-dusk", "答え合わせは、直前の宣言と全員の合計"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -115,3 +115,15 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+
+def test_coyote_round_shows_which_call_is_challenged():
+    html = site.RULES_RENDERERS["coyote"](site.shell, site.u, site.asset)
+    assert html.index('A：最初の宣言') < html.index('B：さらに上げる') < html.index('C：Bを疑う')
+    assert html.index('C：Bを疑う') < html.index('全員の札を公開</b>') < html.index('疑ったCがライフを1')
+    assert '<strong>5</strong> ＋ 3 ＋ 2 ＋ 1 ＝ <strong>11</strong>' in html
+    assert '<del>5</del> →</small><strong>0</strong>' in html
+    assert '0 ＋ 5 ＋ 2 ＝ <strong>7</strong>' in html
+    assert 'cy-dusk' in html and 'data-editorial-art=' not in html
+    assert "答え合わせは、直前の宣言と全員の合計" in html
+    assert html.index("Cは直前のBの11を疑いました") < html.index("全員の札を公開</b>")
