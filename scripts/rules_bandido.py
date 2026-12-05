@@ -131,7 +131,7 @@ def render_bandido_rules(shell, u, asset):
 <section class="bd-section bd-margin" id="bd-margin" aria-labelledby="bd-margin-title">
 <p class="bd-number">04 / 次の人に残す余白</p>
 <h2 id="bd-margin-title">出口は同じ2つ。<br>丸の先が違う。</h2>
-<p>出口を減らせないときは、次の人が置ける場所を残しましょう。机の端と内側、どちらに空きがあるかをみんなで見ます。</p>
+<p>出口を減らせないときは、次の人がカードを置ける余白を残しましょう。</p>
 <div class="bd-map-pair">
 <figure>{_margin_map("bd-room", False)}<figcaption><strong>内側に、続きが置ける</strong> 丸の先に空きが2か所。次の人が道を足す候補が残ります。</figcaption></figure>
 <figure>{_margin_map("bd-edge", True)}<figcaption><strong>下の出口が、机の端に近い</strong> 丸は同じ2つ。下の丸の先には、ほとんど空きがありません。</figcaption></figure>
