@@ -49,7 +49,7 @@ g("6nimmt","ニムト",2,10,30,45,8,"2333434443542","数字を1枚出すだけ�
 g("skull","スカル",3,6,15,30,10,"2313532344544","ブラフだけで盛り上がるシンプルな度胸試し。","手元のディスクを伏せる|何枚めくれるか競り上げる|宣言枚数を安全にめくれば成功","友達|飲み会|駆け引き","スカル ボードゲーム 日本語版","friends|party"),
 g("just-one","ジャスト・ワン",3,7,20,30,8,"1115544554553","ヒントがかぶると消える協力ワードゲーム。","回答者以外が一語ヒントを書く|同じヒントは除外する|残ったヒントで答えを当てる","家族|友達|協力","ジャストワン 日本語版 ボードゲーム","family|friends|cooperative"),
 g("the-mind","ザ・マインド",2,4,20,20,8,"1221534543434","会話なしで数字を順に出す不思議な協力感。","数字カードを配る|相談せず小さい順と思った時に出す|全員のカードを順番通り出せれば成功","夫婦|友達|協力","ザ マインド ボードゲーム","couple|friends|cooperative"),
-g("hanabi","花火",2,5,20,30,8,"2432534443433","自分の手札だけ見えない協力カードゲーム。","自分以外の手札を見る|限られたヒントを伝える|色ごとに数字を順番に並べる","協力|家族|考える","花火 HANABI ボードゲーム","family|cooperative|strategy"),
+g("hanabi","花火",2,5,30,30,10,"2432534443433","自分の手札だけ見えない協力カードゲーム。","自分以外の手札を見る|限られたヒントを伝える|色ごとに数字を順番に並べる","協力|家族|考える","花火 HANABI ボードゲーム","family|cooperative|strategy"),
 g("dixit","ディクシット",3,8,30,45,8,"1125523444542","絵を見て浮かぶ言葉から人柄が見える。","語り手が絵に一言つける|他の人も似た絵を混ぜる|語り手の絵を当てる","家族|友達|会話","ディクシット 日本語版","family|friends|party"),
 g("sushi-go-party","スシゴー パーティ",2,8,20,30,8,"2233434554543","かわいい寿司を回して集めるドラフトゲーム。","手札から1枚選ぶ|残りを隣へ回す|組み合わせで得点する","家族|友達|大人数","Gamewright Sushi Go Party","family|friends|large_group"),
 g("scout","SCOUT",2,5,20,20,9,"2432323543334","手札の並び替え禁止が悩ましいカードゲーム。","配られた手札順を保つ|場より強い組を出すか1枚取る|手札を減らして得点する","友達|短時間|カード好き","SCOUT オインクゲームズ","friends|strategy|short"),
@@ -135,6 +135,7 @@ g("magic-maze-pocket","マジックメイズ・ポケット",2,8,15,15,8,"223145
 # game into a cooperative recommendation.
 COOPERATIVE_IDS={"magic-maze-pocket","ito","ito-rainbow","codenames-duet","just-one","the-mind","hanabi","pandemic","the-crew-deep-sea","dorfromantik","sky-team","the-game","bandido","zombie-kidz","forbidden-island","mysterium-park","bomb-busters"}
 VERIFIED_SPECS_SOURCES = {
+    "hanabi": "https://hobbyjapan.games/hanabi/",
     # 2026-12-03: primary maker/distributor and retained Japanese product titles.
     "nine-tiles": "https://oinkgames.com/ja/games/analog/nine-tiles/",
     "the-crew-deep-sea": "https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html",
