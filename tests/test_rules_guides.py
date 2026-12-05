@@ -115,3 +115,15 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+
+def test_bandido_same_open_count_has_two_different_table_margins():
+    from scripts.rules_bandido import _margin_map
+    for tight in (True, False):
+        panel = _margin_map("test-edge", tight)
+        assert panel.count('class="bd-inspect-tip"') == 2
+        assert ('class="bd-inspect-tight"' in panel) is tight
+    html = site.RULES_RENDERERS["bandido"](site.shell, site.u, site.asset)
+    for phrase in ('href="#bd-margin"', '出口は同じ2つ', '斜線は机の端',
+                   'すごろくや国内版（2024年）', '手札そのものはほかの人に見せません'):
+        assert phrase in html
