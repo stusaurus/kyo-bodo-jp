@@ -47,7 +47,7 @@ def _join(key, fits):
 def _margin_map(key, tight):
     """Two open tips in both sketches; the hatch is the physical table edge."""
     title = "机の端に出口が向く例" if tight else "机の内側に出口が向く例"
-    desc = ("右の出口は机の端を向き、先にカードを置く余白がほとんどありません。" if tight else
+    desc = ("下の丸は机の端に近く、その先にカードを置く余白がほとんどありません。" if tight else
             "二つの出口は机の内側を向き、丸の先にカードを足せる空きがあります。")
     ext = ('<path class="bd-inspect-clear" d="M160 39h33v32h-33z"/><path class="bd-inspect-tight" d="M226 87h19v28h-19z"/>' if tight else
            '<path class="bd-inspect-clear" d="M160 39h47v32h-47zM160 86h47v32h-47z"/>')
@@ -131,7 +131,7 @@ def render_bandido_rules(shell, u, asset):
 <section class="bd-section bd-margin" id="bd-margin" aria-labelledby="bd-margin-title">
 <p class="bd-number">04 / 次の人に残す余白</p>
 <h2 id="bd-margin-title">出口は同じ2つ。<br>丸の先が違う。</h2>
-<p>出口を減らせないときは、次の人がカードを置ける余白を残しましょう。</p>
+<p>次の人に余白を残そう。</p>
 <div class="bd-map-pair">
 <figure>{_margin_map("bd-room", False)}<figcaption><strong>内側に、続きが置ける</strong> 丸の先に空きが2か所。次の人が道を足す候補が残ります。</figcaption></figure>
 <figure>{_margin_map("bd-edge", True)}<figcaption><strong>下の出口が、机の端に近い</strong> 丸は同じ2つ。下の丸の先には、ほとんど空きがありません。</figcaption></figure>
