@@ -194,6 +194,12 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
  }
  if(id==="nanjamonja"){
   A.equal(await p.locator('meta[name=robots]').getAttribute('content'),'noindex, nofollow');
+  const editions=p.locator('.nn-editions');
+  A.match(await editions.locator('[data-nn-edition=one]').innerText(),/どちらか1箱[\s\S]*2〜6人/);
+  A.match(await editions.locator('[data-nn-edition=both]').innerText(),/2箱を混ぜる[\s\S]*最大12人/);
+  A.equal(await editions.evaluate(e=>getComputedStyle(e).gridTemplateColumns.trim().split(/\s+/).length),width<=350?1:2);
+  A.ok(await editions.evaluate(e=>e.scrollWidth<=e.clientWidth+1));
+  await editions.screenshot({path:out+"/"+eng+"-nanjamonja-boxes-"+width+".png",animations:"disabled"});
   const seq=p.locator('.nn-lanes'),cards=seq.locator('li');
   A.deepEqual(await cards.evaluateAll(a=>a.map(i=>i.dataset.namePhase)),['name','new','call']);
   A.equal(await cards.nth(0).locator('svg').innerHTML(),await cards.nth(2).locator('svg').innerHTML());

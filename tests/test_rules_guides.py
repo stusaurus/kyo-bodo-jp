@@ -304,6 +304,9 @@ def test_patchwork_contiguity_not_area_earns_bonus():
 def test_nanjamonja_keeps_basic_and_optional_modes_separate_and_preview_only():
     from scripts.rules_nanjamonja import render_nanjamonja_rules, PATH, WHITE, GREEN
     h = render_nanjamonja_rules(site.shell, site.u, site.asset)
+    assert 'data-nn-edition="one"' in h and 'どちらか1箱' in h and '2〜6人' in h
+    assert 'data-nn-edition="both"' in h and 'シロ＋ミドリ' in h and '最大12人' in h
+    assert site.BY_ID["nanjamonja"]["players_max"] == 6
     assert all(x in h for x in [WHITE, GREEN, "中央の3枚全部", "誰が先か決められない", "別のルール", '<meta name="robots" content="noindex, nofollow">'])
     assert all(x not in h for x in ["<canvas", "<iframe", "1124513554455"])
     detail = site.game_page(site.BY_ID["nanjamonja"])

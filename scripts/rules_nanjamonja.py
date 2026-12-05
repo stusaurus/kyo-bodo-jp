@@ -43,6 +43,9 @@ CSS = '''
 .nn-lanes{padding:0;display:grid;gap:9px;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;margin:16px 0 0!important}.nn-lanes li{min-width:0;padding:11px 12px 13px;background:#f5ead0;border:1px solid #d7c19a;border-radius:7px 7px 14px 7px}.nn-lanes li:nth-child(2){background:#e9eee3;border-color:#acbeaa}.nn-lanes li:last-child{background:#fff2df;border:2px solid #ac6d3d}
 .nn-lanes .nn-number{font-size:.79rem;font-weight:800;color:#763e2a}.nn-lanes h3{font-size:1.07rem;margin:2px 0 5px}.nn-token{display:flex;align-items:center;gap:9px;font-weight:850;min-height:71px}.nn-token svg{width:64px;height:64px;flex:none}.nn-lanes li:last-child .nn-token{color:#854422}
 .nn-sequence figcaption,.nn-scope{font-size:.88rem;color:#425449;margin-top:10px}.nn-choice{background:#f2ecdc;border-left:4px solid #836341;padding:12px 14px;margin-top:14px!important}.nn-choice b{color:var(--accent)}.nn-sources{display:flex;flex-wrap:wrap;gap:0 18px}.nn-sources a{min-height:44px;display:inline-flex;align-items:center}
+
+.nn-editions{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;background:#f2e8cf;padding:8px;border:1px solid #cbb58c;border-radius:6px 6px 17px 6px}.nn-editions>div{padding:11px 12px;background:#fffaec;border-radius:4px 4px 11px 4px}.nn-editions>div+div{background:#e5eddb}.nn-editions h3{font-size:1rem}.nn-editions b{display:block;color:#803e29;font-size:1.32rem;letter-spacing:-.035em;margin:3px 0}.nn-editions p{font-size:.88rem}.nn-editions svg{width:75px;height:35px;margin:0 0 3px;display:block}.nn-editions svg path{stroke:#694c3c;stroke-width:1.4;stroke-linejoin:round}.nn-editions svg .blank{fill:#fffdf3}.nn-editions svg .green{fill:#799981}
+@media(max-width:350px){.nn-editions{grid-template-columns:1fr}}
 @media(max-width:640px){.nn{margin-top:12px}.nn-hero{grid-template-columns:minmax(0,1fr);gap:0;padding:17px 16px}.nn-hero svg{max-height:170px}.nn-hero h1{font-size:clamp(28px,8.1vw,41px)}.nn section{scroll-margin-top:94px}.nn-lanes{grid-template-columns:minmax(0,1fr)}.nn-token{min-height:58px}.nn-token svg{width:50px;height:50px}.nn-nav{gap:0 11px}}
 '''
 def render_nanjamonja_rules(shell, u, asset):
@@ -59,7 +62,11 @@ def render_nanjamonja_rules(shell, u, asset):
 <nav class="nn-nav" aria-label="遊び方の目次"><a href="#nn-setup">準備</a><a href="#nn-example">3枚で図解</a><a href="#nn-finish">勝ち負け</a><a href="#nn-optional">別のルール</a></nav>
 <section id="nn-setup"><p class="nn-eyebrow">01　卓の準備</p><h2>よく混ぜて、伏せた山を一つ。</h2>
 <p>シロかミドリの一箱を使います。12種類が各5枚、合計60枚。よく混ぜ、中央に裏向きで積みます。順番に1枚ずつ全員に見えるようにめくり、出したカードを中央に重ねます。</p>
-<p class="nn-scope">1箱は2〜6人、4歳から、15分が目安。シロとミドリでは収録されている絵が異なります。「おしり」「デラックス」の固有ルールはここでは扱いません。</p></section>
+<div class="nn-editions" aria-label="箱の組み合わせと遊べる人数">
+<div data-nn-edition="one"><svg viewBox="0 0 75 35" aria-hidden="true" focusable="false"><path class="blank" d="M12 29 4 10l18-7 7 19ZM16 31 14 8l21-2 2 22Z"/><path class="green" d="m46 29-4-21 20-4 4 21Z"/><path fill="none" d="m37 14 3 1m-4 3 3 1"/></svg><h3>シロかミドリ、どちらか1箱</h3><b>2〜6人</b><p>別々の絵が12種類ずつ。どちらからでも同じ基本ルールです。</p></div>
+<div data-nn-edition="both"><svg viewBox="0 0 75 35" aria-hidden="true" focusable="false"><path class="green" d="M11 29 4 10l24-7 6 22ZM42 30l1-22 22 1-1 22Z"/><path class="blank" d="m26 31-7-24 23-3 6 22Z"/><path fill="none" d="m61 7 5-4m2 6 6-2"/></svg><h3>シロ＋ミドリ、2箱を混ぜる</h3><b>最大12人</b><p>同じ箱を2つではなく、絵が異なるシロとミドリを合わせます。</p></div>
+</div>
+<p class="nn-scope">1箱は4歳から、15分が目安。以下は1箱の例です。「おしり」「デラックス」の固有ルールは扱いません。</p></section>
 <section id="nn-example"><p class="nn-eyebrow">02　名前が点になる瞬間</p><h2>「はじめまして」と「見たことある」で、することが変わる。</h2>
 <figure class="nn-sequence"><ol class="nn-lanes">
 <li data-name-phase="name"><span class="nn-number">1枚目　／　初めて</span><h3>めくった人が命名</h3><div class="nn-token">{marker()}<span>「そよたこ」</span></div><p>みんなに名前を伝えます。場には1枚。</p></li>
