@@ -44,6 +44,26 @@ def _join(key, fits):
 <g class="bd-joint-status {'bd-joint-yes' if fits else 'bd-joint-no'}">{status}</g>
 </svg>'''
 
+def _margin_map(key, tight):
+    """Two open tips in both sketches; the hatch is the physical table edge."""
+    title = "机の端に出口が向く例" if tight else "机の内側に出口が向く例"
+    desc = ("下の丸は机の端に近く、その先にカードを置く余白がほとんどありません。" if tight else
+            "二つの出口は机の内側を向き、丸の先にカードを足せる空きがあります。")
+    ext = ('<path class="bd-inspect-clear" d="M160 39h33v32h-33z"/><path class="bd-inspect-tight" d="M226 87h19v28h-19z"/>' if tight else
+           '<path class="bd-inspect-clear" d="M160 39h47v32h-47zM160 86h47v32h-47z"/>')
+    low = 224 if tight else 153
+    return f'''<svg viewBox="0 0 273 139" role="img" aria-labelledby="{key}-title {key}-desc">
+<title id="{key}-title">{title}</title><desc id="{key}-desc">{desc}</desc>
+<defs><pattern id="{key}-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M-1 9 9-1m4 4-8 8" stroke="#bd9b67" opacity=".6"/></pattern></defs>
+<path class="bd-inspect-grid" d="M16 23h230M16 55h230M16 87h230M16 119h230M33 15v109m32-109v109m32-109v109m32-109v109m32-109v109m32-109v109m32-109v109"/>
+<rect x="246" y="13" width="16" height="113" fill="url(#{key}-hatch)"/>
+<path class="bd-inspect-edge" d="M246 13v113"/>
+{ext}
+<path class="bd-inspect-route" d="M37 79h37q13 0 13-12t14-12h52M74 79q13 0 13 11t14 11h{low-101}"/>
+<circle class="bd-inspect-tip" cx="153" cy="55" r="6"/><circle class="bd-inspect-tip" cx="{low}" cy="101" r="6"/>
+</svg>'''
+
+
 def render_bandido_rules(shell, u, asset):
     fork_before = _plan("bd-fork-a", "分岐の手前", "左の通路の右端が1か所開いています。",
                         ["M40 80h110"], [(150, 80)])
@@ -68,7 +88,7 @@ def render_bandido_rules(shell, u, asset):
  <p class="bd-number">地下通路 記録 01 <span>協力ゲームの遊び方</span></p>
  <h1>バンディドの遊び方</h1>
  <p class="bd-lead">全員で通路をつなぎ、開いている出口をなくす。<br>カードを足すほど出口が増えることもある、脱走阻止の協力ゲームです。</p>
- <p class="bd-meta">1〜4人・約15分・6歳から ／ 日本向け基本版の解説</p>
+ <p class="bd-meta">1〜4人・約15分・6歳から ／ すごろくや国内版（2024年）の解説</p>
  <svg class="bd-cutaway" viewBox="0 0 620 158" role="img" aria-label="地層をくぐる地下通路のイメージ。遊び方の図ではなく、このページのために描いた断面。">
   <defs><linearGradient id="bd-geode" x2="0" y2="1"><stop stop-color="#345d5e"/><stop offset="1" stop-color="#101e29"/></linearGradient><pattern id="bd-strata" width="29" height="16" patternUnits="userSpaceOnUse"><path d="M0 8h13l4-4h12M0 15h9" fill="none" stroke="#80ada4" stroke-opacity=".18"/></pattern></defs>
   <rect width="620" height="158" fill="url(#bd-geode)"/><rect width="620" height="158" fill="url(#bd-strata)"/>
@@ -81,7 +101,7 @@ def render_bandido_rules(shell, u, asset):
   <path d="M550 22h17m-17 19h13m-13 19h17m-17 19h13m-13 19h17m-17 19h13m-13 19h17" stroke="#edd09b" stroke-width="2"/>
  </svg>
 </header>
-<nav class="bd-toc" aria-label="このページの目次"><a href="#setup">準備</a><a href="#turn">手番</a><a href="#example">図で見る一手</a><a href="#finish">勝敗</a><a href="#pitfalls">よくある間違い</a></nav>
+<nav class="bd-toc" aria-label="このページの目次"><a href="#setup">準備</a><a href="#turn">手番</a><a href="#example">図で見る一手</a><a href="#bd-margin">出口の先</a><a href="#finish">勝敗</a><a href="#pitfalls">よくある間違い</a></nav>
 <section class="bd-section" id="setup"><p class="bd-number">01 / 準備</p><h2>中央にスタートカード。<br>手札は1人3枚。</h2>
  <ol><li>スタートカードの面を選び、広めの机の中央に置きます。初めてなら出口5本、慣れたら6本の面を使います。</li><li>残りのカードを混ぜ、1人に3枚ずつ配ります。残りは裏向きに重ねて山札に。</li><li>一番年下の人から始めます。手札は持ち主だけが見ます。</li></ol>
  <div class="bd-pair">
@@ -108,11 +128,22 @@ def render_bandido_rules(shell, u, asset):
  <p class="bd-example-key"><span aria-hidden="true"></span>点線は今回足した道、白い丸は開いた端です。</p><div class="bd-example"><h3>例B｜出口同士をつなぎ、輪にする</h3><p>出口同士を道でつないで輪にすると、この部分に開いた端は残りません。場全体にほかの出口が残っていないか、最後に確認します。</p>
  <div class="bd-pair"><figure>{loop_before}<figcaption><strong>つなぐ前</strong> この部分の開いた端：2</figcaption></figure><figure>{loop_after}<figcaption><strong>輪にすると</strong> この部分の開いた端：0</figcaption></figure></div><p class="bd-example-note">図は道のつながりだけを抜き出した模式図です。点線は道の追加を表し、1枚で必ずこの形を置けるという意味ではありません。</p></div>
 </section>
-<section class="bd-section" id="finish"><p class="bd-number">04 / 勝敗</p><h2>開いた通路を探す。<br>残り0なら、全員で勝ち。</h2>
+<section class="bd-section bd-margin" id="bd-margin" aria-labelledby="bd-margin-title">
+<p class="bd-number">04 / 次の人に残す余白</p>
+<h2 id="bd-margin-title">出口は同じ2つ。<br>丸の先が違う。</h2>
+<p>次の人に余白を残そう。</p>
+<div class="bd-map-pair">
+<figure>{_margin_map("bd-room", False)}<figcaption><strong>内側に、続きが置ける</strong> 丸の先に空きが2か所。次の人が道を足す候補が残ります。</figcaption></figure>
+<figure>{_margin_map("bd-edge", True)}<figcaption><strong>下の出口が、机の端に近い</strong> 丸は同じ2つ。下の丸の先には、ほとんど空きがありません。</figcaption></figure>
+</div>
+<p class="bd-map-key">斜線は机の端。点線の枠は空きスペースの目安です。実物のカードの形や、置ける・置けないの判定図ではありません。</p>
+<p class="bd-map-talk"><strong>相談のひとこと：</strong>「次は、机の端に近いほうを先に閉じる？」</p>
+</section>
+<section class="bd-section" id="finish"><p class="bd-number">05 / 勝敗</p><h2>開いた通路を探す。<br>残り0なら、全員で勝ち。</h2>
  <div class="bd-outcome"><div><strong>全員の勝ち</strong><p>どの通路にも開いた端がない。行き止まりと輪を組み合わせても構いません。</p></div><div><strong>全員の負け</strong><p>出口を残したまま山札が尽きるか、どうしても通路をつなげられなくなったら、バンディドが脱走します。</p></div></div>
  <p class="bd-edition">終了条件は日本向け販売元（すごろくや）の案内に沿っています。別の版で遊ぶときは、同梱の説明書を優先してください。</p>
 </section>
-<section class="bd-section" id="pitfalls"><p class="bd-number">05 / よくある間違い</p><h2>置ける向きと、よい一手は別。</h2>
+<section class="bd-section" id="pitfalls"><p class="bd-number">06 / よくある間違い</p><h2>置ける向きと、よい一手は別。</h2>
  <figure class="bd-mismatch">{mismatch}<figcaption>通路同士がぴったり合わない例。このままでは置けません。</figcaption></figure>
  <dl><dt>近くに置けば、通路がつながったことになる？</dt><dd>いいえ。道の端と端がぴったり合う必要があります。となり合う通路を壁で切らないよう確認します。</dd><dt>分岐が増える手はルール違反？</dt><dd>正しくつながれば置けます。ただし、その後に閉めにくい端を作らないか見ておきましょう。</dd><dt>全員で手札を広げて考えてよい？</dt><dd>相談はできますが、手札は見せません。机の上に出た通路を見ながら、どちらの出口を優先するか話せます。</dd></dl>
 </section>
