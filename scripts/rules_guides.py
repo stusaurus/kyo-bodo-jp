@@ -23,6 +23,45 @@ EXPEDITION_PLATE = """<svg class="expedition-plate" viewBox="0 0 660 232" role="
 </svg>"""
 
 
+def _expedition_ledger(numbers, wagers):
+    """Rules of the five-colour base game; illustration arithmetic, not a game."""
+    cards = len(numbers) + wagers
+    base = sum(numbers) - 20 if cards else 0
+    adjusted = base * (wagers + 1)
+    bonus = 20 if cards >= 8 else 0
+    return cards, base, adjusted, bonus, adjusted + bonus
+
+
+def _lost_cities_scoreboard():
+    small = (3, 6, 9)
+    long = (2, 3, 4, 5, 6, 7, 9)
+    a, b, c, bonus, score = _expedition_ledger(long, 1)
+    without = str(_expedition_ledger(small, 0)[4]).replace("-", "−")
+    with_wager = str(_expedition_ledger(small, 1)[4]).replace("-", "−")
+    return f"""<section id="lc-ledger" class="lc-logbook" aria-labelledby="lc-ledger-title">
+ <div class="lc-logbook-title"><span>EXPEDITION LOG / 得点記録</span><h3 id="lc-ledger-title">賭けとボーナスは、別々に計算。</h3></div>
+ <figure class="lc-log-case">
+  <figcaption><strong>短い遠征｜賭けると赤字も増える</strong><span>数字が同じでも、列の最初に賭けカードを置いたかで変わります。</span></figcaption>
+  <div class="lc-log-pair">
+   <div><b>賭けなし</b><span>18 − 20</span><strong>＝ {without}点</strong></div>
+   <div><b>賭け1枚</b><span>（18 − 20）× 2</span><strong>＝ {with_wager}点</strong></div>
+  </div>
+ </figure>
+ <figure class="lc-log-case lc-log-case-bonus">
+  <figcaption><strong>長い遠征｜{a}枚目でボーナス</strong><span>賭けも枚数に数えます。下の例は賭け1枚と数字7枚で計{a}枚。</span></figcaption>
+  <div class="lc-count-route" aria-label="賭けカード1枚、数字カード2、3、4、5、6、7、9の7枚">
+   <span class="lc-wager-mark">賭け</span>{''.join(f'<span>{x}</span>' for x in long)}
+  </div>
+  <ol class="lc-reckon">
+   <li><span>遠征費を引く</span><b>{sum(long)} − 20 ＝ {b}</b></li>
+   <li><span>賭けで倍にする</span><b>{b} × 2 ＝ {c}</b></li>
+   <li><span>最後にボーナス</span><b>{c} ＋ {bonus} ＝ {score}点</b></li>
+  </ol>
+  <p class="lc-bonus-note">ボーナスの20点は、賭けで倍にしません。</p>
+ </figure>
+</section>"""
+
+
 def lost_cities_rules(shell, u, asset):
     return shell(
         "ロストシティの遊び方を詳しく｜準備・手番・得点",
@@ -33,7 +72,7 @@ def lost_cities_rules(shell, u, asset):
  <p class="rules-mark">FIELD GUIDE　01</p>
  <h1>ロストシティの遊び方</h1>
  <p class="rules-decklede">遠征費を上回る得点を目指します。数字は後戻りできず、出さずに捨てた札が相手を助けることも。二人で進める、引き際のあるカードゲームです。</p>
- <p class="rules-scope">グループSNE版の基本5色。マイルストーン拡張は含みません。</p>
+ <p class="rules-scope">グループSNE「ロストシティ：オリジナル」の基本5色。マイルストーン拡張は含みません。</p>
  {EXPEDITION_PLATE}
 </header>
 <nav class="rules-toc" aria-label="このページの目次">
@@ -64,7 +103,8 @@ def lost_cities_rules(shell, u, asset):
 <section class="rules-leg" id="score"><p class="rules-mark">04　終了と得点</p><h2>18点を並べても、遠征の収支は−2点。</h2>
  <p>山札の最後の1枚が引かれたら、その回は終了。各色で数字の合計から遠征費20点を引きます。一枚も出していない色は0点です。</p>
  <div class="rules-total"><span>3 ＋ 6 ＋ 9</span><span>− 20</span><strong>＝ −2点</strong></div>
- <p>この例は賭けカードなし。賭けカードがある列は、遠征費を引いたあとの点（マイナスも含む）が、1枚なら2倍、2枚なら3倍、3枚なら4倍です。8枚以上なら、そのあと20点を足します。全色の点を合計し、3回の合計で競います。</p>
+ <p>この例は賭けカードなし。賭けカードがある列は、遠征費を引いたあとの点が、1枚なら2倍、2枚なら3倍、3枚なら4倍です。全色の点を合計し、3回の合計で競います。</p>
+ {_lost_cities_scoreboard()}
 </section>
 <section class="rules-leg" id="mistakes"><p class="rules-mark">05　迷ったら</p><h2>迷いやすい三つのルール</h2>
  <dl><dt>出した数字の間にあとから足せる？</dt><dd>いいえ。列の端に、直前より大きい数だけを足せます。</dd><dt>数字を置いたあとに賭けられる？</dt><dd>いいえ。その色の最初の数字札を置く前だけです。</dd><dt>捨て札から引くと山札は減る？</dt><dd>減りません。終了するのは山札の最後を引いた時です。</dd></dl>

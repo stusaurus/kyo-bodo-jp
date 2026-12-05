@@ -23,3 +23,27 @@
 .rules-card-run i{font-style:normal;font-size:12px}
 .rules-fork-grid figcaption{grid-column:1/-1;font-size:13px;line-height:1.65}
 @media(max-width:350px){.rules-fork-panel strong{font-size:15px}.rules-card-run{gap:3px}.rules-card-run b{font-size:17px}.rules-fork-panel p{font-size:12px}}
+
+/* Expedition accounts: ledger design, own counters, not playing card art. */
+.lc-logbook{margin:25px 0 7px;background:#f4ecda;border:1px solid #aa9974;color:#233d33;border-radius:4px;overflow:hidden;scroll-margin-top:90px}
+.lc-logbook-title{padding:clamp(13px,3vw,24px);color:#fff4d6;background:#28483d}
+.lc-logbook-title>span{font:700 .74rem/1.7 ui-monospace,monospace;letter-spacing:.09em;color:#e7c989}
+.lc-logbook-title h3{font-size:clamp(1.22rem,2.7vw,1.72rem);line-height:1.28;margin:5px 0 1px}
+.lc-log-case{min-width:0;margin:0;padding:clamp(12px,3vw,24px)}
+.lc-log-case-bonus{border-top:1px dashed #ad9b74;background:#fcf6e7}
+.lc-log-case figcaption strong,.lc-log-case figcaption span{display:block}
+.lc-log-case figcaption strong{font-size:1.05rem;line-height:1.45}
+.lc-log-case figcaption span,.lc-bonus-note{font-size:.86rem}
+.lc-log-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:12px}
+.lc-log-pair>div{display:grid;gap:2px;padding:9px 10px;background:#ede2c8;border-left:2px solid #766346;font-variant-numeric:tabular-nums}
+.lc-log-pair>div+div{background:#f0e0d2;border-left-color:#a06b4d}
+.lc-log-pair span{font-size:.85rem;white-space:nowrap}
+.lc-log-pair strong{color:#793e2e;font-size:1.12rem}
+.lc-count-route{display:grid;grid-template-columns:1.45fr repeat(7,minmax(0,1fr));gap:3px;margin:11px 0 9px;max-width:530px}
+.lc-count-route span{display:grid;align-items:center;justify-content:center;min-height:28px;border-bottom:2px solid #779183;color:#233c34;background:#e7e8d7;font-size:.9rem}
+.lc-count-route .lc-wager-mark{background:#ead3aa;color:#493929;border-color:#95815f;font-size:.76rem}
+.lc-reckon{list-style:none;padding:0;margin:0;border-top:1px solid #c4b58e;font-variant-numeric:tabular-nums}
+.lc-reckon li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #d6c8a4;font-size:.92rem}
+.lc-reckon li:last-child{font-weight:800;color:#234e3b}
+.lc-log-case .lc-bonus-note{margin:8px 0 0}
+@media(max-width:350px){.lc-logbook-title h3{font-size:1.15rem}.lc-log-pair>div{padding:7px}.lc-log-pair span,.lc-reckon li{font-size:.78rem}}
