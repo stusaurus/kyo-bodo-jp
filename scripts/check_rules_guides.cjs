@@ -198,6 +198,7 @@ const server=http.createServer((req,res)=>{const u=new URL(req.url,'http://127.0
   A.equal(await p.locator(".ge-nav a:visible").count(),3);
   for(const el of await p.locator(".ge-nav a").all()){const b=await el.boundingBox();A.ok(b&&b.height>=44&&b.width>=44);}
   A.equal(await p.locator('#ge-setup svg rect').count(),36);
+  A.match(await p.locator("#ge-grid").textContent(),/中央4列・各自の手前2段/);
   A.equal(await p.locator('#ge-setup svg circle').count(),16);
   const wins=p.locator('.ge-win li');
   A.deepEqual(await wins.evaluateAll(es=>es.map(x=>x.dataset.goal)),['capture','sacrifice','escape']);

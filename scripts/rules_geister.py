@@ -39,7 +39,7 @@ def setup_board():
     cells = "".join(f'<rect x="{28+c*28}" y="{16+r*28}" width="28" height="28" fill="{("#d7ded2" if (c+r)%2==0 else "#b9c9bf")}" stroke="#586b67" stroke-width=".7"/>' for r in range(6) for c in range(6))
     markers = "".join(f'<circle cx="{42+c*28}" cy="{30+r*28}" r="8" fill="{("#374b51" if r<2 else "#2c697c" if (c+r)%2==0 else "#954d44")}"/>' for r in (0,1,4,5) for c in (1,2,3,4))
     gates = '<path d="M31 30h-18m6-5-6 5 6 5m172-5h18m-6-5 6 5-6 5" fill="none" stroke="#175b66" stroke-width="2.4" stroke-linejoin="round"/>'
-    return '<svg viewBox="0 0 224 201" role="img" aria-labelledby="ge-grid" focusable="false"><title id="ge-grid">6列6行。左右の端の列を空け、上下それぞれ中央の4列と手前の2列に8駒を置く。下側から見ると上の二隅が自分の出口。</title>'+cells+markers+gates+'</svg>'
+    return '<svg viewBox="0 0 224 201" role="img" aria-labelledby="ge-grid" focusable="false"><title id="ge-grid">6列6行。左右の端の列を空け、上下それぞれ中央4列・各自の手前2段に8駒を置く。下側から見ると上の二隅が自分の出口。</title>'+cells+markers+gates+'</svg>'
 EXAMPLE = '''<svg viewBox="0 0 340 200" role="img" aria-labelledby="ge-one" focusable="false">
 <title id="ge-one">ひとつ先のマスにいる相手を取る例。移動前には相手の色が分からず、取った例では赤だった。</title>
 <path d="M3 10h334v178H3z" fill="#1d3740" rx="10"/>
