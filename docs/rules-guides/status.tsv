@@ -13,7 +13,7 @@ love-letter	ラブレター	公開済み	#121 / guides/rules/love-letter/
 coyote	コヨーテ	公開済み	#129 / guides/rules/coyote/
 haa-game	はぁって言うゲーム	未着手	
 ubongo	ウボンゴ	未着手	
-blokus	ブロックス	未着手	
+blokus	ブロックス	品質検証中	#130 / guides/rules/blokus/ （BJV44の編集用・所要時間と購入先の照合を残す）
 word-basket	ワードバスケット	品質検証中	#130 / guides/rules/word-basket/
 onsoku-hanten	音速飯店	未着手	
 6nimmt	ニムト	公開済み	guides/rules/6nimmt/
@@ -28,7 +28,7 @@ insider-game	インサイダー・ゲーム	未着手
 fake-artist	エセ芸術家ニューヨークへ行く	未着手	
 cockroach-poker	ごきぶりポーカー	未着手	
 geistesblitz	おばけキャッチ	品質検証中	#130 / guides/rules/geistesblitz/
-quarto	クアルト	未着手	
+quarto	クアルト	品質検証中	#130 / guides/rules/quarto/ （標準版の編集用・現行国内販売版の照合を残す）
 gobblet-gobblers	ゴブレットゴブラーズ	未着手	
 patchwork	パッチワーク	公開済み	#116
 jaipur	ジャイプル	未着手	
@@ -96,6 +96,6 @@ telestrations-2nd	テレストレーション（二版）	未着手
 pig-10	ぴっぐテン	未着手	
 zogen	ゾーゲン	未着手	
 king-of-tokyo-new	新・キング・オブ・トーキョー	未着手	
-geister	ガイスター	品質検証中	#130 編集用、メビウスゲームズ取扱版と版元説明書を照合
+geister	ガイスター	品質検証中	#130 / guides/rules/geister/ （通常版の編集用・公開前の版照合を残す）
 penguin-party	ペンギンパーティ	未着手	
 magic-maze-pocket	マジックメイズ・ポケット	未着手	
