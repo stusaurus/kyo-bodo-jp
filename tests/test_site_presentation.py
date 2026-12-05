@@ -21,7 +21,10 @@ def test_home_has_clear_primary_flow():
     assert "ボードゲーム診断とおすすめ" in page
 
 def test_diagnosis_result_presentation_is_decision_focused():
-    assert "今日の条件に合う候補から選ぼう。" in m.DIAGNOSIS
+    assert "選んだ条件に合う作品です。" in m.DIAGNOSIS
+    assert "選んだ時間内の候補はありません" in m.DIAGNOSIS
+    assert "条件をすべて満たす候補はありませんでした" in m.DIAGNOSIS
+    assert "result-facts" in m.DIAGNOSIS and "data-time-fit" in m.DIAGNOSIS
     assert "今日の第一候補" in m.DIAGNOSIS
     assert "1分ルールを見る" in m.DIAGNOSIS
     assert "image_url" in m.DIAGNOSIS
@@ -125,12 +128,17 @@ def test_scene_selection_guide_uses_actual_catalog_and_related_existing_scenes()
         assert m.u("games/" + game["game_id"] + "/") in page
 
 
-def test_scene_directory_uses_visual_tiles():
-    page=m.scenes_index()
+def test_scene_directory_has_grouped_static_choices_and_responsive_art():
+    page = m.scenes_index()
+    assert page.count('class="scene-directory-group"') == 4
     for scene in m.SCENES:
-        assert f'href="{m.u("scenes/" + scene["scene_id"] + "/")}"' in page
-    assert page.count('class="scene-card"') == 6
-    assert page.count('class="scene-directory-card"') == len(m.SCENES) - len(m.MAIN_SCENES)
+        sid = scene["scene_id"]
+        assert page.count(f'data-scene-link="{sid}" href="{m.u("scenes/" + sid + "/")}"') == 1
+    for key in ("people", "time", "mood", "welcome"):
+        assert f'href="#scene-by-{key}"' in page and f'id="scene-by-{key}"' in page
+    for filename in ("scene-directory-table-560.webp", "scene-directory-table-1000.webp"):
+        assert filename in page and (m.ROOT / "assets" / filename).is_file()
+    assert "diagnosis/?src=scenes_index" in page
 
 
 def test_game_catalog_uses_visual_cards():

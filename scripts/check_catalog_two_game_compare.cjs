@@ -36,6 +36,9 @@ function start(){
       const response=await page.goto('http://127.0.0.1:'+port+base+'games/',{waitUntil:'domcontentloaded'});
       assert.equal(response.status(),200);
       await page.locator('#catalogCompare:not([hidden])').waitFor({timeout:15000});
+      assert.equal(await page.locator('#catalogCompare').getAttribute('open'),null);
+      await page.locator('#catalogCompareHeading').click();
+      assert.notEqual(await page.locator('#catalogCompare').getAttribute('open'),null);
       const first=page.locator('#catalogCompareFirst'),second=page.locator('#catalogCompareSecond'),results=page.locator('#catalogCompareResult');
       assert.equal(await first.locator('option').count(),(CATALOG_COUNT+1),`must offer all ${CATALOG_COUNT} catalog titles`);
       assert.equal(await second.locator('option').count(),(CATALOG_COUNT+1));

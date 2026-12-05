@@ -61,15 +61,36 @@ def lost_cities_rules(shell, u, asset):
  </figure>
  <p>どちらを出しても山札か共有の捨て札から1枚引き、相手の番へ。別の列が優先なら緑を進めない手もあります。6を共有の捨て札に出せば、次の相手がその6を取るかもしれません。</p>
 </section>
-<section class="rules-leg" id="score"><p class="rules-mark">04　終了と得点</p><h2>18点を並べても、遠征の収支は−2点。</h2>
- <p>山札の最後の1枚が引かれたら、その回は終了。各色で数字の合計から遠征費20点を引きます。一枚も出していない色は0点です。</p>
- <div class="rules-total"><span>3 ＋ 6 ＋ 9</span><span>− 20</span><strong>＝ −2点</strong></div>
- <p>この例は賭けカードなし。賭けカードがある列は、遠征費を引いたあとの点（マイナスも含む）が、1枚なら2倍、2枚なら3倍、3枚なら4倍です。8枚以上なら、そのあと20点を足します。全色の点を合計し、3回の合計で競います。</p>
+<section class="rules-leg" id="score"><p class="rules-mark">04　終了と得点</p><h2>遠征の収支は、引く・掛ける・足すの順。</h2>
+ <p>山札の最後の1枚が引かれたら、その回は終了。色ごとに計算し、一枚も出していない色は0点です。</p>
+ <figure class="expedition-ledger" aria-labelledby="expedition-ledger-title">
+  <div class="expedition-ledger-cap"><span>EXPEDITION LEDGER</span><h3 id="expedition-ledger-title">ある色の遠征記録</h3></div>
+  <ol class="expedition-ledger-steps">
+   <li><strong>遠征費を引く</strong><span>数字札の合計から20点を引く。</span></li>
+   <li><strong>賭けの倍率を掛ける</strong><span>賭け0枚なら1倍。1・2・3枚なら、2・3・4倍。</span></li>
+   <li><strong>8枚以上なら20点を足す</strong><span>賭けカードも枚数に含める。ボーナスに倍率は掛けない。</span></li>
+  </ol>
+  <div class="expedition-ledger-cases">
+   <section class="expedition-ledger-case expedition-ledger-loss" aria-label="同じ数字札で赤字が増える例">
+    <p class="expedition-case-ref">FIELD NOTE 01</p><h4>賭けると赤字も増える</h4>
+    <p>数字札はどちらも<strong>3・6・9</strong>。合計18点なので、遠征費を引くと−2点です。</p>
+    <dl><div><dt>賭けなし</dt><dd>−2点</dd></div><div><dt>賭け1枚で2倍</dt><dd>−4点</dd></div></dl>
+   </section>
+   <section class="expedition-ledger-case expedition-ledger-gain" aria-label="賭けカードも数えて8枚に達する例">
+    <p class="expedition-case-ref">FIELD NOTE 02</p><h4>ボーナスは最後に足す</h4>
+    <ol class="expedition-ledger-strip" aria-label="賭けカード2枚、数字札2・3・4・5・6・7の順で合計8枚"><li class="expedition-stake">賭</li><li class="expedition-stake">賭</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li><li>7</li></ol>
+    <p>数字札の合計は27点。賭け2枚で3倍。6枚の数字札と賭け2枚で、ボーナスの条件を満たします。</p>
+    <p class="expedition-ledger-math"><span>（27 − 20）× 3 ＋ 20</span><strong>＝ 41点</strong></p>
+   </section>
+  </div>
+  <figcaption>実物の札ではなく、得点の順を追うための模式図です。</figcaption>
+ </figure>
+ <p>両者それぞれの5色の点を合計して、その回の得点を記録します。3回の合計点が高い人の勝ちです。</p>
 </section>
 <section class="rules-leg" id="mistakes"><p class="rules-mark">05　迷ったら</p><h2>迷いやすい三つのルール</h2>
  <dl><dt>出した数字の間にあとから足せる？</dt><dd>いいえ。列の端に、直前より大きい数だけを足せます。</dd><dt>数字を置いたあとに賭けられる？</dt><dd>いいえ。その色の最初の数字札を置く前だけです。</dd><dt>捨て札から引くと山札は減る？</dt><dd>減りません。終了するのは山札の最後を引いた時です。</dd></dl>
 </section>
-<footer class="rules-sources"><p>図はゲームの仕組みを示す独自の模式図です。実物や公式カードの絵ではありません。</p><a href="https://www.groupsne.co.jp/products/bg/lostcities/original.html">グループSNE：オリジナル版</a><a href="https://www.thamesandkosmos.com/manuals/full/691821_LC_Card_Game.pdf">KOSMOS：カードゲーム公式説明書（英語）</a></footer>
+<footer class="rules-sources"><p>図はゲームの仕組みを示す独自の模式図です。実物や公式カードの絵ではありません。</p><a href="https://www.groupsne.co.jp/products/bg/lostcities/original.html">グループSNE：オリジナル版</a><a href="https://www.groupsne.co.jp/products/bg/lostcities/lc_details.html">グループSNE：基本ルール解説</a><a href="https://www.thamesandkosmos.com/manuals/full/691821_LC_Card_Game.pdf">KOSMOS：カードゲーム公式説明書（英語）</a></footer>
 </article>""",
         RULES_GUIDES["lost-cities"],
         extra=f'<link rel="stylesheet" href="{asset("rules-expedition.css")}">',

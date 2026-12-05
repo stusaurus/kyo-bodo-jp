@@ -46,7 +46,7 @@ g("blokus","ブロックス",2,4,20,30,7,"2421314553123","角だけでつなぐ�
 g("word-basket","ワードバスケット",2,8,10,20,10,"2124543444555","しりとりがリアルタイム競技になる。","場の文字を確認する|手札の文字で始終文字が合う言葉を言う|カードを出し切れば勝ち","友達|短時間|言葉遊び","ワードバスケット ボードゲーム","friends|party|short"),
 g("onsoku-hanten","音速飯店",2,6,15,15,6,"1114544554555","中華料理名を叫びながらカードを出すスピード勝負。","手札を持つ|場につながる音のカードを素早く出す|先に手札をなくす","家族|友達|笑える","音速飯店 カードゲーム","family|friends|party|short"),
 g("6nimmt","ニムト",2,10,30,45,8,"2333434443542","数字を1枚出すだけなのに全員の読みがぶつかる。","手札から1枚選ぶ|全員同時に公開する|数字順に列へ置き6枚目なら列を取る","友達|大人数|定番","ニムト 6 nimmt 日本語版","friends|large_group|strategy"),
-g("skull","スカル",3,6,15,30,10,"2313532344544","ブラフだけで盛り上がるシンプルな度胸試し。","手元のディスクを伏せる|何枚めくれるか競り上げる|宣言枚数を安全にめくれば成功","友達|飲み会|駆け引き","スカル ボードゲーム 日本語版","friends|party"),
+g("skull","スカル",3,6,15,45,10,"2313532344544","ブラフだけで盛り上がるシンプルな度胸試し。","花とドクロのディスクを伏せる|ドクロを出さず何枚めくれるか競る|宣言枚数をめくって1勝。先に2勝すると勝ち","友達|飲み会|駆け引き","スカル 2023年新版 日本語版 ホビージャパン","friends|party"),
 g("just-one","ジャスト・ワン",3,7,20,30,8,"1115544554553","ヒントがかぶると消える協力ワードゲーム。","回答者以外が一語ヒントを書く|同じヒントは除外する|残ったヒントで答えを当てる","家族|友達|協力","ジャストワン 日本語版 ボードゲーム","family|friends|cooperative"),
 g("the-mind","ザ・マインド",2,4,20,20,8,"1221534543434","会話なしで数字を順に出す不思議な協力感。","数字カードを配る|相談せず小さい順と思った時に出す|全員のカードを順番通り出せれば成功","夫婦|友達|協力","ザ マインド ボードゲーム","couple|friends|cooperative"),
 g("hanabi","花火",2,5,20,30,8,"2432534443433","自分の手札だけ見えない協力カードゲーム。","自分以外の手札を見る|限られたヒントを伝える|色ごとに数字を順番に並べる","協力|家族|考える","花火 HANABI ボードゲーム","family|cooperative|strategy"),
@@ -162,6 +162,7 @@ VERIFIED_SPECS_SOURCES = {
     # Gobblet Gobblers Japanese edition 5min; Lost Cities: Original 2025 30min.
     "dobble": "https://hobbyjapan.games/dobble/",
     "splendor": "https://hobbyjapan.games/splendor/",
+    "skull": "https://hobbyjapan.games/skull/",
     "gobblet-gobblers": "https://sugorokuya.jp/p/gobblet-gobblers",
     "lost-cities": "https://www.groupsne.co.jp/products/bg/lostcities/original.html",
     "nana-card-game": "https://suppe.sugorokuya.jp/items/220738",
@@ -206,6 +207,8 @@ for game in GAMES:
         game['play_time_min'] = game['play_time_max'] = 15
         game['age'] = 11
         game['rakuten_query'] = 'コードネーム デュエット 2025 日本語版'
+    if game['game_id'] == 'skull':
+        game['edition'] = '2023年新版 日本語版'
     if game['game_id'] == 'love-letter':
         game['edition'] = 'アークライト 第2版'
     game['players_label'] = player_label(game)

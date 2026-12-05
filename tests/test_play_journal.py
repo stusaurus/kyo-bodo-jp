@@ -38,6 +38,24 @@ def test_editorial_art_and_related_links_are_independent_of_product_offers():
             if other != article:
                 assert m.u("journal/" + other["slug"] + "/") in html
 
+def test_generated_sitemap_includes_journal_and_rules_library_but_not_proof(tmp_path, monkeypatch):
+    from xml.etree import ElementTree
+    monkeypatch.delenv("KYO_EDITORIAL_SKYTEAM_PREVIEW", raising=False)
+    monkeypatch.delenv("KYO_EDITORIAL_CATAN_PREVIEW", raising=False)
+    monkeypatch.delenv("KYO_EDITORIAL_SPLENDOR_PREVIEW", raising=False)
+    monkeypatch.delenv("KYO_EDITORIAL_CARCASSONNE_PREVIEW", raising=False)
+    fresh = importlib.util.module_from_spec(SPEC)
+    SPEC.loader.exec_module(fresh)
+    monkeypatch.setattr(fresh, "SITE", tmp_path)
+    fresh.main()
+    xml = ElementTree.parse(tmp_path / "sitemap.xml")
+    urls = {i.text for i in xml.findall(".//{*}loc")}
+    for path in [*journal_paths(), m.RULES_LIBRARY_PATH]:
+        assert m.canon(path) in urls
+        assert (tmp_path / path / "index.html").is_file()
+    for preview in (m.SKY_TEAM_PROOF_PATH, m.CATAN_PROOF_PATH, m.SPLENDOR_PROOF_PATH):
+        assert m.canon(preview) not in urls
+        assert not (tmp_path / preview / "index.html").exists()
 
 def test_winter_gathering_has_practical_time_budget_and_group_links():
     article = next(a for a in JOURNAL if a["slug"] == "winter-game-gathering")

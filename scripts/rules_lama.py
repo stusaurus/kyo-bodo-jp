@@ -21,8 +21,9 @@ STYLE = """
 .lama-trail li:nth-child(2){border-radius:10px;background:#5b6244;color:#fff7e9}
 .lama-compare{margin-top:13px!important;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}.lama-compare>*{border:1px solid #b89a75;background:#fcf2db;padding:clamp(10px,2.5vw,20px)}.lama-compare h3{margin:0 0 6px}
 .lama-math{font-size:clamp(18px,3.0vw,29px);font-weight:790;color:#6a3627;margin:7px 0!important;overflow-wrap:anywhere}
-.lama-foot{font-size:.87rem;margin-top:28px;padding-top:12px;border-top:1px solid #bb9c77}.lama-foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:13px}
-@media(max-width:640px){.lama-head,.lama-fork,.lama-compare{grid-template-columns:minmax(0,1fr)}.lama-head section{padding-bottom:11px}.lama-scene{max-height:208px}.lama-fork{gap:7px}}
+.lama-solo{margin-top:14px!important;padding:clamp(11px,3vw,24px);background:#e8e8d4;border:1px solid #a3a585;border-radius:5px 24px 5px 5px}.lama-solo h3{font-size:clamp(17px,3vw,23px)}
+.lama-solo ol{list-style:none;padding:0;margin:12px 0!important;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.lama-solo li{padding:9px 11px 11px;border-left:3px solid #666c4b;background:#f8f1dc}.lama-solo li:last-child{border-color:#8d462f}.lama-solo b{display:block;color:#5a3928}.lama-solo-path{display:flex;gap:6px;align-items:center;margin:7px 0 5px}.lama-solo-path i{font-style:normal;display:grid;place-items:center;width:30px;height:27px;line-height:1;font-weight:800;font-size:.9rem;border:1px solid #777d55;border-radius:3px;background:#e6e8cb;color:#3a452f}.lama-solo-path i+i{transform:rotate(5deg)}.lama-solo li:last-child i{color:#783a29;background:#f2dfcc;border:1px dashed #8d462f}.lama-solo small{display:block;font-size:.875rem}.lama-solo figcaption{font-size:.91rem}.lama-foot{font-size:.87rem;margin-top:28px;padding-top:12px;border-top:1px solid #bb9c77}.lama-foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:13px}
+@media(max-width:640px){.lama-head,.lama-fork,.lama-compare,.lama-solo ol{grid-template-columns:minmax(0,1fr)}.lama-head section{padding-bottom:11px}.lama-scene{max-height:208px}.lama-fork{gap:7px}}
 """
 def render_lama_rules(shell, u, asset):
     return shell("ラマの遊び方｜3つの手番と失点の数え方を図解",
@@ -33,7 +34,9 @@ def render_lama_rules(shell, u, asset):
 <section class="lama-leg" id="lama-setup"><span class="lama-kicker">01 / 準備</span><h2>1人6枚から始める</h2><p>1〜6とラマの札を全部混ぜて、伏せて1人6枚ずつ配ります。残りは裏向きの山札。上から1枚表にして、捨て札の山を作ります。失点を表す白と黒のチップを中央に置きます。</p></section>
 <section class="lama-leg" id="lama-turn"><span class="lama-kicker">02 / 手番</span><h2>出す・引く・降りる。選ぶのは1つ</h2><p>最初は最年少の人から時計回り。手番では、次のどれか1つだけを行います。</p>
 <ol class="lama-fork"><li><h3>1枚出す</h3><p>捨て札の一番上と同じか、ちょうど1つ大きい数字を出します。ラマの前後には特別なつながりがあります。</p></li><li><h3>1枚引く</h3><p>山札から1枚取って、そこで手番終了。引いた札は同じ手番には出せません。山札が空でも作り直しません。</p></li><li><h3>降りる</h3><p>残った札を伏せて、そのラウンドから抜けます。札は捨てた扱いにならず、最後に失点を数えます。</p></li></ol>
-<p>ほかの全員が降りたら、残った一人は出し続けられますが、もう山札からは引けません。</p></section>
+<figure class="lama-solo" aria-labelledby="lama-solo-title"><h3 id="lama-solo-title">最後の一人は、出すか降りるか</h3>
+<ol><li><b>出発：場は3</b><span aria-hidden="true" class="lama-solo-path"><i>3</i></span><small>ほかの人は全員降りました。手札は4・5・2。</small></li><li><b>進む：4 → 5</b><span aria-hidden="true" class="lama-solo-path"><i>4</i><i>5</i></span><small>3の上に4、次の手番に5。出せる間は、一人で手番を続けます。</small></li><li><b>行き止まり：2</b><span aria-hidden="true" class="lama-solo-path"><i>2</i></span><small>5の上に2は出せません。山札が残っていても引けないため、降ります。</small></li></ol>
+<figcaption>ほかの全員が降りても、まだラウンド終了ではありません。残った一人はもう山札からは引けません。この例では2を残して終了し、2失点です。</figcaption></figure></section>
 <section class="lama-leg" id="lama-loop"><span class="lama-kicker">03 / つながり</span><h2>6と1の間に、ラマが入る</h2>
 <figure class="lama-terrain"><ol class="lama-trail" aria-label="別々の手番で6、ラマ、1の順に置く例"><li>6</li><li>ラマ</li><li>1</li></ol><figcaption>6の上は6かラマ。ラマの上はラマか1です。6の上に1を直接置いたり、一度に何枚も置いたりはできません。図は説明用で実物の札ではありません。</figcaption></figure>
 <p>たとえば場が6で手札に1しかないなら、その1はまだ出せません。引いて次の手番に備えるか、今の失点で降りるかを選びます。</p></section>

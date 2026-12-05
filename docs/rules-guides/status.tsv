@@ -1,34 +1,34 @@
 game_id	作品	遊び方詳細ページの状態	作業先
-catan	カタン	未着手	
-carcassonne	カルカソンヌ	未着手	
-splendor	宝石の煌き	未着手	
-dobble	ドブル	未着手	
+catan	カタン	品質検証中	#130 / guides/rules/catan/ （編集用のみ・日本語基本説明書未照合）
+carcassonne	カルカソンヌ	品質検証中	#130 / guides/rules/carcassonne/ （カルカソンヌ21の編集用・同梱の日本語説明書未照合）
+splendor	宝石の煌き	品質検証中	/guides/rules/splendor/
+dobble	ドブル	品質検証中	#130 / guides/rules/dobble/
 ito	ito	公開済み	/guides/rules/ito/
 ito-rainbow	ito レインボー	未着手	
-nanjamonja	ナンジャモンジャ	未着手	
+nanjamonja	ナンジャモンジャ	品質検証中	#130 編集用、公式両版と既存楽天検索を照合済み
 hannin-wa-odoru	犯人は踊る	未着手	
-codenames	コードネーム	未着手	
+codenames	コードネーム	品質検証中	/guides/rules/codenames/
 codenames-duet	コードネーム：デュエット	未着手	
 love-letter	ラブレター	公開済み	#121 / guides/rules/love-letter/
 coyote	コヨーテ	公開済み	#129 / guides/rules/coyote/
 haa-game	はぁって言うゲーム	未着手	
 ubongo	ウボンゴ	未着手	
-blokus	ブロックス	未着手	
-word-basket	ワードバスケット	未着手	
+blokus	ブロックス	品質検証中	#130 / guides/rules/blokus/ （BJV44の編集用・所要時間と購入先の照合を残す）
+word-basket	ワードバスケット	品質検証中	#130 / guides/rules/word-basket/
 onsoku-hanten	音速飯店	未着手	
 6nimmt	ニムト	公開済み	guides/rules/6nimmt/
-skull	スカル	未着手	
+skull	スカル	未着手	商品誤誘導の修正 Draft #130。2023年新版日本語ルール本文の確認後に詳細制作
 just-one	ジャスト・ワン	未着手	
 the-mind	ザ・マインド	公開済み	/guides/rules/the-mind/
 hanabi	花火	未着手	
 dixit	ディクシット	未着手	
 sushi-go-party	スシゴー パーティ	未着手	
-scout	SCOUT	公開済み	#121 / guides/rules/scout/
+scout	SCOUT	公開済み	#121 / guides/rules/scout/；2人用の改修は #130 Draft
 insider-game	インサイダー・ゲーム	未着手	
 fake-artist	エセ芸術家ニューヨークへ行く	未着手	
 cockroach-poker	ごきぶりポーカー	未着手	
-geistesblitz	おばけキャッチ	未着手	
-quarto	クアルト	未着手	
+geistesblitz	おばけキャッチ	品質検証中	#130 / guides/rules/geistesblitz/
+quarto	クアルト	品質検証中	#130 / guides/rules/quarto/ （標準版の編集用・現行国内販売版の照合を残す）
 gobblet-gobblers	ゴブレットゴブラーズ	未着手	
 patchwork	パッチワーク	公開済み	#116
 jaipur	ジャイプル	未着手	
@@ -50,7 +50,7 @@ cat-in-the-box	キャット・イン・ザ・ボックス	未着手
 sea-salt-paper	シーソルト＆ペーパー	未着手	
 harmonies	ハーモニーズ	未着手	
 splendor-duel	宝石の煌き：デュエル	未着手	
-sky-team	スカイチーム	未着手	
+sky-team	スカイチーム	品質検証中	サイト全体Draftのプレビュー限定。日本語版の着陸手順書との照合待ち。
 seven-wonders-duel	世界の七不思議：デュエル	未着手	
 mandala	マンダラ	未着手	
 the-game	ザ・ゲーム	公開済み	#128 / guides/rules/the-game/
@@ -69,7 +69,7 @@ resistance-avalon	レジスタンス：アヴァロン	未着手
 testplay-no	テストプレイなんてしてないよ	未着手	
 quiz-iisen	クイズいいセン行きまSHOW！	未着手	
 wavelength	ウェーブレングス	未着手	
-saboteur	お邪魔者	未着手	
+saboteur	お邪魔者	品質検証中	#130 / guides/rules/saboteur/
 camel-up	キャメルアップ	未着手	
 werewolf-dx	人狼DX 新装版	未着手	
 timebomb-q	タイムボムQ	未着手	
@@ -96,6 +96,6 @@ telestrations-2nd	テレストレーション（二版）	未着手
 pig-10	ぴっぐテン	未着手	
 zogen	ゾーゲン	未着手	
 king-of-tokyo-new	新・キング・オブ・トーキョー	未着手	
-geister	ガイスター	未着手	
+geister	ガイスター	品質検証中	#130 / guides/rules/geister/ （通常版の編集用・公開前の版照合を残す）
 penguin-party	ペンギンパーティ	未着手	
 magic-maze-pocket	マジックメイズ・ポケット	未着手	

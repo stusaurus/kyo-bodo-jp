@@ -30,18 +30,29 @@ def _start(key, count):
 
 
 def _join(key, fits):
-    """Board-space alignment, not a depiction of two real cards."""
-    title = "境目で道が合う" if fits else "境目で道がずれる"
-    desc = ("左右の通路が境目の同じ位置にあり、一本につながります。" if fits else
-            "左の通路は境目の上、右の通路は境目の下にあり、つながりません。")
-    right_y = 50 if fits else 76
-    status = ('<circle cx="100" cy="50" r="9"/>' if fits else
-              '<path d="M94 45l12 12m0-12L94 57M94 70l12 12m0-12L94 82"/>')
-    return f'''<svg viewBox="0 0 200 105" role="img" aria-labelledby="{key}-title">
-<title id="{key}-title">{title}</title><desc>{desc}</desc>
-<path d="M100 12v81" class="bd-joint-seam"/>
-<path d="M21 50h79M100 {right_y}h79" class="bd-joint-route"/>
-<g class="bd-joint-status {'bd-joint-yes' if fits else 'bd-joint-no'}">{status}</g>
+    """Original survey plot: both neighbours matter, not just the first join."""
+    title = "左と上、両方で通路が合う" if fits else "左は合っているが、上の通路が壁に当たる"
+    desc = (
+        "新しく置く右下の区画は、左の道と上の道の両方を正しい位置でつなぎます。"
+        if fits else
+        "左の道は境目でつながりますが、上から来た道は新しい区画の壁で止まります。この位置には置けません。"
+    )
+    branch = "M100 107h25q22 0 22-19V78" if fits else "M100 107h30q20 0 20 21v9"
+    upper = (
+        '<circle cx="147" cy="78" r="6"/>' if fits else
+        '<path d="M142 73l10 10m0-10-10 10"/>'
+    )
+    return f'''<svg viewBox="0 0 222 150" role="img" aria-labelledby="{key}-title" aria-describedby="{key}-detail">
+<title id="{key}-title">{title}</title><desc id="{key}-detail">{desc}</desc>
+<path d="M19 79h81v57H19zm81-57h81v57h-81z" class="bd-joint-old"/>
+<path d="M100 79h81v57h-81z" class="bd-joint-new"/>
+<path d="M19 107h81M147 22v56" class="bd-joint-route"/>
+<path d="{branch}" class="bd-joint-route bd-joint-proposed"/>
+<path d="M100 79h81m-81 0v57" class="bd-joint-seam"/>
+<g class="bd-joint-status bd-joint-yes"><circle cx="100" cy="107" r="6"/></g>
+<g class="bd-joint-status {'bd-joint-yes' if fits else 'bd-joint-no'}">{upper}</g>
+<g class="bd-joint-badge"><circle cx="81" cy="94" r="8"/><circle cx="166" cy="62" r="8"/>
+<text x="81" y="97.4">1</text><text x="166" y="65.4">2</text></g>
 </svg>'''
 
 def render_bandido_rules(shell, u, asset):
@@ -93,12 +104,12 @@ def render_bandido_rules(shell, u, asset):
 <section class="bd-section" id="turn"><p class="bd-number">02 / 手番</p><h2>1枚つなぐ。置いたら1枚引く。</h2>
  <ol class="bd-protocol"><li><strong>手札から1枚を場へ</strong>少なくとも一つ、すでにある通路とぴったりつながる向き・場所に置きます。接する辺に通路が来るなら、向こう側にも同じ位置に通路が必要です。</li><li><strong>山札から1枚を補充</strong>置いたあと、山札から1枚引きます。まだ勝敗が決まっていなければ次の人の番です。</li></ol>
  <div class="bd-join-check">
- <h3>カードの境目で道を確認</h3>
+ <h3>カードの境目で道を確認</h3><p>右下の枠が置く場所。①左だけでなく、②上との境目も見ます。</p>
  <div class="bd-pair">
-  <figure>{_join("bd-join-yes", True)}<figcaption><strong>置ける例</strong> 点線の同じ位置で合う</figcaption></figure>
-  <figure>{_join("bd-join-no", False)}<figcaption><strong>置けない例</strong> 出口が相手の壁に当たる</figcaption></figure>
+  <figure>{_join("bd-join-yes", True)}<figcaption><strong>置ける例</strong> 両方とも合う</figcaption></figure>
+  <figure>{_join("bd-join-no", False)}<figcaption><strong>置けない例</strong> 上で道が止まる</figcaption></figure>
  </div>
- <p>点線が2枚の境目。実際は、接する辺をひとつずつすべて確認します。</p>
+ <p>点線は新しく接する境目。一辺でも道と壁がぶつかったら、その向き・位置には置けません。枠と通路は説明用の模式図です。</p>
  </div>
  <aside class="bd-note"><h3>場に置けるカードがないとき</h3><p>手札を山札のいちばん下に戻し、新しく3枚を引きます。どこを閉じるかの相談はできますが、手札そのものはほかの人に見せません。</p></aside>
 </section>

@@ -1,4 +1,5 @@
 import importlib.util
+from urllib.parse import urlencode
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -100,7 +101,13 @@ def test_every_catalog_title_can_match_a_safe_synthetic_listing():
             name += " 日本語版"
         if g["game_id"] == "machi-koro":
             name += " グランディング"
-        ok,reason,_=m.match_item(g,item(name))
+        fixture = item(name)
+        if g["game_id"] == "skull":
+            name = "スカル 2023年新版 日本語版 ホビージャパン"
+            exact = "https://item.rakuten.co.jp/amiami/toy-021416-s006/"
+            fixture = {**item(name, exact), "itemCode": "amiami:12952697",
+                       "affiliateUrl": "https://hb.afl.rakuten.co.jp/hgc/example/?" + urlencode({"pc": exact})}
+        ok,reason,_=m.match_item(g,fixture)
         assert ok,(g["game_id"],name,reason)
 
 def test_rakuten_url_validation():

@@ -43,10 +43,15 @@ function rak(g){var x=links[g.game_id]||{};return x.url||"https://search.rakuten
 function resultMarkup(g,k,isRelaxed){
   var lk=links[g.game_id]||{},image=lk.image_url?'<img class="result-image" src="'+window.kyoProductImage(lk.image_url)+'" alt="'+g.title+'の商品画像" decoding="async">':placeholder;
   kyoTrack("game_result_view",{game_id:g.game_id,rank:k+1,players:a.players,who:a.who,mood:a.mood});
-  var detail='<a class="text-link" data-track="game_detail_click" data-game-id="'+g.game_id+'" data-source="diagnosis_result" data-rank="'+(k+1)+'" href="'+B+'games/'+g.game_id+'/">1分ルールを見る <span aria-hidden="true">→</span></a>';
-  var shop='<a class="'+(k===0?'btn rakuten':'text-link')+'" '+(lk.url?'data-affiliate="rakuten"':'data-track="rakuten_search_click"')+' data-game-id="'+g.game_id+'" data-source="diagnosis_result" data-rank="'+(k+1)+'" target="_blank" rel="'+(lk.url?'sponsored noopener':'noopener')+'" href="'+rak(g)+'">'+(lk.url?(lk.preorder?'楽天で予約状況を確認':'楽天で商品を見る'):'楽天で探す')+' <span aria-hidden="true">↗</span></a>';
-  var relaxedNote=isRelaxed?'<div class="small" style="margin:0 0 8px;font-weight:700">時間を少し広げるなら</div>':'';
-  return '<article class="result-card '+(k===0?'winner':'')+'"><div class="result-layout"><div class="result-media">'+image+'</div><div class="result-copy">'+relaxedNote+'<div class="rank">'+(k===0?'今日の第一候補':'0'+(k+1))+'</div><h3>'+g.title+'</h3><p class="result-appeal">'+g.appeal+'</p>'+'<p class="result-reasons">'+reasonParts(g).join(' ／ ')+'</p>'+'<div class="card-meta"><span>'+g.players_label+'</span><span>'+g.play_time_min+'〜'+g.play_time_max+'分</span><span>'+g.age+'歳〜</span></div><div class="card-actions">'+(k===0?shop+detail:detail+shop)+'</div>'+(k===0?'<p class="small" style="margin:12px 0 0">PR：販売ページで版・在庫をご確認ください。</p>':'')+'</div></div>'+(k===0?'<details class="result-rules"><summary>遊び方をここで見る</summary><ol class="howto">'+g.how_to_play.map(function(z){return '<li>'+z+'</li>'}).join('')+'</ol></details>':'')+'</article>';
+  var detail='<a class="'+(k===0?'btn result-guide-link':'text-link')+'" data-track="game_detail_click" data-game-id="'+g.game_id+'" data-source="diagnosis_result" data-rank="'+(k+1)+'" href="'+B+'games/'+g.game_id+'/">1分ルールを見る <span aria-hidden="true">→</span></a>';
+  var shop='<a class="text-link result-shop" '+(lk.url?'data-affiliate="rakuten"':'data-track="rakuten_search_click"')+' data-game-id="'+g.game_id+'" data-source="diagnosis_result" data-rank="'+(k+1)+'" target="_blank" rel="'+(lk.url?'sponsored noopener':'noopener')+'" href="'+rak(g)+'">'+(lk.url?(lk.preorder?'楽天で予約状況を確認':'楽天で商品を見る'):'楽天で探す')+'</a>';
+  var relaxedNote=isRelaxed?'<p class="result-time-note">選んだ上限 '+a.time+'分を超えることがあります</p>':'';
+  var rankLabel=k===0?(isRelaxed?'時間を広げる場合の候補':'今日の第一候補'):'候補 '+('0'+(k+1));
+  var reasons=reasonParts(g).slice(2);
+  if(!reasons.length)reasons=[a.players+'人で遊べる'];
+  var duration=g.play_time_min===g.play_time_max?g.play_time_max+'分':g.play_time_min+'〜'+g.play_time_max+'分';
+  var facts='<dl class="result-facts"><div><dt>人数</dt><dd>'+g.players_label+'</dd></div><div><dt>遊ぶ時間</dt><dd>'+duration+'</dd></div><div><dt>対象年齢</dt><dd>'+g.age+'歳〜</dd></div></dl>';
+  return '<article class="result-card '+(k===0?'winner':'')+'" data-time-fit="'+(isRelaxed?'extended':'exact')+'"><div class="result-layout"><div class="result-rank rank">'+rankLabel+'</div><div class="result-media">'+image+'</div><h3 class="result-title">'+g.title+'</h3><div class="result-copy">'+facts+relaxedNote+'<p class="result-appeal">'+g.appeal+'</p><p class="result-reasons"><strong>選んだ理由</strong> '+reasons.join(' ／ ')+'</p><div class="card-actions">'+detail+shop+'</div>'+(k===0?'<p class="small result-disclosure">PR：販売ページで版・在庫をご確認ください。</p>':'')+'</div></div>'+(k===0?'<details class="result-rules"><summary>遊び方をここで見る</summary><ol class="howto">'+g.how_to_play.map(function(z){return '<li>'+z+'</li>'}).join('')+'</ol></details>':'')+'</article>';
 }
 function results(){
   var exact=games.map(function(g){return [g,score(g)]}).filter(function(x){return x[1]>-100}).sort(function(x,y){return y[1]-x[1]});
@@ -64,8 +69,10 @@ function results(){
   document.querySelector('.diagnosis-header').classList.add('has-results');
   document.querySelector('.diagnosis-heading').textContent=a.who==='solo'?'あなたの、今日の1本。':'あなたたちの、今日の1本。';
   document.querySelector('.diagnosis-subtitle').textContent=a.who==='solo'?'ひとりの時間に、今の気分に。':'今のメンバーに、今の気分に。';
-  var intro=relaxedCount?'<div class="result-intro"><h2 class="sr-only" tabindex="-1">今日は、これで遊ぼう。</h2><p>まずは条件ぴったりの候補。足りない分だけ、遊ぶ時間を少し広げた候補も載せています。</p></div>':'<div class="result-intro"><h2 class="sr-only" tabindex="-1">今日は、これで遊ぼう。</h2><p>今日の条件に合う候補から選ぼう。</p></div>';
-  root.innerHTML=intro+(a.min_age&&a.min_age!=='skip'?'<p class="small">年齢条件：最年少'+a.min_age+'歳。掲載版の対象年齢が条件を満たす作品のみ表示しています。対象年齢だけで遊びやすさが決まるわけではありません。 <a href="'+B+'scenes/children/">年齢・人数・時間で全作品を比較</a></p>':'')+(r.length?resultMarkup(r[0][0],0,r[0][2]):'<p>人数・時間・年齢・遊び方の条件を同時に満たす候補がありません。年齢の条件は緩めず、遊べる時間などを変えてお試しください。</p><p><a href="'+B+'scenes/children/">年齢・人数から全作品を比較する →</a></p>')+(r.length>1?'<h2 class="results-alternatives-title">こんな1本も、きっと楽しい。</h2><div class="result-alternatives">'+r.slice(1).map(function(x,k){return resultMarkup(x[0],k+1,x[2])}).join('')+'</div>':'')+'<div class="result-retry"><p>同じメンバーでも、気分が変われば遊びも変わる。</p><a class="btn secondary" href="'+B+'diagnosis/">条件を変えてもう一度</a></div>';
+  var overlap=Math.min(exact.length,5),selection=a.players+'人・'+a.time+'分以内';
+  var summary=overlap?(relaxedCount?'条件に合う候補と、時間を広げた候補を区別して表示しています。':'選んだ条件に合う作品です。'):(relaxedCount?'選んだ時間内の候補はありません。人数と遊び方は変えず、時間を広げた場合の候補を表示します。':'条件をすべて満たす候補はありませんでした。');
+  var intro='<div class="result-intro"><h2 tabindex="-1">'+selection+'で遊ぶなら</h2><p>'+summary+'</p></div>';
+  root.innerHTML=intro+(a.min_age&&a.min_age!=='skip'?'<p class="small">年齢条件：最年少'+a.min_age+'歳。掲載版の対象年齢が条件を満たす作品のみ表示しています。対象年齢だけで遊びやすさが決まるわけではありません。 <a href="'+B+'scenes/children/">年齢・人数・時間で全作品を比較</a></p>':'')+(r.length?resultMarkup(r[0][0],0,r[0][2]):'<p>人数・時間・年齢・遊び方の条件を同時に満たす候補がありません。年齢の条件は緩めず、遊べる時間などを変えてお試しください。</p><p><a href="'+B+'scenes/children/">年齢・人数から全作品を比較する →</a></p>')+(r.length>1?'<h2 class="results-alternatives-title">ほかの候補も見てみる</h2><div class="result-alternatives">'+r.slice(1).map(function(x,k){return resultMarkup(x[0],k+1,x[2])}).join('')+'</div>':'')+'<div class="result-retry"><p>同じメンバーでも、気分が変われば遊びも変わる。</p><a class="btn secondary" href="'+B+'diagnosis/">条件を変えてもう一度</a></div>';
   root.querySelector('h2').focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'instant'});
 }

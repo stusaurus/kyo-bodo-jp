@@ -6,7 +6,7 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from data.catalog import GAMES, supports_players, player_label
-from scripts.fetch_rakuten import match_item, valid_url
+from scripts.fetch_rakuten import SKULL_ITEM_PATH, match_cached_item, valid_url
 from scripts.two_player_quick_filter import format_play_time, render_two_player_quick_filter
 from scripts.gift_guide import GIFT_GROUPS, render_gift_guide
 from scripts.play_journal import JOURNAL, journal_paths, journal_home, render_journal, render_article
@@ -22,6 +22,25 @@ from scripts.rules_the_mind import PATH as MIND_RULES_PATH, render_the_mind_rule
 from scripts.rules_lama import PATH as LAMA_RULES_PATH, render_lama_rules
 from scripts.rules_the_game import PATH as THE_GAME_RULES_PATH, render_the_game_rules
 from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
+from scripts.rules_dobble import PATH as DOBBLE_RULES_PATH, render_dobble_rules
+from scripts.rules_codenames import PATH as CODENAMES_RULES_PATH, render_codenames_rules
+
+from scripts.rules_word_basket import PATH as WORD_BASKET_RULES_PATH, render_word_basket_rules
+
+from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
+
+from scripts.rules_catan import PATH as CATAN_PROOF_PATH, render_catan_rules
+from scripts.rules_splendor import PATH as SPLENDOR_PROOF_PATH, render_splendor_rules
+from scripts.rules_carcassonne import PATH as CARCASSONNE_PROOF_PATH, render_carcassonne_rules
+from scripts.rules_sky_team import ART as SKY_TEAM_PROOF_ART, PATH as SKY_TEAM_PROOF_PATH, render_sky_team_rules
+
+from scripts.rules_library import ENTRY_STYLE as RULES_LIBRARY_ENTRY_STYLE, PATH as RULES_LIBRARY_PATH, render_rules_library
+from scripts.rules_saboteur import PATH as SABOTEUR_RULES_PATH, render_saboteur_rules
+
+from scripts.rules_nanjamonja import PATH as NANJAMONJA_PROOF_PATH, render_nanjamonja_rules
+from scripts.rules_geister import PATH as GEISTER_PROOF_PATH, render_geister_rules
+from scripts.rules_quarto import PATH as QUARTO_PROOF_PATH, render_quarto_rules
+from scripts.rules_blokus import PATH as BLOKUS_PROOF_PATH, render_blokus_rules
 
 RULES_GUIDES = {
     **EXPEDITION_GUIDES,
@@ -35,6 +54,11 @@ RULES_GUIDES = {
     "lama": LAMA_RULES_PATH,
     "the-game": THE_GAME_RULES_PATH,
     "coyote": COYOTE_RULES_PATH,
+    "dobble": DOBBLE_RULES_PATH,
+    "codenames": CODENAMES_RULES_PATH,
+    "word-basket": WORD_BASKET_RULES_PATH,
+    "geistesblitz": GEISTESBLITZ_RULES_PATH,
+    "saboteur": SABOTEUR_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -48,7 +72,44 @@ RULES_RENDERERS = {
     "lama": render_lama_rules,
     "the-game": render_the_game_rules,
     "coyote": render_coyote_rules,
+    "dobble": render_dobble_rules,
+    "codenames": render_codenames_rules,
+    "word-basket": render_word_basket_rules,
+    "geistesblitz": render_geistesblitz_rules,
+    "saboteur": render_saboteur_rules,
 }
+SKY_TEAM_PREVIEW = os.environ.get("KYO_EDITORIAL_SKYTEAM_PREVIEW") == "1"
+if SKY_TEAM_PREVIEW:
+    RULES_GUIDES["sky-team"] = SKY_TEAM_PROOF_PATH
+    RULES_RENDERERS["sky-team"] = render_sky_team_rules
+CATAN_PREVIEW = os.environ.get("KYO_EDITORIAL_CATAN_PREVIEW") == "1"
+if CATAN_PREVIEW:
+    RULES_GUIDES["catan"] = CATAN_PROOF_PATH
+    RULES_RENDERERS["catan"] = render_catan_rules
+SPLENDOR_PREVIEW = os.environ.get("KYO_EDITORIAL_SPLENDOR_PREVIEW") == "1"
+if SPLENDOR_PREVIEW:
+    RULES_GUIDES["splendor"] = SPLENDOR_PROOF_PATH
+    RULES_RENDERERS["splendor"] = render_splendor_rules
+CARCASSONNE_PREVIEW = os.environ.get("KYO_EDITORIAL_CARCASSONNE_PREVIEW") == "1"
+if CARCASSONNE_PREVIEW:
+    RULES_GUIDES["carcassonne"] = CARCASSONNE_PROOF_PATH
+    RULES_RENDERERS["carcassonne"] = render_carcassonne_rules
+NANJAMONJA_PREVIEW = os.environ.get("KYO_EDITORIAL_NANJAMONJA_PREVIEW") == "1"
+if NANJAMONJA_PREVIEW:
+    RULES_GUIDES["nanjamonja"] = NANJAMONJA_PROOF_PATH
+    RULES_RENDERERS["nanjamonja"] = render_nanjamonja_rules
+GEISTER_PREVIEW = os.environ.get("KYO_EDITORIAL_GEISTER_PREVIEW") == "1"
+if GEISTER_PREVIEW:
+    RULES_GUIDES["geister"] = GEISTER_PROOF_PATH
+    RULES_RENDERERS["geister"] = render_geister_rules
+BLOKUS_PREVIEW = os.environ.get("KYO_EDITORIAL_BLOKUS_PREVIEW") == "1"
+if BLOKUS_PREVIEW:
+    RULES_GUIDES["blokus"] = BLOKUS_PROOF_PATH
+    RULES_RENDERERS["blokus"] = render_blokus_rules
+QUARTO_PREVIEW = os.environ.get("KYO_EDITORIAL_QUARTO_PREVIEW") == "1"
+if QUARTO_PREVIEW:
+    RULES_GUIDES["quarto"] = QUARTO_PROOF_PATH
+    RULES_RENDERERS["quarto"] = render_quarto_rules
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
 if not BASE.startswith("/"): BASE="/"+BASE
@@ -60,7 +121,7 @@ SCENES=json.loads((ROOT/"data/scenes.json").read_text(encoding="utf-8"))
 CACHE_PATH=ROOT/"data/rakuten_cache.json"
 RAKUTEN=json.loads(CACHE_PATH.read_text(encoding="utf-8")) if CACHE_PATH.exists() else {}
 # Revalidate fetched data at the publishing boundary as well as at acquisition.
-RAKUTEN={gid:x for gid,x in RAKUTEN.items() if gid in {g["game_id"] for g in GAMES} and valid_url(x.get("url")) and valid_url(x.get("item_url")) and match_item(next(g for g in GAMES if g["game_id"]==gid),{"itemName":x.get("item_name","")})[0]}
+RAKUTEN={gid:x for gid,x in RAKUTEN.items() if gid in {g["game_id"] for g in GAMES} and valid_url(x.get("url")) and valid_url(x.get("item_url")) and match_cached_item(next(g for g in GAMES if g["game_id"]==gid),x)[0]}
 HERO_ASSET=ROOT/"assets"/"hero-kyo-bodo.webp"
 SCENE_ASSET=ROOT/"assets"/"scene-sprite.webp"
 BY_ID={g["game_id"]:g for g in GAMES}
@@ -230,7 +291,11 @@ def card_badge(g):
 def shell(title,desc,body,path="",extra=""):
     full=(f"きょうボド｜今日なにやる？ ボードゲーム診断とおすすめ{len(GAMES)}本" if title=="きょうボド" else title+"｜きょうボド")
     cfg=json.dumps({"basePath":BASE,"gaMeasurementId":GA},ensure_ascii=False)
-    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(full)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(canon(path))}"><meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon(path))}"><meta property="og:type" content="website"><meta property="og:image" content="{e(canon("assets/hero-kyo-bodo.webp"))}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fffaf2"><link rel="stylesheet" href="{asset("styles.css")}">{extra}<script>window.KYO_BODO_CONFIG={cfg};</script><script defer src="{u("assets/analytics.js")}"></script><script defer src="{asset("media.js")}"></script></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="{u()}" aria-label="きょうボド ホーム">{BRAND_MARK}<span><span class="brand-word">きょう<em>ボド</em></span><span class="brand-sub">今日なにやる？</span></span></a><nav aria-label="メインナビゲーション"><a href="{u("diagnosis/")}">診断</a><a href="{u("scenes/")}">シーン</a><a href="{u("games/")}">ゲーム一覧</a></nav></div></header><main>{body}</main><footer><div class="footer-inner"><div class="footer-brand">きょうボド <span class="small">今日なにやる？</span></div><div class="footer-nav"><a href="{u("diagnosis/")}">診断する</a><a href="{u("scenes/")}">シーンから探す</a><a href="{u("games/")}">{len(GAMES)}本のゲームを見る</a></div><p>掲載情報はゲーム選びの参考情報です。対象年齢・人数・ルール・在庫は商品版や販売店で最終確認してください。</p><p>当サイトはアフィリエイト広告を利用する場合があります。</p></div></footer></body></html>'''
+    current_section = ("scenes" if path.startswith("scenes/") else "diagnosis" if path.startswith("diagnosis/") else
+                       "games" if path.startswith(("games/","guides/rules/")) else "")
+    main_nav = "".join(f'<a href="{u(key+"/")}"'+(' aria-current="'+("page" if path==key+"/" else "location")+'"' if key==current_section else '')+f'>{label}</a>'
+                       for key,label in (("diagnosis","診断"),("scenes","シーン"),("games","ゲーム一覧")))
+    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(full)}</title><meta name="description" content="{e(desc)}"><link rel="canonical" href="{e(canon(path))}"><meta property="og:title" content="{e(full)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(canon(path))}"><meta property="og:type" content="website"><meta property="og:image" content="{e(canon("assets/hero-kyo-bodo.webp"))}"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fffaf2"><link rel="stylesheet" href="{asset("styles.css")}">{extra}<link rel="stylesheet" href="{asset("editorial.css")}"><script>window.KYO_BODO_CONFIG={cfg};</script><script defer src="{u("assets/analytics.js")}"></script><script defer src="{asset("media.js")}"></script></head><body><header class="site-header"><div class="header-inner"><a class="brand" href="{u()}" aria-label="きょうボド ホーム">{BRAND_MARK}<span><span class="brand-word">きょう<em>ボド</em></span><span class="brand-sub">今日なにやる？</span></span></a><nav aria-label="メインナビゲーション">{main_nav}</nav></div></header><main>{body}</main><footer><div class="footer-inner"><div class="footer-brand">きょうボド <span class="small">今日なにやる？</span></div><div class="footer-nav"><a href="{u("diagnosis/")}">診断する</a><a href="{u("scenes/")}">シーンから探す</a><a href="{u("games/")}">{len(GAMES)}本のゲームを見る</a></div><p>掲載情報はゲーム選びの参考情報です。対象年齢・人数・ルール・在庫は商品版や販売店で最終確認してください。</p><p>当サイトはアフィリエイト広告を利用する場合があります。</p></div></footer></body></html>'''
 
 
 def edition_note(g):
@@ -262,13 +327,13 @@ def scene_score(g,s):
 def home():
     pop="".join(card(BY_ID[x],"popular") for x in ["ito","catan","splendor"])
     solo_count=sum(1 for game in GAMES if supports_players(game,1))
-    body=f'''<section class="hero"><div class="hero-shell"><div class="hero-copy"><div class="hero-message"><p class="hero-eyebrow">みんなで遊ぶと、今日がちょっと特別に。</p><h1><span>今日</span>なにやる？</h1><p class="hero-summary">まずは今日のおすすめから。<span>もっと絞りたい人だけ、人数・時間で診断。</span></p></div><div class="hero-action-block"><div class="hero-actions"><a class="btn primary large" href="#today-games">おすすめ3本を先に見る <span aria-hidden="true">↓</span></a><a class="btn secondary" href="{u("diagnosis/?src=hero")}">人数・時間でもっと絞る <span aria-hidden="true">→</span></a></div><p class="hero-note">診断しなくても選べます　／　診断は任意・基本6問（家族・子どもは7問）　／　登録不要</p></div></div><figure class="hero-visual"><img src="{asset("hero-kyo-bodo.webp")}" alt="暖かな光の中で、家族がテーブルを囲んでボードゲームを楽しむイラスト" width="1536" height="1024" fetchpriority="high" decoding="async"></figure></div></section>
+    body=f'''<section class="hero"><div class="hero-shell"><div class="hero-copy"><div class="hero-message"><p class="hero-eyebrow">みんなで遊ぶと、今日がちょっと特別に。</p><h1><span>今日</span>なにやる？</h1><p class="hero-summary">まずは今日のおすすめから。<span>もっと絞りたい人だけ、人数・時間で診断。</span></p></div><div class="hero-action-block"><div class="hero-actions"><a class="btn primary large" href="#today-games">おすすめ3本を先に見る <span aria-hidden="true">↓</span></a><a class="btn secondary" href="{u("diagnosis/?src=hero")}">人数・時間でもっと絞る <span aria-hidden="true">→</span></a></div><p class="hero-note">診断しなくても選べます　／　診断は任意・基本6問（家族・子どもは7問）　／　登録不要</p></div></div><figure class="hero-visual"><img src="{asset("editorial-table-640.webp")}" srcset="{asset("editorial-table-640.webp")} 640w, {asset("editorial-table-1120.webp")} 1120w" sizes="(max-width:760px) 100vw, 680px" alt="木のテーブルで、布の上に木製の遊具を並べる手元。遊ぶ時間のイメージ。" width="1120" height="747" fetchpriority="high" decoding="async"><figcaption>遊ぶ時間のイメージ</figcaption></figure></div></section>
 <section class="today-section" id="today-games" aria-label="今日のおすすめ商品"><div class="today-inner"><div class="section-lead"><div><div class="eyebrow">TODAY'S PICKS</div><h2>今日のおすすめ3本</h2></div><p class="section-sub">いつもの時間に、ひとつ遊びを。</p></div><div id="todayChoiceControls" hidden aria-label="今日の遊び方で絞り込む"></div><div id="todayGames" aria-live="polite"><p class="small">本日のおすすめを更新中。まずは定番の3本から選べます。</p><div class="grid popular-grid">{pop}</div></div><section class="today-saved-games" id="todaySavedGames" hidden aria-label="あとで比べるゲーム"></section></div></section>
-<section class="section scene-section" id="scenes"><div class="section-lead"><div><div class="eyebrow">PLAY TOGETHER</div><h2>今日は、誰と遊ぶ？</h2></div><a class="text-link" href="{u("scenes/")}">すべてのシーン <span class="arrow" aria-hidden="true">→</span></a></div>{scene_navigation()}<p class="scene-growth-link">ひとりで遊ぶ日には、<a href="{u("scenes/solo/")}">1人対応の全{solo_count}本を遊び方・時間から見比べる</a>こともできます。ソロ用ルールは購入する版で確認してください。</p><p class="scene-growth-link">2人で遊ぶ予定なら、<a href="{u("scenes/two-player/")}">2人用ボードゲームの対戦・協力と遊び方を比べる</a>ところから。</p><p class="scene-growth-link">2人で同じ目標を目指すなら、<a href="{u("guides/two-player-cooperative/")}">協力ゲームを会話のしかた・時間から比べる</a>こともできます。</p><p class="scene-growth-link">家族で遊ぶなら、<a href="{u("scenes/family/")}#family-four-player">4人・30分以内の作品を4〜12歳から比較</a>。人数や時間を変えたい小学生の家族は、<a href="{u("scenes/children/")}#children-age-compare">6〜12歳・2〜6人の条件別比較</a>へ。</p><p class="scene-growth-link">クリスマスや誕生日の贈り物なら、<a href="{u("guides/gift-board-games/")}">年齢・人数からボードゲームのプレゼントを選ぶ</a>ガイドもあります。</p></section>
-<section class="section"><div class="section-lead"><div><div class="eyebrow">FIND YOUR GAME</div><h2>「選ぶ」時間を短くする</h2></div></div><div class="steps"><div class="step-card"><span class="step-no">01</span><h3>今のメンバーを教えて</h3><p>人数・時間・気分を基本6問で。家族・子どもは年齢も確認。</p></div><div class="step-card"><span class="step-no">02</span><h3>今日に合う候補が見つかる</h3><p>あなたたちに合う5本をご提案。</p></div><div class="step-card"><span class="step-no">03</span><h3>1分ルールで、遊ぶ姿を想像</h3><p>楽しそうと思ったら、その1本を。</p></div></div><div class="steps-action"><a class="text-link" href="{u("diagnosis/?src=how_it_works")}">今日の1本を診断する <span class="arrow" aria-hidden="true">→</span></a></div></section>
+<section class="section scene-section" id="scenes"><div class="section-lead"><div><div class="eyebrow">PLAY TOGETHER</div><h2>今日は、誰と遊ぶ？</h2></div><a class="text-link" href="{u("scenes/")}">すべてのシーン <span class="arrow" aria-hidden="true">→</span></a></div>{scene_navigation()}<div class="scene-link-rail" aria-label="条件別の選び方"><p class="scene-growth-link">ひとりで遊ぶ日には、<a href="{u("scenes/solo/")}">1人対応の全{solo_count}本を遊び方・時間から見比べる</a>こともできます。ソロ用ルールは購入する版で確認してください。</p><p class="scene-growth-link">2人で遊ぶ予定なら、<a href="{u("scenes/two-player/")}">2人用ボードゲームの対戦・協力と遊び方を比べる</a>ところから。</p><p class="scene-growth-link">2人で同じ目標を目指すなら、<a href="{u("guides/two-player-cooperative/")}">協力ゲームを会話のしかた・時間から比べる</a>こともできます。</p><p class="scene-growth-link">家族で遊ぶなら、<a href="{u("scenes/family/")}#family-four-player">4人・30分以内の作品を4〜12歳から比較</a>。人数や時間を変えたい小学生の家族は、<a href="{u("scenes/children/")}#children-age-compare">6〜12歳・2〜6人の条件別比較</a>へ。</p><p class="scene-growth-link">クリスマスや誕生日の贈り物なら、<a href="{u("guides/gift-board-games/")}">年齢・人数からボードゲームのプレゼントを選ぶ</a>ガイドもあります。</p></div></section>
+<section class="section"><div class="section-lead"><div><div class="eyebrow">FIND YOUR GAME</div><h2>「選ぶ」時間を短くする</h2></div></div><div class="steps"><div class="step-card"><span class="step-no">01</span><h3>今のメンバーを教えて</h3><p>人数・時間・気分を基本6問で。家族・子どもは年齢も確認。</p></div><div class="step-card"><span class="step-no">02</span><h3>今日に合う候補が見つかる</h3><p>あなたたちに合う5本をご提案。</p></div><div class="step-card"><span class="step-no">03</span><h3>1分ルールで、遊ぶ姿を想像</h3><p>楽しそうと思ったら、その1本を。</p></div></div><div class="steps-action"><a class="text-link" href="{u("diagnosis/?src=how_it_works")}">今日の1本を診断する <span class="arrow" aria-hidden="true">→</span></a> <a class="text-link rules-library-entry" href="{u(RULES_LIBRARY_PATH)}">遊び方の図解棚へ <span aria-hidden="true">→</span></a></div></section>
 {journal_home(u,e)}
 <section class="section"><div class="section-lead"><div><div class="eyebrow">TIMELESS FAVORITES</div><h2>迷ったら、この定番から</h2></div><a class="text-link" href="{u("games/")}">{len(GAMES)}本のゲーム <span class="arrow" aria-hidden="true">→</span></a></div><div class="grid popular-grid">{pop}</div></section><script defer src="{asset("decision-insights.js")}"></script><script defer src="{asset("today.js")}"></script>'''
-    return shell("きょうボド","ボードゲーム選びに迷ったら。人数・気分・時間の基本6問（家族・子どもは年齢も確認）から、今日の候補を診断。1分ルールで遊び方まで分かります。",body)
+    return shell("きょうボド","ボードゲーム選びに迷ったら。人数・気分・時間の基本6問（家族・子どもは年齢も確認）から、今日の候補を診断。1分ルールで遊び方まで分かります。",body,extra=RULES_LIBRARY_ENTRY_STYLE)
 
 
 def diagnosis():
@@ -281,13 +346,13 @@ def games_index():
         f'<option value="{e(g["game_id"])}">{e(g["title"])}</option>' for g in GAMES
     )
     rows=[]
-    for g in GAMES:
+    for index,g in enumerate(GAMES,1):
         _,img,_=load_rakuten(g)
         attrs=f'data-search-title="{e(g["title"])}" data-pmin="{g["players_min"]}" data-pmax="{g["players_max"]}" data-two="{1 if supports_players(g,2) else 0}" data-solo="{1 if supports_players(g,1) else 0}" data-short="{1 if g["play_time_max"]<=30 else 0}" data-family="{1 if g["family"]>=4 else 0}" data-beginner="{1 if g["beginner"]>=4 else 0}"'
         art=f'<img src="{e(img)}" alt="{e(g["title"])}の商品画像" loading="lazy" decoding="async">' if img else PLACEHOLDER
-        rows.append(f'<a class="catalog-card game-list-card" {attrs} data-track="game_detail_click" data-game-id="{e(g["game_id"])}" data-source="games_index" href="{u("games/"+g["game_id"]+"/")}"><div class="catalog-media">{art}</div><div class="catalog-body"><strong>{e(g["title"])}</strong><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="catalog-meta">{e(player_label(g))}　／　{format_play_time(g)}</div><div class="catalog-arrow">どんなゲーム？ <span aria-hidden="true">→</span></div></div></a>')
-    body=f'''<section class="page-hero"><div class="breadcrumb"><a href="{u()}">ホーム</a> / ゲーム一覧</div><div class="eyebrow">THE GAME SHELF</div><h1>次に遊びたい、{len(GAMES)}本。</h1><p>気になった1本から、遊びの世界をのぞいてみよう。</p></section><section class="section"><div class="catalog-search"><label for="catalogTitleSearch">作品名から探す</label><input id="catalogTitleSearch" type="search" autocomplete="off" placeholder="例：ナナトリドリ・カタン" aria-controls="gamesGrid" aria-describedby="filterCount"><button type="button" id="catalogSearchReset" hidden>検索を消す</button></div><div class="filter-bar" role="group" aria-label="ゲームの絞り込み"><button class="filter-btn active" aria-pressed="true" data-filter="all">すべて</button><button class="filter-btn" aria-pressed="false" data-filter="solo">1人で遊べる</button><button class="filter-btn" aria-pressed="false" data-filter="two">2人で遊べる</button><button class="filter-btn" aria-pressed="false" data-filter="family">家族向け</button><button class="filter-btn" aria-pressed="false" data-filter="short">30分以内</button><button class="filter-btn" aria-pressed="false" data-filter="beginner">初心者向け</button></div><section class="catalog-compare" id="catalogCompare" hidden aria-labelledby="catalogCompareHeading"><div class="catalog-compare-intro"><div class="eyebrow">COMPARE TWO</div><h2 id="catalogCompareHeading">気になる2作品を、同じ項目で比べる</h2><p>人数・時間・対象年齢・遊び方を比較。人気順や販売価格の比較ではありません。</p></div><div class="catalog-compare-controls"><label for="catalogCompareFirst">1作品目<select id="catalogCompareFirst">{options}</select></label><label for="catalogCompareSecond">2作品目<select id="catalogCompareSecond">{options}</select></label></div><div id="catalogCompareResult" role="status" aria-live="polite"><p class="small">2作品を選ぶと比較できます。</p></div><p class="small catalog-compare-footnote">対象人数・時間・年齢は掲載版の情報、戦略性・協力度は当サイト独自の編集目安です。購入前に商品版の仕様をご確認ください。</p></section><noscript><p class="small">2作品の比較にはJavaScriptが必要です。作品一覧はそのままご覧いただけます。</p></noscript><p class="small filter-count" id="filterCount" aria-live="polite">{len(GAMES)}本のゲーム</p><p id="catalogEmpty" class="small" hidden>条件に合う作品が見つかりません。検索語や分類を変更してください。</p><div class="games-catalog" id="gamesGrid">{"".join(rows)}</div></section><script defer src="{asset("catalog-search.js")}"></script><script defer src="{asset("catalog-compare.js")}"></script>'''
-    return shell("ゲーム一覧",f"きょうボド掲載{len(GAMES)}ゲーム。2人、家族、30分以内、初心者向けなどから絞って探せます。",body,"games/")
+        rows.append(f'<a class="catalog-card game-list-card" {attrs} data-track="game_detail_click" data-game-id="{e(g["game_id"])}" data-source="games_index" href="{u("games/"+g["game_id"]+"/")}"><div class="catalog-media">{art}</div><div class="catalog-body"><small class="catalog-index" aria-hidden="true">{index:03}</small><strong>{e(g["title"])}</strong><dl class="catalog-meta"><div><dt>人数</dt><dd>{e(player_label(g))}</dd></div><div><dt>時間</dt><dd>{format_play_time(g)}</dd></div><div><dt>年齢</dt><dd>{g["age"]}歳〜</dd></div></dl><p>{e(g["appeal"])}</p>{edition_note(g)}<span class="catalog-arrow">どんなゲーム？ <span aria-hidden="true">→</span></span></div></a>')
+    body=f'''<section class="page-hero catalog-cover"><div class="breadcrumb"><a href="{u()}">ホーム</a> / ゲーム一覧</div><div class="catalog-cover-line"><div><div class="eyebrow">THE GAME SHELF</div><h1>ボードゲーム図鑑</h1><p>誰と、どれくらい遊ぶ？ 人数と時間から、次の1本を見つけよう。</p></div><span class="catalog-cover-total"><b>{len(GAMES)}</b> 作品</span></div></section><section class="section catalog-shelf"><div class="catalog-search"><label for="catalogTitleSearch">作品名から探す</label><input id="catalogTitleSearch" type="search" autocomplete="off" placeholder="例：ナナトリドリ・カタン" aria-controls="gamesGrid" aria-describedby="filterCount"><button type="button" id="catalogSearchReset" hidden>検索を消す</button></div><div class="filter-bar" role="group" aria-label="ゲームの絞り込み"><button class="filter-btn active" aria-pressed="true" data-filter="all">すべて</button><button class="filter-btn" aria-pressed="false" data-filter="solo">1人で遊べる</button><button class="filter-btn" aria-pressed="false" data-filter="two">2人で遊べる</button><button class="filter-btn" aria-pressed="false" data-filter="family">家族向け</button><button class="filter-btn" aria-pressed="false" data-filter="short">30分以内</button><button class="filter-btn" aria-pressed="false" data-filter="beginner">初心者向け</button></div><details class="catalog-compare" id="catalogCompare" hidden><summary id="catalogCompareHeading">気になる2作品を比べる <span>人数・時間・遊び方</span></summary><div class="catalog-compare-inner"><div class="catalog-compare-intro"><p>人数・時間・対象年齢・遊び方を比べられます。人気順や販売価格の比較ではありません。</p></div><div class="catalog-compare-controls"><label for="catalogCompareFirst">1作品目<select id="catalogCompareFirst">{options}</select></label><label for="catalogCompareSecond">2作品目<select id="catalogCompareSecond">{options}</select></label></div><div id="catalogCompareResult" role="status" aria-live="polite"><p class="small">2作品を選ぶと比較できます。</p></div><p class="small catalog-compare-footnote">対象人数・時間・年齢は掲載版の情報、戦略性・協力度は当サイト独自の編集目安です。購入前に商品版の仕様をご確認ください。</p></div></details><noscript><p class="small">2作品の比較にはJavaScriptが必要です。作品一覧はそのままご覧いただけます。</p></noscript><div class="catalog-shelf-caption"><h2>作品一覧</h2><p class="small filter-count" id="filterCount" aria-live="polite">{len(GAMES)}本のゲーム</p><a class="text-link rules-library-entry" href="{u(RULES_LIBRARY_PATH)}">詳しい遊び方の図解を読む <span aria-hidden="true">→</span></a></div><p id="catalogEmpty" class="small" hidden>条件に合う作品が見つかりません。検索語や分類を変更してください。</p><div class="games-catalog" id="gamesGrid">{"".join(rows)}</div></section><script defer src="{asset("catalog-search.js")}"></script><script defer src="{asset("catalog-compare.js")}"></script>'''
+    return shell("ゲーム一覧",f"きょうボド掲載{len(GAMES)}ゲーム。2人、家族、30分以内、初心者向けなどから絞って探せます。",body,"games/",extra=RULES_LIBRARY_ENTRY_STYLE)
 
 
 def lost_cities_decision_guide():
@@ -334,11 +399,23 @@ def game_page(g):
         if verified_offer else
         "掲載作品と一致する販売商品を確認できていません。楽天市場の通常検索へ移動します。"
     )
+    exact_untracked_skull = g["game_id"] == "skull" and not verified_offer
+    if exact_untracked_skull:
+        availability = (
+            f'<a href="https://item.rakuten.co.jp{e(SKULL_ITEM_PATH)}/" target="_blank" rel="noopener noreferrer">'
+            'あみあみ楽天市場店で2023年新版を確認（通常リンク）</a>。'
+            '在庫・価格は販売店でご確認ください。'
+        )
     purchase_notice = (
         "PR：購入前に販売ページで版・対象年齢・在庫を確認してください。"
         if verified_offer else
         "検索結果には別作品・拡張版・中古品が含まれる場合があります。"
         "作品名・版・商品の状態・対象年齢を確認してください。"
+    )
+    exact_hero_link = (
+        f'<p><a href="https://item.rakuten.co.jp{e(SKULL_ITEM_PATH)}/" class="text-link" target="_blank" rel="noopener noreferrer">'
+        '2023年新版の商品ページを見る（通常リンク）</a></p>'
+        if exact_untracked_skull else ""
     )
     scenes=' ／ '.join(f'<a href="{u("scenes/"+z["scene_id"]+"/")}">{e(z["title"])}</a>' for z in SCENES if scene_score(g,z)>=80)
     # Link only the nine curated gift games back to their real comparison guide.
@@ -355,9 +432,10 @@ def game_page(g):
                    f'<a href="{e(g["specs_source"])}" target="_blank" rel="noopener noreferrer">'
                    f'取扱元の商品情報</a></p>') if g.get("specs_source") else ""
     rules_path = RULES_GUIDES.get(g["game_id"])
-    rules_more = (f'<p class="rules-detail-link"><a class="btn secondary" href="{u(rules_path)}">遊び方を詳しく見る</a></p>'
+    rules_rel = ' rel="nofollow"' if rules_path in (SKY_TEAM_PROOF_PATH, CATAN_PROOF_PATH, SPLENDOR_PROOF_PATH, CARCASSONNE_PROOF_PATH, NANJAMONJA_PROOF_PATH, GEISTER_PROOF_PATH, BLOKUS_PROOF_PATH, QUARTO_PROOF_PATH) else ""
+    rules_more = (f'<p class="rules-detail-link"><a class="btn secondary" href="{u(rules_path)}"{rules_rel}>遊び方を詳しく見る</a></p>'
                   if rules_path else "")
-    body=f'''<section class="game-detail-hero"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section><section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}{rules_more}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
+    body=f'''<section class="game-detail-hero"><div class="game-hero-card"><div class="game-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("games/")}">ゲーム</a> / {e(g["title"])}</div><div class="eyebrow">LET'S PLAY</div><h1>{e(g["title"])}</h1><p>{e(g["appeal"])}</p>{edition_note(g)}<div class="game-fast-facts"><span><small>人数</small>{e(player_label(g))}</span><span><small>時間</small>{format_play_time(g)}</span><span><small>対象年齢</small>{g["age"]}歳〜</span></div>{source_note}{exact_hero_link}<div class="game-hero-purchase"><a class="btn rakuten game-hero-purchase-link" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail_hero" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><p class="small">{purchase_notice}</p></div></div><div class="game-hero-art">{hero_art}</div></div></section><section class="section"><div class="detail-layout"><div class="detail-story"><div class="eyebrow">AT THE TABLE</div><h2>どんな時間になる？</h2><p>{e(g["description"])}</p><div class="detail-summary"><div class="decision-box"><h3>こんな日に合う</h3><p>{e(fit_copy(g))}</p></div><div class="decision-box"><h3>今日は別候補でも</h3><p>{e(caution_copy(g))}</p></div></div><div class="eyebrow">ONE-MINUTE RULES</div><h2>1分で分かる遊び方</h2><ol class="howto">{"".join("<li>"+e(z)+"</li>" for z in g["how_to_play"])}</ol>{extra_guide}{rules_more}<h2>こんな場面で</h2><p class="recommended-scenes">{scenes}</p><details class="game-profile"><summary>ゲームの特徴を詳しく</summary><p class="small">5段階の特徴はゲーム選びのための編集評価です。公式の難易度・評価ではありません。</p>{axis}<p class="small">タイプ：{"協力寄り" if g["cooperation"]>=4 else "対戦・競争寄り"}</p></details></div><aside><div class="product-panel"><div class="eyebrow">BRING IT TO YOUR TABLE</div><h2>このゲームを見てみる</h2><p class="small">版や対象年齢、在庫を確認して、今日のメンバーに合う1本を。</p><a class="btn rakuten large" {tracking_attr} data-game-id="{e(g["game_id"])}" data-source="game_detail" target="_blank" rel="{link_rel}" href="{e(r)}">{label} <span aria-hidden="true">↗</span></a><div class="product-availability">{availability}</div><p class="small">{purchase_notice}</p><a class="btn secondary" href="{u("diagnosis/?src=game_detail")}">診断で他の候補も見る</a>{gift_recompare}</div></aside></div></section><section class="section related-section"><div class="section-lead"><div><div class="eyebrow">YOU MIGHT ALSO LIKE</div><h2>これと迷うなら</h2></div></div><div class="grid">{"".join(card(x,"similar",i+1) for i,x in enumerate(similar))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("game_detail_view",{{game_id:{json.dumps(g["game_id"])},page_path:location.pathname}})}})</script>'''
     game_url=canon("games/"+g["game_id"]+"/")
     schema=json.dumps({"@context":"https://schema.org","@graph":[
         {"@type":"WebPage","name":g["title"]+"｜きょうボド","description":g["description"],"url":game_url,"isPartOf":{"@type":"WebSite","name":"きょうボド","url":SITE_URL}},
@@ -375,12 +453,49 @@ def game_page(g):
     return shell(seo_title,seo_desc,body,"games/"+g["game_id"]+"/",'<script type="application/ld+json">'+schema+'</script>')
 
 
-def scenes_index():
-    selected={sid for sid,_,_,_ in MAIN_SCENES}
-    more="".join(f'<a class="scene-directory-card" href="{u("scenes/"+x["scene_id"]+"/")}"><span><h3>{e(x["title"])}</h3><p>{e(x["intro"].split("。")[0])}。</p></span><span class="scene-arrow" aria-hidden="true">→</span></a>' for x in SCENES if x["scene_id"] not in selected)
-    body=f'''<section class="page-hero"><div class="breadcrumb"><a href="{u()}">ホーム</a> / シーン</div><div class="eyebrow">PLAY TOGETHER</div><h1>今日は、どんな集まり？</h1><p>一緒に遊ぶ人から。今日の気分から。ぴったりの入口を選ぼう。</p></section><section class="section">{scene_navigation()}<div class="scene-more-list">{more}</div></section><section class="section"><div class="eyebrow">CAN'T DECIDE?</div><h2>どれも気になるなら、診断で。</h2><p class="small">人数・気分・時間から、今日に合う候補を選びます。</p><a class="btn primary" href="{u("diagnosis/?src=scenes_index")}">今のメンバーで診断する <span aria-hidden="true">→</span></a></section>'''
-    return shell("シーンから探す","2人、夫婦、家族、小学生、大人数、初心者、短時間、盛り上がる、協力などシーン別に探せます。",body,"scenes/")
+SCENE_DIRECTORY = (
+    ("people","遊ぶ相手から","人数や、いちばん年下の人を起点に。",
+     (
+        ("two-player","2人で遊ぶ","2人専用・2人対応を、時間や年齢で比較。"),
+        ("solo","1人で遊ぶ","ソロ対応が確認できる作品から。"),
+        ("family","家族で遊ぶ","家族4人なら、30分以内の候補を年齢別に。"),
+        ("children","小学生と遊ぶ","6〜12歳と大人を含む人数を指定して探す。"),
+        ("couple","夫婦・カップル","会話・協力・対戦。二人でどう過ごしたいか。"),
+        ("friends","友達と遊ぶ","会話も駆け引きも楽しめる候補を。"),
+        ("large-group","大人数で遊ぶ","4〜8人、実際に集まる人数で比較。"),
+     )),
+    ("time","遊べる時間から","説明や片づけの時間は、少し別に取って。",
+     (
+        ("short","短時間で遊ぶ","上限10・15・20分と参加人数から。"),
+        ("long","じっくり遊ぶ","手を考えたり相談したりする時間も楽しむ。"),
+     )),
+    ("mood","したいことから","競うだけじゃない。どんな時間にしたい？",
+     (
+        ("cooperative","一緒にクリアする","同じ目標を追う協力ゲーム。"),
+        ("think","考える時間を楽しむ","先読みや配置、組み合わせを工夫。"),
+        ("laugh","声を出して笑う","上手さより、会話とリアクション。"),
+     )),
+    ("welcome","初めての人がいるとき","最初の一手を説明しやすい作品から。",
+     (
+        ("beginner","ルールが簡単なものから","一度遊んで覚えやすい、初心者向け。"),
+        ("first-meeting","まだお互いを知らない","自然に会話が始まる、最初の一箱。"),
+        ("drinking","会話が中心の集まり","途中でも入りやすい短い遊びから。"),
+     )),
+)
 
+
+def scenes_index():
+    sections=[]
+    access=[]
+    for n,(key,title,tip,items) in enumerate(SCENE_DIRECTORY,1):
+        access.append(f'<a href="#scene-by-{key}">{e(title)}</a>')
+        cards=[]
+        for sid,label,detail in items:
+            cards.append(f'<li><a data-scene-link="{sid}" href="{u("scenes/"+sid+"/")}"><span><strong>{e(label)}</strong><small>{e(detail)}</small></span><span aria-hidden="true">↗</span></a></li>')
+        sections.append(f'<section class="scene-directory-group" id="scene-by-{key}" aria-labelledby="scene-dir-{key}"><div class="scene-directory-heading"><span class="scene-directory-chapter" aria-hidden="true">0{n}</span><h2 id="scene-dir-{key}">{e(title)}</h2><p>{e(tip)}</p></div><ul>{"".join(cards)}</ul></section>')
+    stage=f'''<section class="scene-directory-cover section"><div class="breadcrumb"><a href="{u()}">ホーム</a> / シーン</div><div class="scene-directory-masthead"><div class="scene-directory-intro"><div class="eyebrow">AT YOUR TABLE</div><h1>今日は、誰と、<br>どう遊ぶ？</h1><p>相手、空き時間、その日の気分。もう決まっていることから、遊びたい一箱を探せます。</p><nav aria-label="シーンの選び方" class="scene-directory-jumps">{"".join(access)}</nav></div><picture><source media="(max-width:680px)" srcset="{asset("scene-directory-table-560.webp")}"><img src="{asset("scene-directory-table-1000.webp")}" width="1000" height="667" alt="" fetchpriority="high"></picture></div></section>'''
+    tail=f'''<section class="section scene-directory-next"><div><p class="eyebrow">PLAY FINDER</p><h2>条件をまとめて比べたいときは</h2><p>人数と時間を一度に指定して、今日の候補を絞れます。</p></div><a class="btn primary" href="{u("diagnosis/?src=scenes_index")}">今のメンバーで診断する <span aria-hidden="true">→</span></a></section>'''
+    return shell("シーンから探す","2人、夫婦、家族、小学生、大人数、初心者、短時間、盛り上がる、協力などシーン別に探せます。",stage+f'<div class="section scene-directory-body">{"".join(sections)}</div>'+tail,"scenes/")
 
 def scene_selection_guide(s, ranked):
     """Explain why real catalog titles were shortlisted, linking only existing pages."""
@@ -1018,7 +1133,12 @@ def scene_page(s):
         choice_link += '<p><a class="text-link" href="#group-size-comparison">4〜8人の人数別候補を比較 →</a></p>'
 
     scene_h1 = ("2人用・2人でも遊べる" if s["scene_id"] == "two-player" else s["title"])
-    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p><a class="text-link" href="{u("diagnosis/?src=scene_page")}">{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>{choice_link}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
+    diagnosis_link = (f'<a class="text-link" href="{u("diagnosis/?src=scene_page")}">'
+                      f'{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>')
+    filter_scene = s["scene_id"] in {"two-player", "children"}
+    entry_links = (f'<div class="scene-task-entry">{choice_link}<div class="scene-task-alternative">{diagnosis_link}</div></div>'
+                   if filter_scene else diagnosis_link+choice_link)
+    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p>{entry_links}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
     schema=json.dumps({"@context":"https://schema.org","@type":"ItemList","name":s["title"]+"ボードゲーム","itemListElement":[{"@type":"ListItem","position":i+1,"url":canon("games/"+g["game_id"]+"/"),"name":g["title"]} for i,g in enumerate(ranked)]},ensure_ascii=False)
     seo={
         "two-player":("2人用ボードゲームおすすめ比較｜2人専用と2人対応の違い", "2人でできるボードゲームを2人専用と複数人数対応に分けて紹介。カップル・友人・夫婦で、遊べる時間・対戦か協力か・対象年齢を確認。人気順位ではありません。"),
@@ -1230,6 +1350,13 @@ def main():
     if SITE.exists(): shutil.rmtree(SITE)
     (SITE/"assets").mkdir(parents=True);(SITE/"data").mkdir(parents=True)
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
+    shutil.copy2(ROOT/"assets/editorial.css",SITE/"assets/editorial.css")
+    for filename in ("scene-directory-table-560.webp","scene-directory-table-1000.webp"):
+        shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
+    for art_path in sorted((ROOT/"assets").glob("*editorial*.webp")):
+        shutil.copy2(art_path,SITE/"assets"/art_path.name)
+    if SKY_TEAM_PREVIEW:
+        shutil.copy2(ROOT/"assets"/SKY_TEAM_PROOF_ART,SITE/"assets"/SKY_TEAM_PROOF_ART)
     for filename in ("rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
@@ -1247,6 +1374,7 @@ def main():
     write("data/rakuten.json",json.dumps(RAKUTEN,ensure_ascii=False,separators=(",",":")))
     write("index.html",home());write("diagnosis/index.html",diagnosis());write("games/index.html",games_index());write("scenes/index.html",scenes_index())
     for g in GAMES: write("games/"+g["game_id"]+"/index.html",game_page(g))
+    write(RULES_LIBRARY_PATH+"index.html",render_rules_library(shell,u,asset,e,RULES_GUIDES,BY_ID))
     for gid, render in RULES_RENDERERS.items():
         write(RULES_GUIDES[gid]+"index.html",render(shell,u,asset))
     for s in SCENES: write("scenes/"+s["scene_id"]+"/index.html",scene_page(s))
@@ -1259,7 +1387,8 @@ def main():
     for article in JOURNAL:
         write("journal/"+article["slug"]+"/index.html",render_article(article,shell,u,e))
     paths.extend(journal_paths())
-    paths.extend(RULES_GUIDES.values())
+    paths.append(RULES_LIBRARY_PATH)
+    paths.extend(p for p in RULES_GUIDES.values() if p not in (SKY_TEAM_PROOF_PATH, CATAN_PROOF_PATH, SPLENDOR_PROOF_PATH, CARCASSONNE_PROOF_PATH, NANJAMONJA_PROOF_PATH, GEISTER_PROOF_PATH, BLOKUS_PROOF_PATH, QUARTO_PROOF_PATH))
     xml='<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join("<url><loc>"+e(canon(p))+"</loc></url>" for p in paths)+"</urlset>"
     write("sitemap.xml",xml);write("robots.txt","User-agent: *\nAllow: /\nSitemap: "+canon("sitemap.xml")+"\n")
     write("404.html",shell("ページが見つかりません","ページが見つかりません。",'<section class="page-hero"><h1>ページが見つかりません</h1><a class="btn primary" href="'+u()+'">トップへ</a></section>',extra='<meta name="robots" content="noindex">'))

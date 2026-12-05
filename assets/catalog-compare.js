@@ -104,6 +104,9 @@
       render();
       // Only the explicit saved-shelf link triggers this read. Never put game
       // identifiers in the URL, or change the saved list from this page.
+      if(window.location.hash==='#savedCompare'||window.location.hash==='#catalogCompare'){
+        root.open=true;
+      }
       if(window.location.hash==='#savedCompare'){
         var ids=[];
         try{

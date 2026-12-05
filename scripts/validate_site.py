@@ -3,7 +3,7 @@
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
-import json, xml.etree.ElementTree as ET, sys
+import json, os, xml.etree.ElementTree as ET, sys
 ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/'site';BASE='/kyo-bodo-jp/';ORIGIN='https://stusaurus.github.io'
 sys.path.insert(0,str(ROOT))
 from data.catalog import GAMES
@@ -31,7 +31,23 @@ for path in SITE.rglob('*.html'):
     p=Page();p.feed(path.read_text());assert p.h1==1,(rel,'H1')
     expected=ORIGIN+BASE+(rel[:-10] if rel.endswith('index.html') else rel)
     if rel=='404.html':continue
-    assert p.canonical==[expected],(rel,p.canonical,expected);urls.add(expected);follow_links[expected]=p.follow_links
+    assert p.canonical==[expected],(rel,p.canonical,expected)
+    preview_flags = {
+        "guides/rules/sky-team/index.html": "KYO_EDITORIAL_SKYTEAM_PREVIEW",
+        "guides/rules/catan/index.html": "KYO_EDITORIAL_CATAN_PREVIEW",
+        "guides/rules/splendor/index.html": "KYO_EDITORIAL_SPLENDOR_PREVIEW",
+        "guides/rules/carcassonne/index.html": "KYO_EDITORIAL_CARCASSONNE_PREVIEW",
+    }
+    preview_flags["guides/rules/nanjamonja/index.html"] = "KYO_EDITORIAL_NANJAMONJA_PREVIEW"
+    preview_flags["guides/rules/geister/index.html"] = "KYO_EDITORIAL_GEISTER_PREVIEW"
+    preview_flags["guides/rules/quarto/index.html"] = "KYO_EDITORIAL_QUARTO_PREVIEW"
+    preview_flags["guides/rules/blokus/index.html"] = "KYO_EDITORIAL_BLOKUS_PREVIEW"
+    if rel in preview_flags:
+        assert os.environ.get(preview_flags[rel]) == "1", (rel, "draft-only route leaked into a default build")
+        assert '<meta name="robots" content="noindex, nofollow">' in path.read_text()
+    else:
+        urls.add(expected)
+        follow_links[expected]=p.follow_links
     # Generated pages must never reference scripts or styles that were not
     # copied into the deployed artifact. This catches missing JS even when
     # HTML links, sitemap and JSON-LD are otherwise valid.
