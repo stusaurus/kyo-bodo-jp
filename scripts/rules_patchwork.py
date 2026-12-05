@@ -62,13 +62,13 @@ def render_patchwork_rules(shell, u, asset):
  </svg>
 </header>
 <nav class="pw-toc" aria-label="このページの目次">
- <a href="#pw-setup">準備</a><a href="#pw-turn">手番</a><a href="#pw-example">一手の例</a><a href="#pw-score">終了・得点</a><a href="#pw-check">迷ったとき</a>
+ <a href="#pw-setup">準備</a><a href="#pw-turn">手番</a><a href="#pw-extra">1マスの布</a><a href="#pw-example">一手の例</a><a href="#pw-score">終了・得点</a><a href="#pw-check">迷ったとき</a>
 </nav>
 <section class="pw-section" id="pw-setup" aria-labelledby="pw-setup-title">
  <p class="pw-label">01 / テーブルを整える</p><h2 id="pw-setup-title">中央は共有。キルトは一人に一枚。</h2>
  <figure class="pw-setting" aria-label="卓上の模式図">
   <div class="pw-board"><span>自分</span><b>キルト盤</b><small>時間コマ・ボタン5個</small></div>
-  <div class="pw-center"><b>共有の時間ボード</b><span class="pw-setup-start">スタートに時間コマを2個</span><small>1マスの特別タイルは印へ<br>通常の布はボードの外側へ</small></div>
+  <div class="pw-center"><b>共有の時間ボード</b><span class="pw-setup-start">スタートに時間コマを2個</span><small>1マスの布は印へ<br>通常の布はボードの外側へ</small></div>
   <div class="pw-board"><span>相手</span><b>キルト盤</b><small>時間コマ・ボタン5個</small></div>
   <div class="pw-start-rim" role="img" aria-label="通常の布を囲む順に並べ、1×2の布と次の布の間に共通コマを置く">
    <span class="pw-start-direction">外側・時計回り →</span><span class="pw-start-chip">最小の布 <b>1×2</b></span><span class="pw-start-pin">共通コマ</span><span class="pw-start-chip">次の布</span>
@@ -78,7 +78,7 @@ def render_patchwork_rules(shell, u, asset):
  <ol class="pw-order">
   <li>各自がキルト盤1枚・時間コマ1個・ボタン5個分を取ります。残りのボタンは共有の予備へ。</li>
   <li>中央に時間ボードを置きます（裏表でルールは同じ）。両方の時間コマをスタートに置きます。通常の布タイルは、時間ボードを囲むように並べます。</li>
-  <li>いちばん小さな1×2の通常タイルの、時計回りで直後に共通コマを置きます。1マスの特別タイルは時間ボードの指定位置へ。7×7完成ボーナスは脇に置きます。</li>
+  <li>いちばん小さな1×2の通常タイルの、時計回りで直後に共通コマを置きます。1マスの布は時間ボードの指定位置へ。7×7完成ボーナスは脇に置きます。</li>
   <li>いちばん最近、針を使った人から始めます。</li>
  </ol>
 </section>
@@ -94,7 +94,35 @@ def render_patchwork_rules(shell, u, asset):
   <div class="pw-branch pw-buy"><h3>布を取る</h3><p>候補から1枚選び、まず共通コマをその布の位置へ。表示された数のボタンを予備へ払い、布をキルト盤に置きます。最後に布に示されたマス数だけ自分の時間コマを進めます。</p><p>布は回したり裏返したりできます。盤からはみ出さず、他の布に重ねないように置きます。置いた布はあとで動かせません。</p></div>
   <div class="pw-branch pw-pass"><h3>取らずに進む</h3><p>布を取らずに、自分の時間コマを相手のすぐ1マス先へ進めます。進んだマス1つにつきボタン1個分を入手。共通コマは動かしません。</p><p>相手がゴールにいるなら自分もそこで止まり、実際に進んだマス数の分だけ受け取ります。</p></div>
  </div>
- <div class="pw-cues"><h3>時間ボードの印に来たら</h3><p><strong>収入印：</strong>キルトに置いた布に描かれたボタンを合計し、その分を予備から受け取ります。布の購入費とは別です。</p><p><strong>1マスの特別タイル：</strong>その印に先に到達、または通過した人が取って、すぐ置きます。どちらの手番の選択でも、到達・通過した印は処理します。</p></div>
+ <div class="pw-cues"><h3>時間ボードの印に来たら</h3><p><strong>収入印：</strong>キルトに置いた布に描かれたボタンを合計し、その分を予備から受け取ります。布の購入費とは別です。</p><p><strong>1マスの布：</strong>その印に先に到達、または通過した人が取り、キルト盤の空きマスにすぐ置きます。どちらの手番の選択でも、到達・通過した印は処理します。</p></div>
+ <figure class="pw-mending" id="pw-extra" aria-labelledby="pw-extra-title">
+  <div class="pw-mending-copy">
+   <p class="pw-label">小さな修繕</p>
+   <h3 id="pw-extra-title">空きマスをひとつ、縫い埋める。</h3>
+   <p>先に印を通ったAが、1マスの布を時間ボードから取ります。あとでBが同じ印を通っても、その布はもうありません。</p>
+   <dl class="pw-mending-notes"><div><dt>Aが先</dt><dd>取り置きせず、その場で空きマスへ。</dd></div><div><dt>Bがあと</dt><dd>布は取らず、そのまま進みます。</dd></div></dl>
+  </div>
+  <div class="pw-mending-art" aria-hidden="true">
+   <p class="pw-mending-key">キルトの一部：置く前と後</p>
+   <svg viewBox="0 0 190 80" focusable="false">
+    <defs><pattern id="pw-mending-fiber" width="3" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h3M1 0v4" fill="none" stroke="#583b46" stroke-width=".45" opacity=".38"/></pattern></defs>
+    <g transform="translate(4 6)">
+     <path d="M0 0H64V64H0Z" fill="#cba494" stroke="#68424c"/>
+     <path d="M0 0H64V64H0Z" fill="url(#pw-mending-fiber)"/>
+     <path d="M0 21h64M0 43h64M21 0v64m22-64v64" fill="none" stroke="#74515b"/>
+     <path d="M21.5 21.5h21v21h-21Z" fill="#fff6e9" stroke="#744652" stroke-width="1.4"/>
+    </g>
+    <path d="M78 39h30m-9-5 9 5-9 5" fill="none" stroke="#704856" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(119 6)">
+     <path d="M0 0H64V64H0Z" fill="#cba494" stroke="#68424c"/>
+     <path d="M0 0H64V64H0Z" fill="url(#pw-mending-fiber)"/>
+     <path d="M0 21h64M0 43h64M21 0v64m22-64v64" fill="none" stroke="#74515b"/>
+     <path d="M21.5 21.5h21v21h-21Z" fill="#456456" stroke="#f7e7bd" stroke-width="2" stroke-dasharray="2 2"/>
+    </g>
+   </svg>
+  </div>
+  <figcaption>例：Aが空いていた1マスを埋めました。この布自体が7点になるのではなく、終了時の空きマスが1つ減ります。</figcaption>
+ </figure>
 </section>
 <section class="pw-section" id="pw-example" aria-labelledby="pw-example-title">
  <p class="pw-label">03 / 盤上の一手</p><h2 id="pw-example-title">同じマスに追いついた。もう一度自分の番。</h2>
@@ -115,10 +143,10 @@ def render_patchwork_rules(shell, u, asset):
 </section>
 <section class="pw-section" id="pw-score" aria-labelledby="pw-score-title">
  <p class="pw-label">04 / 縫い終わったら</p><h2 id="pw-score-title">空きマス1つにつき、2点引く。</h2>
- <p>二人とも時間ボードのゴールに到達したら終了。手元のボタン1個分が1点、空きマス1つが−2点です。先に<strong>連続した7×7の正方形</strong>を埋めた人だけが特別タイルを受け取り、最後に7点を足します。</p>
+ <p>二人とも時間ボードのゴールに到達したら終了。手元のボタン1個分が1点、空きマス1つが−2点です。先に<strong>連続した7×7の正方形</strong>を埋めた人だけが7×7ボーナスを受け取り、最後に7点を足します。</p>
  <figure class="pw-score-table">
-  <div class="pw-score-row"><span>手元のボタン15</span><span>特別タイル ＋7</span><span>空き4 × −2</span><strong>14点</strong></div>
-  <div class="pw-score-row"><span>手元のボタン18</span><span>特別タイルなし</span><span>空き3 × −2</span><strong>12点</strong></div>
+  <div class="pw-score-row"><span>手元のボタン15</span><span>7×7ボーナス ＋7</span><span>空き4 × −2</span><strong>14点</strong></div>
+  <div class="pw-score-row"><span>手元のボタン18</span><span>7×7ボーナスなし</span><span>空き3 × −2</span><strong>12点</strong></div>
   <figcaption>計算例。得点が高い人の勝ち。同点なら、先にゴールした人の勝ちです。</figcaption>
  </figure>
 </section>
@@ -127,7 +155,7 @@ def render_patchwork_rules(shell, u, asset):
  <dl class="pw-faq">
   <dt>手番は必ず交代？</dt><dd>いいえ。後ろの人が動きます。同じマスに着いたら、今動いたコマを上に重ね、その人がまた動きます。</dd>
   <dt>ボタンが足りない・布が入らないときは？</dt><dd>その布は取れません。3枚の範囲で取って置ける別の布を探すか、取らずに進みます。</dd>
-  <dt>49マス埋めたら7×7の特別タイル？</dt><dd>単に49マス以上が埋まっていても不可。穴のない、縦7×横7の正方形を先に作る必要があります。</dd>
+  <dt>49マス埋めたら7×7ボーナス？</dt><dd>単に49マス以上が埋まっていても不可。穴のない、縦7×横7の正方形を先に作る必要があります。</dd>
   <dt>収入印ちょうどに止まらないと、ボタンはもらえない？</dt><dd>いいえ。着地しても通り過ぎても数えます。通常の布を買った手番なら、新しい布を置いてから時間コマを動かします。</dd>
  </dl>
 </section>

@@ -104,3 +104,14 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
                  "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
                  "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
         assert text in html
+
+
+def test_patchwork_small_patch_is_immediate_and_separate_from_seven_bonus():
+    html = site.RULES_RENDERERS["patchwork"](site.shell, site.u, site.asset)
+    assert 'href="#pw-extra"' in html and 'id="pw-extra"' in html
+    mending = re.search(r'<figure class="pw-mending".*?</figure>', html, re.S).group()
+    for fact in ("1マスの布", "その場で空きマスへ", "その布はもうありません",
+                 "この布自体が7点になるのではなく", "空きマスが1つ減ります"):
+        assert fact in mending
+    assert "7×7ボーナス ＋7" in html and "特別タイル ＋7" not in html
+    assert "到達、または通過" in html
