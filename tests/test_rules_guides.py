@@ -104,3 +104,14 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
                  "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
                  "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
         assert text in html
+
+
+def test_the_game_turn_switch_is_only_after_last_draw():
+    html = site.RULES_RENDERERS["the-game"](site.shell, site.u, site.asset)
+    example = html.split('id="tg-last-draw"', 1)[1].split('</figure>', 1)[0]
+    assert example.count('class="tg-last-count"') == 3
+    parts = ['>2枚以上<', '>1枚だけ引く<', '>1枚以上<']
+    assert [example.index(x) for x in parts] == sorted(example.index(x) for x in parts)
+    assert '残りは5枚' in example and '手札は6枚' in example
+    assert '山札は空' in example and '1枚も置けなければ終了' in example
+    assert '実際のカードではありません' in example
