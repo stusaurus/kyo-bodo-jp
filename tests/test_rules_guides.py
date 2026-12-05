@@ -16,6 +16,7 @@ EXPECTED = {
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
+    "deep-sea-adventure-boost": ("ds-example", "ds-dive-map", "同じ3・1・2でも"),
 }
 
 def test_distinct_static_guides_have_correct_crosslinks():
@@ -104,3 +105,12 @@ def test_coyote_uses_japanese_edition_exact_equality_and_tied_fox():
                  "同じ最大値が複数でも、0になるのは1枚だけ", "3回の負けで脱落",
                  "www.newgamesorder.jp/games/coyote", "1e_hDDhv3XcnOraZ1tvl4CwpiYiq4a1bT"):
         assert text in html
+
+
+def test_deep_sea_boost_keeps_extra_dice_separate_from_base_rule():
+    from scripts.rules_deep_sea_boost import PAIR_TOTALS, ROLL
+    assert PAIR_TOTALS == (3, 4, 5) and sum(ROLL) == 6
+    html = site.RULES_RENDERERS["deep-sea-adventure-boost"](site.shell, site.u, site.asset)
+    for phrase in ("振る前にダッシュを宣言", "共有の空気を1つ", "出目の合計", "移動処理までを表す図ではありません",
+                   "オインクゲームズ・2〜6人・約30分", "手元の深版の説明書"):
+        assert phrase in html
