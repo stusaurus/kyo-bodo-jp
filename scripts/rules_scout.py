@@ -50,7 +50,14 @@ def render_scout_rules(shell, u, asset):
 <dt>スカウト</dt><dd>場札の<strong>左端か右端から1枚</strong>を取ります。場札が1枚だけならその1枚を取れます。取ったカードだけは向きを選び、手札の好きな場所に差し込めます。元の手札の並びはそのまま。場札の持ち主は中央からスカウトチップを1枚得ます。</dd>
 <dt>スカウト＆ショー</dt><dd>チップを使い、先に1枚スカウトしてから、同じ手番で続けてショーします。<strong>各ラウンド1人1回</strong>。出す組は、スカウト後に残った場札と比べます。</dd>
 </dl>
-<aside class="sc-order"><h3>ショーの強さはこの順で比べる</h3><ol><li><b>枚数</b>が多い組が上。</li><li>同じ枚数なら、<b>同じ数字の組</b>が連番より上。</li><li>組の種類まで同じなら、<b>いちばん小さい数字</b>が大きい組が上。同じ強さでは出せません。</li></ol></aside>
+<figure class="sc-order" id="sc-order" aria-labelledby="sc-order-title">
+<figcaption><p class="sc-eye">ショーの審査票</p><h3 id="sc-order-title">出せるか迷ったら、この順で。</h3><p>上から比べ、差がついたら決まりです。</p></figcaption>
+<ol class="sc-judges">
+<li><h4>枚数</h4><dl><div><dt>場</dt><dd>8・8</dd></div><div><dt>出せる</dt><dd>2・3・4</dd></div></dl><p>3枚は2枚より強い。数字の大きさも、組の種類もまだ見ません。</p></li>
+<li><h4>組の種類</h4><dl><div><dt>場</dt><dd>8・9</dd></div><div><dt>出せる</dt><dd>2・2</dd></div></dl><p>どちらも2枚。連番より、同じ数字をそろえた組が強い。</p></li>
+<li><h4>いちばん小さい数字</h4><dl><div><dt>場</dt><dd>4・5・6</dd></div><div><dt>出せる</dt><dd>5・6・7</dd></div></dl><p>3枚の連番同士。いちばん小さい数字の5が4より大きい。</p></li>
+</ol><p class="sc-tie"><strong>同じ強さでは出せません。</strong> たとえば場が4・5・6なら、逆順の6・5・4も同じ強さです。</p>
+</figure>
 </section>
 <section id="sc-example"><p class="sc-eye">ある一手</p><h2>端の「5」で、<br>4・5・6をそろえる。</h2>
 <div class="sc-story">
@@ -102,7 +109,23 @@ _STYLE = """
 .sc-deal li:last-child{border-bottom:1px solid #c48d7e}.sc-deal b{font-weight:800;color:#6e314b}
 .sc-actions{margin:15px 0;display:grid;grid-template-columns:minmax(7.4rem,.32fr) minmax(0,1fr);gap:8px 0;border-left:3px solid #84546b}
 .sc-actions dt,.sc-actions dd{padding:12px;margin:0;background:#f6e6df}.sc-actions dt{font-weight:800;color:#6c2349}
-.sc-order{padding:12px 16px;background:#f8e9c9;border-left:3px solid #92623c}.sc-order ol{margin:5px 0 0;padding-left:1.45rem}
+.sc-order{margin:24px 0 0;background:#fff1d7;border:1px solid #9d6868;border-radius:4px;overflow:hidden}
+.sc-order figcaption{padding:clamp(15px,3vw,25px);background:#482538;color:#fff1d7}
+.sc-order figcaption .sc-eye{color:#f6cb8a;margin-bottom:4px}
+.sc-order figcaption h3{font-size:clamp(1.05rem,2.8vw,1.4rem);line-height:1.38;color:inherit}
+.sc-order figcaption p:last-child{font-size:.89rem;margin-top:6px}
+.sc-judges{counter-reset:scjudge;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.sc-judges li{counter-increment:scjudge;padding:13px clamp(10px,2vw,18px);min-width:0;border-inline-end:1px dashed #a77b70}
+.sc-judges li:last-child{border-inline-end:0}
+.sc-judges h4{margin:0 0 7px;font-size:.96rem;line-height:1.45}
+.sc-judges h4:before{content:"0" counter(scjudge);display:inline-block;margin-inline-end:.45em;font:700 .78rem/1 monospace;color:#794255}
+.sc-judges dl{margin:0 0 7px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+.sc-judges dl>div{min-width:0;padding:4px;text-align:center;background:#ede0ce;border-bottom:2px solid #a68277}
+.sc-judges dl>div:nth-child(2){background:#f8d992;border-color:#774154}
+.sc-judges dt{font-size:.71rem;line-height:1.4}.sc-judges dd{margin:0;font:700 .85rem/1.65 ui-monospace,monospace;white-space:nowrap;color:#4d2138}
+.sc-judges li p,.sc-order .sc-tie{font-size:.87rem;line-height:1.55}
+.sc-order .sc-tie{padding:11px 14px;border-top:1px solid #b68979;background:#f4e2d5}
+@media(max-width:640px){.sc-judges{grid-template-columns:1fr}.sc-judges li{border-inline-end:0;border-bottom:1px dashed #a77b70}.sc-judges li:last-child{border-bottom:0}.sc-judges dd{font-size:.93rem}}
 .sc-story{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#9d6868;box-shadow:0 0 0 1px #9d6868}
 .sc-story>div{padding:13px;background:#3d2331;color:#fff1cb;min-width:0}.sc-story p{font-size:.89rem}
 .sc-story p b{font:700 .8rem/1.4 monospace;color:#ffd78f;margin-right:.28em}
