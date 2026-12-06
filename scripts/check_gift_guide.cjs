@@ -209,6 +209,9 @@ function server(){
           const atlas=page.locator('#mechanism-atlas');
           assert.equal(await atlas.locator('.mechanism-entry').count(),6);
           assert.equal(await atlas.locator('svg[role="img"]').count(),6);
+          for(const card of await atlas.locator('.mechanism-entry').all()){
+            assert(await card.evaluate(el=>{const w=el.getBoundingClientRect().width;return [...el.querySelectorAll('h3,p,svg')].every(child=>child.getBoundingClientRect().width>=w*.8);}), 'mechanism content squeezed into narrow column');
+          }
           for(const link of await atlas.locator('a').all()){
             assert.equal((await page.request.get('http://127.0.0.1:'+port+await link.getAttribute('href'))).status(),200);
           }
