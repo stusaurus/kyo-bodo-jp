@@ -18,7 +18,21 @@ CSS = """
 .cy-hero{display:grid;grid-template-columns:.87fr 1.13fr;align-items:stretch;background:#22253e;color:#fff3dc;border:1px solid #675063;border-radius:20px 20px 3px 3px;overflow:hidden}.cy-hero>div{align-self:center;padding:clamp(18px,4vw,38px)}.cy-hero h1{font-size:clamp(28px,4.2vw,43px);line-height:1.1;margin:8px 0 14px}.cy-hero strong{color:#ffcc99}.cy-kicker{font-size:.82rem;font-weight:800;letter-spacing:.065em;color:#874739}.cy-hero .cy-kicker,.cy-hero .cy-meta{color:#eac5ba}.cy-hero .cy-meta{margin-top:11px;font-size:.86rem}.cy-dusk{width:100%;height:100%;min-height:230px;display:block;object-fit:cover}
 .cy-nav{background:#efe3e4;display:flex;flex-wrap:wrap;gap:0;padding:0 4px;border-bottom:1px solid #947787}.cy-guide .cy-nav a{display:inline-flex;align-items:center;min-height:44px;padding:4px 11px;font-size:.88rem;font-weight:780}.cy-guide section[id]{scroll-margin-top:16px;margin-top:31px;padding-bottom:4px}.cy-guide h2{font-size:clamp(21px,4vw,34px);line-height:1.25;margin:5px 0 11px}.cy-guide h3{font-size:1rem}.cy-guide section p+p{margin-top:9px}
 .cy-prep{list-style:none;padding:0;counter-reset:cy-step;display:grid;gap:9px;margin-top:12px!important}.cy-prep li{counter-increment:cy-step;position:relative;padding:0 0 5px 39px}.cy-prep li::before{content:counter(cy-step);position:absolute;left:0;top:0;width:29px;height:29px;display:grid;place-items:center;background:#e9d3ca;color:#61394a;border-radius:50%;font-weight:800}
-.cy-example{background:#2b2942;color:#fff3e4;border:1px solid #806477;border-radius:12px;padding:clamp(10px,3vw,20px)}.cy-ring{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;align-items:center;justify-items:center;gap:4px;max-width:640px;margin:auto;background:radial-gradient(ellipse,#6a4655 0%,#48364e 51%,#312b46 52%,transparent 68%);padding:7px 0}.cy-face{min-width:50px;min-height:52px;display:grid;justify-items:center;align-content:center;padding:3px 2px;color:#f9e4cb;font-weight:750;font-size:.8rem}.cy-face strong{display:grid;place-items:center;margin:0;font-size:1.12rem;border-radius:50%;height:30px;width:30px;background:#ffd5a2;color:#402e42}.cy-face:nth-child(1){grid-column:2;grid-row:3}.cy-face:nth-child(1) strong{background:#675574;color:#fff5ee;border:1px dashed #fcceae}.cy-face:nth-child(2){grid-column:1;grid-row:2}.cy-face:nth-child(3){grid-column:2;grid-row:1}.cy-face:nth-child(4){grid-column:3;grid-row:2}.cy-ring p{grid-column:2;grid-row:2;text-align:center;font-size:.81rem;line-height:1.3;color:#ffead9}.cy-ring p strong{display:block;font-size:1.17rem}.cy-example figcaption{margin-top:10px;font-size:.86rem;color:#f4d9ce}
+.cy-example{background:#2b2942;color:#fff3e4;border:1px solid #806477;border-radius:12px;padding:clamp(10px,3vw,20px)}/* The same seats are read twice, with a different blind spot each time. */
+.cy-sight{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(5px,2vw,16px);max-width:45rem;margin:0 auto 6px}
+.cy-sight>div{min-width:0;padding:clamp(5px,2vw,13px);background:#3b304d;border:1px solid #ae825f;border-top:3px solid #d8a978;border-radius:5px}
+.cy-sight>div+div{background:#303a49;border-color:#789392;border-top-color:#9ec1b6}
+.cy-sight h3{font-size:clamp(.85rem,2.8vw,1.12rem);color:#ffe0b5;font-weight:800;line-height:1.25;margin:0 0 8px}
+.cy-sight>div+div h3{color:#c8e2d6}
+.cy-sight ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:0;list-style:none}
+.cy-sight li{min-width:0;background:#f0d5b7;color:#2a212c;text-align:center;border:1px solid #f0d5b7;border-radius:3px;line-height:1.13;padding:4px 0 5px}
+.cy-sight li.is-hidden{border:1px dashed #e0b59a;background:#50415b;color:#fff5e3}
+.cy-sight li b,.cy-sight li span{display:block;font-size:clamp(.68rem,2.35vw,.92rem);font-weight:800}
+.cy-sight li span{padding-top:4px;font-variant-numeric:tabular-nums;font-size:clamp(.97rem,3.2vw,1.25rem)}
+.cy-sight .cy-sight-total{color:#f9ebd7;margin:7px 0 0;line-height:1.28;font-size:clamp(.75rem,2.6vw,1rem);font-weight:700}
+.cy-sight .cy-sight-total b{color:#ffe1ad;font-size:1.19em;font-variant-numeric:tabular-nums}
+.cy-sight>div+div .cy-sight-total b{color:#d6f1de}
+.cy-example figcaption{margin-top:10px;font-size:.86rem;color:#f4d9ce}
 .cy-reckon{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:12px}.cy-reckon>div{background:#f4e3db;border-top:3px solid #895267;padding:10px}.cy-reckon>div+div{background:#e8dce9;border-color:#654970}.cy-reckon h3{line-height:1.3;margin-bottom:5px}.cy-special{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:10px 0}.cy-special>div{display:grid;grid-template-columns:auto 1fr;gap:8px;align-items:baseline;border-bottom:1px solid #baa0a0;padding:6px 0}.cy-special dt{font-weight:800;color:#733d45}.cy-special dd{margin:0}.cy-guide aside{background:#f4e2d6;border-inline-start:4px solid #a36559;padding:10px 12px;margin-top:13px}.cy-guide footer{margin-top:25px;padding-top:12px;border-top:1px solid #a4888d;font-size:.88rem}.cy-guide footer a{min-height:44px;display:inline-flex;align-items:center;margin-right:13px}
 /* A static reading order: what you see, what you hear, what the table reveals. */
 .cy-sequence{position:relative;max-width:45rem;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:13px 0 9px;margin:0 auto!important;color:#fff4e5;isolation:isolate}
@@ -46,8 +60,21 @@ CSS = """
 .cy-fox-ledger .cy-fox-total{margin:10px 0 0;max-width:38rem;padding:8px 10px;background:#334137;color:#fcf4e5;border-radius:2px;font-weight:700;line-height:1.5}
 .cy-fox-total strong{color:#ffe9ba;font-size:1.18rem}
 .cy-fox-ledger figcaption{font-size:.86rem;color:#534a3c;margin-top:9px;max-width:37rem}
-@media(max-width:625px){.cy-hero,.cy-reckon,.cy-special{grid-template-columns:1fr}.cy-hero>div{padding:16px 13px 10px}.cy-dusk{min-height:0;height:auto;aspect-ratio:680/390}.cy-nav a{flex:1 1 30%;justify-content:center}.cy-reckon{gap:6px}.cy-face{min-width:48px}}
+@media(max-width:625px){.cy-hero,.cy-reckon,.cy-special{grid-template-columns:1fr}.cy-hero>div{padding:16px 13px 10px}.cy-dusk{min-height:0;height:auto;aspect-ratio:680/390}.cy-nav a{flex:1 1 30%;justify-content:center}.cy-reckon{gap:6px}}
 """
+
+def _sight(position):
+    seat = "ABCD"[position]
+    visible = sum(n for i, n in enumerate(FACES) if position != i)
+    cells = []
+    for i, (label, value) in enumerate(zip("ABCD", FACES)):
+        if i == position:
+            cells.append(f'<li class="is-hidden"><b>{label}</b><span aria-label="自分には見えない">?</span></li>')
+        else:
+            cells.append(f'<li><b>{label}</b><span>{value}</span></li>')
+    return (f'<div data-seat="{seat}"><h3>{seat}の目線</h3><ol aria-label="{seat}に見える札">'
+            f'{"".join(cells)}</ol><p class="cy-sight-total">見える小計 <b>{visible}</b></p></div>')
+
 
 def render_coyote_rules(shell, u, asset):
     return shell("コヨーテの遊び方｜数字の宣言・コヨーテの判定を図解",
@@ -58,12 +85,12 @@ def render_coyote_rules(shell, u, asset):
 <section id="cy-setup"><p class="cy-kicker">01 / 準備</p><h2>数字札は自分に見えない向きで額へ</h2><ol class="cy-prep"><li>ライフカードを1人1枚。基本ゲームではライフは3から始め、仮面カードは使いません。</li><li>ナンバーカードを混ぜて1人に1枚ずつ伏せて配ります。残りは山札。手に取ったら表を見ず、ほかの全員だけが読める向きで額に当てます。</li><li>説明書では、いちばんうまくコヨーテの鳴きまねをした人が最初です。</li></ol></section>
 <section id="cy-turn"><p class="cy-kicker">02 / 手番</p><h2>上げるか、直前の人を疑うか</h2><p>最初の人が「この場に少なくともこれだけいる」と<strong>1以上の整数</strong>を宣言します。上限はありません。時計回りに、次の人は<strong>直前より大きい数字</strong>を宣言するか、「コヨーテ！」と宣言します。</p><p>「コヨーテ！」が出たら、その回はそこで止まり、全員の札を公開します。疑うのは卓の誰かではなく、直前に数字を言った人です。</p></section>
 <section id="cy-example"><p class="cy-kicker">03 / 宣言と答え合わせ</p><h2>答え合わせは、直前の宣言と全員の合計</h2>
-<figure class="cy-example"><div class="cy-ring" aria-label="4人卓。見る人はA。Bの3、Cの2、Dの1だけ見え、自分の5は公開するまで見えない。"><div class="cy-face"><strong>?</strong>A：自分</div><div class="cy-face"><strong>3</strong>B</div><div class="cy-face"><strong>2</strong>C</div><div class="cy-face"><strong>1</strong>D</div><p>見えている札<strong>3 ＋ 2 ＋ 1</strong></p></div><ol class="cy-sequence" aria-label="公開前の宣言順">
+<figure class="cy-example"><div class="cy-sight" role="group" aria-label="同じ卓で見える札の違い">{_sight(0)}{_sight(2)}</div><ol class="cy-sequence" aria-label="公開前の宣言順">
 <li><strong>8</strong><small>A：最初の宣言</small></li>
 <li><strong>{EXACT}</strong><small>B：さらに上げる</small></li>
 <li><strong>コヨーテ！</strong><small>C：Bを疑う</small></li></ol>
-<p class="cy-challenge-peer">Cは直前のBの11を疑いました。</p><p class="cy-reveal-line"><b>全員の札を公開</b><span><strong>{FACES[0]}</strong> ＋ {FACES[1]} ＋ {FACES[2]} ＋ {FACES[3]} ＝ <strong>{EXACT}</strong></span></p>
-<figcaption>これはAの目線。札を開くまで、自分の5だけは見えません。丸印は図解用です。</figcaption></figure>
+<p class="cy-challenge-peer">Cに見える小計は9。Cは直前のBの11を疑いました。</p><p class="cy-reveal-line"><b>全員の札を公開</b><span><strong>{FACES[0]}</strong> ＋ {FACES[1]} ＋ {FACES[2]} ＋ {FACES[3]} ＝ <strong>{EXACT}</strong></span></p>
+<figcaption>Aには自分の5が、Cには自分の2が見えません。図の枠は説明用です。</figcaption></figure>
 <div class="cy-reckon" aria-label="疑った人と宣言した人のどちらが失点するか">
 <div><p class="cy-comparison">{EXACT} ＝ {EXACT} ｜ 同じ</p><h3>Bの宣言が{EXACT}なら</h3><p class="cy-role">合計を超えていない。<strong>疑ったCがライフを1</strong>失います。</p></div>
 <div><p class="cy-comparison">{EXACT+1} ＞ {EXACT} ｜ 超えた</p><h3>もしBの宣言が{EXACT+1}なら</h3><p class="cy-role">合計を超えている。<strong>宣言したBがライフを1</strong>失います。</p></div></div>

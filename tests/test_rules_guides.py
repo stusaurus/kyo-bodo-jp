@@ -127,3 +127,18 @@ def test_coyote_round_shows_which_call_is_challenged():
     assert 'cy-dusk' in html and 'data-editorial-art=' not in html
     assert "答え合わせは、直前の宣言と全員の合計" in html
     assert html.index("Cは直前のBの11を疑いました") < html.index("全員の札を公開</b>")
+
+
+
+def test_coyote_two_seats_from_one_reveal():
+    import re
+    html = site.RULES_RENDERERS["coyote"](site.shell, site.u, site.asset)
+    for seat, cells, subtotal in [
+        ("A", ["?", "3", "2", "1"], "6"),
+        ("C", ["5", "3", "?", "1"], "9"),
+    ]:
+        view = re.search(rf'<div data-seat="{seat}">(.*?)</div>', html).group(1)
+        assert re.findall(r'<span(?: [^>]*)?>([?0-9]+)</span>', view) == cells
+        assert f'class="is-hidden"><b>{seat}</b>' in view
+        assert f'見える小計 <b>{subtotal}</b>' in view
+    assert html.index('data-seat="C"') < html.index('C：Bを疑う') < html.index('全員の札を公開</b>')
