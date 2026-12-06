@@ -109,6 +109,8 @@ def cards(keys, u, e, scene=False):
         )
         if scene and key == "love-letter":
             related.insert(0, link(u, e, guide_path(key) + "#ll-last-draw", "山札が空になったあと、最後の一手を見る"))
+        if key == "the-mind":
+            related.insert(0, link(u, e, guide_path(key) + "#mind-recover", "飛ばした札が2枚なら、残りをどう続ける？"))
         if key == "the-game":
             related.insert(0, link(u, e, guide_path(key) + "#tg-signal", "仲間の出し先を残す、言っていい相談を見る"))
         if key == "lama":
