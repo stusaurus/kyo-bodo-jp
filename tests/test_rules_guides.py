@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "kingdomino": ("kd-turn", "kd-hero", "少なくとも1辺"),
     "lost-cities": ("example", "expedition-plate", "6を先に出す"),
     "patchwork": ("pw-example", "pw-sampler", "残り9個"),
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
@@ -115,3 +116,16 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+
+def test_kingdomino_static_guide_preserves_scoring_and_japanese_edition_limit():
+    from scripts.build_site import RULES_GUIDES, RULES_RENDERERS
+    from scripts.rules_kingdomino import PATH, render_kingdomino_rules
+    assert RULES_GUIDES['kingdomino'] == PATH
+    assert RULES_RENDERERS['kingdomino'] == render_kingdomino_rules
+    s = render_kingdomino_rules(lambda title, desc, body, path, extra: body, lambda p: '/' + p, None)
+    assert s.count('class="tile"') == 2
+    for text in ('少なくとも1辺', '5×5の範囲', '1 前の列から取る', '3 次の列にコマ',
+                 '原版の3人戦は36枚・各列3枚', '<td>2</td><td>1</td><td>2</td>', '合計</th><td>5</td>', '枠を動かしても5マスに収まりません'):
+        assert text in s
+    assert all(t not in s for t in ('<canvas', '<iframe', '<button', '<img', 'data-affiliate'))
