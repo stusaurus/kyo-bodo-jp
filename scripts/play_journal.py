@@ -1,4 +1,4 @@
-from scripts.experience_links import atlas_experiences
+from scripts.experience_links import atlas_experiences, cooperative_table_compare
 """Original editorial guides for enjoying games already owned; no sales claims."""
 JOURNAL = (
     {
@@ -88,7 +88,8 @@ def mechanism_atlas(u, e):
     for title, description, example, preference, game, name, art in MECHANISMS:
         link = f'<p><a class="text-link" href="{u("games/" + game + "/")}">{e(name)}の作品情報を見る</a></p>' if game else ""
         cards.append(f'<section class="step-card mechanism-entry"><h3>{e(title)}</h3>{mechanism_figure(art, e(title) + "の模式図")}<p>{e(description)}</p><p><strong>架空の例：</strong>{e(example)}</p><p><strong>こんな人に：</strong>{e(preference)}</p>{link}</section>')
-    return '<section id="mechanism-atlas" aria-labelledby="mechanism-title"><h2 id="mechanism-title">6種類の仕組み</h2><div class="journal-grid">' + "".join(cards) + '</div></section>'
+    jump = f'<a class="text-link" style="display:inline-flex;align-items:center;min-height:44px" href="#compare-cooperation">協力ゲームの声の使い方を比べる</a>'
+    return '<section id="mechanism-atlas" aria-labelledby="mechanism-title"><h2 id="mechanism-title">6種類の仕組み</h2>' + jump + '<div class="journal-grid">' + "".join(cards) + '</div>' + cooperative_table_compare(u, e) + '</section>'
 
 def journal_art(article):
     """Original editorial vector, not a depiction of any commercial game."""

@@ -138,10 +138,15 @@ def atlas_experiences(u, e):
 def scene_experiences(sid, u, e):
     if sid not in SCENES:
         return ""
+    comparison = (
+        '<p class="small scene-compare-route"><a class="text-link" style="display:inline-flex;align-items:center;min-height:44px" href="'
+        + e(u(ATLAS + "#compare-cooperation"))
+        + '">協力するとき、黙って待つ遊びと声で助ける遊びを比べる</a></p>'
+    ) if sid == "cooperative" else ""
     return (
         '<section class="section" id="scene-experience-choices" aria-labelledby="scene-experience-title">'
         '<h2 id="scene-experience-title">遊んでいる場面を想像して選ぶ</h2>'
-        + cards(SCENES[sid][2], u, e, scene=True) + '</section>'
+        + comparison + cards(SCENES[sid][2], u, e, scene=True) + '</section>'
     )
 
 
@@ -154,4 +159,56 @@ def related_experience(key, u, e):
         '<nav class="section" id="rule-discovery" aria-labelledby="rule-discovery-title">'
         '<h2 id="rule-discovery-title">次は、遊びたい体験から選ぶ</h2><ul>'
         + "".join(f"<li>{a}</li>" for a in items) + "</ul></nav>"
+    )
+
+
+def cooperative_table_compare(u, e):
+    """Two existing illustrated guides distinguish different kinds of cooperation."""
+    cases = (
+        (
+            "quiet", "タイミングを待つ", "ザ・マインド",
+            "順番は決まっていません。誰が次に出すか、数字や合図で相談せず、互いの間合いを読む遊びです。",
+            "#mind-play", "順番を決めない出し方を見る",
+            '<path d="M8 37H89" stroke="#ae9c77" stroke-width="1.5" stroke-dasharray="2 4"/>'
+            '<circle cx="24" cy="37" r="8" fill="#446563"/><circle cx="48" cy="37" r="9" fill="#e2c190" stroke="#705b48" stroke-width="1.5"/>'
+            '<circle cx="74" cy="37" r="8" fill="#446563"/><path d="M47 10v8m-15 2 5 5m27-5-5 5" stroke="#947a52" stroke-width="2" stroke-linecap="round"/>',
+        ),
+        (
+            "talk", "仲間の出し先を残す", "ザ・ゲーム 第2版",
+            "手札の数字を特定させることはできませんが、どの列を進めすぎないかは相談できます。",
+            "#tg-signal", "場の62を使って、伝えられることを見る",
+            '<path d="M12 43h68m-57 9h47" stroke="#975f45" stroke-width="1.8" stroke-linecap="round" opacity=".65"/>'
+            '<path d="M22 14h52q6 0 6 6v11q0 6-6 6H52l-8 6v-6H22q-6 0-6-6V20q0-6 6-6Z" fill="#f7d9a5" stroke="#8b523a" stroke-width="1.7"/>'
+            '<path d="M30 25h35m-34 5h15" stroke="#7e5543" stroke-width="2" stroke-linecap="round"/>',
+        ),
+    )
+    blocks = []
+    for key, row in zip(("the-mind", "the-game"), cases, strict=True):
+        palette, heading, name, copy, target, label, drawing = row
+        blocks.append(
+            f'<article class="coop-compare-card job-{palette}" aria-labelledby="coop-choice-{key}">'
+            f'<div class="coop-compare-header"><svg width="98" height="62" viewBox="0 0 98 62" aria-hidden="true" focusable="false">{drawing}</svg>'
+            f'<div><h4 id="coop-choice-{key}">{e(heading)}</h4><p>{e(name)}</p></div></div>'
+            f'<p>{e(copy)}</p>{link(u, e, guide_path(key) + target, label)}</article>'
+        )
+    return (
+        '<section class="coop-mechanism-compare" id="compare-cooperation" aria-labelledby="coop-mechanism-title">'
+        '<h3 id="coop-mechanism-title">同じ協力でも、声の使い方が違う</h3>'
+        '<p>黙って息を合わせるか、声をかけて仲間を助けるか。面白さの違いを比べます。</p>'
+        '<div class="coop-compare-grid">' + "".join(blocks) + '</div>'
+        '<p class="coop-compare-exit">' + link(u, e, "guides/two-player-cooperative/", "2人で協力できる作品を人数・時間で比べる") + '</p>'
+        '</section>'
+        '<style>'
+        '#compare-cooperation{scroll-margin-top:110px;margin:1.35rem 0 2rem;padding:clamp(14px,3vw,24px);border:1px solid #d4cbb9;border-radius:17px;background:#fff8e9;color:#263c41}'
+        '#compare-cooperation h3{font-size:clamp(1.22rem,3.2vw,1.5rem);line-height:1.4;margin:0 0 .4rem}'
+        '#compare-cooperation p,.coop-compare-card p{line-height:1.7;margin:.25rem 0 .45rem}'
+        '.coop-compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:.85rem 0}'
+        '.coop-compare-card{min-width:0;padding:12px;border-radius:13px;border:1px solid #cbbd9e;background:#edf1e8}'
+        '.coop-compare-card.job-talk{background:#f8ebe0}.coop-compare-header{display:flex;gap:.5rem;align-items:center}'
+        '.coop-compare-header svg{flex:none;width:clamp(55px,9vw,92px);height:auto}'
+        '.coop-compare-header h4{margin:0;font-size:1.04rem;line-height:1.4}.coop-compare-header p{font-size:.88rem;font-weight:650;margin:0}'
+        '#compare-cooperation a{min-height:44px;display:inline-flex;align-items:center;text-decoration:underline;text-underline-offset:.17em;color:#234c5b}'
+        '#compare-cooperation a:focus-visible{outline:2px solid #80401e;outline-offset:3px}'
+        '@media(max-width:680px){.coop-compare-grid{grid-template-columns:1fr}}'
+        '</style>'
     )
