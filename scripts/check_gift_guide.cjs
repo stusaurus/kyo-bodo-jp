@@ -213,7 +213,16 @@ function server(){
             assert(await card.evaluate(el=>{const w=el.getBoundingClientRect().width;return [...el.querySelectorAll('h3,p,svg')].every(child=>child.getBoundingClientRect().width>=w*.8);}), 'mechanism content squeezed into narrow column');
           }
           for(const link of await atlas.locator('a').all()){
-            assert.equal((await page.request.get('http://127.0.0.1:'+port+await link.getAttribute('href'))).status(),200);
+            const href=new URL(await link.getAttribute('href'),page.url());
+            assert.equal(href.origin,new URL(page.url()).origin,'mechanism atlas links must stay in this site');
+            const fragment=href.hash.slice(1);
+            href.hash='';
+            const dest=await page.request.get(href.href);
+            assert.equal(dest.status(),200,href.href);
+            if(fragment){
+              const html=await dest.text();
+              assert(html.includes('id="'+fragment+'"')||html.includes("id='"+fragment+"'"),'missing destination anchor: '+fragment);
+            }
           }
           await atlas.screenshot({path:path.join(out,'journal-mechanism-atlas-'+width+'.png'),animations:'disabled'});
         }
