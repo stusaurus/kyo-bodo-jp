@@ -8,7 +8,7 @@ m = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(m)
 
 def test_journal_is_discoverable_and_each_article_has_four_original_tips():
-    assert len(set(journal_paths())) == 5
+    assert len(set(journal_paths())) == 6
     hub = render_journal(m.shell, m.u, m.e)
     assert m.u("journal/") in m.home()
     for article in JOURNAL:
@@ -27,13 +27,13 @@ def test_journal_is_discoverable_and_each_article_has_four_original_tips():
 def test_editorial_art_and_related_links_are_independent_of_product_offers():
     from scripts.play_journal import journal_art
     hub = render_journal(m.shell, m.u, m.e)
-    assert hub.count('class="journal-art"') == 4
-    assert len({journal_art(a) for a in JOURNAL}) == 4
+    assert hub.count('class="journal-art"') == 5
+    assert len({journal_art(a) for a in JOURNAL}) == 5
     for article in JOURNAL:
         html = render_article(article, m.shell, m.u, m.e)
         assert 'class="section journal-body"' in html
         assert 'role="img" aria-label=' in html
-        assert html.count('class="journal-art"') == 4
+        assert html.count('class="journal-art"') == 5
         for other in JOURNAL:
             if other != article:
                 assert m.u("journal/" + other["slug"] + "/") in html
@@ -60,3 +60,14 @@ def test_two_dice_exact_distribution_and_static_fallback():
     assert '<th scope="row">12</th><td>1/36</td><td>2.8%</td>' in html
     assert '<noscript>' in html
     assert 'id="dice-controls" hidden' in html
+
+
+def test_mechanism_atlas_has_six_distinct_original_figures():
+    from scripts.play_journal import MECHANISMS, mechanism_atlas
+    assert len(MECHANISMS) == 6
+    assert len({x[-1] for x in MECHANISMS}) == 6
+    html = mechanism_atlas(m.u, m.e)
+    assert html.count('class="step-card mechanism-entry"') == 6
+    assert html.count('role="img"') == 6
+    assert html.count("架空の例：") == 6
+    assert 'data-affiliate=' not in html

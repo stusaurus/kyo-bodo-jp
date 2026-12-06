@@ -52,10 +52,42 @@ JOURNAL = (
         ),
         "links": (("games/catan/", "カタンの作品情報を見る"), ("scenes/family/", "家族で遊べる作品を探す")),
     },
+    {
+        "slug": "game-mechanisms",
+        "title": "ボードゲームの仕組み図鑑｜6種類の面白さを図解",
+        "label": "ゲームの豆知識",
+        "intro": "カードを育てる、場所を取り合う、仲間と協力する。ゲームの仕組みから、自分が好きな遊び方を見つけましょう。",
+        "sections": (
+            ("仕組みとは何か", "ゲームの中で繰り返す行動や判断の構造です。テーマや対象年齢とは別の視点で作品を選べます。"),
+            ("同じ作品に複数の仕組みがある", "カードを集めながら協力するなど、複数の仕組みが共存します。協力は勝利条件の形式でもあり、分類は排他的ではありません。"),
+            ("図鑑で好きな判断を見つける", "次の6種類の図は架空の例です。公式の盤面やルールを再現したものではありません。"),
+            ("作品を選ぶときは人数と時間も確認", "好きな仕組みが見つかったら、作品詳細で人数、時間、対象年齢、版を確認しましょう。"),
+        ),
+        "links": (("scenes/family/", "家族向け作品を探す"), ("guides/two-player-cooperative/", "2人で協力する作品を探す")),
+    },
 )
 
 def journal_paths():
     return ("journal/",) + tuple("journal/" + a["slug"] + "/" for a in JOURNAL)
+
+MECHANISMS = (
+    ("デッキ構築", "手札を使って新しいカードを獲得し、山札を循環させながら自分のデッキを変えていく仕組み。強いカードを増やすだけでなく、引きたいカードを引ける構成を考えるのが楽しい。", "例えば弱いカード4枚と強いカード1枚の山札なら、無作為に1枚引くと強いカードは1/5。弱いカードを1枚除けば1/4になる。", "成長や組み合わせを考えるのが好きな人", "dominion-2nd", "ドミニオン 第二版", "<g fill=\"#fff3d4\" stroke=\"#557a70\" stroke-width=\"3\"><rect x=\"20\" y=\"28\" width=\"46\" height=\"65\" rx=\"5\"/><rect x=\"35\" y=\"20\" width=\"46\" height=\"65\" rx=\"5\"/><rect x=\"50\" y=\"12\" width=\"46\" height=\"65\" rx=\"5\"/></g><path d=\"M105 54h35l-10-10m10 10-10 10\" stroke=\"#765c43\" stroke-width=\"4\" fill=\"none\"/><rect x=\"151\" y=\"12\" width=\"46\" height=\"65\" rx=\"5\" fill=\"#d9a057\" stroke=\"#925e3b\" stroke-width=\"3\"/><path d=\"M174 26l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z\" fill=\"#fff3d4\"/>"),
+    ("陣取り", "盤面の場所を確保し、位置や支配範囲を競う仕組み。隣接や多数派など、場所の評価方法は作品によって異なる。", "架空の盤面で中央に駒を置くと次の選択肢が増える一方、端を守ると相手に入り込まれにくくなる場合がある。", "空間や相手の動きを読むのが好きな人", None, None, "<g stroke=\"#fff3d4\" stroke-width=\"3\"><rect x=\"45\" y=\"9\" width=\"32\" height=\"32\" fill=\"#648d7e\"/><rect x=\"77\" y=\"9\" width=\"32\" height=\"32\" fill=\"#648d7e\"/><rect x=\"109\" y=\"9\" width=\"32\" height=\"32\" fill=\"#d6c19b\"/><rect x=\"141\" y=\"9\" width=\"32\" height=\"32\" fill=\"#cb7954\"/><rect x=\"45\" y=\"41\" width=\"32\" height=\"32\" fill=\"#648d7e\"/><rect x=\"77\" y=\"41\" width=\"32\" height=\"32\" fill=\"#648d7e\"/><rect x=\"109\" y=\"41\" width=\"32\" height=\"32\" fill=\"#cb7954\"/><rect x=\"141\" y=\"41\" width=\"32\" height=\"32\" fill=\"#cb7954\"/><rect x=\"45\" y=\"73\" width=\"32\" height=\"32\" fill=\"#648d7e\"/><rect x=\"77\" y=\"73\" width=\"32\" height=\"32\" fill=\"#d6c19b\"/><rect x=\"109\" y=\"73\" width=\"32\" height=\"32\" fill=\"#d6c19b\"/><rect x=\"141\" y=\"73\" width=\"32\" height=\"32\" fill=\"#cb7954\"/></g><g fill=\"#fff3d4\" stroke=\"#355a51\" stroke-width=\"2\"><circle cx=\"93\" cy=\"57\" r=\"9\"/><circle cx=\"61\" cy=\"25\" r=\"9\"/></g>"),
+    ("ワーカープレイスメント", "限られた駒を行動場所に割り当てて、資源の獲得や建設などを行う仕組み。場所の利用制限がある場合、行動の順番も重要になる。", "木材を取る場所が1人分だけなら、先に木材を取るか、別の行動を優先するかで計画が変わる。", "資源管理や計画が好きな人", None, None, "<g fill=\"#f8e7bd\" stroke=\"#947b55\" stroke-width=\"2\"><rect x=\"12\" y=\"10\" width=\"61\" height=\"84\" rx=\"7\"/><rect x=\"80\" y=\"10\" width=\"61\" height=\"84\" rx=\"7\"/><rect x=\"148\" y=\"10\" width=\"61\" height=\"84\" rx=\"7\"/></g><g fill=\"#648d7e\"><circle cx=\"42\" cy=\"33\" r=\"12\"/><path d=\"M29 72l6-27h14l6 27z\"/></g><g fill=\"#b47c49\"><rect x=\"94\" y=\"45\" width=\"32\" height=\"13\" rx=\"3\"/><rect x=\"94\" y=\"61\" width=\"32\" height=\"13\" rx=\"3\"/></g><g fill=\"#cb7954\"><circle cx=\"179\" cy=\"53\" r=\"16\"/></g>"),
+    ("ブラフ", "相手に自分の情報や意図を誤って推測させる駆け引き。虚偽の宣言が許される範囲は公式ルールに従う。", "架空のゲームで伏せた札が強いと宣言し、相手がその宣言を信じるか疑うかを選ぶ。", "心理戦や推理が好きな人", "ciao-ciao", "チャオチャオ", "<rect x=\"34\" y=\"10\" width=\"60\" height=\"84\" rx=\"7\" fill=\"#557a70\" stroke=\"#355a51\" stroke-width=\"3\"/><path d=\"M64 23l20 29-20 29-20-29z\" fill=\"#f2cc84\"/><path d=\"M116 18h91v53h-40l-15 15v-15h-36z\" fill=\"#fff3d4\" stroke=\"#947b55\" stroke-width=\"2\"/><text x=\"161\" y=\"55\" font-size=\"35\" text-anchor=\"middle\" fill=\"#765c43\">?</text>"),
+    ("協力ゲーム", "参加者が共通の目標を達成する形式。ほかの仕組みと組み合わせられ、情報共有に制限がある作品もある。", "一人が道を開き、もう一人が必要な資源を集めるなど、役割を分けて目標に近づく。", "一緒に考えて達成感を味わいたい人", "bandido", "バンディド", "<path d=\"M20 80h55l35-53h89\" stroke=\"#bca57b\" stroke-width=\"16\" fill=\"none\" stroke-linecap=\"round\"/><g fill=\"#648d7e\" stroke=\"#355a51\" stroke-width=\"2\"><circle cx=\"39\" cy=\"55\" r=\"10\"/><path d=\"M27 83l6-20h12l6 20z\"/></g><g fill=\"#cb7954\" stroke=\"#945638\" stroke-width=\"2\"><circle cx=\"88\" cy=\"30\" r=\"10\"/><path d=\"M76 58l6-20h12l6 20z\"/></g><circle cx=\"184\" cy=\"27\" r=\"20\" fill=\"#e6c28b\" stroke=\"#947b55\" stroke-width=\"2\"/><path d=\"M174 27l7 7 13-15\" fill=\"none\" stroke=\"#355a51\" stroke-width=\"4\"/>"),
+    ("セットコレクション", "特定の種類や組み合わせを集めることで得点や効果を得る仕組み。何を残し何を取るかが判断の中心になる。", "架空のルールで赤・青・黄の3種類がそろうと得点するなら、同じ色を増やすより不足色を選ぶ価値が高くなる。", "収集や組み合わせが好きな人", None, None, "<g stroke=\"#947b55\" stroke-width=\"2\"><rect x=\"18\" y=\"13\" width=\"55\" height=\"79\" rx=\"7\" fill=\"#cb7954\"/><rect x=\"82\" y=\"13\" width=\"55\" height=\"79\" rx=\"7\" fill=\"#648d7e\"/><rect x=\"146\" y=\"13\" width=\"55\" height=\"79\" rx=\"7\" fill=\"#e6c28b\"/></g><circle cx=\"45\" cy=\"52\" r=\"15\" fill=\"#fff3d4\"/><path d=\"M109 35l17 32H92z\" fill=\"#fff3d4\"/><rect x=\"160\" y=\"39\" width=\"27\" height=\"27\" rx=\"3\" fill=\"#fff3d4\"/>"),
+)
+
+def mechanism_figure(art, label):
+    return f'<svg viewBox="0 0 220 105" width="100%" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg"><rect width="220" height="105" rx="10" fill="#e8cda6"/>{art}</svg>'
+
+def mechanism_atlas(u, e):
+    cards = []
+    for title, description, example, preference, game, name, art in MECHANISMS:
+        link = f'<p><a class="text-link" href="{u("games/" + game + "/")}">{e(name)}の作品情報を見る</a></p>' if game else ""
+        cards.append(f'<section class="step-card mechanism-entry"><h3>{e(title)}</h3>{mechanism_figure(art, e(title) + "の模式図")}<p>{e(description)}</p><p><strong>架空の例：</strong>{e(example)}</p><p><strong>こんな人に：</strong>{e(preference)}</p>{link}</section>')
+    return '<section id="mechanism-atlas" aria-labelledby="mechanism-title"><h2 id="mechanism-title">6種類の仕組み</h2><div class="journal-grid">' + "".join(cards) + '</div></section>'
 
 def journal_art(article):
     """Original editorial vector, not a depiction of any commercial game."""
@@ -117,6 +149,9 @@ def journal_art(article):
         <path d="M316 274h260M316 230h260M316 186h260M316 142h260" stroke="#d5bc98" stroke-width="2"/>
         <g fill="#6c5340" font-family="sans-serif" font-size="24" font-weight="bold"><text x="322" y="88">36</text><text x="372" y="88" font-size="15">通り</text></g>
         ''' + bars + '''<path d="M316 274h260" stroke="#92785a" stroke-width="2"/><g fill="#6c5340" font-family="sans-serif" font-size="13" text-anchor="middle"><text x="335" y="294">2</text><text x="450" y="294">7</text><text x="565" y="294">12</text></g>'''
+    elif article["slug"] == "game-mechanisms":
+        label = "カード、陣取り、行動場所、ブラフ、協力、収集の6つの模式図"
+        art = '<rect width="640" height="360" fill="#e8cda6"/>' + "".join(f'<g transform="translate({12+i%3*209} {32+i//3*156}) scale(.9)"><rect width="220" height="105" rx="10" fill="#fff3d4"/>{entry[-1]}</g>' for i, entry in enumerate(MECHANISMS))
     else:
         raise ValueError("Missing original journal artwork: " + article["slug"])
     return f'<svg class="journal-art" viewBox="0 0 640 360" role="img" aria-label="{label}" xmlns="http://www.w3.org/2000/svg">{art}</svg>'
@@ -180,7 +215,7 @@ def render_article(article, shell, u, e):
             '<article class="section journal-body"><div class="journal-tips">' + "".join(
                 f'<section class="step-card"><span class="step-no">{i:02}</span><h2>{e(title)}</h2><p>{e(body)}</p></section>'
                 for i, (title, body) in enumerate(article["sections"], 1)
-            ) + '</div>' + (dice_experiment() if article["slug"] == "two-dice-probability" else "") + '<p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
+            ) + '</div>' + (dice_experiment() if article["slug"] == "two-dice-probability" else mechanism_atlas(u, e) if article["slug"] == "game-mechanisms" else "") + '<p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
             '</article><section class="section"><h2>次に遊ぶ作品を探すなら</h2><p>' +
             ' ／ '.join(f'<a class="text-link" href="{u(path)}">{e(label)}</a>' for path,label in article["links"]) +
             '</p></section><section class="section journal-related"><h2>次に読みたい記事</h2>' +
