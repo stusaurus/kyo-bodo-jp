@@ -60,7 +60,7 @@ SCENES=json.loads((ROOT/"data/scenes.json").read_text(encoding="utf-8"))
 CACHE_PATH=ROOT/"data/rakuten_cache.json"
 RAKUTEN=json.loads(CACHE_PATH.read_text(encoding="utf-8")) if CACHE_PATH.exists() else {}
 # Revalidate fetched data at the publishing boundary as well as at acquisition.
-RAKUTEN={gid:x for gid,x in RAKUTEN.items() if gid in {g["game_id"] for g in GAMES} and valid_url(x.get("url")) and valid_url(x.get("item_url")) and match_item(next(g for g in GAMES if g["game_id"]==gid),{"itemName":x.get("item_name","")})[0]}
+RAKUTEN={gid:x for gid,x in RAKUTEN.items() if gid in {g["game_id"] for g in GAMES} and valid_url(x.get("url")) and valid_url(x.get("item_url")) and match_item(next(g for g in GAMES if g["game_id"]==gid),{"itemName":x.get("item_name",""),"itemUrl":x.get("item_url",""),"affiliateUrl":x.get("url","")})[0]}
 HERO_ASSET=ROOT/"assets"/"hero-kyo-bodo.webp"
 SCENE_ASSET=ROOT/"assets"/"scene-sprite.webp"
 BY_ID={g["game_id"]:g for g in GAMES}

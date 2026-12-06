@@ -191,6 +191,25 @@ def is_blocked(g,item_name):
 
 def match_item(g,item):
     name=item.get("itemName","") or ""
+    if g["game_id"] == "skull":
+        # This is the 2023 Japanese Skull edition, not Skull King or an older box.
+        # Use the specific canonical storefront (publisher JAN 3558380108337)
+        # verified against the item listing, never the legacy affiliate redirect.
+        exact_url = "https://item.rakuten.co.jp/amiami/toy-021416-s006/"
+        p = (item.get("itemUrl") or "").rstrip("/") + "/"
+        if (p != exact_url or not all(has_term(name, t) for t in ("スカル", "2023年新版", "日本語版"))
+                or any(has_term(name, t) for t in ("スカルキング", "skullking", "リゴレ", "リゴレ版"))):
+            return False,"unverified_skull_2023_edition",-450
+        outgoing = item.get("affiliateUrl") or item.get("itemUrl")
+        if (outgoing or "").rstrip("/") + "/" != exact_url:
+            parsed = urllib.parse.urlsplit(outgoing or "")
+            args = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
+            if (parsed.scheme != "https" or parsed.netloc != "hb.afl.rakuten.co.jp"
+                    or not parsed.path.startswith("/hgc/")
+                    or args.get("pc") != [exact_url]
+                    or any(v not in {exact_url, "https://m.rakuten.co.jp/amiami/i/12952697/", "http://m.rakuten.co.jp/amiami/i/12952697/"}
+                           for v in args.get("m", [])) or len(args.get("m", [])) > 1):
+                return False,"unverified_skull_affiliate_destination",-450
     if not name:
         return False,"empty_name",0
     blocked,term=is_blocked(g,name)
@@ -521,7 +540,7 @@ def main():
     for g in GAMES:
         hit=out.get(g["game_id"])
         if not hit: continue
-        ok,reason,_=match_item(g,{"itemName":hit["item_name"],"affiliateUrl":hit["url"]})
+        ok,reason,_=match_item(g,{"itemName":hit["item_name"],"itemUrl":hit["item_url"],"affiliateUrl":hit["url"]})
         if not ok or not valid_url(hit["url"]) or not valid_url(hit["item_url"]):
             bad.append((g["game_id"],reason))
     for game_id,reason in bad:
