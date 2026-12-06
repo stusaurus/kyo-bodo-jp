@@ -23,7 +23,10 @@ from scripts.rules_lama import PATH as LAMA_RULES_PATH, render_lama_rules
 from scripts.rules_the_game import PATH as THE_GAME_RULES_PATH, render_the_game_rules
 from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
 
+from scripts.rules_codenames import PATH as CODENAMES_RULES_PATH, render_codenames_rules
+
 RULES_GUIDES = {
+    "codenames": CODENAMES_RULES_PATH,
     **EXPEDITION_GUIDES,
     "patchwork": "guides/rules/patchwork/",
     "bandido": "guides/rules/bandido/",
@@ -37,6 +40,7 @@ RULES_GUIDES = {
     "coyote": COYOTE_RULES_PATH,
 }
 RULES_RENDERERS = {
+    "codenames": render_codenames_rules,
     "lost-cities": lost_cities_rules,
     "patchwork": render_patchwork_rules,
     "bandido": render_bandido_rules,
