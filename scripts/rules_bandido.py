@@ -76,6 +76,14 @@ def render_bandido_rules(shell, u, asset):
                        "右側に曲がる道を足して輪にしたので、この部分に開いた先はありません。",
                        ["M48 47h129", "M48 113h129", "M48 47v66"], (),
                        ["M177 47h24q21 0 21 21v24q0 21-21 21h-24"])
+    final_open = _plan("bd-final-open", "残り一つの出口を延ばした場合",
+                       "新しく足した道の先が、まだ一か所開いています。",
+                       ["M35 111h43q17 0 17-20V77q0-20 20-20h36"],
+                       [(247, 57)], ["M151 57h96"])
+    final_blocked = _plan("bd-final-block", "最後の出口を行き止まりで閉じた場合",
+                          "行き止まりで閉じたので、どこにも開いた端はありません。",
+                          ["M35 111h43q17 0 17-20V77q0-20 20-20h36"],
+                          (), ["M151 57h56"], [(207, 57)])
     mismatch = _plan("bd-mismatch", "道の高さがずれている",
                      "左の通路の端が右下の通路と合わず、つなげられません。",
                      ["M45 60h84", "M161 105h84"], [(129, 60)], (), [(146, 80)])
@@ -141,6 +149,14 @@ def render_bandido_rules(shell, u, asset):
 </section>
 <section class="bd-section" id="finish"><p class="bd-number">05 / 勝敗</p><h2>開いた通路を探す。<br>残り0なら、全員で勝ち。</h2>
  <div class="bd-outcome"><div><strong>全員の勝ち</strong><p>どの通路にも開いた端がない。行き止まりと輪を組み合わせても構いません。</p></div><div><strong>全員の負け</strong><p>出口を残したまま山札が尽きるか、どうしても通路をつなげられなくなったら、バンディドが脱走します。</p></div></div>
+ <div class="bd-example bd-last-exit">
+ <h3>最後の出口、どう閉じる？</h3>
+ <div class="bd-pair">
+  <figure>{final_open}<figcaption><strong>道を延ばす</strong> 白い丸がひとつ残るので、まだ勝ちではありません。</figcaption></figure>
+  <figure>{final_blocked}<figcaption><strong>出口を閉じる</strong> 白い丸がなくなり、全員で勝ち。</figcaption></figure>
+ </div>
+ <p class="bd-example-note">点線は足した道、×は行き止まり。場全体で残り1か所のときの模式図です。</p>
+ </div>
  <p class="bd-edition">終了条件は日本向け販売元（すごろくや）の案内に沿っています。別の版で遊ぶときは、同梱の説明書を優先してください。</p>
 </section>
 <section class="bd-section" id="pitfalls"><p class="bd-number">06 / よくある間違い</p><h2>置ける向きと、よい一手は別。</h2>

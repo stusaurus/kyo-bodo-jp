@@ -127,3 +127,17 @@ def test_bandido_same_open_count_has_two_different_table_margins():
     for phrase in ('href="#bd-margin"', '出口は同じ2つ', '斜線は机の端',
                    'すごろくや国内版（2024年）', '手札そのものはほかの人に見せません'):
         assert phrase in html
+
+
+def test_bandido_final_exit_contrasts_extension_and_closure():
+    import re
+    html = site.RULES_RENDERERS["bandido"](site.shell, site.u, site.asset)
+    finish = html.split('id="finish"', 1)[1].split('</section>', 1)[0]
+    assert "場全体で残り1か所" in finish
+    open_svg, closed_svg = [re.search(rf'<svg[^>]+{key}-title[^>]*>.*?</svg>', finish, re.S).group()
+                            for key in ("bd-final-open", "bd-final-block")]
+    assert open_svg.count("<circle ") == 1
+    assert "<circle " not in closed_svg
+    assert 'bd-plan-barrier"><path' in closed_svg
+    assert "まだ勝ちではありません" in finish
+    assert "全員で勝ち" in finish
