@@ -90,6 +90,8 @@ def cards(keys, u, e, scene=False):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if scene and key == "love-letter":
+            related.insert(0, link(u, e, guide_path(key) + "#ll-last-draw", "山札が空になったあと、最後の一手を見る"))
         if scene and key == "scout":
             related.insert(0, link(u, e, guide_path(key) + "#sc-two", "2人用は、スカウトしても手番が続く"))
         parts.append(

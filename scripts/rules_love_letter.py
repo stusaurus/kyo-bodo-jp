@@ -41,6 +41,17 @@ CSS = """
 .ll-outcomes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px;margin:13px 0}
 .ll-outcomes>div{min-width:0;padding:12px;border:1px solid #d0ad9c;border-left:4px solid #80566a;background:#fff6eb}
 .ll-outcomes>div+div{background:#f1e7f1;border-left-color:#876e8c}
+.ll-last{scroll-margin-top:110px;margin-top:16px!important;background:#ede1d0;color:#292139;border:1px solid #b99a7b;border-radius:5px 16px 5px 16px;padding:clamp(11px,2.8vw,22px)}
+.ll-last h3{color:#5e3247;font-size:1.17rem;text-wrap:balance}
+.ll-last ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;list-style:none;margin:12px 0 0;padding:0}
+.ll-last li{min-width:0;padding:11px;background:#fff9ec;border:1px solid #cbb395;border-radius:5px}
+.ll-last li:nth-child(2){background:#fbebed;border-color:#b7949b}
+.ll-last li:nth-child(3){background:#f2eaf3;border-color:#b69bb9}
+.ll-last .ll-last-step{display:flex;align-items:center;gap:8px;color:#542f42;font-size:.91rem;line-height:1.4}
+.ll-last-step svg{width:41px;height:33px;flex:0 0 41px}
+.ll-last li p{font-size:.87rem;line-height:1.54;margin-top:5px}
+.ll-last figcaption{margin-top:11px;padding-top:8px;border-top:1px dashed #ac8d7b}
+@media(max-width:660px){.ll-last ol{grid-template-columns:minmax(0,1fr);gap:6px}.ll-last li{padding:9px}.ll-last-step svg{width:38px;flex-basis:38px;height:30px}}
 .ll-check{margin:5px 0 0;padding:0}.ll-check dt{font-weight:800;margin-top:9px;color:#612f49}.ll-check dd{margin:2px 0 8px;padding:4px 9px;border-left:2px dashed #ac8190;background:#faf1ea}
 .ll-guide .ll-sources{background:transparent;color:#534250;border:0;font-size:.83rem;padding:13px 0;display:flex;flex-wrap:wrap;gap:0 15px}
 .ll-sources p{flex-basis:100%}.ll-sources a{display:inline-flex;align-items:center;min-height:44px}
@@ -121,6 +132,24 @@ def render_love_letter_rules(shell, u, asset):
   <div><h3>残った人が一人になった</h3><p>ほかの全員が脱落したら、そこで終了。山札が残っていても、その一人が勝ちます。</p></div>
   <div><h3>山札の最後の札を引いた</h3><p>引いた瞬間では止めません。その人が札を出して効果を処理し、手番を終えたら、残った人が手札を公開します。比較するのは<strong>場に出した札の合計ではなく、残した手札の強さ</strong>です。</p></div>
  </div>
+ <figure class="ll-last" id="ll-last-draw" aria-labelledby="ll-last-title">
+  <h3 id="ll-last-title">山札が空でも、最後の手番は続く。</h3>
+  <ol role="list" aria-label="山札がなくなる手番の順序">
+   <li>
+    <strong class="ll-last-step"><svg viewBox="0 0 52 40" fill="none" aria-hidden="true" focusable="false"><path d="M3 26h22l5 9H7z" fill="#e4c9a3" stroke="#775047" stroke-width="1.4"/><path d="M19 7l24-2 3 12-24 4z" fill="#fff1cd" stroke="#70464d" stroke-width="1.5"/><path d="m20 8 13 7 10-9" stroke="#70464d" stroke-width="1.3"/><path d="M7 18c1-6 5-10 10-12m-1 5 1-5-5-1" stroke="#884c63" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>1. 最後の1枚を引く</strong>
+    <p>山札は空。引いた人の手札は、まだ2枚です。</p>
+   </li>
+   <li>
+    <strong class="ll-last-step"><svg viewBox="0 0 52 40" fill="none" aria-hidden="true" focusable="false"><path d="m7 22 31-8 4 11-31 8z" fill="#f6d6ae" stroke="#6e4350" stroke-width="1.5"/><path d="m8 23 18 3 13-10" stroke="#6e4350" stroke-width="1.3"/><circle cx="26" cy="25" r="4.2" fill="#9f5c6d" stroke="#733950" stroke-width="1.4"/><path d="M35 5v4m5-3-2 4m6-1-4 3" stroke="#7f435a" stroke-linecap="round" stroke-width="1.5"/></svg>2. 1枚を出す</strong>
+    <p>2枚から1枚を選んで出し、使う効果があれば処理します。</p>
+   </li>
+   <li>
+    <strong class="ll-last-step"><svg viewBox="0 0 52 40" fill="none" aria-hidden="true" focusable="false"><path d="M3 19h18v13H3zM30 19h18v13H30zM3 19l9-7 9 7m9 0 9-7 9 7" fill="#ecd7a8" stroke="#614764" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 28l5-4 5 4m17 0 5-4 5 4M12 4v4m27-4v4" stroke="#77506e" stroke-width="1.45" stroke-linecap="round"/></svg>3. 手番の後に手札を比べる</strong>
+    <p>2人以上が残ったら、脱落していない人が残した1枚の強さを比べます。</p>
+   </li>
+  </ol>
+  <figcaption>効果で残りが1人になったら、比較せずその人が勝ちます。封筒は流れを表すための図で、実物のカードではありません。</figcaption>
+ </figure>
  <p>手札が6と4なら6の人が勝ちます。最大の強さが同じ場合や、複数ゲームで遊ぶ場合の扱いは、手元の第2版説明書・ルールカードで確認してください。</p>
 </section>
 <section id="mistakes" class="ll-sheet" aria-labelledby="ll-mistakes">
