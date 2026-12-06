@@ -102,3 +102,24 @@ def test_lama_returns_to_existing_short_finder_and_atlas():
     diagram = body.split('id="lama-stop"', 1)[1].split('</figure>', 1)[0]
     assert "1＋4＝5失点" in diagram and "手番終了" in diagram and "さらに10失点" in diagram
     assert diagram.count("<li>") == 2 and "<button" not in diagram and "<script" not in diagram
+
+
+def test_the_game_keeps_hidden_number_but_links_an_exact_conversation_example():
+    from scripts.experience_links import scene_experiences
+    from scripts.rules_the_game import render_the_game_rules
+    u = lambda p: "/test/" + p
+    route = "/test/guides/rules/the-game/#tg-signal"
+    assert route in atlas_experiences(u, site.e)
+    assert route in scene_experiences("cooperative", u, site.e)
+    assert route not in scene_experiences("short", u, site.e)
+    assert "/test/scenes/cooperative/" in related_experience("the-game", u, site.e)
+    assert TITLE["the-game"][-1] == "https://www.arclight.co.jp/ag/data/TheGame2ed_WebRule_JPN.pdf"
+    assert site.BY_ID["the-game"]["cooperative"]
+    assert [n for n in range(1, 11) if site.supports_players(site.BY_ID["the-game"], n)] == [1, 2, 3, 4, 5]
+    out = render_the_game_rules(lambda title, desc, body, path, **extra: body, u, u)
+    sec = out.split('id="tg-signal"', 1)[1].split("</figure>", 1)[0]
+    assert "言える：「この上り列は進めすぎないで」" in sec
+    assert "言えない：「この上り列を10戻せる」" in sec
+    assert "62から10戻せる札は52だけ" in sec and "それぞれの手番で2枚以上" in sec
+    assert "15〜20分、説明書で15〜30分" in out
+    assert "<button" not in sec and "<script" not in sec and "<canvas" not in sec

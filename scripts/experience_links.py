@@ -51,11 +51,16 @@ TITLE = {
         "場が6で出せる札がない。次に賭けて1枚引くか、残った札の失点だけで降りるか。通常日本語版は2〜6人、20分です。",
         "https://www.mobius-games.co.jp/Amigo/LAMA.html",
     ),
+    "the-game": (
+        "ザ・ゲーム 第2版", "数字を明かさず、仲間の出し先を残したい",
+        "手札の数字は伏せたまま、どの列を進めすぎないか相談できます。誰かの1枚が列をちょうど10戻し、別の人にも出し先が生まれます。基本ゲームは1〜5人です。",
+        "https://www.arclight.co.jp/ag/data/TheGame2ed_WebRule_JPN.pdf",
+    ),
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind")),
-    "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito")),
+    "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),
 }
@@ -104,6 +109,8 @@ def cards(keys, u, e, scene=False):
         )
         if scene and key == "love-letter":
             related.insert(0, link(u, e, guide_path(key) + "#ll-last-draw", "山札が空になったあと、最後の一手を見る"))
+        if key == "the-game":
+            related.insert(0, link(u, e, guide_path(key) + "#tg-signal", "仲間の出し先を残す、言っていい相談を見る"))
         if key == "lama":
             related.insert(0, link(u, e, guide_path(key) + "#lama-stop", "場が6。引くか、5失点で降りるかを見る"))
         if key == "6nimmt":
