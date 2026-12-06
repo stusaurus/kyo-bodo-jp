@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "geister": ("gh-win", "gh-head", "出口のマスに乗っただけでは終わりません"),
     "lost-cities": ("example", "expedition-plate", "6を先に出す"),
     "patchwork": ("pw-example", "pw-sampler", "残り9個"),
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
@@ -115,3 +116,12 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+def test_geister_uses_japanese_source_and_separates_capture_and_escape():
+    from scripts.rules_geister import PATH, RULES, setup
+    html = site.RULES_RENDERERS["geister"](site.shell, site.u, site.asset)
+    assert RULES == "https://mobius-games.co.jp/PDF/Geister.pdf"
+    assert site.RULES_GUIDES["geister"] == PATH
+    assert setup().count("<circle ") == 16
+    for q in ("手前2列", "中央4マスずつ", "上下左右へ1マス", "相手の青4体", "自分の赤4体", "赤は脱出できません", "製品案内は10歳以上"):
+        assert q in html
