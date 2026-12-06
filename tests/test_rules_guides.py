@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "saboteur": ("sb-turn", "sb-mine", "接する全部の辺"),
     "lost-cities": ("example", "expedition-plate", "6を先に出す"),
     "patchwork": ("pw-example", "pw-sampler", "残り9個"),
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
