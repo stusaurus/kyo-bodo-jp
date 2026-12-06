@@ -100,7 +100,10 @@ def test_every_catalog_title_can_match_a_safe_synthetic_listing():
             name += " 日本語版"
         if g["game_id"] == "machi-koro":
             name += " グランディング"
-        ok,reason,_=m.match_item(g,item(name))
+        source = item(name)
+        if g["game_id"] == "skull":
+            source = item("スカル 2023年新版 日本語版 ボードゲーム", "https://item.rakuten.co.jp/amiami/toy-021416-s006/")
+        ok,reason,_=m.match_item(g,source)
         assert ok,(g["game_id"],name,reason)
 
 def test_rakuten_url_validation():
@@ -445,3 +448,43 @@ def test_love_letter_requires_current_second_edition():
     assert m.match_item(g,item("送料無料［ラブレター 第2版］アークライトボードゲーム パーティーゲーム カードゲーム Love Letter"))[0]
     for name in ("ラブレター アークライト カードゲーム", "ラブレター 第2版 カードゲーム", "ラブレターストーリーズ 第2版 アークライト", "ケン・ニイムラ版ラブレター 第2版 アークライト"):
         assert not m.match_item(g,item(name))[0], name
+
+
+def test_skull_only_accepts_independently_verified_2023_japanese_storefront():
+    g = game("skull")
+    real = "https://item.rakuten.co.jp/amiami/toy-021416-s006/"
+    wrong = "https://item.rakuten.co.jp/boardgame-album/038-0233/"
+    exact = "ボードゲーム スカル 2023年新版 日本語版（再販）[ホビージャパン]"
+    assert m.match_item(g, item(exact, real))[0]
+    for label, url in (
+        ("ボードゲーム スカルキング 日本語版 リゴレ", wrong),
+        (exact, wrong),
+        (exact + " スカルキング", real),
+        ("ボードゲーム スカル 旧版 日本語版", real),
+        ("ボードゲーム スカル 2023年新版（英語版）", real),
+        (exact, "https://item.rakuten.co.jp/amiami/toy-021416-s005/"),
+        (exact, "https://item.rakuten.co.jp.example.invalid/amiami/toy-021416-s006/"),
+    ):
+        assert not m.match_item(g, item(label, url))[0], (label, url)
+    missing = item(exact, real)
+    del missing["itemUrl"]
+    assert not m.match_item(g, missing)[0]
+
+
+def test_skull_cached_signed_redirect_must_not_disagree_with_verified_item():
+    from urllib.parse import urlencode
+    g = game("skull")
+    real = "https://item.rakuten.co.jp/amiami/toy-021416-s006/"
+    path = "https://hb.afl.rakuten.co.jp/hgc/fixture/"
+    old = "https://item.rakuten.co.jp/boardgame-album/038-0233/"
+    name = "スカル 2023年新版 日本語版 ボードゲーム"
+    row = item(name, real)
+    for fields in (
+        [("pc", old)],
+        [("pc", real), ("m", "http://m.rakuten.co.jp/boardgame-album/i/10001312/")],
+        [("pc", real), ("pc", real)],
+        [("pc", real), ("m", "")],
+    ):
+        assert not m.match_item(g, {**row, "affiliateUrl": path + "?" + urlencode(fields)})[0]
+    safe = [("pc", real), ("m", "https://m.rakuten.co.jp/amiami/i/12952697/")]
+    assert m.match_item(g, {**row, "affiliateUrl": path + "?" + urlencode(safe)})[0]
