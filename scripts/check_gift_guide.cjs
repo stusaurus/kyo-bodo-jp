@@ -187,24 +187,33 @@ function server(){
       ]);
       await page.locator('main h1').waitFor({state:'visible'});
       assert.equal(new URL(page.url()).pathname,base+'journal/');
-      assert.equal(await page.locator('.journal-card .journal-art').count(),4);
+      assert.equal(await page.locator('.journal-card .journal-art').count(),5);
       await page.screenshot({path:path.join(out,'journal-index-'+width+'.png'),animations:'disabled',fullPage:true});
-      for(const slug of ['teach-rules','family-game-night','winter-game-gathering','two-dice-probability']){
+      for(const slug of ['teach-rules','family-game-night','winter-game-gathering','two-dice-probability','game-mechanisms']){
         await Promise.all([
           page.waitForURL('http://127.0.0.1:'+port+base+'journal/'+slug+'/',{waitUntil:'domcontentloaded'}),
           page.locator('a[href="'+base+'journal/'+slug+'/"]').click()
         ]);
         await page.locator('main h1').waitFor({state:'visible'});
-        await page.locator('article .step-card').last().waitFor({state:'visible'});
+        await page.locator('article .journal-tips .step-card').last().waitFor({state:'visible'});
         assert.equal(new URL(page.url()).pathname,base+'journal/'+slug+'/');
         assert.equal(await page.locator('h1').count(),1);
-        assert.equal(await page.locator('article .step-card').count(),4);
+        assert.equal(await page.locator('article .journal-tips .step-card').count(),4);
         assert.equal(await page.locator('.journal-hero .journal-art').count(),1);
-        assert.equal(await page.locator('.journal-related .journal-card-link').count(),3);
+        assert.equal(await page.locator('.journal-related .journal-card-link').count(),4);
         assert(await page.locator('.journal-hero .journal-art').isVisible());
         assert(await page.locator('.journal-body .step-card p').first().evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=15));
         assert.equal(await page.locator('main [data-affiliate]').count(),0);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+3));
+        if(slug==='game-mechanisms'){
+          const atlas=page.locator('#mechanism-atlas');
+          assert.equal(await atlas.locator('.mechanism-entry').count(),6);
+          assert.equal(await atlas.locator('svg[role="img"]').count(),6);
+          for(const link of await atlas.locator('a').all()){
+            assert.equal((await page.request.get('http://127.0.0.1:'+port+await link.getAttribute('href'))).status(),200);
+          }
+          await atlas.screenshot({path:path.join(out,'journal-mechanism-atlas-'+width+'.png'),animations:'disabled'});
+        }
         if(slug==='two-dice-probability'){
           const lab=page.locator('#dice-lab');
           assert.equal(await lab.locator('tr[data-sum]').count(),11);
@@ -243,7 +252,7 @@ function server(){
         assert.equal(new URL(page.url()).pathname,base+'journal/');
       }
       assert.deepEqual(errors,[]);
-      console.log('PLAY_JOURNAL '+JSON.stringify({width,articles:4,overflow:0,errors:0}));
+      console.log('PLAY_JOURNAL '+JSON.stringify({width,articles:5,overflow:0,errors:0}));
       await ctx.close();
     }
   }finally{await browser.close();await new Promise(resolve=>serve.close(resolve));}
