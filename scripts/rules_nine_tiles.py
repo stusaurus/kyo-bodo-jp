@@ -5,7 +5,8 @@ from html import escape
 PATH = "guides/rules/nine-tiles/"
 OFFICIAL = "https://oinkgames.com/ja/games/analog/nine-tiles/"
 DESIGN = "https://note.com/oinkgames/n/n2745a263dd47"
-SECONDARY = "https://bodoge-inst.com/ninetile/"
+PUBLISHER_LISTING = "https://gamemarket.jp/game/14605"
+OFFICIAL_CONTENTS = "https://oinkgames.com/ja/news/2TrpsI4fmqJiF8XS7F5liz/"
 VIDEO = "https://www.youtube.com/watch?v=NgQOYDlHL8k"
 
 SYMBOLS = {
@@ -21,6 +22,8 @@ INITIAL = ("leaf", "leaf", "drop", "seed", "stem", "fern", "drop", "stone", "ste
 GOAL = ("stem", *INITIAL[1:4], "seed", *INITIAL[5:])
 BACK = {0: "seed", 1: "fern"}
 HIGHLIGHTS = {0, 4}
+CHECK_MARKS = {1, 2}
+CHECK_SWAP = (GOAL[0], GOAL[2], GOAL[1], *GOAL[3:])
 
 CSS = """
 .nt-guide{max-width:1120px;margin:22px auto 60px;padding:0 clamp(10px,3vw,26px);color:#252e26;line-height:1.72}
@@ -33,7 +36,7 @@ CSS = """
 .nt-mast-art svg{display:block;width:100%;height:auto;max-height:180px}
 .nt-guide .nt-toc{display:flex;flex-wrap:wrap;gap:1px 14px;padding:6px 2px;border-bottom:1px solid #bac8b8}
 .nt-guide .nt-toc a{display:inline-flex;align-items:center;min-height:44px;font-size:.85rem;font-weight:750}
-.nt-guide .nt-section{margin-top:28px;scroll-margin-top:25px}.nt-guide h2{font-size:clamp(21px,3vw,35px);line-height:1.26;margin:.15em 0 .5em}
+.nt-guide .nt-section{margin-top:28px;scroll-margin-top:96px}.nt-guide h2{font-size:clamp(21px,3vw,35px);line-height:1.26;margin:.15em 0 .5em}
 .nt-overview{display:grid;grid-template-columns:1fr 1fr;gap:12px}.nt-overview>section,.nt-finish>div{padding:clamp(12px,3vw,22px);background:#f6f6ec;border-top:2px solid #61826b}
 .nt-guide ol,.nt-guide ul{padding-left:1.35em}.nt-guide li+li{margin-top:.42em}
 .nt-example{border:1px solid #b6c7b6;background:#f2f5eb;padding:clamp(12px,3vw,25px)}
@@ -45,7 +48,12 @@ CSS = """
 .nt-piece svg{width:min(72%,40px);height:auto}.nt-piece.nt-focus{outline:2px solid #b85327;outline-offset:-2px;background:#fff4d9}
 .nt-twins{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.nt-twins>div{padding:10px;background:#fcfbf1;border-left:3px solid #6f8269}.nt-twins b{display:block}.nt-twins svg{width:24px;height:24px;vertical-align:middle}.nt-twins span{font-size:.88rem}
 .nt-moves{padding-top:12px;border-top:1px dashed #93a28e}.nt-finish{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.nt-cardcount{display:block;font-size:1.55rem;font-weight:800;line-height:1.2;color:#31543f}
+.nt-position{padding:clamp(12px,3vw,24px);border-top:3px solid #746344;background:#f8f3e5}
+.nt-check-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(7px,2vw,17px);max-width:610px;margin-block:12px}
+.nt-position .nt-check-note{background:#fdfaf1;padding:8px 10px;border-left:3px solid #746344}
+.nt-check-pair .nt-board,.nt-check-pair .nt-board:first-child{grid-column:auto;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto;align-items:stretch;gap:0}
+.nt-check-pair .nt-board .nt-cells{margin:6px 0 0}
+@media(max-width:360px){.nt-check-pair .nt-board{padding:6px}.nt-check-pair .nt-cells{gap:3px}.nt-check-pair .nt-count{font-size:.75rem}}
 .nt-guide footer{margin-top:27px;padding-top:11px;border-top:1px solid #b3c2ae;font-size:.88rem}
 @media(max-width:580px){.nt-mast{grid-template-columns:1fr;gap:10px}.nt-mast-art svg{max-height:110px}.nt-overview{grid-template-columns:1fr}.nt-boards{grid-template-columns:repeat(2,minmax(0,1fr))}.nt-board:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr minmax(94px,1fr);align-items:center;gap:8px}.nt-board:first-child .nt-cells{margin:0}.nt-guide .nt-toc a{flex:0 0 auto}}
 """
@@ -94,6 +102,8 @@ def render_nine_tiles_rules(shell, u, asset):
     product = u("games/nine-tiles/")
     assert sum(a == b for a, b in zip(INITIAL, GOAL)) == 7
     assert INITIAL[4] == GOAL[0] and BACK[0] == GOAL[4] and BACK[1] != GOAL[4]
+    assert sorted(GOAL) == sorted(CHECK_SWAP)
+    assert {i for i, (a, b) in enumerate(zip(GOAL, CHECK_SWAP)) if a != b} == CHECK_MARKS
     body = f"""
 <article class="nt-guide" aria-labelledby="nt-title">
 <header class="nt-mast"><div>
@@ -101,12 +111,12 @@ def render_nine_tiles_rules(shell, u, asset):
 <h1 id="nt-title">ナインタイルの遊び方</h1>
 <p class="nt-hook">表が同じでも、裏はちがう。9枚を入れ替え、裏返して、お題と同じ3×3をいち早くつくる。</p>
 </div><div class="nt-mast-art">{COVER}</div></header>
-<nav class="nt-toc" aria-label="このガイドの目次"><a href="#nt-setup">準備</a><a href="#nt-round">1ラウンド</a><a href="#nt-example">図解で見る</a><a href="#nt-result">勝敗</a></nav>
+<nav class="nt-toc" aria-label="このガイドの目次"><a href="#nt-setup">準備</a><a href="#nt-round">1ラウンド</a><a href="#nt-example">図解で見る</a><a href="#nt-result">完成の見分け方</a></nav>
 <div class="nt-overview">
 <section class="nt-section" id="nt-setup"><span class="nt-kicker">01 / SET UP</span><h2>自分の9枚を用意</h2>
-<p>タイルの縁の点が同じものを9枚ずつ分け、1人1組を手元に。お題カードは混ぜて裏向きの山にします。通常版1箱で2〜4人用です。</p></section>
+<p>手元に1人9枚のタイルを用意します。通常版1箱はタイル36枚、お題カード30枚で、2〜4人用です。</p></section>
 <section class="nt-section" id="nt-round"><span class="nt-kicker">02 / RACE</span><h2>めくったら全員同時</h2>
-<ol><li>お題を1枚表にして、全員で確認。</li><li>手元のタイルを動かしたり裏返したりして、お題と同じ模様・配置の3×3をつくります。</li><li>できたらお題カードに手を置いて止め、9か所を照合します。</li></ol></section>
+<ol><li>お題を1枚表にして、全員で確認。</li><li>手元のタイルを動かしたり裏返したりして、お題と同じ模様・配置の3×3をつくります。</li><li>完成したと思ったら、お題と自分の並びを見くらべ、9か所の模様と位置が合っているか確かめます。</li></ol></section>
 </div>
 <section class="nt-example nt-section" id="nt-example"><span class="nt-kicker">03 / TWO FACES</span><h2>同じ葉でも、どちらを使う？</h2>
 <p>お題の中央には「種」。いま上の列に見える「葉」は2枚あります。どちらをひっくり返すかで、結果が変わります。</p>
@@ -122,17 +132,21 @@ def render_nine_tiles_rules(shell, u, asset):
 </div>
 <ol class="nt-moves"><li>左上の「葉」と中央の「芽」を入れ替えます。</li><li>中央に移った「葉」を裏返すと「種」に。上段中央の「葉」は動かさず、9か所が一致します。</li></ol>
 </section>
-<section class="nt-section" id="nt-result"><span class="nt-kicker">04 / CHECK</span><h2>手を置く前に、9か所を確認</h2>
-<div class="nt-finish"><div><strong class="nt-cardcount">表向き4枚</strong><p>正しければお題カードを表向きで獲得。最初に4枚集めた人が勝ちです。</p></div>
-<div><strong class="nt-cardcount">裏向き2枚</strong><p>一致していなければそのカードを裏向きで引き取り、2枚たまると脱落です。</p></div></div>
-<p class="nt-caption">表・裏の獲得条件は通常版の遊び方解説で照合しています。準備時の細かな手順や特殊なケースは、お手元の通常版説明書をご確認ください。</p>
+<section class="nt-section nt-position" id="nt-result"><span class="nt-kicker">04 / FINAL CHECK</span><h2>模様の数も、置く場所も</h2>
+<p>同じ模様が同じ枚数あっても、位置が入れ替わっていれば未完成。お題と並べたタイルを、同じマス同士で見くらべます。</p>
+<div class="nt-check-pair">
+{board("お題の配置", "比較する位置：上段中央と右端", GOAL, CHECK_MARKS)}
+{board("模様は同じ、位置が逆", "7／9か所一致・まだ未完成", CHECK_SWAP, CHECK_MARKS)}
+</div>
+<p class="nt-check-note"><strong>見つけ方：</strong>上段中央は「葉」、右端は「しずく」が正しい位置。2枚の場所を入れ替えると、9か所が一致します。</p>
+<p class="nt-caption">カードの取り方、得点やペナルティなどの詳しい取り決めは、お手元の通常版に同梱の説明書でご確認ください。</p>
 </section>
 <footer><p><a href="{product}">ナインタイルの商品情報に戻る</a></p>
-<p>出典：<a href="{OFFICIAL}">オインクゲームズの通常版紹介</a>・<a href="{VIDEO}">公式紹介動画</a>・<a href="{DESIGN}">公式の作品解説</a>。勝敗条件の照合：<a href="{SECONDARY}">通常版の遊び方解説</a>。</p></footer>
+<p>出典：<a href="{OFFICIAL}">オインクゲームズの通常版紹介</a>・<a href="{VIDEO}">公式紹介動画</a>・<a href="{DESIGN}">公式の作品解説</a>・<a href="{OFFICIAL_CONTENTS}">メーカーの製品仕様</a>・<a href="{PUBLISHER_LISTING}">メーカーによるゲームマーケット掲載</a>。</p></footer>
 </article>
 """
     return shell(
-        "ナインタイルの遊び方｜準備・3×3の図解・勝敗",
+        "ナインタイルの遊び方｜準備・3×3の図解・完成の見分け方",
         "ナインタイル通常版の遊び方。9枚のタイルの裏表、3×3をそろえる手順、完成の判定をオリジナル図で解説。",
         body,
         PATH,

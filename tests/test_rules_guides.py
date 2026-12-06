@@ -46,5 +46,16 @@ def test_wave_two_titles_have_verifiable_rule_examples():
         assert phrase in letter
 
     tiles = site.RULES_RENDERERS["nine-tiles"](site.shell, site.u, site.asset)
-    for phrase in ("7／9か所一致", "9／9か所一致", "表向き4枚", "裏向き2枚", "oinkgames.com"):
+    for phrase in ("7／9か所一致", "9／9か所一致", "模様の数も、置く場所も", "模様は同じ、位置が逆", "同梱の説明書", "oinkgames.com"):
         assert phrase in tiles
+
+
+
+def test_nine_tiles_completion_contrast_checks_positions_not_just_counts():
+    from scripts.rules_nine_tiles import CHECK_MARKS, CHECK_SWAP, GOAL
+    tiles = site.RULES_RENDERERS["nine-tiles"](site.shell, site.u, site.asset)
+    assert sorted(GOAL) == sorted(CHECK_SWAP)
+    assert [i for i, (a, b) in enumerate(zip(GOAL, CHECK_SWAP)) if a != b] == sorted(CHECK_MARKS)
+    assert '表向き4枚' not in tiles and '裏向き2枚' not in tiles
+    assert 'bodoge-inst.com' not in tiles
+    assert 'メーカーの製品仕様' in tiles
