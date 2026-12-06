@@ -21,11 +21,22 @@ TITLE = {
         "手札を見せず、会話で出す順を決めずに数字を小さい順で出します。今か、もう少し待つかが協力の中心です。",
         "https://arclightgames.jp/product/%E3%82%B6%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89/",
     ),
+    "coyote": (
+        "コヨーテ", "見えない1枚をめぐって駆け引きしたい",
+        "自分の札だけ見えません。全員の札の合計を読み、数字を上げるか、前の人の宣言が合計を超えたと疑うかを選びます。",
+        "https://www.newgamesorder.jp/games/coyote",
+    ),
+    "ito": (
+        "ito（イト）", "同じお題で、感覚の違いを楽しみたい",
+        "初代の「クモノイト」では、手札の数字を言わず、お題に沿った言葉に置き換えます。互いのたとえを聞き、小さいと思う札から協力して出します。",
+        "https://arclightgames.jp/product/ito/",
+    ),
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("bandido", "the-mind")),
-    "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind")),
+    "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito")),
+    "large-group": ("大人数で遊ぶ", "", ("coyote", "ito")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),
 }
 

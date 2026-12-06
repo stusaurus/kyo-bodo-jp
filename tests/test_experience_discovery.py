@@ -16,6 +16,7 @@ def test_experience_examples_use_existing_verified_paths():
             if sid in ("two-player","couple"): assert site.supports_players(g, 2)
             if sid=="short": assert g["play_time_max"] <= 20
             if sid=="cooperative": assert g["cooperative"]
+            if sid=="large-group": assert site.supports_players(g, 5) and site.supports_players(g, 10)
 
 
 def test_experience_links_are_contextual_and_do_not_need_javascript():
