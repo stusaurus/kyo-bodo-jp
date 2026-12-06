@@ -46,10 +46,15 @@ TITLE = {
         "選んだ札を同時に公開し、小さい数字から置きます。途中で別の人が5枚目を置くと、安全だと思った札が6枚目に。通常版は2〜10人、国内案内は約30分です。",
         "https://www.mobius-games.co.jp/Amigo/6nimmt.htm",
     ),
+    "lama": (
+        "ラマ", "続けるか、傷が浅いうちに降りるかを考えたい",
+        "場が6で出せる札がない。次に賭けて1枚引くか、残った札の失点だけで降りるか。通常日本語版は2〜6人、20分です。",
+        "https://www.mobius-games.co.jp/Amigo/LAMA.html",
+    ),
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "bandido", "the-mind")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),
@@ -99,6 +104,8 @@ def cards(keys, u, e, scene=False):
         )
         if scene and key == "love-letter":
             related.insert(0, link(u, e, guide_path(key) + "#ll-last-draw", "山札が空になったあと、最後の一手を見る"))
+        if key == "lama":
+            related.insert(0, link(u, e, guide_path(key) + "#lama-stop", "場が6。引くか、5失点で降りるかを見る"))
         if key == "6nimmt":
             related.insert(0, link(u, e, guide_path(key) + "#sn-sixth", "先に1枚置かれて、6枚目になる場面を見る"))
         if scene and key == "scout":

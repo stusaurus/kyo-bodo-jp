@@ -83,3 +83,22 @@ def test_nimmt_large_group_and_atlas_link_to_same_static_sixth_card_example():
     d = g.split('id="sn-sixth"', 1)[1].split('</section>', 1)[0]
     assert d.index("相手の46が5枚目") < d.index("最初の5枚を引き取る") < d.index("48だけがA列に残る")
     assert "失点5" in d and d.count("<li>") == 3 and "<button" not in d and "<script" not in d
+
+
+def test_lama_returns_to_existing_short_finder_and_atlas():
+    from scripts.experience_links import scene_experiences
+    from scripts.rules_lama import render_lama_rules
+    u = lambda p: "/test/" + p
+    link = '/test/guides/rules/lama/#lama-stop'
+    assert link in atlas_experiences(u, site.e)
+    assert link in scene_experiences("short", u, site.e)
+    assert link not in scene_experiences("large-group", u, site.e)
+    assert "/test/scenes/short/#short-time-finder" in related_experience("lama", u, site.e)
+    assert TITLE["lama"][-1] == "https://www.mobius-games.co.jp/Amigo/LAMA.html"
+    game = site.BY_ID["lama"]
+    assert game["age"] == 8 and game["play_time_max"] == 20
+    assert [n for n in range(1, 11) if site.supports_players(game, n)] == [2, 3, 4, 5, 6]
+    body = render_lama_rules(lambda title, desc, body, path, **extra: body, u, u)
+    diagram = body.split('id="lama-stop"', 1)[1].split('</figure>', 1)[0]
+    assert "1＋4＝5失点" in diagram and "手番終了" in diagram and "さらに10失点" in diagram
+    assert diagram.count("<li>") == 2 and "<button" not in diagram and "<script" not in diagram

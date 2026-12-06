@@ -35,6 +35,16 @@ STYLE = """
 .lama-token-count{font-weight:780;color:#663d29}.lama-weight-note{font-size:.84rem;border-top:1px solid #c3a382;background:#f0e1c7;padding:10px 13px}
 
 .lama-math{font-size:clamp(18px,3.0vw,29px);font-weight:790;color:#6a3627;margin:7px 0!important;overflow-wrap:anywhere}
+#lama-stop{scroll-margin-top:105px;margin:17px 0 0;border:1px solid #ae9570;border-radius:7px 7px 22px 7px;overflow:hidden;background:#fbf3df}
+#lama-stop figcaption{padding:14px 16px;background:#4e583f;color:#fff6e2;display:grid;gap:5px}
+#lama-stop figcaption>span{font-size:.79rem;font-weight:750;letter-spacing:.08em}
+#lama-stop figcaption>strong{font-size:1.2rem;line-height:1.4}
+.lama-stop-table{padding:10px 16px;background:#eee6cf;border-bottom:1px solid #ae9570}
+.lama-stop-table b{padding:1px 6px;border:1px solid #99835b;border-radius:5px;background:#fff8e4;white-space:nowrap}
+.lama-stop-forks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0}
+.lama-stop-forks li{padding:11px 16px}.lama-stop-forks li+li{border-left:1px dashed #ae9570}
+.lama-stop-forks strong{display:block;color:#6a3627}.lama-stop-forks p{font-size:.91rem}
+@media(max-width:580px){.lama-stop-forks{grid-template-columns:1fr}.lama-stop-forks li+li{border-left:0;border-top:1px dashed #ae9570}}
 .lama-foot{font-size:.87rem;margin-top:28px;padding-top:12px;border-top:1px solid #bb9c77}.lama-foot a{display:inline-flex;align-items:center;min-height:44px;margin-right:13px}
 @media(max-width:640px){.lama-head,.lama-fork,.lama-weight-grid{grid-template-columns:minmax(0,1fr)}.lama-head section{padding-bottom:11px}.lama-scene{max-height:208px}.lama-fork{gap:7px}.lama-weight-grid>section{border-inline-end:none;border-bottom:1px dashed #ad906b}.lama-weight-grid>section:last-child{border-bottom:0}}
 """
@@ -50,7 +60,13 @@ def render_lama_rules(shell, u, asset):
 <p>ほかの全員が降りたら、残った一人は出し続けられますが、もう山札からは引けません。</p></section>
 <section class="lama-leg" id="lama-loop"><span class="lama-kicker">03 / つながり</span><h2>6と1の間に、ラマが入る</h2>
 <figure class="lama-terrain"><ol class="lama-trail" aria-label="別々の手番で6、ラマ、1の順に置く例"><li>6</li><li>ラマ</li><li>1</li></ol><figcaption>6の上は6かラマ。ラマの上はラマか1です。6の上に1を直接置いたり、一度に何枚も置いたりはできません。図は説明用で実物の札ではありません。</figcaption></figure>
-<p>たとえば場が6で手札に1しかないなら、その1はまだ出せません。引いて次の手番に備えるか、今の失点で降りるかを選びます。</p></section>
+<figure id="lama-stop" aria-labelledby="lama-stop-title">
+<figcaption><span>出せないときの一手</span><strong id="lama-stop-title">いま降りる？ それとも1枚引く？</strong></figcaption>
+<p class="lama-stop-table">場の一番上は <b>6</b>。手札は <b>1</b> <b>4</b> <b>4</b>。いま出せる札はありません。</p>
+<ul class="lama-stop-forks">
+<li><strong>降りる → 5失点</strong><p>手札を伏せて、このラウンドではもう手番が来ません。4は2枚でも一度だけ数えるので、1＋4＝5失点です。</p></li>
+<li><strong>引く → 次の手番に賭ける</strong><p>引くだけで手番終了。ラマを引けてもすぐには出せず、その間に場が変わるかもしれません。ラマが残って終われば、さらに10失点です。</p></li>
+</ul></figure></section>
 <section class="lama-leg" id="lama-score"><span class="lama-kicker">04 / 失点の例</span><h2>同じ札は1種類につき1回だけ数える</h2>
 <figure class="lama-weight" aria-labelledby="lama-weight-title">
 <figcaption id="lama-weight-title"><span>ラウンドをまたぐ精算例</span><strong>15失点が、次のラウンドで5失点に</strong></figcaption>
