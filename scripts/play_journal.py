@@ -1,3 +1,4 @@
+from scripts.experience_links import atlas_experiences
 """Original editorial guides for enjoying games already owned; no sales claims."""
 JOURNAL = (
     {
@@ -215,7 +216,7 @@ def render_article(article, shell, u, e):
             '<article class="section journal-body"><div class="journal-tips">' + "".join(
                 f'<section class="step-card"><span class="step-no">{i:02}</span><h2>{e(title)}</h2><p>{e(body)}</p></section>'
                 for i, (title, body) in enumerate(article["sections"], 1)
-            ) + '</div>' + (dice_experiment() if article["slug"] == "two-dice-probability" else mechanism_atlas(u, e) if article["slug"] == "game-mechanisms" else "") + '<p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
+            ) + '</div>' + (dice_experiment() if article["slug"] == "two-dice-probability" else mechanism_atlas(u, e) + atlas_experiences(u, e) if article["slug"] == "game-mechanisms" else "") + '<p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
             '</article><section class="section"><h2>次に遊ぶ作品を探すなら</h2><p>' +
             ' ／ '.join(f'<a class="text-link" href="{u(path)}">{e(label)}</a>' for path,label in article["links"]) +
             '</p></section><section class="section journal-related"><h2>次に読みたい記事</h2>' +
