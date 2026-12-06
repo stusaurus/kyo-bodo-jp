@@ -38,3 +38,14 @@ def test_short_scene_compares_two_distinct_card_game_decisions():
     assert "オインク版" in TITLE["scout"][2]
     for sid in ("cooperative", "large-group"):
         assert not {"scout", "love-letter"} & set(SCENES[sid][2])
+
+
+def test_scout_short_entry_targets_static_two_person_turn_explanation():
+    from scripts.experience_links import scene_experiences
+    sc = scene_experiences("short", lambda p: "/test/" + p, site.e)
+    assert 'href="/test/guides/rules/scout/#sc-two"' in sc
+    from scripts.rules_scout import render_scout_rules
+    g = render_scout_rules(lambda title, desc, body, path, **extra: body,
+                           lambda path: path, lambda path: path)
+    assert g.count('id="sc-two"') == 1 and 'チップは残り2枚' in g
+    assert "まだあなたの番。" in g and '<button' not in g

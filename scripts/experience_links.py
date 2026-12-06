@@ -90,6 +90,8 @@ def cards(keys, u, e, scene=False):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if scene and key == "scout":
+            related.insert(0, link(u, e, guide_path(key) + "#sc-two", "2人用は、スカウトしても手番が続く"))
         parts.append(
             f'<article class="experience-card" id="experience-{e(key)}">'
             f'<h3>{e(preference)}</h3><p>{e(description)}</p>'

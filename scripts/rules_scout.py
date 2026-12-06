@@ -71,6 +71,18 @@ def render_scout_rules(shell, u, asset):
 <ol><li>9と10の1枚を抜きます。1人に11枚を配り、残り22枚は第2ラウンド用に取り分けます。各ラウンド、各自にスカウトチップを3枚。スカウト＆ショーは使いません。</li>
 <li>スカウトするたび、自分のチップを1枚中央へ支払います。相手には渡しません。スカウト後も同じ人の番で、ショーするか、もう一度スカウトします。</li>
 <li>ショーで手札を出し切るか、ショーもスカウトもできなくなったら終了。残ったスカウトチップは1枚1点です。開始役を交代して第2ラウンドを遊び、2回の合計点を比べます。</li></ol>
+<figure class="sc-two-flow" aria-labelledby="sc-two-flow-title">
+<figcaption id="sc-two-flow-title">同じ人が、次の一手まで決める</figcaption>
+<div class="sc-two-tickets"><div>
+<p class="sc-flow-tag">手番のはじめ</p><b>チップは3枚</b>
+<div class="sc-chip-row" aria-hidden="true"><i></i><i></i><i></i></div>
+</div><div>
+<p class="sc-flow-tag">場の端から1枚取ったあと</p><b>チップは残り2枚</b>
+<div class="sc-chip-row" aria-hidden="true"><i></i><i></i><i class="sc-chip-paid"></i></div>
+</div></div>
+<p class="sc-two-pay"><strong>払った1枚は中央へ。</strong> 相手に渡しません。</p>
+<p class="sc-two-next"><strong>まだあなたの番。</strong> 場に勝てる組をショーするか、場札とチップが残っていれば、もう1回スカウトできます。</p>
+</figure>
 </section>
 <footer class="sc-sources"><p>出典はオインクゲームズ版です。旧版「SCOUT!」とは対象人数や用具が異なります。版ごとの細部は同梱の説明書をご確認ください。</p><a href="https://oinkgames.com/ja/games/analog/scout/">オインクゲームズ：日本語の公式作品情報</a><a href="{SCOUT_MANUAL}">オインクゲームズ発行の説明書 v1.1（英語PDF・SpellenLab所蔵）</a></footer>
 </article>'''
@@ -84,6 +96,20 @@ def render_scout_rules(shell, u, asset):
 
 
 _STYLE = """
+.sc-two-flow{margin:1.1rem 0 .45rem;padding:clamp(.8rem,3vw,1.65rem);background:#412332;color:#fff4df;border:1px solid #7f5054;border-radius:14px}
+#sc-two{scroll-margin-top:110px}
+.sc-two-flow figcaption{font-size:1.17rem;font-weight:750;letter-spacing:.025em;color:#ffe1a7;margin-bottom:.65rem}
+.sc-two-tickets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+.sc-two-tickets>div{border:1px solid #96696a;border-radius:8px;padding:.55rem .65rem;background:#55303e}
+.sc-two-flow .sc-flow-tag{margin:0 0 .25rem;color:#f2d9bf;font-size:.81rem;line-height:1.45}
+.sc-chip-row{display:flex;gap:.27rem;margin:.48rem 0 .02rem}
+.sc-chip-row i{display:block;width:17px;height:17px;box-sizing:border-box;border:1px solid #fff1c8;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff3bf 4%,#efd092 48%,#b98253 53%,#e7b475 65%,#9f6046 93%)}
+.sc-chip-row .sc-chip-paid{background:transparent;border:1px dashed #e5bdac}
+.sc-two-flow .sc-two-pay,.sc-two-flow .sc-two-next{margin:.65rem 0 0;color:#fff4df;line-height:1.62}
+.sc-two-next{border-top:1px solid #96696a;padding-top:.48rem}
+.sc-two-flow .sc-two-pay strong,.sc-two-flow .sc-two-next strong{color:#ffe1a7}
+@media(max-width:355px){.sc-two-tickets{grid-template-columns:1fr}}
+
 .sc-guide{--sc-dark:#311726;--sc-text:#372032;--sc-line:#a46664;--sc-paper:#fff3dd;max-width:950px;margin:0 auto;padding:clamp(13px,4vw,47px);color:var(--sc-text);line-height:1.78;}
 .sc-guide,.sc-guide *{box-sizing:border-box}.sc-guide p,.sc-guide h1,.sc-guide h2,.sc-guide h3{margin:0}
 .sc-mast{background:#311726;color:#fff1cb;border-radius:7px 7px 0 0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;box-shadow:inset 0 -3px #e6a963}
