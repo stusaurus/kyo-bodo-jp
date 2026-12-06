@@ -31,10 +31,20 @@ TITLE = {
         "初代の「クモノイト」では、手札の数字を言わず、お題に沿った言葉に置き換えます。互いのたとえを聞き、小さいと思う札から協力して出します。",
         "https://arclightgames.jp/product/ito/",
     ),
+    "scout": (
+        "SCOUT", "並べ替えられない手札で、強い組を育てたい",
+        "配られた手札の順番はそのまま。場の端から取った札をどこに差すと、隣り合う同じ数字や連番がつながるかを考えます。オインク版は約20分です。",
+        "https://oinkgames.com/ja/games/analog/scout/",
+    ),
+    "love-letter": (
+        "ラブレター 第2版", "いま使う1枚と、最後に残す1枚を読み合いたい",
+        "1枚引き、2枚のうち1枚を使います。出した札の効果で仕掛けるか、勝負に強い札を残すか。第2版の基本ゲームは公式で約5分です。",
+        "https://arclightgames.jp/product/246loveletter/",
+    ),
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("bandido", "the-mind")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "bandido", "the-mind")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),

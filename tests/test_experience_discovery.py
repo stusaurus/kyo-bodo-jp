@@ -30,3 +30,11 @@ def test_experience_links_are_contextual_and_do_not_need_javascript():
         assert f'href="/test/{ATLAS}#experience-{k}"' in s
         assert '<script' not in a+s and 'data-affiliate' not in a+s
     assert related_experience("skull",u,e)==""
+
+
+def test_short_scene_compares_two_distinct_card_game_decisions():
+    assert SCENES["short"][2][:2] == ("love-letter", "scout")
+    assert "第2版" in TITLE["love-letter"][0]
+    assert "オインク版" in TITLE["scout"][2]
+    for sid in ("cooperative", "large-group"):
+        assert not {"scout", "love-letter"} & set(SCENES[sid][2])
