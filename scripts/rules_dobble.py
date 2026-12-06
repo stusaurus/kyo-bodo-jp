@@ -1,7 +1,7 @@
 """Dobble Classic: independent editorial diagrams, not assets or a trial."""
 PATH = "guides/rules/dobble/"
 JP = "https://hobbyjapan.games/dobble/"
-CLASSIC = "https://cdn.svc.asmodee.net/production-zygomatic/uploads/2026/05/DobbleClassic_FR_Rules.pdf"
+CLASSIC = "https://cdn.svc.asmodee.net/production-zygomatic/uploads/2026/08/DOBB07JA_RULES_1langue_220x275mm_JP.pdf"
 
 MOTIFS = (
     '<path d="M-11 0Q-12-11 0-11Q12-11 12 0Q12 12 0 12Q-11 12-11 0Z M-5 0Q-5 5 0 5Q5 5 5 0Q5-5 0-5Q-5-5-5 0Z" fill-rule="evenodd"/>',
@@ -45,6 +45,28 @@ def optics():
 <g fill="#efdaa1" font-family="sans-serif" font-size="18" font-weight="700" text-anchor="middle" letter-spacing="2"><text x="146" y="218">自分のカード</text><text x="364" y="218">中央のカード</text></g>
 </svg>'''
 
+def transfer_direction():
+    # Direction, source and destination are redundant with the labels.
+    # Each thumbnail compresses the same two editorial practice cards.
+    return "".join(f"""<figure class="db-transfer" data-direction="{direction}">
+<figcaption>{name}</figcaption>
+<svg viewBox="0 0 260 117" role="img" aria-label="{alt}">
+<defs><pattern id="db-transfer-{direction}" width="11" height="11" patternUnits="userSpaceOnUse"><path d="M0 11L11 0" fill="none" stroke="#dbc29a" opacity=".33"/></pattern></defs>
+<rect x="1" y="1" width="258" height="115" rx="8" fill="{bg}" stroke="#a6926e"/>
+<rect x="1" y="1" width="258" height="115" rx="8" fill="url(#db-transfer-{direction})"/>
+<path d="M18 61q0-21 32-21t32 21v9q0 18-32 18t-32-18zM178 61q0-21 32-21t32 21v9q0 18-32 18t-32-18z" fill="#c2ae88" stroke="#76827a"/>
+<circle cx="50" cy="51" r="33" fill="#fff2d7" stroke="#936449" stroke-width="2"/>
+<circle cx="210" cy="51" r="33" fill="#fff2d7" stroke="#936449" stroke-width="2"/>
+{draw_marks([(i,int(x*.34),int(y*.34),scale*.34) for i,x,y,scale in A],50,51)}
+{draw_marks([(i,int(x*.34),int(y*.34),scale*.34) for i,x,y,scale in B],210,51)}
+<path class="db-transfer-arrow" d="{arrow}" fill="none" stroke="#8b4939" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#253a3b" font-size="15" font-weight="700" text-anchor="middle"><text x="50" y="107">自分</text><text x="210" y="107">中央</text></g>
+</svg><p>{line}</p></figure>""" for direction,name,alt,bg,arrow,line in (
+("take","ザ・タワー","中央から自分へ。宣言した人が中央の札を受け取る。","#dde5d4","M165 52H96m13-12-13 12 13 12","中央の札を取る。山が空になったら、手元が最多の人の勝ち。"),
+("shed","井戸掘り","自分から中央へ。宣言した人が自分の札を中央へ置く。","#eadfc9","M96 52h69m-13-12 13 12-13 12","自分の札を中央へ置く。自分の山が最初になくなった人の勝ち。"),
+))
+
+
 STYLE = """
 .db{--text:#182f35;--blue:#183d45;--paper:#f7efdd;--rust:#854438;--line:#aa9471;max-width:1100px;padding:0 clamp(10px,3vw,30px);margin:18px auto 60px;color:var(--text);font-size:1rem;line-height:1.74}
 .db *{box-sizing:border-box}.db :is(h1,h2,h3,figure,p){margin:0}.db a{color:#783d31;text-underline-offset:.22em}.db a:focus-visible{outline:3px solid #854438;outline-offset:3px}
@@ -57,6 +79,9 @@ STYLE = """
 .db-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;margin:0;list-style:none}.db-flow li{min-width:0;padding:11px 12px 14px;border-inline-end:1px dashed #ad9d7f;position:relative}.db-flow li:last-child{border:0}.db-flow li p{font-size:.88rem}
 .db-cue{min-height:35px;margin:4px 0 7px!important;display:flex;align-items:center;gap:5px;color:#7f3d30;font-size:.85rem;font-weight:800}.db-cue span{border:1px solid #b9a47c;border-radius:4px;padding:2px 5px;background:#fffaf1;white-space:nowrap}
 .db-note{background:#e8eddf;color:#253d38;border-inline-start:4px solid #597f6d;padding:9px 13px;margin-top:12px!important;font-size:.91rem}
+.db-transfer-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+.db-transfer{border:1px solid #b5a380;background:#f7efdd;min-width:0}.db-transfer figcaption{font-weight:800;background:#294e55;color:#fff5da;padding:7px 10px}.db-transfer svg{display:block;width:100%;height:auto}.db-transfer p{padding:4px 10px 11px;font-size:.9rem}
+@media(max-width:625px){.db-transfer-grid{grid-template-columns:minmax(0,1fr)}}
 .db footer{margin-top:24px;padding-top:12px;border-top:1px solid #a6926e;font-size:.85rem}.db footer a{margin-right:14px}
 @media(max-width:625px){.db-head,.db-part{grid-template-columns:minmax(0,1fr)}.db-head h1{margin:5px 0 8px}.db-text{padding:13px}.db-part{gap:4px;margin-top:23px}.db nav{gap:0 12px}.db-flow{grid-template-columns:1fr}.db-flow li{border:0;border-bottom:1px dashed #ad9d7f}.db-cue{margin:1px 0 4px!important}}
 """
@@ -67,8 +92,8 @@ def render_dobble_rules(shell, u, asset):
         f'''<article class="db">
 <header class="db-head"><div class="db-text"><p class="db-small">観察と早口の小競争 ／ 通常の日本語版</p><h1>ドブルの遊び方</h1><p>2枚の絵を見比べ、<strong>たった1つの同じマーク</strong>を誰よりも早く声に出す。順番を待たず、全員が同時に探します。</p><small>2〜8人 ／ 約15分 ／ 6歳から</small></div>
 <figure>{optics()}<figcaption>答えは六角リング。大きさが違っても、形と色が同じなら一致。図は説明用のオリジナル記号で、実物のカードとは異なります。</figcaption></figure></header>
-<nav aria-label="このページの目次"><a href="#db-start">準備</a><a href="#db-move">1回の動き</a><a href="#db-end">勝敗と次の遊び</a></nav>
-<section id="db-start" class="db-part"><p class="db-small">01 ／ 準備</p><div><h2>最初は「中央から取る」遊びで</h2><p>55枚をよく混ぜ、一人に1枚ずつ、裏向きで配ります。残りは表向きの山にして中央へ置きます。開始の合図で全員が手元の1枚を表にします。</p><p>初めてなら、先に任意の2枚を見せて、どちらにもあるマークを一緒に1つ探すと説明が短く済みます。</p></div></section>
+<nav aria-label="このページの目次"><a href="#db-start">準備</a><a href="#db-move">1回の動き</a><a href="#db-end">勝敗</a><a href="#db-variants">別の遊び方</a></nav>
+<section id="db-start" class="db-part"><p class="db-small">01 ／ 準備</p><div><h2>最初は「ザ・タワー」から</h2><p>55枚をよく混ぜ、一人に1枚ずつ、裏向きで配ります。残りは表向きの山にして中央へ置きます。開始の合図で全員が手元の1枚を表にします。</p><p>初めてなら、先に任意の2枚を見せて、どちらにもあるマークを一緒に1つ探すと説明が短く済みます。</p></div></section>
 <section id="db-move" class="db-part"><p class="db-small">02 ／ 1回の動き</p><div><h2>見つけて、言って、置き替える</h2><p>見比べるのは、自分の一番上と中央の一番上。ほかの人の札は、この遊びでは見比べる相手ではありません。</p>
 <figure class="db-story"><figcaption>六角リングを見つけた人の例</figcaption><ol class="db-flow">
 <li><p class="db-cue"><span>自分の上</span> ＋ <span>中央の上</span></p><h3>2枚だけ見る</h3><p>両方にあるのは六角リングだけ。大きさは違ってもかまいません。</p></li>
@@ -76,6 +101,7 @@ def render_dobble_rules(shell, u, asset):
 <li><p class="db-cue"><span>取った札</span> → <span>自分の上</span></p><h3>新しい2枚ですぐ再開</h3><p>取った札は手元の一番上へ。中央に次の札が見えたら、全員が続けて探します。</p></li>
 </ol></figure>
 <p class="db-note">先に指さすだけで終わらせず、何のマークか声に出します。迷ったら形と色を見て、サイズの違いは無視します。</p></div></section>
-<section id="db-end" class="db-part"><p class="db-small">03 ／ 勝敗</p><div><h2>中央が空になったら、いちばん集めた人の勝ち</h2><p>手元の山を比べます。全員が最初に1枚ずつ持っているので、取った枚数で比べても順位は同じです。</p><p>箱には5つのミニゲームが入っていて、取る、捨てる、別の場所に置くなど、宣言した後の動きが変わります。慣れたら同梱の説明書で次に遊ぶルールを1つ選べます。</p></div></section>
-<footer><p>通常版が対象。『ドブルキッズ』や作品コラボ版のルールは含みません。日本語版の仕様は販売元、図の遊び方は版元の通常版説明書で確認しました。</p>
-<a href="{u('games/dobble/')}">ドブルの作品ページへ戻る</a><a href="{JP}">ホビージャパンの日本語版情報</a><a href="{CLASSIC}">版元の通常版説明書（フランス語）</a></footer></article>''', PATH, extra=f"<style>{STYLE}</style>")
+<section id="db-end" class="db-part"><p class="db-small">03 ／ 勝敗</p><div><h2>中央が空になったら、いちばん集めた人の勝ち</h2><p>手元の山を比べます。全員が最初に1枚ずつ持っているので、取った枚数で比べても順位は同じです。</p><p>宣言が同時なら、先に札を取った人を優先。終了時に首位が2人なら、1枚ずつ同時に表にして共通マークを先に言う決勝です。3人以上の同点は「アツアツポテト」で1ラウンド行います。</p></div></section>
+<section id="db-variants" class="db-part"><p class="db-small">04 ／ もう1つの遊び方</p><div><h2>合図は同じ。札は逆に動く</h2><p>「井戸掘り」は中央に表向きで1枚。残りはなるべく均等に配ります。手元の山を一斉に表にし、自分と中央の一番上を比べます。</p><div class="db-transfer-grid">{transfer_direction()}</div><p class="db-note">ほかの3種類も日本語説明書で選べます。手持ちを渡す「アツアツポテト」、相手に札を置く「毒された贈り物」、3枚に同じマークを探す「スリーカード」です。</p></div></section>
+<footer><p>通常版が対象。『ドブルキッズ』や作品コラボ版のルールは含みません。日本語版の仕様は販売元、図の遊び方は版元が公開している日本語の通常版説明書で確認しました。</p>
+<a href="{u('games/dobble/')}">ドブルの作品ページへ戻る</a><a href="{JP}">ホビージャパンの日本語版情報</a><a href="{CLASSIC}">版元の日本語説明書（PDF）</a></footer></article>''', PATH, extra=f"<style>{STYLE}</style>")
