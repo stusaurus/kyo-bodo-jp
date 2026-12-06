@@ -1,0 +1,109 @@
+"""Editorial routes into existing pages, not additional indexes or rankings."""
+ATLAS = "journal/game-mechanisms/"
+TITLE = {
+    "patchwork": (
+        "パッチワーク", "ぴったり埋めるのが好き",
+        "布を選ぶたび時間が進む。今の穴に合う布を取るか、次の手番を早めるかを考える2人対戦です。",
+        "https://hobbyjapan.games/patchwork/",
+    ),
+    "lost-cities": (
+        "ロストシティ", "見送るか踏み出すか、読み合いたい",
+        "遠征のカードは昇順。先に大きな数字を置くと小さな数字が使えなくなるので、始める時機を読む2人対戦です。",
+        "https://thamesandkosmos.com/collections/2-player/products/lost-cities-card-game-with-6th-expedition",
+    ),
+    "bandido": (
+        "バンディド", "一緒に道をふさぎたい",
+        "見えているトンネルにカードをつなぎ、すべての出口を閉じます。遠くで出口が増えないよう、置く向きを一緒に考えます。",
+        "https://helvetiq.com/products/bandido",
+    ),
+    "the-mind": (
+        "ザ・マインド", "言葉なしで息を合わせたい",
+        "手札を見せず、会話で出す順を決めずに数字を小さい順で出します。今か、もう少し待つかが協力の中心です。",
+        "https://arclightgames.jp/product/%E3%82%B6%E3%83%9E%E3%82%A4%E3%83%B3%E3%83%89/",
+    ),
+}
+SCENES = {
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("bandido", "the-mind")),
+    "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind")),
+    "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),
+}
+
+
+
+PANEL_STYLE = """<style>
+#experience-choices{margin-top:2.2rem}
+.experience-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:1rem}
+.experience-card{min-width:0;scroll-margin-top:110px;background:#fffdf8;color:#253945;border:1px solid #ded2ba;border-radius:14px;padding:16px 18px}
+.experience-card h3{margin:0 0 7px;font-size:1.15rem;line-height:1.45}
+.experience-card p{margin:0 0 .35rem;color:#344a57;line-height:1.75}
+.experience-card a{display:inline-flex;align-items:center;min-height:44px;color:#255468;text-decoration:underline;text-underline-offset:.18em}
+.experience-card a:focus-visible,#rule-discovery a:focus-visible{outline:2px solid #934c27;outline-offset:3px}
+.experience-related{display:flex;flex-wrap:wrap;column-gap:1rem;border-top:1px solid #ece4d4;font-size:.88rem}
+@media(max-width:690px){.experience-grid{grid-template-columns:1fr}.experience-card{padding:14px}}
+</style>"""
+
+
+def guide_path(key):
+    return f"guides/rules/{key}/"
+
+
+def focus_path(key):
+    return f"{ATLAS}#experience-{key}"
+
+
+def link(u, e, path, text):
+    return f'<a class="text-link" href="{e(u(path))}">{e(text)}</a>'
+
+
+def scene_link(sid, u, e):
+    label, anchor, _ = SCENES[sid]
+    return link(u, e, f"scenes/{sid}/{anchor}", label)
+
+
+def cards(keys, u, e, scene=False):
+    parts = []
+    for key in keys:
+        name, preference, description, _ = TITLE[key]
+        related = (
+            [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
+            [scene_link(sid, u, e) for sid, (_, _, games) in SCENES.items() if key in games]
+        )
+        parts.append(
+            f'<article class="experience-card" id="experience-{e(key)}">'
+            f'<h3>{e(preference)}</h3><p>{e(description)}</p>'
+            f'<p>{link(u, e, guide_path(key), name + "の遊び方を見る")}</p>'
+            f'<div class="experience-related">{"".join(related)}</div></article>'
+        )
+    return PANEL_STYLE + '<div class="experience-grid">' + "".join(parts) + '</div>'
+
+
+def atlas_experiences(u, e):
+    return (
+        '<section id="experience-choices" aria-labelledby="experience-title">'
+        '<h2 id="experience-title">遊びたい体験から作品を探す</h2>'
+        '<p>仕組みが似ていても、面白いと感じる瞬間は違います。今やってみたいことから、実際の一手を見てみましょう。</p>'
+        + cards(TITLE, u, e) + '</section>'
+    )
+
+
+def scene_experiences(sid, u, e):
+    if sid not in SCENES:
+        return ""
+    return (
+        '<section class="section" id="scene-experience-choices" aria-labelledby="scene-experience-title">'
+        '<h2 id="scene-experience-title">遊んでいる場面を想像して選ぶ</h2>'
+        + cards(SCENES[sid][2], u, e, scene=True) + '</section>'
+    )
+
+
+def related_experience(key, u, e):
+    if key not in TITLE:
+        return ""
+    items = [link(u, e, focus_path(key), "仕組み図鑑で、楽しさの違いを見る")]
+    items += [scene_link(sid, u, e) for sid, (_, _, games) in SCENES.items() if key in games]
+    return (
+        '<nav class="section" id="rule-discovery" aria-labelledby="rule-discovery-title">'
+        '<h2 id="rule-discovery-title">次は、遊びたい体験から選ぶ</h2><ul>'
+        + "".join(f"<li>{a}</li>" for a in items) + "</ul></nav>"
+    )

@@ -1,0 +1,31 @@
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from scripts import build_site as site
+from scripts.experience_links import TITLE, SCENES, ATLAS, atlas_experiences, related_experience
+
+
+def test_experience_examples_use_existing_verified_paths():
+    assert set(TITLE) <= set(site.RULES_GUIDES)
+    assert all(site.RULES_GUIDES[k]==f"guides/rules/{k}/" for k in TITLE)
+    assert all(row[-1].startswith("https://") for row in TITLE.values())
+    for sid, (_, _, keys) in SCENES.items():
+        assert sid in {s["scene_id"] for s in site.SCENES}
+        for k in keys:
+            g=site.BY_ID[k]
+            if sid in ("two-player","couple"): assert site.supports_players(g, 2)
+            if sid=="short": assert g["play_time_max"] <= 20
+            if sid=="cooperative": assert g["cooperative"]
+
+
+def test_experience_links_are_contextual_and_do_not_need_javascript():
+    u=lambda p:"/test/"+p
+    e=site.e
+    a=atlas_experiences(u,e)
+    for k in TITLE:
+        assert f'id="experience-{k}"' in a
+        assert f'href="/test/guides/rules/{k}/"' in a
+        s=related_experience(k,u,e)
+        assert f'href="/test/{ATLAS}#experience-{k}"' in s
+        assert '<script' not in a+s and 'data-affiliate' not in a+s
+    assert related_experience("skull",u,e)==""
