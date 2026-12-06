@@ -64,6 +64,14 @@ CSS = """
 .sn-post{display:inline-grid;place-items:center;min-width:26px;height:28px;padding:0 3px;border:1px solid #b18c75;border-radius:3px;background:#fff8e5;color:#403226;font:800 .87rem/1 ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .sn-new{background:#84382c;color:#fff6e5;border-color:#84382c}.sn-strip[data-swept] .sn-post{background:#f3d6c7;border-style:dashed}
 .sn-branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}.sn-branch{padding:12px;background:#fffdf4;border-top:3px solid #9a5541;min-width:0}.sn-branch h3{font-size:1rem;line-height:1.32;margin-bottom:.5em}.sn-branch p+p{margin-top:.6em}
+#sn-sixth{scroll-margin-top:95px}
+.sn-ledger{display:grid;gap:5px;margin:9px 0 0;padding:0;list-style:none}
+.sn-ledger li{display:grid;grid-template-columns:1.45rem 1fr;gap:3px 7px;padding:7px 8px 8px;border:1px solid #dcc3a7;background:#fff8ea;margin:0}
+.sn-ledger li+li{margin-top:0}
+.sn-ledger .sn-count{display:grid;place-items:center;align-self:start;width:1.4rem;height:1.4rem;border-radius:50%;background:#62392d;color:#fff8e8;font-weight:800;font-size:.77rem}
+.sn-ledger strong,.sn-ledger small{display:block;line-height:1.42}.sn-ledger small{margin:.16rem 0 .28rem;color:#514537}
+.sn-ledger .sn-strip{display:flex;flex-wrap:wrap;gap:2px}.sn-ledger .sn-post{min-width:23px;height:25px;padding:0 2px}
+.sn-guide .sn-ledger{padding-left:0}
 .sn-footer{margin-top:24px;padding-top:10px;border-top:1px solid #cfac9a}.sn-footer p+p{margin-top:.4em;font-size:.9rem}
 @media(max-width:720px){.sn-branches{grid-template-columns:1fr}.sn-basics{grid-template-columns:1fr;gap:0}}
 @media(max-width:510px){.sn-mast{grid-template-columns:1fr}.sn-mast svg{height:131px}}
@@ -84,7 +92,7 @@ def render_six_nimmt_rules(shell, u, asset):
 <article class="sn-guide" aria-labelledby="sn-title">
 <header class="sn-mast"><div class="sn-mast-copy">
 <span class="sn-label">4つの列・6枚目の引き取り / 通常版</span><h1 id="sn-title">ニムトの遊び方</h1>
-<p>自分では5枚目のつもり。誰かが先に1枚置くと、同じカードが失点になる。</p>
+<p>2〜10人・8歳以上・国内案内 約30分</p><p>自分では5枚目のつもり。誰かが先に1枚置くと、同じカードが失点になる。</p>
 </div>{ART}</header>
 <nav class="sn-toc" aria-label="このガイドの目次"><a href="#sn-setup">準備</a><a href="#sn-turn">置き方</a><a href="#sn-example">3つの図解</a><a href="#sn-end">失点と勝敗</a></nav>
 <div class="sn-basics">
@@ -100,10 +108,13 @@ def render_six_nimmt_rules(shell, u, asset):
 <section class="sn-branch"><h3>① 48がそのまま置ける</h3>
 <p>先にA列を変える札がなければ、48より小さい末尾は37と31。近いのは37なので、A列の5枚目に置きます。</p>
 <p><strong>失点なし</strong>　{strip(FIELD[0] + (48,),48)}</p></section>
-<section class="sn-branch"><h3>② 相手の46が先に入る</h3>
-<p>46がA列の5枚目に。次の48は46の右に置くしかなく、6枚目になるのでA列の最初の5枚すべてを引き取ります。</p>
-<p><strong>引き取る・失点{cost}</strong>　{strip(with_46[0], removed=True)}</p>
-<p><strong>新しいA列</strong>　{strip((48,),48)}</p></section>
+<section id="sn-sixth" class="sn-branch"><h3>② 相手の46が先に入る</h3>
+<p>自分の48は、次に置くと6枚目。出した順ではなく、公開した数字の順で処理するので避けられません。</p>
+<ol class="sn-ledger" aria-label="46と48を小さい順に置いた結果">
+<li><span class="sn-count" aria-hidden="true">1</span><div><strong>相手の46が5枚目</strong><small>A列の末尾は37から46に。</small>{strip(with_46[0],46)}</div></li>
+<li><span class="sn-count" aria-hidden="true">2</span><div><strong>48を出した人が最初の5枚を引き取る</strong><small>牛は合計{cost}頭。失点{cost}。</small>{strip(with_46[0],removed=True)}</div></li>
+<li><span class="sn-count" aria-hidden="true">3</span><div><strong>48だけがA列に残る</strong><small>この列の先頭になり、失点には数えません。</small>{strip((48,),48)}</div></li>
+</ol></section>
 <section class="sn-branch"><h3>③ 代わりに7を出す</h3>
 <p>この場では7より小さい末尾がありません。このときだけ、自分で4列から1列を選んで、現在あるカードを全部引き取ります。</p>
 <p>たとえば牛が1頭だけのC列（57）を選べば、<strong>失点{cheapest}</strong>。7が新しいC列の先頭です。　{strip((7,),7)}</p></section>

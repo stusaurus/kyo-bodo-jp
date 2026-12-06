@@ -67,3 +67,19 @@ def test_short_scene_love_letter_links_to_full_last_turn_not_an_instant_stop():
     assert "残りが1人になったら、比較せず" in diagram
     assert diagram.count('aria-hidden="true"') == 3
     assert not re.search(r'<(button|input|canvas|script)\b', diagram)
+
+
+def test_nimmt_large_group_and_atlas_link_to_same_static_sixth_card_example():
+    from scripts.experience_links import scene_experiences
+    from scripts.rules_six_nimmt import render_six_nimmt_rules
+    u = lambda p: "/test/" + p
+    route = '/test/guides/rules/6nimmt/#sn-sixth'
+    assert route in atlas_experiences(u, site.e)
+    assert route in scene_experiences("large-group", u, site.e)
+    assert route not in scene_experiences("short", u, site.e)
+    assert "/test/scenes/large-group/#group-size-comparison" in related_experience("6nimmt", u, site.e)
+    assert TITLE["6nimmt"][-1] == "https://www.mobius-games.co.jp/Amigo/6nimmt.htm"
+    g = render_six_nimmt_rules(lambda title, desc, body, path, **extra: body, u, u)
+    d = g.split('id="sn-sixth"', 1)[1].split('</section>', 1)[0]
+    assert d.index("相手の46が5枚目") < d.index("最初の5枚を引き取る") < d.index("48だけがA列に残る")
+    assert "失点5" in d and d.count("<li>") == 3 and "<button" not in d and "<script" not in d

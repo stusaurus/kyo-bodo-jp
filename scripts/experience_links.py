@@ -41,12 +41,17 @@ TITLE = {
         "1枚引き、2枚のうち1枚を使います。出した札の効果で仕掛けるか、勝負に強い札を残すか。第2版の基本ゲームは公式で約5分です。",
         "https://arclightgames.jp/product/246loveletter/",
     ),
+    "6nimmt": (
+        "ニムト", "全員で札を開き、読みがひっくり返る瞬間を楽しみたい",
+        "選んだ札を同時に公開し、小さい数字から置きます。途中で別の人が5枚目を置くと、安全だと思った札が6枚目に。通常版は2〜10人、国内案内は約30分です。",
+        "https://www.mobius-games.co.jp/Amigo/6nimmt.htm",
+    ),
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "bandido", "the-mind")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito")),
-    "large-group": ("大人数で遊ぶ", "", ("coyote", "ito")),
+    "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),
 }
 
@@ -77,8 +82,10 @@ def link(u, e, path, text):
     return f'<a class="text-link" href="{e(u(path))}">{e(text)}</a>'
 
 
-def scene_link(sid, u, e):
+def scene_link(sid, u, e, key=None):
     label, anchor, _ = SCENES[sid]
+    if sid == "large-group" and key == "6nimmt":
+        label, anchor = "大人数向けを人数別に比較する", "#group-size-comparison"
     return link(u, e, f"scenes/{sid}/{anchor}", label)
 
 
@@ -88,10 +95,12 @@ def cards(keys, u, e, scene=False):
         name, preference, description, _ = TITLE[key]
         related = (
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
-            [scene_link(sid, u, e) for sid, (_, _, games) in SCENES.items() if key in games]
+            [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
         if scene and key == "love-letter":
             related.insert(0, link(u, e, guide_path(key) + "#ll-last-draw", "山札が空になったあと、最後の一手を見る"))
+        if key == "6nimmt":
+            related.insert(0, link(u, e, guide_path(key) + "#sn-sixth", "先に1枚置かれて、6枚目になる場面を見る"))
         if scene and key == "scout":
             related.insert(0, link(u, e, guide_path(key) + "#sc-two", "2人用は、スカウトしても手番が続く"))
         parts.append(
@@ -126,7 +135,7 @@ def related_experience(key, u, e):
     if key not in TITLE:
         return ""
     items = [link(u, e, focus_path(key), "仕組み図鑑で、楽しさの違いを見る")]
-    items += [scene_link(sid, u, e) for sid, (_, _, games) in SCENES.items() if key in games]
+    items += [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
     return (
         '<nav class="section" id="rule-discovery" aria-labelledby="rule-discovery-title">'
         '<h2 id="rule-discovery-title">次は、遊びたい体験から選ぶ</h2><ul>'

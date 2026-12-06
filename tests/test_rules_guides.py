@@ -56,7 +56,7 @@ def test_nimmt_identifies_both_types_of_forced_pickup_and_official_scoring():
     assert row_for(FIELD, 48) == 0 and row_for(FIELD, 7) is None
     assert sum(map(heads, FIELD[0] + (46,))) == 5
     guide = site.RULES_RENDERERS["6nimmt"](site.shell, site.u, site.asset)
-    for fact in ("1〜104", "手札10枚", "先にA列", "最初の5枚", "4列から1列を選んで",
+    for fact in ("1〜104", "手札10枚", "相手の46が5枚目", "最初の5枚", "4列から1列を選んで",
                  "累計失点が66以上", "同点なら勝利を分け合います", "mobius-games.co.jp", "04910-GB-AmigoRule.pdf"):
         assert fact in guide
 
