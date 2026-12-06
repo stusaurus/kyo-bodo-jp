@@ -113,6 +113,8 @@ def cards(keys, u, e, scene=False):
             related.insert(0, link(u, e, guide_path(key) + "#tg-signal", "仲間の出し先を残す、言っていい相談を見る"))
         if key == "lama":
             related.insert(0, link(u, e, guide_path(key) + "#lama-stop", "場が6。引くか、5失点で降りるかを見る"))
+        if key == "coyote":
+            related.insert(0, link(u, e, guide_path(key) + "#cy-fox", "同じ最大値が二つ。キツネで消える札を見る"))
         if key == "6nimmt":
             related.insert(0, link(u, e, guide_path(key) + "#sn-sixth", "先に1枚置かれて、6枚目になる場面を見る"))
         if scene and key == "scout":
