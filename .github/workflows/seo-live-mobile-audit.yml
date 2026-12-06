@@ -23,7 +23,7 @@ jobs:
       - name: Audit public desktop and mobile pages
         env:
           SEO_BASE: https://stusaurus.github.io/kyo-bodo-jp/
-          SEO_PATHS: "scenes/two-player/,scenes/couple/,scenes/children/,scenes/short/,scenes/solo/,guides/two-player-cooperative/,guides/gift-board-games/,games/ito/,games/mandala/,games/quarto/,games/nana-toridori/,games/incan-gold-rediscovered/,games/ciao-ciao/,games/nmbr9/,games/houseki-ippai/,games/animal-old-maid/,games/ding/,games/eggsposed/,games/dominion-2nd/,games/deep-sea-adventure-boost/,games/telestrations-2nd/,games/pig-10/,games/zogen/,games/king-of-tokyo-new/,games/geister/,games/penguin-party/,games/magic-maze-pocket/,scenes/family/,scenes/large-group/,journal/,journal/teach-rules/,journal/family-game-night/,journal/winter-game-gathering/,journal/two-dice-probability/"
+          SEO_PATHS: "scenes/two-player/,scenes/couple/,scenes/children/,scenes/short/,scenes/solo/,guides/two-player-cooperative/,guides/gift-board-games/,games/ito/,games/mandala/,games/quarto/,games/nana-toridori/,games/incan-gold-rediscovered/,games/ciao-ciao/,games/nmbr9/,games/houseki-ippai/,games/animal-old-maid/,games/ding/,games/eggsposed/,games/dominion-2nd/,games/deep-sea-adventure-boost/,games/telestrations-2nd/,games/pig-10/,games/zogen/,games/king-of-tokyo-new/,games/geister/,games/penguin-party/,games/magic-maze-pocket/,scenes/family/,scenes/large-group/,journal/,journal/teach-rules/,journal/family-game-night/,journal/winter-game-gathering/,journal/two-dice-probability/,journal/game-mechanisms/"
         run: |
           node <<'AUDIT_NODE'
             const {chromium}=require('/tmp/seo-audit/node_modules/playwright');
@@ -90,14 +90,15 @@ jobs:
                     }
                     if(p.startsWith('journal/')){
                       const actual=await page.locator('.journal-art').count();
-                      if(actual!==4)issues.push('journal artwork count inconsistent');
+                      if(actual!==5)issues.push('journal artwork count inconsistent');
                       if(p==='journal/'){
-                        if(await page.locator('.journal-card-link').count()!==4)issues.push('journal article list missing');
+                        if(await page.locator('.journal-card-link').count()!==5)issues.push('journal article list missing');
                       }else{
-                        if(await page.locator('.journal-body .step-card').count()!==4)issues.push('journal article tips missing');
-                        if(await page.locator('.journal-related .journal-card-link').count()!==3)issues.push('related article missing');
+                        if(await page.locator('.journal-body .journal-tips .step-card').count()!==4)issues.push('journal article tips missing');
+                        if(await page.locator('.journal-related .journal-card-link').count()!==4)issues.push('related article missing');
                       }
                       if(await page.locator('main [data-affiliate]').count())issues.push('unexpected direct journal affiliate link');
+                      if(p==='journal/game-mechanisms/'&&await page.locator('#mechanism-atlas .mechanism-entry').count()!==6)issues.push('mechanism atlas missing');
                       if(p==='journal/two-dice-probability/'){
                         const lab=page.locator('#dice-lab');
                         if(await lab.locator('tr[data-sum]').count()!==11)issues.push('dice distribution missing');
