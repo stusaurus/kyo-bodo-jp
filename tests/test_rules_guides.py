@@ -115,3 +115,14 @@ def test_patchwork_small_patch_is_immediate_and_separate_from_seven_bonus():
         assert fact in mending
     assert "7×7ボーナス ＋7" in html and "特別タイル ＋7" not in html
     assert "到達、または通過" in html
+
+
+def test_patchwork_same_49_cells_only_one_covers_seven_square():
+    from scripts.rules_patchwork import _bonus_cells
+    def completed(cells):
+        return sum(all((x+i,y+j) in cells for i in range(7) for j in range(7))
+                   for x in range(3) for y in range(3))
+    bad, good = _bonus_cells(True), _bonus_cells(False)
+    assert len(bad) == len(good) == 49
+    assert good - bad == {(4,4)} and bad - good == {(8,7)}
+    assert completed(bad) == 0 and completed(good) == 1

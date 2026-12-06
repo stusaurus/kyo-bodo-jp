@@ -6,6 +6,36 @@ JP_PRODUCT = "https://hobbyjapan.games/patchwork/"
 PUBLISHER_REVISED = "https://www.lookout-spiele.de/en/games/patchworkre.html"
 
 
+def _bonus_cells(hole):
+    """Both boards fill 49 cells; only the first uninterrupted square counts."""
+    square = {(x, y) for x in range(1, 8) for y in range(1, 8)}
+    return (square - {(4, 4)}) | {(8, 7)} if hole else square
+
+
+def _bonus_quilt(hole):
+    key = "pw-quilt-hole" if hole else "pw-quilt-solid"
+    title = "中央に穴のある49マス" if hole else "穴のない正方形の49マス"
+    desc = ("中央が空いたまま、足りない1マスを正方形の外に置いた。縦横7マスのどの正方形にも穴がある。" if hole
+            else "縦横7マスのまとまりを穴なく埋めた。外側のマスは空いていてよい。")
+    paths = {i: [] for i in range(3)}
+    for x, y in sorted(_bonus_cells(hole)):
+        paths[(x // 3 + y // 2) % 3].append(f"M{x*12+3} {y*12+3}h12v12H{x*12+3}z")
+    cells = "".join(f'<path class="pw-qc-{i}" data-filled-count="{len(parts)}" d="{"".join(parts)}"/>'
+                    for i, parts in paths.items())
+    mark = '<path class="pw-q-hole" d="M51 51h12v12H51zM54 54l6 6m0-6-6 6"/>' if hole else ''
+    return f'''<svg viewBox="0 0 114 114" role="img" aria-labelledby="{key}-title {key}-desc">
+<title id="{key}-title">{title}</title><desc id="{key}-desc">{desc}</desc>
+<defs>
+<pattern id="{key}-grid" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="translate(3 3)"><path d="M12 0H0V12" fill="none" stroke="#866b63" stroke-opacity=".47"/></pattern>
+<pattern id="{key}-thread" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4m-3-1v4" fill="none" stroke="#403437" stroke-opacity=".2" stroke-width=".55"/></pattern>
+</defs>
+<rect x="3" y="3" width="108" height="108" fill="#faedda"/>{cells}
+<rect x="3" y="3" width="108" height="108" fill="url(#{key}-thread)"/>
+<rect x="3" y="3" width="108" height="108" fill="url(#{key}-grid)" stroke="#92736a"/>
+<rect class="pw-q-outline" x="15" y="15" width="84" height="84"/>{mark}
+</svg>'''
+
+
 def render_patchwork_rules(shell, u, asset):
     """Static complete-enough reference guide; no play state or scripted interactions."""
     ring = "".join(
@@ -144,6 +174,14 @@ def render_patchwork_rules(shell, u, asset):
 <section class="pw-section" id="pw-score" aria-labelledby="pw-score-title">
  <p class="pw-label">04 / 縫い終わったら</p><h2 id="pw-score-title">空きマス1つにつき、2点引く。</h2>
  <p>二人とも時間ボードのゴールに到達したら終了。手元のボタン1個分が1点、空きマス1つが−2点です。先に<strong>連続した7×7の正方形</strong>を埋めた人だけが7×7ボーナスを受け取り、最後に7点を足します。</p>
+ <div class="pw-quilt-proof" aria-labelledby="pw-quilt-proof-title">
+  <h3 id="pw-quilt-proof-title">同じ49マスでも、この穴で違う。</h3>
+  <div class="pw-quilt-pair">
+   <figure>{_bonus_quilt(True)}<figcaption><strong>穴あり：対象外</strong> 外側を埋めても穴は残ります。</figcaption></figure>
+   <figure>{_bonus_quilt(False)}<figcaption><strong>穴なし：対象</strong> 先に作ると7点。</figcaption></figure>
+  </div>
+  <p>白い点線が7×7。布の色は得点に関係なし。</p>
+ </div>
  <figure class="pw-score-table">
   <div class="pw-score-row"><span>手元のボタン15</span><span>7×7ボーナス ＋7</span><span>空き4 × −2</span><strong>14点</strong></div>
   <div class="pw-score-row"><span>手元のボタン18</span><span>7×7ボーナスなし</span><span>空き3 × −2</span><strong>12点</strong></div>
