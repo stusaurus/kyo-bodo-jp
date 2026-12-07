@@ -15,6 +15,7 @@ EXPECTED = {
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
+    "nanjamonja": ("nm-example", "nm-print", "全部で3枚、最後の1枚だけじゃない"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
 }
 
@@ -125,3 +126,11 @@ def test_ito_momo_is_a_public_reference_not_a_card_to_play():
         assert text in part
     assert part.count("<svg") == 3
     assert all(markup not in part for markup in ("<button", "<canvas", "<script"))
+
+
+def test_standard_nanjamonja_names_and_awards_the_entire_public_pile():
+    html = site.RULES_RENDERERS["nanjamonja"](site.shell, site.u, site.asset)
+    for fact in ("1箱で2〜6人", "15分", "4歳から", "めくった人に限らず全員", "先に正解した人が3枚取る", "誰も取らず山をそのまま残します",
+                 "いちばん多い人が勝ち", "実際の商品カードやキャラクターではありません",
+                 "suppe.sugorokuya.jp/items/160021", "suppe.sugorokuya.jp/items/160022"):
+        assert fact in html
