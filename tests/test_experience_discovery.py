@@ -123,3 +123,23 @@ def test_the_game_keeps_hidden_number_but_links_an_exact_conversation_example():
     assert "62から10戻せる札は52だけ" in sec and "それぞれの手番で2枚以上" in sec
     assert "15〜20分、説明書で15〜30分" in out
     assert "<button" not in sec and "<script" not in sec and "<canvas" not in sec
+
+
+def test_patchwork_moving_on_top_has_different_next_turn_from_passing():
+    from scripts.experience_links import scene_experiences
+    from scripts.rules_patchwork import render_patchwork_rules
+    import re
+    u = lambda p: "/test/" + p
+    path = '/test/guides/rules/patchwork/#pw-tempo'
+    for output in (atlas_experiences(u, site.e),
+                   scene_experiences("two-player", u, site.e),
+                   scene_experiences("couple", u, site.e)):
+        assert output.count(path) == 1
+    assert path not in scene_experiences("short", u, site.e)
+    h = render_patchwork_rules(lambda title, desc, body, path, **kw:body, u, u)
+    d = h.split('id="pw-tempo"', 1)[1].split('</section>', 1)[0]
+    assert "2から4へ。次も自分。" in d and "2から5へ。次は相手。" in d
+    assert 'href="#pw-ledger"' in d and "/test/scenes/two-player/#two-player-quick-filter" in d
+    assert '<i class="pw-spool pw-spool-other"></i><i class="pw-spool pw-spool-self"></i>' in d
+    assert len(re.findall('class="pw-tempo-rail"',d)) == 3
+    assert not re.search(r'<(button|script|canvas|input)\b', d)

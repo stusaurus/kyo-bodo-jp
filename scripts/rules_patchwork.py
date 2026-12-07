@@ -6,6 +6,41 @@ JP_PRODUCT = "https://hobbyjapan.games/patchwork/"
 PUBLISHER_REVISED = "https://www.lookout-spiele.de/en/games/patchworkre.html"
 
 
+
+def turn_rail(people):
+    cells = []
+    for step in range(2, 6):
+        tokens = people.get(step, ())
+        marks = "".join(
+            f'<i class="pw-spool pw-spool-{kind}"></i>' for kind in tokens
+        )
+        cells.append(f'<span class="pw-tempo-stitch"><b>{step}</b><span>{marks}</span></span>')
+    return '<div class="pw-tempo-rail" aria-hidden="true">' + "".join(cells) + '</div>'
+
+
+def turn_tempo(u):
+    # The rows are alternatives from the same starting position, not sequential turns.
+    initial = turn_rail({2: ("self",), 4: ("other",)})
+    sewn = turn_rail({4: ("other", "self")})
+    skipped = turn_rail({4: ("other",), 5: ("self",)})
+    return f'''<section id="pw-tempo" class="pw-tempo" aria-labelledby="pw-tempo-title">
+ <p class="pw-label">時間コマだけに注目</p>
+ <h3 id="pw-tempo-title">追いつくか、追い越すか</h3>
+ <div class="pw-tempo-start">
+  <p><b>同じ出発点</b> <span>自分は2、相手は4。<br>後ろの自分から動きます。</span></p>{initial}
+ </div>
+ <div class="pw-tempo-grid">
+  <figure><p class="pw-label">布を取る</p><h4>2から4へ。次も自分。</h4>{sewn}
+   <figcaption>相手と同じ4に着いたら、<strong>今動いた自分のコマを上に重ねる</strong>。次も自分が動きます。</figcaption>
+  </figure>
+  <figure><p class="pw-label">見送る</p><h4>2から5へ。次は相手。</h4>{skipped}
+   <figcaption>相手の1マス先の5まで進む。今度は<strong>4に残った相手が後ろ</strong>なので、相手が動きます。</figcaption>
+  </figure>
+ </div>
+ <p class="pw-tempo-key"><span><i class="pw-spool pw-spool-self" aria-hidden="true"></i>自分</span><span><i class="pw-spool pw-spool-other" aria-hidden="true"></i>相手</span><small>説明用の縫い目とコマ。製品の盤面ではありません。</small></p>
+ <p class="pw-tempo-nav"><a href="#pw-ledger">同じ例で、ボタンが何個残るか見る</a><a href="{u('scenes/two-player/#two-player-quick-filter')}">2人で遊ぶ作品の比較へ</a></p>
+</section>'''
+
 def render_patchwork_rules(shell, u, asset):
     """Static complete-enough reference guide; no play state or scripted interactions."""
     ring = "".join(
@@ -108,7 +143,8 @@ def render_patchwork_rules(shell, u, asset):
     <p>4では相手のコマの上に重ねるので、次も自分。取らずに進む場合は2から5まで進み、収入印は通りますが、新しい布がないので収入は1個のままです。</p>
   </div>
  </div>
- <div class="pw-ledger" aria-label="同じ場面で取る場合と見送る場合の比較">
+ {turn_tempo(u)}
+ <div class="pw-ledger" id="pw-ledger" aria-label="同じ場面で取る場合と見送る場合の比較">
   <div><h3>取る：4に着く</h3><p class="pw-calc"><span>手持ち 5</span><span>購入 −2</span><span>収入 ＋2</span></p><p><strong>残り5個</strong>。布が増え、次も自分。</p></div>
   <div><h3>見送る：5に着く</h3><p class="pw-calc"><span>手持ち 5</span><span>進行 ＋3</span><span>収入 ＋1</span></p><p><strong>残り9個</strong>。布は増えず、次は相手。</p></div>
  </div>
