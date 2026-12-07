@@ -16,6 +16,11 @@ TITLE = {
         "間にある札を先に出すと、同じ数字が隣り合います。前の札を差し込む場所も大事。3〜6人用とパスが限られる2人用があります。",
         "https://arclightgames.jp/product/767toridori/",
     ),
+    "geister": (
+        "ガイスター", "駒を取るか、取らせるかを読みたい",
+        "相手の良いおばけを取れば有利ですが、悪い4体を取ると負けます。正体を隠す2人用、20分の読み合いです。",
+        "https://mobiusgames.shop-pro.jp/?pid=144929015",
+    ),
     "penguin-party": (
         "ペンギンパーティ", "色の足場をつくり、置き場所を読みたい",
         "青と黄の上には青か黄。下に置いた1枚が、自分にも相手にも足場になります。2〜6人、15分です。",
@@ -93,13 +98,13 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister")),
     "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
-    "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),
+    "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido", "geister")),
 }
 
 
@@ -169,6 +174,8 @@ def cards(keys, u, e, scene=False, sid=None):
                 related.insert(0, link(u, e, guide_path(key) + "#nt-duel", "2人用では、パスに使える札が2枚。その違いを見る"))
             else:
                 related.insert(0, link(u, e, guide_path(key) + "#nt-join", "離れた2を、真ん中の3からつなげる図を見る"))
+        if key == "geister":
+            related.insert(0, link(u, e, guide_path(key) + "#gs-capture", "同じ1マスで勝ち負けが逆になる場面を見る"))
         if key == "penguin-party":
             related.insert(0, link(u, e, guide_path(key) + ("#pp-two" if sid == "two-player" else "#pp-stack"), "2人用では最下段が何枚になる？" if sid == "two-player" else "青と黄の上に置ける色を図で見る"))
         if key == "pig-10":
