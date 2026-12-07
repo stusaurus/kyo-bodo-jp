@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "haigyo": ("hg-collision", "hg-cover", "単独で最も大きい9"),
     "geister": ("gs-capture", "gs-cover", "取らせた相手の勝ち"),
     "penguin-party": ("pp-stack", "pp-banner", "青・黄"),
     "nana-toridori": ("nt-join", "nt-cover-art", "手前の札がなければ、パスした時点で負け"),
@@ -38,6 +39,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "haigyo": ("hg-cover", "rules/hagetaka-dusk-ridge.webp", 408, "製品やカードの絵ではありません。"),
             "bandido": ("bd-cutaway", "rules/bandido-shale-tableau.webp", 408, "盤面の図ではありません。"),
             "patchwork": ("pw-sampler", "rules/patchwork-tailors-table.webp", 370, "付属品や配置を再現した図ではありません。"),
         }
@@ -174,3 +176,17 @@ def test_quarto_classic_handoff_and_callout():
     example = html.split('id="qt-handoff"', 1)[1].split("</section>", 1)[0]
     assert example.count("<svg") == 1 and 'role="img"' in example
     assert not any(control in example for control in ("<button", "<input", "<canvas", "<script"))
+
+def test_haigyo_simultaneous_reveal_uses_unique_extremes_and_tracks_undefined_zero():
+    import pytest
+    from scripts.rules_haigyo import MOEBIUS, SHEET, sole_number
+
+    assert sole_number((13, 13, 9, 4), 8) == 9
+    assert sole_number((2, 2, 6, 10), -4) == 6
+    assert sole_number((11, 11, 7, 7), 8) is None
+    assert sole_number((10, 10, 8, 8, 2), 5) == 2
+    with pytest.raises(ValueError, match="合計0"):
+        sole_number((8, 7), 0)
+    guide = site.RULES_RENDERERS["haigyo"](site.shell, site.u, site.asset)
+    for text in ("2〜6人", "＋1〜＋10と−1〜−5", "合わせて＋5点", "最後に誰も取れない札は誰の得点にもなりません", MOEBIUS, SHEET):
+        assert text in guide

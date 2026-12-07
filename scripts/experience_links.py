@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "haigyo": (
+        "ハゲタカのえじき", "全員でめくって、同じ数字が消える瞬間を楽しみたい",
+        "高い札も同じ数字が出れば候補から外れます。プラスは残った最大、マイナスは残った最小。家族や友人と一斉に札を開く、2〜6人・約20分の読み合いです。",
+        "https://www.mobius-games.co.jp/mobiusgames/Hagetaka.html",
+    ),
     "patchwork": (
         "パッチワーク", "ぴったり埋めるのが好き",
         "布を選ぶたび時間が進む。今の穴に合う布を取るか、次の手番を早めるかを考える2人対戦です。",
@@ -99,8 +104,8 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister")),
-    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister")),
+    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
@@ -149,6 +154,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "haigyo":
+            related.insert(0, link(u, e, guide_path(key) + "#hg-collision", "13が重なると、＋点は誰が取る？"))
         if key == "lost-cities":
             related.insert(0, link(u, e, guide_path(key) + "#lc-wager", "遠征の赤字も2倍。賭けの得点を図で見る"))
         if key == "patchwork":
