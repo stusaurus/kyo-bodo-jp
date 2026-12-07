@@ -26,6 +26,7 @@ from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
 from scripts.rules_quarto import PATH as QUARTO_RULES_PATH, render_quarto_rules
 from scripts.rules_blokus import PATH as BLOKUS_RULES_PATH, render_blokus_rules
 from scripts.rules_haigyo import PATH as HAIGYO_RULES_PATH, render_haigyo_rules
+from scripts.rules_cascadia import PATH as CASCADIA_RULES_PATH, render_cascadia_rules
 from scripts.rules_kingdomino import PATH as KINGDOMINO_RULES_PATH, render_kingdomino_rules
 from scripts.rules_carcassonne import PATH as CARCASSONNE_RULES_PATH, render_carcassonne_rules
 from scripts.rules_geister import PATH as GEISTER_RULES_PATH, render_geister_rules
@@ -56,6 +57,7 @@ RULES_GUIDES = {
     "penguin-party": PENGUIN_PARTY_RULES_PATH,
     "geister": GEISTER_RULES_PATH,
     "haigyo": HAIGYO_RULES_PATH,
+    "cascadia": CASCADIA_RULES_PATH,
     "kingdomino": KINGDOMINO_RULES_PATH,
     "carcassonne": CARCASSONNE_RULES_PATH,
 }
@@ -80,6 +82,7 @@ RULES_RENDERERS = {
     "penguin-party": render_penguin_party_rules,
     "geister": render_geister_rules,
     "haigyo": render_haigyo_rules,
+    "cascadia": render_cascadia_rules,
     "kingdomino": render_kingdomino_rules,
     "carcassonne": render_carcassonne_rules,
 }
@@ -1266,7 +1269,7 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp"):
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp"):
         (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
