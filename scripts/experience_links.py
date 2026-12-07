@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "azul": (
+        "アズール", "きれいに並べるだけでなく、取る数でもじっくり悩みたい",
+        "欲しい色でも、同じ場所の分は全部取ります。壁で横と縦をつなぐ得点と、取りすぎた床の失点を見比べる、2〜4人・約30〜45分のタイル配置。",
+        "https://hobbyjapan.games/azul/",
+    ),
     "cascadia": (
         "カスカディア", "地形のつながりと動物の居場所を、一手で両方考えたい",
         "取るときは地形と動物を一組で。置くときはそれぞれ別の場所へ。ふたりでも、自分の地図を気持ちよく育てられる配置ゲーム。基本セットは1〜4人、30〜45分目安。",
@@ -118,13 +123,13 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul")),
     "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
-    "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido", "geister", "cascadia")),
+    "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido", "geister", "cascadia", "azul")),
 }
 
 
@@ -169,6 +174,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "azul":
+            related.insert(0, link(u, e, guide_path(key) + "#az-cross", "交差するタイル1枚で、なぜ5点？"))
         if key == "cascadia":
             related.insert(0, link(u, e, guide_path(key) + "#cas-corridor", "森が4枚でも3点になる理由を図で見る"))
         if key == "kingdomino":

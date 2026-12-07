@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "azul": ("az-cross", "az-art", "横3枚 ＋ 縦2枚 ＝ 5点。"),
     "cascadia": ("cas-corridor", "cas-panorama", "つながった森3枚 ＋ 離れた森1枚 → 最長の森は3点。"),
     "kingdomino": ("kd-score", "kd-map-art", "つながった森4マス × 王冠2個 ＝ 8点"),
     "carcassonne": ("cc-join", "cc-cover", "自分は3点を得て"),
@@ -42,6 +43,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "azul": ("az-art", "rules/azul-glazed-atelier.webp", 438, "製品・タイルとは異なるオリジナル挿絵。"),
             "cascadia": ("cas-panorama", "rules/cascadia-watershed.webp", 475, "製品・タイルとは異なるオリジナル挿絵。"),
             "kingdomino": ("kd-map-art", "rules/kingdomino-surveyor-map.webp", 416, "製品・タイルとは異なるオリジナル挿絵。"),
             "carcassonne": ("cc-cover", "rules/carcassonne-walled-hills.webp", 488, "製品・タイルとは異なるオリジナル挿絵。"),
