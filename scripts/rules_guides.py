@@ -2,25 +2,10 @@
 
 RULES_GUIDES = {"lost-cities": "guides/rules/lost-cities/"}
 
-EXPEDITION_PLATE = """<svg class="expedition-plate" viewBox="0 0 660 232" role="img" aria-label="霧に沈む谷を越え、石の遺跡へ向かう遠征の地図" xmlns="http://www.w3.org/2000/svg">
- <defs>
-   <linearGradient id="lcDawn" x2="0" y2="1"><stop stop-color="#233f48"/><stop offset="1" stop-color="#aa8059"/></linearGradient>
-   <linearGradient id="lcMist" x2="0" y2="1"><stop stop-color="#c9ae76"/><stop offset="1" stop-color="#405d55"/></linearGradient>
-   <pattern id="lcEtch" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 6 0" stroke="#efd3a0" stroke-opacity=".17" stroke-width=".7"/></pattern>
- </defs>
- <rect width="660" height="232" fill="url(#lcDawn)"/>
- <circle cx="488" cy="73" r="43" fill="#e4ba7c" opacity=".82"/>
- <path d="M0 103l58-20 51 6 48-38 38 28 56 8 60-42 42 39 30-8 66 28 38-19 63 27 110-24v144H0Z" fill="#64776a"/>
- <path d="M0 121 84 97l63 34 70-25 45 24 72-28 54 38 71-13 52 14 60-12 89 17v86H0Z" fill="url(#lcMist)"/>
- <path d="M157 51l17 25 16 12m121-43 18 34 25 14m-75 33 46-23 21 9m-199 19 44-16 30 2" stroke="#d3bb90" stroke-opacity=".52" fill="none"/>
- <g fill="none" stroke="#dfc999" stroke-width="1.1" opacity=".44"><path d="M0 134q90-11 161 0t180 3 178 14 141-10"/><path d="M0 144q59-14 115-3t150 8 171-4 224 15"/><path d="M9 166q74 0 147-12m247 12q126-18 230 0"/><path d="M179 160q92-14 147-7m11 9q95 2 156-5"/></g>
- <path d="M0 162l45-30 55-5 41 17 32 28-23 60H0Zm660-9-72-11-40 15-35 22v53h147Z" fill="#203e35"/>
- <path d="M0 176l60-33 41-5 47 23 43 31-25 40H0Zm660-12-77-14-45 24-22 30v28h144Z" fill="url(#lcEtch)"/>
- <path d="M176 232l42-26 56-23 14-22 60-2 48-14 44 8 33-14" fill="none" stroke="#152e2a" stroke-width="7" opacity=".62"/>
- <path d="M176 232l42-26 56-23 14-22 60-2 48-14 44 8 33-14" fill="none" stroke="#f1cf8f" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="3 7"/>
- <g fill="#29423c" stroke="#dda876" stroke-width="1.9"><path d="M469 140v-31l7-8 5 5 6-6 11 7v34z"/><path d="M489 141v-44l10-7 6 5 6-5 8 11v42z"/><path d="M518 144v-32l8-5 8 7v27z"/><path d="M465 143h73"/><path d="M501 131v-15q4-8 9 0v15z"/><path d="M475 112h8m11-8h24m3 14h11m-62 9h13"/></g>
- <g fill="none" stroke="#e6c788" stroke-width="1.1"><circle cx="66" cy="48" r="20"/><path d="M66 20v56M38 48h56m-28-12 4 12-4 12-4-12z"/><path d="M17 17h49m-49 0v47m626 150h-49m49 0v-47"/></g>
-</svg>"""
+def expedition_plate(asset):
+    """Original editorial landscape, not a depiction of a card or product."""
+    return (f'<img class="expedition-plate" src="{asset("rules/lost-cities-mist-crossing.webp")}"'
+            ' width="1120" height="408" decoding="async" alt="深い霧の谷で、石橋が遺跡へ続く遠征のイメージ。製品やカードの絵ではありません。">')
 
 
 def lost_cities_ledger(u):
@@ -77,7 +62,7 @@ def lost_cities_rules(shell, u, asset):
  <h1>ロストシティの遊び方</h1>
  <p class="rules-decklede">遠征費を上回る得点を目指します。数字は後戻りできず、出さずに捨てた札が相手を助けることも。二人で進める、引き際のあるカードゲームです。</p>
  <p class="rules-scope">グループSNE版の基本5色。マイルストーン拡張は含みません。</p>
- {EXPEDITION_PLATE}
+ {expedition_plate(asset)}
 </header>
 <nav class="rules-toc" aria-label="このページの目次">
  <a href="#setup">準備</a><a href="#turn">手番</a><a href="#example">1手の例</a><a href="#score">終了・得点</a><a href="#mistakes">つまずきやすい点</a>

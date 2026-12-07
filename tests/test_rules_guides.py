@@ -39,6 +39,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "lost-cities": ("expedition-plate", "rules/lost-cities-mist-crossing.webp", 408, "製品やカードの絵ではありません。"),
             "haigyo": ("hg-cover", "rules/hagetaka-dusk-ridge.webp", 408, "製品やカードの絵ではありません。"),
             "bandido": ("bd-cutaway", "rules/bandido-shale-tableau.webp", 408, "盤面の図ではありません。"),
             "patchwork": ("pw-sampler", "rules/patchwork-tailors-table.webp", 370, "付属品や配置を再現した図ではありません。"),
