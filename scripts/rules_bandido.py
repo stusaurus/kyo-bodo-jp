@@ -100,7 +100,52 @@ def render_bandido_rules(shell, u, asset):
  </div>
  <p>点線が2枚の境目。実際は、接する辺をひとつずつすべて確認します。</p>
  </div>
- <aside class="bd-note"><h3>場に置けるカードがないとき</h3><p>手札を山札のいちばん下に戻し、新しく3枚を引きます。どこを閉じるかの相談はできますが、手札そのものはほかの人に見せません。</p></aside>
+ <aside class="bd-swap" id="bd-no-fit" aria-labelledby="bd-swap-title">
+  <p class="bd-swap-kicker">地下通路記録 / 手づまり</p>
+  <h3 id="bd-swap-title">どの1枚も置けない。<br>手札を山札の下へ。</h3>
+  <p class="bd-swap-intro">手札のどれも場につなげられないときだけ、手札を入れ替えられます。置ける札があるけれど、温存したいときの交換ではありません。</p>
+  <div class="bd-swap-grid">
+   <figure class="bd-bench bd-bench-return"><svg viewBox="0 0 232 138" role="img" aria-labelledby="bd-return-title bd-return-desc">
+    <title id="bd-return-title">伏せた手札を山札の下に入れる</title><desc id="bd-return-desc">左に手札3枚を表す小さな層。曲がる矢印が右の山札の底へ向かいます。</desc>
+    <defs><pattern id="bd-stone-swap" width="13" height="8" patternUnits="userSpaceOnUse"><path d="M1 7l5-2m1-4 4 1" stroke="#8eb7a5" stroke-opacity=".26" stroke-width=".65"/></pattern></defs>
+    <path d="M11 120h210m-201-5h193" fill="none" stroke="#536f66" stroke-width="2"/>
+    <g fill="#637e70" stroke="#152f32" stroke-width="2"><path d="m16 55 27-10 33 9-27 10z"/><path d="m16 47 27-10 33 9-27 10z"/><path d="m16 39 27-10 33 9-27 10z" fill="#b1a276"/></g>
+    <path d="M156 58l28-13 35 12v40l-31 13-32-12z" fill="#345f5d" stroke="#9db497" stroke-width="2"/>
+    <path d="M156 58l28-13 35 12v40l-31 13-32-12z" fill="url(#bd-stone-swap)"/>
+    <path d="m158 61 30 11 28-12m-58 10 30 11 28-12m-58 10 30 11 28-12m-58 10 30 11 28-12" fill="none" stroke="#90a58b" opacity=".62"/>
+    <path d="M45 67q9 37 50 40h54m-9-8 10 8-10 7" fill="none" stroke="#ffe2a0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m159 98 28 10 29-12" fill="none" stroke="#ffe2a0" stroke-width="3" stroke-linecap="round"/>
+   </svg><figcaption><b>01</b><div><strong>3枚とも下に戻す</strong><p>手札は見せない。捨て札にはしません。</p></div></figcaption></figure>
+   <figure class="bd-bench bd-bench-draw"><svg viewBox="0 0 232 138" role="img" aria-labelledby="bd-draw-title bd-draw-desc">
+    <title id="bd-draw-title">山札の上から3枚を引く</title><desc id="bd-draw-desc">左の山札の一番上から矢印が伸び、右に新しい手札3枚が並びます。</desc>
+    <path d="M11 120h210m-201-5h193" fill="none" stroke="#536f66" stroke-width="2"/>
+    <path d="m24 58 28-13 35 12v40l-31 13-32-12z" fill="#345f5d" stroke="#9db497" stroke-width="2"/>
+    <path d="m24 58 28-13 35 12v40l-31 13-32-12z" fill="url(#bd-stone-swap)"/>
+    <path d="m26 60 30 11 28-12m-58 10 30 11 28-12m-58 10 30 11 28-12m-58 10 30 11 28-12" fill="none" stroke="#90a58b" opacity=".62"/>
+    <path d="m27 58 25-11 33 10-28 10z" fill="#b1a276" stroke="#ffe2a0" stroke-width="2"/>
+    <path d="M61 44q24-25 54-19 23 4 32 17m-12-2 12 3-3-12" fill="none" stroke="#ffe2a0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#637e70" stroke="#152f32" stroke-width="2"><path d="m151 70 26-10 33 10-27 10z"/><path d="m151 62 26-10 33 10-27 10z"/><path d="m151 54 26-10 33 10-27 10z" fill="#b1a276"/></g>
+   </svg><figcaption><b>02</b><div><strong>上から新しく3枚</strong><p>置いたあとの通常の補充は1枚。今回は手札の交換です。</p></div></figcaption></figure>
+  </div>
+  <p class="bd-swap-end">次に置けそうな通路の形は相談できます。手札そのものは見せません。</p>
+  <a href="#example">出口を減らす一手の図へ</a>
+ </aside>
+ <style>
+ #bd-no-fit{{scroll-margin-top:110px;margin-top:1.5rem;padding:clamp(14px,4vw,30px);border-radius:5px 21px 5px 21px;background:#183b3a;color:#f4ebd1;border:1px solid #566c58;box-shadow:0 10px 23px #26332b28}}
+ #bd-no-fit h3{{color:#fff1bc;font-size:clamp(1.4rem,4vw,2.05rem);line-height:1.35;margin:.35rem 0 .7rem}}
+ #bd-no-fit .bd-swap-kicker{{color:#d8c08b;font-size:.78rem;letter-spacing:.12em}}
+ #bd-no-fit .bd-swap-intro,#bd-no-fit .bd-swap-end{{color:#f4ebd1;line-height:1.75}}
+ .bd-swap-grid{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}}
+ .bd-guide .bd-bench{{border:1px solid #78917d;background:linear-gradient(151deg,#213f3c,#102b30);margin:0;padding:0;min-width:0}}
+ .bd-guide .bd-bench svg{{display:block;width:100%;height:auto;max-width:240px;margin:auto}}
+ .bd-guide .bd-bench figcaption{{display:flex;align-items:baseline;gap:12px;background:#ecdfb9;color:#273f38;padding:11px 13px}}
+ .bd-bench figcaption b{{font:700 .9rem ui-monospace,monospace;color:#71471c}}
+ .bd-guide .bd-bench figcaption strong{{color:#233c34}}
+ .bd-guide .bd-bench figcaption p{{font-size:.92rem;line-height:1.5;margin:.35rem 0 0}}
+ #bd-no-fit>a{{display:inline-flex;align-items:center;min-height:44px;color:#fff0b5;text-decoration:underline;text-underline-offset:4px}}
+ #bd-no-fit>a:focus-visible{{outline:2px solid #fff0b5;outline-offset:3px}}
+ @media(max-width:590px){{.bd-swap-grid{{grid-template-columns:1fr}}}}
+ </style>
 </section>
 <section class="bd-section" id="example"><p class="bd-number">03 / 図で見る一手</p><h2>どの出口を閉じる？<br>置く前に、開いた端を数える。</h2>
  <div class="bd-example"><h3>例A｜つなげたのに、出口が増える</h3><p>開いた端が1つの場所に分岐をつなぎます。元の端はつながりますが、新しい端が2つできます。</p>
