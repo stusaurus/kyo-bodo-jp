@@ -11,6 +11,11 @@ TITLE = {
         "同色は角でつなぎ、別色なら辺で接しても構いません。置ける場所が減っていく中、次に伸ばせる角を残す陣取りです。",
         "https://mattel.co.jp/toys/mattel_games/mattel_games-11132/",
     ),
+    "pig-10": (
+        "ぴっぐテン", "数字を声に出して、ぴったり10をねらいたい",
+        "10なら自分、11以上なら前の人が積み札を取ります。手札の数字だけでなく、0や5で次の人に残す数字も考える、約15分のカードゲームです。",
+        "https://mobiusgames.shop-pro.jp/?pid=145076352",
+    ),
     "quarto": (
         "クアルト", "置く手より、相手に渡す駒を読みたい",
         "背の高い駒が三つ並ぶと、次に高い駒を渡すことが危険になります。自分で置く駒を選べない2人専用の4目並べです。",
@@ -79,8 +84,8 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus")),
-    "family": ("家族で遊ぶ", "", ("blokus",)),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto")),
+    "family": ("家族で遊ぶ", "", ("blokus", "pig-10")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
@@ -149,6 +154,8 @@ def cards(keys, u, e, scene=False):
             related.insert(0, link(u, e, guide_path(key) + "#os-service", "「チャー」のあと、どの声が続く？"))
         if key == "blokus":
             related.insert(0, link(u, e, guide_path(key) + "#bk-corners", "角はつながる。辺で接する場合を図で比べる"))
+        if key == "pig-10":
+            related.insert(0, link(u, e, guide_path(key) + "#p10-ten", "10なら自分、11なら前の人。その一手を比べる"))
         if key == "quarto":
             related.insert(0, link(u, e, guide_path(key) + "#qt-handoff", "どの駒を渡すと、相手に4目が揃う？"))
         if key == "nanjamonja":
