@@ -86,15 +86,7 @@ def render_patchwork_rules(shell, u, asset):
  <p class="pw-lead">この布はぴったり。でも、取ると時間が進む。</p>
  <p class="pw-scope">2人で自分の9×9マスのキルトを作ります。得点は、残したボタンから空きマスの失点を引くのが基本です。</p>
  <p class="pw-first-read"><b>最初に覚えること</b><span>布を取るとボタンを払い、取らずに進むとボタンが増える。</span></p>
- <svg class="pw-sampler" viewBox="0 0 470 122" role="img" aria-label="布見本、糸、ボタンを並べた仕立て帳の挿絵。付属品や配置を再現した図ではありません。">
-  <defs><pattern id="pw-thread" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4M1 0v4" stroke="#50372f" stroke-opacity=".14" stroke-width=".75"/></pattern><pattern id="pw-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#f1dcb6"/><circle cx="9" cy="9" r="1.3" fill="#f1dcb6"/></pattern></defs>
-  <path d="M15 93q66 18 119-7t103 3 86-6 118-24" stroke="#8f5c59" fill="none" stroke-width="1.6" stroke-dasharray="3 4"/>
-  <g transform="rotate(-9 87 58)"><rect x="44" y="17" width="98" height="78" rx="4" fill="#ab7a79"/><rect x="44" y="17" width="98" height="78" rx="4" fill="url(#pw-dots)"/><path d="M52 25h82v62H52Z" fill="none" stroke="#f4e4cb" stroke-dasharray="3 4"/></g>
-  <g transform="rotate(7 148 56)"><rect x="110" y="20" width="112" height="77" rx="3" fill="#688e82"/><rect x="110" y="20" width="112" height="77" rx="3" fill="url(#pw-thread)"/><path d="M116 30h100M116 36h100m-100 41h100m-100 6h100" stroke="#b8c1a0" stroke-width="1.5" opacity=".8"/><path d="M120 29h92v62h-92Z" fill="none" stroke="#f6e9ce" stroke-dasharray="3 4"/></g>
-  <path d="M226 45q32-25 81-1t39 37q-9 12-24 2t16-23q28-12 78 3" fill="none" stroke="#8b5153" stroke-width="2.4" stroke-linecap="round"/>
-  <g fill="#b78d5f" stroke="#7b513e" stroke-width="2"><circle cx="271" cy="60" r="19"/><circle cx="289" cy="96" r="13"/><circle cx="387" cy="51" r="20"/></g>
-  <g fill="#5f4136"><circle cx="267" cy="57" r="2.1"/><circle cx="275" cy="57" r="2.1"/><circle cx="267" cy="64" r="2.1"/><circle cx="275" cy="64" r="2.1"/><circle cx="286" cy="96" r="1.7"/><circle cx="292" cy="96" r="1.7"/><circle cx="383" cy="48" r="2.1"/><circle cx="391" cy="48" r="2.1"/><circle cx="383" cy="55" r="2.1"/><circle cx="391" cy="55" r="2.1"/></g>
- </svg>
+ <img class="pw-sampler" src="{asset("rules/patchwork-tailors-table.webp")}" width="1120" height="370" decoding="async" alt="糸が渡る仕立て台に、織り目の異なる布、縫い針、ボタン。付属品や配置を再現した図ではありません。">
 </header>
 <nav class="pw-toc" aria-label="このページの目次">
  <a href="#pw-setup">準備</a><a href="#pw-turn">手番</a><a href="#pw-example">一手の例</a><a href="#pw-score">終了・得点</a><a href="#pw-check">迷ったとき</a>

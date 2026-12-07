@@ -1257,9 +1257,9 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    bandido_art = "assets/rules/bandido-shale-tableau.webp"
-    (SITE/bandido_art).parent.mkdir(parents=True,exist_ok=True)
-    shutil.copy2(ROOT/bandido_art,SITE/bandido_art)
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp"):
+        (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
     write("assets/styles.css",CSS);write("assets/analytics.js",ANALYTICS);write("assets/diagnosis.js",DIAGNOSIS);write("assets/today.js",TODAY)
     shutil.copy2(ROOT/"assets/decision-insights.js", SITE/"assets/decision-insights.js")

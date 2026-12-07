@@ -37,10 +37,14 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert site.u(f"games/{game}/") in html
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
-        if game == "bandido":
-            # One named, locally authored editorial cover; other raster images still prohibited.
-            pattern = (r'<img class="bd-cutaway" src="' + re.escape(site.asset("rules/bandido-shale-tableau.webp"))
-                       + r'" width="1120" height="408" decoding="async" alt="[^"]+盤面の図ではありません。">')
+        approved_editorial = {
+            "bandido": ("bd-cutaway", "rules/bandido-shale-tableau.webp", 408, "盤面の図ではありません。"),
+            "patchwork": ("pw-sampler", "rules/patchwork-tailors-table.webp", 370, "付属品や配置を再現した図ではありません。"),
+        }
+        if game in approved_editorial:
+            css_class, artwork_path, height, disclaimer = approved_editorial[game]
+            pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
+                       + fr'" width="1120" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
