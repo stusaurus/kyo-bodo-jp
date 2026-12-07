@@ -23,6 +23,49 @@ EXPEDITION_PLATE = """<svg class="expedition-plate" viewBox="0 0 660 232" role="
 </svg>"""
 
 
+def lost_cities_ledger(u):
+    """A static survey map of one wager, ending with or without the 10."""
+    rows = []
+    for title, cards, state in (
+        ("9で今回が終わる", (3, 6, 9), "short"),
+        ("終了までに10も置ける", (3, 6, 9, 10), "clear"),
+    ):
+        total = sum(cards)
+        endpoint = 12 + total * 8
+        outcome = total - 20
+        marks = "".join(
+            f'<circle cx="{12 + sum(cards[:i+1]) * 8}" cy="32" r="3.2" class="lc-waypoint"/>'
+            for i in range(len(cards) - 1)
+        )
+        numbers = " ＋ ".join(map(str, cards))
+        fmt = lambda n: ("＋" if n > 0 else "−" if n < 0 else "") + str(abs(n))
+        rows.append(f"""
+   <div class="lc-ledger-row {state}">
+    <div class="lc-ledger-header"><h4>{title}</h4><p>数字の合計 <b>{total}</b></p></div>
+    <svg viewBox="0 0 264 60" class="lc-survey" aria-hidden="true" focusable="false">
+     <path class="lc-contour" d="M0 12Q47 0 79 15T143 12 211 10 264 7M0 53Q35 44 62 53T124 51 183 52 237 53L264 49M194 4q25 13 59 10"/>
+     <path class="lc-survey-base" d="M12 32h240"/>
+     <path class="lc-cost-gate" d="M172 9v42m-4-39 4-4 4 4"/>
+     <path class="lc-survey-route" d="M12 32H{endpoint}"/>
+     <circle cx="12" cy="32" r="2.4" class="lc-waypoint"/>{marks}
+     <circle cx="{endpoint}" cy="32" r="5.5" class="lc-last-point"/>
+    </svg>
+    <p class="lc-ledger-math"><span>{numbers} − 20 ＝ {fmt(outcome)}</span><b>× 2 → {fmt(outcome*2)}点</b></p>
+   </div>""")
+    return f"""
+ <section class="lc-ledger" id="lc-wager" aria-labelledby="lc-ledger-title">
+  <p class="lc-ledger-label">遠征記録　／　賭けカード1枚</p>
+  <h3 id="lc-ledger-title">賭けると、赤字も黒字も2倍。</h3>
+  <p>緑の列に賭けカードを先に置き、3・6・9と続けた場合です。最後の10まで置けるかで、同じ遠征の結末が変わります。</p>
+  <figure>
+   <div class="lc-survey-key" aria-hidden="true"><span>出発 0</span><span>収支ゼロ 20</span><span>30</span></div>
+   {"".join(rows)}
+   <figcaption>縦の目印は遠征費20点。まず20を引き、その差を2倍にします。この例は4枚または5枚なので、8枚ボーナスはありません。</figcaption>
+  </figure>
+  <p>10を持っていても、山札の最後の1枚が先に引かれたら置けません。<a href="{u('scenes/two-player/#two-player-quick-filter')}">2人で遊ぶ作品を比べる</a></p>
+ </section>"""
+
+
 def lost_cities_rules(shell, u, asset):
     return shell(
         "ロストシティの遊び方を詳しく｜準備・手番・得点",
@@ -64,7 +107,8 @@ def lost_cities_rules(shell, u, asset):
 <section class="rules-leg" id="score"><p class="rules-mark">04　終了と得点</p><h2>18点を並べても、遠征の収支は−2点。</h2>
  <p>山札の最後の1枚が引かれたら、その回は終了。各色で数字の合計から遠征費20点を引きます。一枚も出していない色は0点です。</p>
  <div class="rules-total"><span>3 ＋ 6 ＋ 9</span><span>− 20</span><strong>＝ −2点</strong></div>
- <p>この例は賭けカードなし。賭けカードがある列は、遠征費を引いたあとの点（マイナスも含む）が、1枚なら2倍、2枚なら3倍、3枚なら4倍です。8枚以上なら、そのあと20点を足します。全色の点を合計し、3回の合計で競います。</p>
+ <p>この例は賭けカードなし。賭けカードがある列は、遠征費を引いたあとの点（マイナスも含む）が、1枚なら2倍、2枚なら3倍、3枚なら4倍です。投資の倍率を適用したあと、賭けカードを含めて8枚以上なら20点を足します。全色の点を合計し、3回の合計で競います。</p>
+ {lost_cities_ledger(u)}
 </section>
 <section class="rules-leg" id="mistakes"><p class="rules-mark">05　迷ったら</p><h2>迷いやすい三つのルール</h2>
  <dl><dt>出した数字の間にあとから足せる？</dt><dd>いいえ。列の端に、直前より大きい数だけを足せます。</dd><dt>数字を置いたあとに賭けられる？</dt><dd>いいえ。その色の最初の数字札を置く前だけです。</dd><dt>捨て札から引くと山札は減る？</dt><dd>減りません。終了するのは山札の最後を引いた時です。</dd></dl>

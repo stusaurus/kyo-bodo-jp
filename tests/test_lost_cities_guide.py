@@ -28,3 +28,20 @@ def test_lost_cities_rules_and_version_are_clear():
     for source in ("game_detail_hero", "game_detail"):
         assert 'data-source="' + source + '"' in html
     assert '<link rel="canonical" href="' + m.canon("games/lost-cities/") + '"' in html
+
+
+def test_wager_figure_applies_both_signs_after_cost_and_retains_existing_routes():
+    from scripts.experience_links import atlas_experiences, scene_experiences
+    from scripts.rules_guides import lost_cities_ledger
+
+    html = lost_cities_ledger(m.u)
+    assert 'id="lc-wager"' in html
+    assert "3 ＋ 6 ＋ 9 − 20 ＝ −2" in html and "× 2 → −4点" in html
+    assert "3 ＋ 6 ＋ 9 ＋ 10 − 20 ＝ ＋8" in html and "× 2 → ＋16点" in html
+    assert re.findall(r'class="lc-survey-route" d="M12 32H(\d+)"', html) == ["156", "236"]
+    assert html.count('class="lc-cost-gate" d="M172') == 2
+    assert '8枚ボーナスはありません' in html and '最後の1枚が先に引かれたら置けません' in html
+    assert m.u("scenes/two-player/#two-player-quick-filter") in html
+    jump = m.u("guides/rules/lost-cities/#lc-wager")
+    assert jump in atlas_experiences(m.u, m.e) and jump in scene_experiences("two-player", m.u, m.e)
+    assert jump not in scene_experiences("short", m.u, m.e)

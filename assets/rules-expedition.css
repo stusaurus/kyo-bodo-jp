@@ -23,3 +23,27 @@
 .rules-card-run i{font-style:normal;font-size:12px}
 .rules-fork-grid figcaption{grid-column:1/-1;font-size:13px;line-height:1.65}
 @media(max-width:350px){.rules-fork-panel strong{font-size:15px}.rules-card-run{gap:3px}.rules-card-run b{font-size:17px}.rules-fork-panel p{font-size:12px}}
+
+/* An expedition survey: contour hatching and a fixed 0–30 scale. */
+.lc-ledger{scroll-margin-top:100px;margin:24px 0 2px;padding:clamp(13px,3vw,26px);border:1px solid #c5b28a;border-radius:3px 3px 20px 3px;background:linear-gradient(150deg,#f9f1d8,#f2e9ce);color:#273f35}
+.lc-ledger-label{color:#6c4e29;font-size:.82rem;font-weight:800;letter-spacing:.08em;margin:0}
+.lc-ledger h3{font-size:clamp(1.26rem,3.2vw,1.8rem);line-height:1.38;margin:.3rem 0 .6rem}
+.lc-ledger>p{margin:.55rem 0}
+.lc-ledger figure{max-width:34rem;margin:1rem auto .55rem}
+.lc-survey-key{position:relative;display:flex;justify-content:space-between;padding-inline:4.55%;color:#584c37;font-size:.76rem;font-weight:750}
+.lc-survey-key span:nth-child(2){position:absolute;left:65.15%;transform:translateX(-50%)}
+.lc-ledger-row{--trail:#8e4535;padding:9px 0;border-bottom:1px solid #c7b692}
+.lc-ledger-row.clear{--trail:#32604a}
+.lc-ledger-header,.lc-ledger-math{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.lc-ledger-header h4,.lc-ledger-header p,.lc-ledger-math{margin:0;line-height:1.5}
+.lc-ledger-header h4{font-size:1rem}.lc-ledger-header p{color:#63573d;font-size:.84rem}
+.lc-ledger-header b,.lc-ledger-math b{font-variant-numeric:tabular-nums}
+.lc-survey{display:block;width:100%;height:auto;overflow:visible;margin:.15rem 0}
+.lc-survey path{fill:none;vector-effect:non-scaling-stroke}
+.lc-contour{stroke:#bd9e69;stroke-width:1;opacity:.55}.lc-survey-base{stroke:#aa976f;stroke-width:1.5;stroke-dasharray:3 4}
+.lc-cost-gate{stroke:#675637;stroke-width:1.5}.lc-survey-route{stroke:var(--trail);stroke-width:3;stroke-linecap:round}
+.lc-waypoint{fill:#fffcf0;stroke:var(--trail);stroke-width:1.6}.lc-last-point{fill:var(--trail);stroke:#fffcf0;stroke-width:1.6}
+.lc-ledger-math span{font-size:.9rem}.lc-ledger-math b{color:var(--trail);font-size:1.12rem}
+.lc-ledger figcaption{font-size:.86rem;color:#544b36;margin-top:.65rem}
+.lc-ledger a{display:inline-flex;align-items:center;min-height:44px;color:#254b3d;text-decoration:underline;text-underline-offset:.18em}
+.lc-ledger a:focus-visible{outline:2px solid #874c2d;outline-offset:3px}

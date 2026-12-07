@@ -9,7 +9,7 @@ TITLE = {
     "lost-cities": (
         "ロストシティ", "見送るか踏み出すか、読み合いたい",
         "遠征のカードは昇順。先に大きな数字を置くと小さな数字が使えなくなるので、始める時機を読む2人対戦です。",
-        "https://thamesandkosmos.com/collections/2-player/products/lost-cities-card-game-with-6th-expedition",
+        "https://www.groupsne.co.jp/products/bg/lostcities/original.html",
     ),
     "bandido": (
         "バンディド", "一緒に道をふさぎたい",
@@ -107,6 +107,8 @@ def cards(keys, u, e, scene=False):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "lost-cities":
+            related.insert(0, link(u, e, guide_path(key) + "#lc-wager", "遠征の赤字も2倍。賭けの得点を図で見る"))
         if key == "patchwork":
             related.insert(0, link(u, e, guide_path(key) + "#pw-tempo", "追いつくか追い越すか。次の手番を図で見る"))
         if scene and key == "love-letter":
