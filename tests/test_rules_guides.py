@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "kingdomino": ("kd-score", "kd-map-art", "つながった森4マス × 王冠2個 ＝ 8点"),
     "carcassonne": ("cc-join", "cc-cover", "自分は3点を得て"),
     "haigyo": ("hg-collision", "hg-cover", "単独で最も大きい9"),
     "geister": ("gs-capture", "gs-cover", "取らせた相手の勝ち"),
@@ -40,6 +41,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "kingdomino": ("kd-map-art", "rules/kingdomino-surveyor-map.webp", 416, "製品・タイルとは異なるオリジナル挿絵。"),
             "carcassonne": ("cc-cover", "rules/carcassonne-walled-hills.webp", 488, "製品・タイルとは異なるオリジナル挿絵。"),
             "lost-cities": ("expedition-plate", "rules/lost-cities-mist-crossing.webp", 408, "製品やカードの絵ではありません。"),
             "haigyo": ("hg-cover", "rules/hagetaka-dusk-ridge.webp", 408, "製品やカードの絵ではありません。"),

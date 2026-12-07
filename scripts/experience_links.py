@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "kingdomino": (
+        "キングドミノ", "今の土地か、次の早い順番かで迷いたい",
+        "番号が小さければ次の土地を早く選べます。大きい土地を取るだけでなく、同じ地形をつなげて王冠を活かす2〜4人の配置ゲーム。国内版メーカー目安15分です。",
+        "https://tendaysgames.shop/?pid=128960191",
+    ),
     "carcassonne": (
         "カルカソンヌ", "一枚ずつ地図を広げ、誰かの道が完成する瞬間を楽しみたい",
         "自分が置いた一枚で相手の道が完成することも。街を完成させる得点と、早めにコマを回収して置き直す判断が楽しい、2〜5人・約35分の配置ゲームです。",
@@ -108,8 +113,8 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne")),
-    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino")),
+    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
@@ -159,6 +164,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "kingdomino":
+            related.insert(0, link(u, e, guide_path(key) + "#kd-score", "同じ森でも、斜めでつながらないと何点？"))
         if key == "carcassonne":
             related.insert(0, link(u, e, guide_path(key) + "#cc-join", "相手の一枚で自分の道が完成する例を見る"))
         if key == "haigyo":
