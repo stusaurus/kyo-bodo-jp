@@ -55,4 +55,4 @@
 .bd-example-key span{display:inline-block;width:24px;border-top:2px dashed #2d7166;margin-right:5px;vertical-align:middle}
 
 .bd-mast{--bd-mast-pad:clamp(23px,6vw,76px);padding-bottom:0;overflow:hidden}
-.bd-guide .bd-cutaway{width:calc(100% + 2 * var(--bd-mast-pad));max-width:none;margin:16px calc(-1 * var(--bd-mast-pad)) 0;border-top:1px solid #9c8560}
+.bd-guide .bd-cutaway{display:block;height:auto;aspect-ratio:1120/408;width:calc(100% + 2 * var(--bd-mast-pad));max-width:none;margin:16px calc(-1 * var(--bd-mast-pad)) 0;border-top:1px solid #9c8560}

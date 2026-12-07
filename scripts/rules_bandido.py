@@ -69,17 +69,7 @@ def render_bandido_rules(shell, u, asset):
  <h1>バンディドの遊び方</h1>
  <p class="bd-lead">全員で通路をつなぎ、開いている出口をなくす。<br>カードを足すほど出口が増えることもある、脱走阻止の協力ゲームです。</p>
  <p class="bd-meta">1〜4人・約15分・6歳から ／ 日本向け基本版の解説</p>
- <svg class="bd-cutaway" viewBox="0 0 620 158" role="img" aria-label="地層をくぐる地下通路のイメージ。遊び方の図ではなく、このページのために描いた断面。">
-  <defs><linearGradient id="bd-geode" x2="0" y2="1"><stop stop-color="#345d5e"/><stop offset="1" stop-color="#101e29"/></linearGradient><pattern id="bd-strata" width="29" height="16" patternUnits="userSpaceOnUse"><path d="M0 8h13l4-4h12M0 15h9" fill="none" stroke="#80ada4" stroke-opacity=".18"/></pattern></defs>
-  <rect width="620" height="158" fill="url(#bd-geode)"/><rect width="620" height="158" fill="url(#bd-strata)"/>
-  <path d="M0 18q45-10 105 0t116 6 128-10 138 7 133-8v30q-71 14-132 0t-115 4-104-3-132 10T0 42Z" fill="#d5b585" opacity=".67"/>
-  <path d="M0 49q72 17 138 5t141 0 133-4 115 2 93-2m-620 70q63 15 119 0t132 6 143-2 98 10 128 1" fill="none" stroke="#9d9b7a" stroke-width="2" opacity=".66"/>
-  <path d="M125 31v45q0 14 15 14h114q12 0 19-9l15-19q9-8 21-8h102m-157 36 24 27q10 11 23 11h79q12 0 22-10l41-44q11-12 29-12h40" fill="none" stroke="#102f38" stroke-width="20" stroke-linejoin="round"/>
-  <path d="M125 31v45q0 14 15 14h114q12 0 19-9l15-19q9-8 21-8h102m-157 36 24 27q10 11 23 11h79q12 0 22-10l41-44q11-12 29-12h40" fill="none" stroke="#ecd2a0" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="2 6"/>
-  <circle cx="411" cy="54" r="8" fill="#162d34" stroke="#eccf99" stroke-width="2.5"/><circle cx="512" cy="62" r="8" fill="#162d34" stroke="#eccf99" stroke-width="2.5"/>
-  <path d="M103 24h44m-40 5h35m-31 10h27m-27 8h27m-27 8h27M559 14v132" stroke="#edd09b" stroke-width="2"/>
-  <path d="M550 22h17m-17 19h13m-13 19h17m-17 19h13m-13 19h17m-17 19h13m-13 19h17" stroke="#edd09b" stroke-width="2"/>
- </svg>
+ <img class="bd-cutaway" src="{asset('rules/bandido-shale-tableau.webp')}" width="1120" height="408" decoding="async" alt="層になった地面の下を分岐する地下通路に、灯りが点々と続く。ページのために描いたイメージで、盤面の図ではありません。">
 </header>
 <nav class="bd-toc" aria-label="このページの目次"><a href="#setup">準備</a><a href="#turn">手番</a><a href="#example">図で見る一手</a><a href="#finish">勝敗</a><a href="#pitfalls">よくある間違い</a></nav>
 <section class="bd-section" id="setup"><p class="bd-number">01 / 準備</p><h2>中央にスタートカード。<br>手札は1人3枚。</h2>
@@ -161,7 +151,7 @@ def render_bandido_rules(shell, u, asset):
  <figure class="bd-mismatch">{mismatch}<figcaption>通路同士がぴったり合わない例。このままでは置けません。</figcaption></figure>
  <dl><dt>近くに置けば、通路がつながったことになる？</dt><dd>いいえ。道の端と端がぴったり合う必要があります。となり合う通路を壁で切らないよう確認します。</dd><dt>分岐が増える手はルール違反？</dt><dd>正しくつながれば置けます。ただし、その後に閉めにくい端を作らないか見ておきましょう。</dd><dt>全員で手札を広げて考えてよい？</dt><dd>相談はできますが、手札は見せません。机の上に出た通路を見ながら、どちらの出口を優先するか話せます。</dd></dl>
 </section>
-<footer class="bd-sources"><p>独自の模式図のみを使用しています。実際のカード、配置例、公式イラストを掲載したものではありません。版ごとの表記は同梱の説明書をご確認ください。</p><ul><li><a href="https://helvetiq.com/media/hexaattachment/products/attachments/bandido_rules_WEB.pdf">Helvetiq：公式説明書（PDF・英語ほか）</a></li><li><a href="https://suppe.sugorokuya.jp/items/190126">すごろくや：日本向け版の作品情報</a></li><li><a href="https://item.rakuten.co.jp/boardgame-sugorokuya/hq0001rkt/">すごろくや：日本向け版の遊び方・終了条件</a></li></ul></footer>
+<footer class="bd-sources"><p>巻頭のイメージ画と以降の模式図は、このページのために制作したものです。実際のカード、配置例、公式イラストを掲載したものではありません。版ごとの表記は同梱の説明書をご確認ください。</p><ul><li><a href="https://helvetiq.com/media/hexaattachment/products/attachments/bandido_rules_WEB.pdf">Helvetiq：公式説明書（PDF・英語ほか）</a></li><li><a href="https://suppe.sugorokuya.jp/items/190126">すごろくや：日本向け版の作品情報</a></li><li><a href="https://item.rakuten.co.jp/boardgame-sugorokuya/hq0001rkt/">すごろくや：日本向け版の遊び方・終了条件</a></li></ul></footer>
 </article>''',
         RULES_BANDIDO_PATH,
         extra=f'<link rel="stylesheet" href="{asset("rules-bandido.css")}">',

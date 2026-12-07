@@ -37,6 +37,12 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert site.u(f"games/{game}/") in html
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
+        if game == "bandido":
+            # One named, locally authored editorial cover; other raster images still prohibited.
+            pattern = (r'<img class="bd-cutaway" src="' + re.escape(site.asset("rules/bandido-shale-tableau.webp"))
+                       + r'" width="1120" height="408" decoding="async" alt="[^"]+盤面の図ではありません。">')
+            article, count = re.subn(pattern, "", article)
+            assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
         assert len(re.findall(r"<h1(?:\s[^>]*)?>", html)) == 1
         assert f'href="{site.u(path)}"' in site.game_page(site.BY_ID[game])
