@@ -6,6 +6,11 @@ TITLE = {
         "布を選ぶたび時間が進む。今の穴に合う布を取るか、次の手番を早めるかを考える2人対戦です。",
         "https://hobbyjapan.games/patchwork/",
     ),
+    "quarto": (
+        "クアルト", "置く手より、相手に渡す駒を読みたい",
+        "背の高い駒が三つ並ぶと、次に高い駒を渡すことが危険になります。自分で置く駒を選べない2人専用の4目並べです。",
+        "https://www.cast-japan.com/common/pdf/2016PLAY_final.pdf#page=14",
+    ),
     "lost-cities": (
         "ロストシティ", "見送るか踏み出すか、読み合いたい",
         "遠征のカードは昇順。先に大きな数字を置くと小さな数字が使えなくなるので、始める時機を読む2人対戦です。",
@@ -68,8 +73,8 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
@@ -136,6 +141,8 @@ def cards(keys, u, e, scene=False):
             related.insert(0, link(u, e, guide_path(key) + "#cy-fox", "同じ最大値が二つ。キツネで消える札を見る"))
         if key == "onsoku-hanten":
             related.insert(0, link(u, e, guide_path(key) + "#os-service", "「チャー」のあと、どの声が続く？"))
+        if key == "quarto":
+            related.insert(0, link(u, e, guide_path(key) + "#qt-handoff", "どの駒を渡すと、相手に4目が揃う？"))
         if key == "nanjamonja":
             related.insert(0, link(u, e, guide_path(key) + "#nm-example", "名前を思い出せたら、何枚取れる？"))
         if key == "ito":

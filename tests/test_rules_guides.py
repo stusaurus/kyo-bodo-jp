@@ -15,6 +15,7 @@ EXPECTED = {
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
+    "quarto": ("qt-handoff", "qt-art", "渡す駒で、右端の結果が変わる"),
     "onsoku-hanten": ("os-service", "os-wok", "「チャー」のあと、出せる一声は？"),
     "nanjamonja": ("nm-example", "nm-print", "全部で3枚、最後の1枚だけじゃない"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
@@ -147,3 +148,14 @@ def test_onsoku_sequence_cancel_and_advancement():
     assert [html.index(word) for word in words] == sorted(html.index(word) for word in words)
     queue = html.split('id="os-service"', 1)[1].split("</section>", 1)[0]
     assert not any(mark in queue for mark in ("<input", "<canvas", "<button", "<script"))
+
+
+def test_quarto_classic_handoff_and_callout():
+    html = site.RULES_RENDERERS["quarto"](site.shell, site.u, site.asset)
+    for t in ("2人 · 約15分 · 6歳から", "4×4", "16個", "最初の人は駒を置かず", "一つでも共通",
+              "高い駒が4個", "この列では揃わない", "その場で相手が揃った列", "引き分け",
+              "INS-RULE_QUARTO-CLASSIC", "GC001"):
+        assert t in html
+    example = html.split('id="qt-handoff"', 1)[1].split("</section>", 1)[0]
+    assert example.count("<svg") == 1 and 'role="img"' in example
+    assert not any(control in example for control in ("<button", "<input", "<canvas", "<script"))
