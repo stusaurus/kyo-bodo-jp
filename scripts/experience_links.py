@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "king-of-tokyo-new": (
+        "新・キング・オブ・トーキョー", "ダイスを振り直して狙いを変え、街であと一周粘るか決めたい",
+        "街に入れば1点、次の手番をそこで迎えれば2点。ただし街の外からの攻撃は街に集まり、中ではハートの目で回復できません。対戦・脱落あり。2〜6人、約30分。",
+        "https://hobbyjapan.games/shin_kot/",
+    ),
     "dixit": (
         "ディクシット", "同じ絵でも頭に浮かぶ言葉が違う、その瞬間を楽しみたい",
         "語り手のヒントに似た絵をほかの人も混ぜます。全員が当てても語り手は0点。絵を見て想像を広げる、2021年日本語版は3〜8人・約30分です。",
@@ -133,9 +138,9 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor")),
-    "friends": ("友達と遊ぶ", "", ("dixit",)),
-    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new")),
+    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
@@ -185,6 +190,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "king-of-tokyo-new":
+            related.insert(0, link(u, e, guide_path(key) + "#kt-swap", "街の内と外。同じ攻撃の目が誰に届く？"))
         if key == "dixit":
             related.insert(0, link(u, e, guide_path(key) + "#dx-score", "正解したのに、さらに2点入るのはなぜ？"))
         if key == "splendor":

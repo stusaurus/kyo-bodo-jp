@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "king-of-tokyo-new": ("kt-swap", "kt-signal-art", "この手番で4点"),
     "dixit": ("dx-score", "dx-hero", "3＋2＝5点"),
     "splendor": ("sl-ledger-example", "sl-art", "青2・白1の定価 → 青1・白1を支払う。"),
     "azul": ("az-cross", "az-art", "横3枚 ＋ 縦2枚 ＝ 5点。"),
@@ -45,6 +46,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "king-of-tokyo-new": ("kt-signal-art", "rules/tokyo-after-dark-signal.webp", 500, "製品の絵ではありません。"),
             "dixit": ("dx-hero", "rules/dixit-thread-of-night.webp", 420, "製品やカードの絵ではありません。"),
             "splendor": ("sl-art", "rules/splendor-gem-ledger.webp", 426, "製品やカードの絵ではありません。"),
             "azul": ("az-art", "rules/azul-glazed-atelier.webp", 438, "製品・タイルとは異なるオリジナル挿絵。"),
@@ -59,7 +61,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
