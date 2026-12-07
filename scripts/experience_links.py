@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "dixit": (
+        "ディクシット", "同じ絵でも頭に浮かぶ言葉が違う、その瞬間を楽しみたい",
+        "語り手のヒントに似た絵をほかの人も混ぜます。全員が当てても語り手は0点。絵を見て想像を広げる、2021年日本語版は3〜8人・約30分です。",
+        "https://hobbyjapan.games/dixit/",
+    ),
     "splendor": (
         "宝石の煌き", "早めに買い物を楽にするか、いま威信を取るかを考えたい",
         "支払うチップは場に返りますが、買ったカードの色ボーナスは残ります。次の仕入れの値引きと、相手に市場のカードを取られる前の一手を考えるゲーム。国内改訂版は2〜4人・約30分・10歳以上。",
@@ -129,7 +134,8 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor")),
-    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino")),
+    "friends": ("友達と遊ぶ", "", ("dixit",)),
+    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
@@ -179,6 +185,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "dixit":
+            related.insert(0, link(u, e, guide_path(key) + "#dx-score", "正解したのに、さらに2点入るのはなぜ？"))
         if key == "splendor":
             related.insert(0, link(u, e, guide_path(key) + "#sl-ledger-example", "青2・白1が、青1・白1になる理由"))
         if key == "azul":

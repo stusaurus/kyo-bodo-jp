@@ -38,7 +38,10 @@ from scripts.rules_pig10 import PATH as PIG10_RULES_PATH, render_pig10_rules
 from scripts.rules_onsoku import PATH as ONSOKU_RULES_PATH, render_onsoku_rules
 from scripts.rules_nanjamonja import PATH as NANJA_RULES_PATH, render_nanjamonja_rules
 
+from scripts.rules_dixit import PATH as DIXIT_RULES_PATH, render_dixit_rules
+
 RULES_GUIDES = {
+    "dixit": DIXIT_RULES_PATH,
     **EXPEDITION_GUIDES,
     "patchwork": "guides/rules/patchwork/",
     "bandido": "guides/rules/bandido/",
@@ -66,6 +69,7 @@ RULES_GUIDES = {
     "carcassonne": CARCASSONNE_RULES_PATH,
 }
 RULES_RENDERERS = {
+    "dixit": render_dixit_rules,
     "lost-cities": lost_cities_rules,
     "patchwork": render_patchwork_rules,
     "bandido": render_bandido_rules,
@@ -1275,7 +1279,7 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp"):
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp"):
         (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
