@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "nana-toridori": ("nt-join", "nt-cover-art", "手前の札がなければ、パスした時点で負け"),
     "pig-10": ("p10-ten", "p10-art", "10なら自分、超えたら前の人"),
     "blokus": ("bk-corners", "bk-paper-grid", "同色・角だけ：置ける"),
     "lost-cities": ("example", "expedition-plate", "6を先に出す"),
