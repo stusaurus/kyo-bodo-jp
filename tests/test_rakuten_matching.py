@@ -338,7 +338,7 @@ def test_product_image_missing_fallback_has_valid_accessible_image_role(monkeypa
         assert image_role in html
         assert '<div class="game-hero-art">' + image_role in html
     dynamic = (ROOT / "assets" / "media.js").read_text(encoding="utf-8")
-    assert "stage.setAttribute('role','img')" in dynamic
+    assert "missing.content.firstElementChild.cloneNode(true)" in dynamic
 
 
 def test_verified_qwirkle_japanese_spellings_accept_base_but_not_spinoffs():
@@ -488,3 +488,11 @@ def test_skull_cached_signed_redirect_must_not_disagree_with_verified_item():
         assert not m.match_item(g, {**row, "affiliateUrl": path + "?" + urlencode(fields)})[0]
     safe = [("pc", real), ("m", "https://m.rakuten.co.jp/amiami/i/12952697/")]
     assert m.match_item(g, {**row, "affiliateUrl": path + "?" + urlencode(safe)})[0]
+
+def test_merchant_placeholder_is_omitted_without_dropping_real_photos():
+    from scripts.build_site import published_image_url
+    base = "https://thumbnail.image.rakuten.co.jp/@0_mall/shop/cabinet/"
+    for filename in ("no_photo.jpg", "NO-IMAGE.PNG", "no%5Fphoto.jpeg"):
+        assert published_image_url(base + filename + "?_ex=128x128") == ""
+    real_photo = base + "no_photo_series/product-012.jpg?_ex=128x128"
+    assert published_image_url(real_photo) == real_photo

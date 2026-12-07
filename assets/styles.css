@@ -34,8 +34,8 @@ nav a { padding: 8px 0; min-height: 44px; display: flex; align-items: center; te
 nav a:hover, .text-link:hover { color: var(--orange-dark); }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 16px; min-height: 48px; padding: 12px 22px; border: 1px solid transparent; border-radius: 999px; text-decoration: none; font-size: 14px; font-weight: 800; line-height: 1.5; transition: background .18s, transform .18s; }
 .btn:hover { transform: translateY(-2px); }
-.primary, .rakuten { background: var(--orange); color: #fff; }
-.primary:hover, .rakuten:hover { background: var(--orange-dark); }
+.primary, .rakuten { background: #ab401b; color: #fff; }
+.primary:hover, .rakuten:hover, .rakuten:active { background: #853013; }
 .secondary { color: var(--ink); border-color: var(--line); background: transparent; }
 .secondary:hover { background: var(--white); }
 .large { min-height: 58px; padding: 16px 28px; font-size: 16px; }
@@ -106,9 +106,9 @@ nav a:hover, .text-link:hover { color: var(--orange-dark); }
 .game-card h3, .catalog-body strong { display: block; margin: 0 0 10px; font-size: 20px; line-height: 1.5; font-weight: 800; }
 .game-card p, .catalog-body p { font-size: 12px; color: #525f68; margin: 0 0 12px; }
 .game-card .card-actions .btn { padding: 10px 17px; font-size: 12px; min-height: 44px; }
-.game-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #9c8672; }
-.placeholder-dice { width: 64px; height: 64px; }
-.placeholder-caption { font-size: 10px; color: var(--muted); }
+.game-placeholder { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; color: #49596a; flex-direction: column; gap: 6px; text-align: center; font-size: 12px; line-height: 1.5; }
+.game-placeholder::before { content: ""; width: 32px; height: 32px; flex: none; background: url("shelf-mark.svg") center/contain no-repeat; }
+
 .catalog-card { display: block; text-decoration: none; }
 .catalog-card:hover .catalog-body strong { color: var(--orange-dark); }
 .catalog-meta { font-size: 11px; color: var(--muted); }
@@ -601,3 +601,72 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
 
 .journal-body .mechanism-entry p { font-size: 16px; line-height: 1.85; color: var(--ink); }
 .journal-body .mechanism-entry h3 { font-size: 20px; line-height: 1.5; }
+
+/* The shelf and the detail spread share the same play excerpt as Today's Picks. */
+.shelf-switch {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  padding: 4px 14px; border: 1px solid #b9c3c6; border-radius: 8px;
+  background: #fffdf7; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.shelf-switch + .filter-count { margin: 12px 0 24px; }
+.shelf-switch input { width: 18px; height: 18px; accent-color: var(--ink); margin: 0; }
+.shelf-switch:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
+.shelf-switch:has(input:checked) { background: var(--ink); color: white; }
+.shelf-move, .shelf-switch:has(input:checked) ~ .games-catalog .shelf-appeal { display: none; }
+.shelf-switch:has(input:checked) ~ .games-catalog .shelf-move { display: block; }
+.shelf-move b, .table-note strong { display: block; font-size: 12px; color: #784119; letter-spacing: .06em; }
+.catalog-body .shelf-move, .catalog-body .shelf-appeal { font-size: 14px; line-height: 1.7; }
+.catalog-card:is(:hover, :focus-visible) .catalog-arrow { text-decoration: underline; text-underline-offset: .2em; }
+
+.game-hero-art {
+  gap: 18px; padding: clamp(18px, 3vw, 36px); min-height: 0; border: 1px solid #d7c9ac;
+  border-radius: 20px; background-color: #f9f2df;
+  background-image: linear-gradient(90deg, #d6c9a838 1px, transparent 1px),
+                    linear-gradient(#d6c9a838 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+.game-hero-art > img { height: clamp(145px, 19vw, 225px); }
+.game-hero-art > .game-placeholder {
+  flex-direction: row; justify-content: flex-start; height: auto; font-weight: 700;
+}
+.table-note {
+  width: 100%; padding: 16px 18px 8px; background: #fffdf7;
+  border-left: 4px solid #d2912a; border-radius: 0 10px 10px 0;
+}
+.table-note p { margin: 5px 0 2px; font-size: clamp(17px, 2vw, 24px); font-weight: 700; line-height: 1.6; }
+.table-note a, .mechanism-entry a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  color: #234c6c; font-weight: 700; text-underline-offset: 4px;
+}
+.table-note a { font-size: 14px; }
+.product-panel { background: #fffdf7; border: 1px solid #d5c6aa; border-top: 4px solid #ba7228; }
+.product-panel .small, .product-availability, .game-hero-purchase p { color: #4c5863; font-size: 13px; }
+.detail-story .howto { padding-inline-start: 2.1em; }
+.detail-story .howto li { padding: 8px 0 8px 6px; border-bottom: 1px solid var(--line); }
+.detail-story .howto li::marker { color: #744018; font-weight: bold; }
+@media (max-width:760px) {
+  .game-hero-card { gap: 18px; }
+  .game-hero-purchase p { font-size: 12px; }
+  .detail-story > p, .detail-story .howto, .decision-box p { font-size: 14px; }
+  .catalog-body .shelf-move, .catalog-body .shelf-appeal { font-size: 13px; }
+}
+
+/* Keep the outbound arrow legible with Japanese font sets that omit the glyph. */
+.btn.rakuten > span[aria-hidden="true"] {
+  width: 11px; height: 11px; position: relative; font-size: 0;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+}
+.btn.rakuten > span[aria-hidden="true"]::after {
+  content: ""; position: absolute; width: 13px; height: 2px; background: currentColor;
+  right: -1px; top: -1px; transform: rotate(-45deg); transform-origin: right center;
+}
+@media (max-width:360px) {
+  .games-catalog { grid-template-columns: 1fr; gap: 16px; }
+  .games-catalog .catalog-card {
+    display: grid; grid-template-columns: 78px minmax(0,1fr); align-items: center;
+    gap: 14px; padding-block: 12px; border-top: 1px solid var(--line);
+  }
+  .games-catalog .catalog-media { height: 96px; padding: 8px; }
+  .games-catalog .catalog-body { padding: 0; }
+  .games-catalog .catalog-meta, .games-catalog .catalog-arrow { font-size: 12px; }
+}

@@ -75,7 +75,7 @@
   if(!root||!controls||!savedRoot)return;
   var B=(window.KYO_BODO_CONFIG||{}).basePath||"/kyo-bodo-jp/";
   var now=new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Tokyo"}));
-  var placeholder='<div class="game-placeholder" aria-label="商品画像は未取得"><svg class="placeholder-dice" viewBox="0 0 80 80" fill="none" aria-hidden="true"><rect x="15" y="15" width="50" height="50" rx="13" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="28" cy="28" r="3"/><circle cx="52" cy="28" r="3"/><circle cx="40" cy="40" r="3"/><circle cx="28" cy="52" r="3"/><circle cx="52" cy="52" r="3"/></g></svg></div>';
+  var placeholder=document.getElementById('missing-package').innerHTML;
   var games=[],byId={},links={},saved=[],mode="all",remember=false,previousChoice=null;
   function storageGet(key) {try{return localStorage.getItem(key)}catch(_){return null}}
   function storageSet(key,value) {try{localStorage.setItem(key,value)}catch(_){}}
