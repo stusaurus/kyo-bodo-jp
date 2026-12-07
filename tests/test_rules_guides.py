@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "splendor": ("sl-ledger-example", "sl-art", "青2・白1の定価 → 青1・白1を支払う。"),
     "azul": ("az-cross", "az-art", "横3枚 ＋ 縦2枚 ＝ 5点。"),
     "cascadia": ("cas-corridor", "cas-panorama", "つながった森3枚 ＋ 離れた森1枚 → 最長の森は3点。"),
     "kingdomino": ("kd-score", "kd-map-art", "つながった森4マス × 王冠2個 ＝ 8点"),
@@ -43,6 +44,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "splendor": ("sl-art", "rules/splendor-gem-ledger.webp", 426, "製品やカードの絵ではありません。"),
             "azul": ("az-art", "rules/azul-glazed-atelier.webp", 438, "製品・タイルとは異なるオリジナル挿絵。"),
             "cascadia": ("cas-panorama", "rules/cascadia-watershed.webp", 475, "製品・タイルとは異なるオリジナル挿絵。"),
             "kingdomino": ("kd-map-art", "rules/kingdomino-surveyor-map.webp", 416, "製品・タイルとは異なるオリジナル挿絵。"),

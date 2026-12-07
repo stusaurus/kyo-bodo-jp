@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "splendor": (
+        "宝石の煌き", "早めに買い物を楽にするか、いま威信を取るかを考えたい",
+        "支払うチップは場に返りますが、買ったカードの色ボーナスは残ります。次の仕入れの値引きと、相手に市場のカードを取られる前の一手を考えるゲーム。国内改訂版は2〜4人・約30分・10歳以上。",
+        "https://hobbyjapan.games/splendor/",
+    ),
     "azul": (
         "アズール", "きれいに並べるだけでなく、取る数でもじっくり悩みたい",
         "欲しい色でも、同じ場所の分は全部取ります。壁で横と縦をつなぐ得点と、取りすぎた床の失点を見比べる、2〜4人・約30〜45分のタイル配置。",
@@ -123,13 +128,13 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor")),
     "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
-    "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido", "geister", "cascadia", "azul")),
+    "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
 }
 
 
@@ -174,6 +179,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "splendor":
+            related.insert(0, link(u, e, guide_path(key) + "#sl-ledger-example", "青2・白1が、青1・白1になる理由"))
         if key == "azul":
             related.insert(0, link(u, e, guide_path(key) + "#az-cross", "交差するタイル1枚で、なぜ5点？"))
         if key == "cascadia":
