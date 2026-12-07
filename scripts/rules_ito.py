@@ -46,7 +46,7 @@ CSS = """
 .ito-thread b{font-weight:800}.ito-number{font-size:.77rem;color:#694839;font-weight:750;white-space:nowrap}
 .ito-consequence{border-left:3px solid #9d4554;padding:8px 10px;background:#fcefe4;margin:12px 0 0}.ito-consequence h3{font-size:1rem}
 .ito-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0!important;padding:0;list-style:none}.ito-stage li{padding:8px;color:#fff0c9;background:#363751;border-radius:5px;font-size:.84rem}.ito-stage b{display:block;color:#f7c08f}
-.ito-footer{border-top:1px solid #bd917d;padding-top:12px;margin-top:25px;font-size:.88rem}.ito-footer p+p{margin-top:.55em}
+.ito-momo{margin-top:22px;padding:clamp(12px,3vw,24px);background:#efe2bf;border:1px solid #b9946c;border-radius:3px 22px 3px 22px}.ito-momo h2{text-wrap:balance}.ito-momo figcaption{margin-top:11px;font-size:.88rem}.ito-momo ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;padding:0;list-style:none}.ito-momo li{display:grid;grid-template-rows:auto 30px auto;gap:3px;align-content:start;border-top:3px solid #a55563;padding-top:8px}.ito-momo li:nth-child(2){border-top-style:dashed;background:#faedcb;padding-inline:7px}.ito-momo li small{font-size:.75rem;line-height:1.35}.ito-momo li b{line-height:1.35}.ito-momo svg{width:30px;height:30px;display:block}.ito-momo .text-link{display:inline-flex;align-items:center;min-height:44px}.ito-footer{border-top:1px solid #bd917d;padding-top:12px;margin-top:25px;font-size:.88rem}.ito-footer p+p{margin-top:.55em}
 @media(max-width:650px){.ito-rail{grid-template-columns:1fr;gap:0}.ito-mast{grid-template-columns:1fr}.ito-collage{height:148px}.ito-mast-copy{padding-bottom:0}.ito-rail .ito-section+.ito-section{margin-top:10px}}
 """
 
@@ -57,7 +57,7 @@ def render_ito_rules(shell, u, asset):
 <article class="ito-guide" aria-labelledby="ito-title">
 <header class="ito-mast"><div class="ito-mast-copy"><span class="ito-kicker">ITO / 2019年版・クモノイト</span><h1 id="ito-title">itoの遊び方</h1>
 <p>数字は言わない。ことばをつないで、みんなで小さい順を探る。</p></div>{ART}</header>
-<nav class="ito-jump" aria-label="このガイドの目次"><a href="#ito-setup">準備</a><a href="#ito-turn">話し方</a><a href="#ito-example">会話の例</a><a href="#ito-end">勝敗</a></nav>
+<nav class="ito-jump" aria-label="このガイドの目次"><a href="#ito-setup">準備</a><a href="#ito-turn">話し方</a><a href="#ito-example">会話の例</a><a href="#ito-end">勝敗</a><a href="#ito-momo">最終ステージの目安</a></nav>
 <div class="ito-rail">
 <section id="ito-setup" class="ito-section"><span class="ito-kicker">01 / 自分だけに見える数字</span><h2>まずは1人1枚</h2>
 <p>1〜100の札を混ぜ、各自に1枚ずつ配ります。自分の数字は他の人に見せません。全員で共有するライフは3。箱のふたにクモノシートを敷き、札を出す場所にします。</p></section>
@@ -75,6 +75,16 @@ def render_ito_rules(shell, u, asset):
 <p>ライフが残ったまま全員の手札がなくなれば、そのステージはクリア。次のステージでは札を集めて混ぜ直し、別のお題で再スタートします。</p>
 <ol class="ito-stage"><li><b>第1ステージ</b>各自1枚</li><li><b>第2ステージ</b>各自2枚</li><li><b>第3ステージ</b>各自3枚</li></ol>
 <p>次に進むときにライフを1つ戻せます（上限3、2人では回復なし）。最終ステージでは「モモちゃん」の札を1枚、表にして場の脇に置きます。全員で言葉を決め、出す順番を考える目安にします。3つともクリアなら全員の勝ち。ライフが0になれば全員の負けです。</p>
+</section>
+<section class="ito-section ito-momo" id="ito-momo" aria-labelledby="ito-momo-title">
+<span class="ito-kicker">05 / 全員に見える目印</span><h2 id="ito-momo-title">みんなで重さの目安を決める</h2>
+<p>最終ステージの例。モモちゃんに使う数字は、場の脇で表にします。たとえば公開された50を、相談して「水筒くらい」に決めると、手札のたとえを比べる目安になります。</p>
+<figure><ol aria-label="水筒を目安に重さを比べる例">
+<li><small>公開の目安より軽い</small><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M5 23C3 14 13 7 27 6c-1 13-9 20-21 18m0 3L22 11" fill="#b2b07a" stroke="#384d35" stroke-width="2"/></svg><b>木の葉</b></li>
+<li><small>全員に見える目安</small><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M11 4h10v5l2 3v14q0 3-3 3h-8q-3 0-3-3V12l2-3zm0 10h12" fill="#d29482" stroke="#6c3e49" stroke-width="2"/></svg><b>水筒：50</b></li>
+<li><small>公開の目安より重い</small><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M6 12h20v15H6zM12 12V7h8v5m-9 0v15m10-15v15" fill="#cfac80" stroke="#684732" stroke-width="2"/></svg><b>旅行かばん</b></li>
+</ol><figcaption>中央は<strong>出す順番に入れない目安</strong>。出すのは参加者の手札だけで、プレイヤーは手札の数字を言いません。イラストとお題は説明用の例です。</figcaption></figure>
+<a class="text-link" href="{u('scenes/cooperative/')}#experience-ito">相談しながら遊べる協力ゲームを比べる</a>
 </section>
 <footer class="ito-footer"><p><a href="{u('games/ito/')}">itoの商品情報に戻る</a></p>
 <p>対象は2019年発売の『ito』の協力ルール。『アカイイト』やレインボー・クラシックのルールは含みません。<a href="{OFFICIAL}">アークライトの公式ルールを見る</a></p></footer>

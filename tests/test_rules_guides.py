@@ -115,3 +115,13 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+
+def test_ito_momo_is_a_public_reference_not_a_card_to_play():
+    html = site.RULES_RENDERERS["ito"](site.shell, site.u, site.asset)
+    part = html.split('id="ito-momo"', 1)[1].split("</section>", 1)[0]
+    for text in ("水筒：50", "全員に見える目安", "出す順番に入れない目安",
+                 "手札の数字を言いません", "scenes/cooperative/#experience-ito"):
+        assert text in part
+    assert part.count("<svg") == 3
+    assert all(markup not in part for markup in ("<button", "<canvas", "<script"))
