@@ -15,6 +15,7 @@ EXPECTED = {
     "the-mind": ("mind-example", "mind-portrait", "飛ばした札が複数でも"),
     "lama": ("lama-score", "lama-scene", "5 ＋ 10 ＝ 15失点"),
     "the-game": ("tg-example", "tg-meridian", "43から33へ"),
+    "onsoku-hanten": ("os-service", "os-wok", "「チャー」のあと、出せる一声は？"),
     "nanjamonja": ("nm-example", "nm-print", "全部で3枚、最後の1枚だけじゃない"),
     "coyote": ("cy-example", "cy-dusk", "直前の数字が合計と同じなら"),
 }
@@ -134,3 +135,15 @@ def test_standard_nanjamonja_names_and_awards_the_entire_public_pile():
                  "いちばん多い人が勝ち", "実際の商品カードやキャラクターではありません",
                  "suppe.sugorokuya.jp/items/160021", "suppe.sugorokuya.jp/items/160022"):
         assert fact in html
+
+
+def test_onsoku_sequence_cancel_and_advancement():
+    html = site.RULES_RENDERERS["onsoku-hanten"](site.shell, site.u, site.asset)
+    for fact in ("2〜6人", "約15分", "6歳から", "ちゅうもーん", "料理が完成する前",
+                 "チャーハンが完成", "実際のカードや商品内容ではありません", "誰も出せなくなった",
+                 "最後に残った1人が優勝", "suppe.sugorokuya.jp/items/220112", "4571345800946"):
+        assert fact in html
+    words = ['>チャー</b>', '>ハン</b>', '>ミソ</b>']
+    assert [html.index(word) for word in words] == sorted(html.index(word) for word in words)
+    queue = html.split('id="os-service"', 1)[1].split("</section>", 1)[0]
+    assert not any(mark in queue for mark in ("<input", "<canvas", "<button", "<script"))

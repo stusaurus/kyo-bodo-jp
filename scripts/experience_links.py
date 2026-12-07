@@ -51,6 +51,11 @@ TITLE = {
         "場が6で出せる札がない。次に賭けて1枚引くか、残った札の失点だけで降りるか。通常日本語版は2〜6人、20分です。",
         "https://www.mobius-games.co.jp/Amigo/LAMA.html",
     ),
+    "onsoku-hanten": (
+        "音速飯店", "声をそろえるより、早い一声で割り込みたい",
+        "順番はなく、始まった料理の続きを誰でも出せます。『チャー』に誰かが『ハン』を続けたら完成。札の名前が飛び交う早出し勝負です。",
+        "https://sugorokuya.jp/p/onsoku-hanten",
+    ),
     "nanjamonja": (
         "ナンジャモンジャ", "みんなで変な名前を付けて、思い出せるか笑いたい",
         "初めての絵には好きな名前を付けます。同じ絵が戻ってきたら、めくった人に限らず、先に正しい名前を呼んだ人が場の山を取ります。1箱で15分です。",
@@ -64,8 +69,8 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja")),
-    "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja",)),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten")),
+    "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("patchwork", "bandido")),
@@ -129,6 +134,8 @@ def cards(keys, u, e, scene=False):
             related.insert(0, link(u, e, guide_path(key) + "#lama-stop", "場が6。引くか、5失点で降りるかを見る"))
         if key == "coyote":
             related.insert(0, link(u, e, guide_path(key) + "#cy-fox", "同じ最大値が二つ。キツネで消える札を見る"))
+        if key == "onsoku-hanten":
+            related.insert(0, link(u, e, guide_path(key) + "#os-service", "「チャー」のあと、どの声が続く？"))
         if key == "nanjamonja":
             related.insert(0, link(u, e, guide_path(key) + "#nm-example", "名前を思い出せたら、何枚取れる？"))
         if key == "ito":

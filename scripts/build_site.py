@@ -23,6 +23,7 @@ from scripts.rules_the_mind import PATH as MIND_RULES_PATH, render_the_mind_rule
 from scripts.rules_lama import PATH as LAMA_RULES_PATH, render_lama_rules
 from scripts.rules_the_game import PATH as THE_GAME_RULES_PATH, render_the_game_rules
 from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
+from scripts.rules_onsoku import PATH as ONSOKU_RULES_PATH, render_onsoku_rules
 from scripts.rules_nanjamonja import PATH as NANJA_RULES_PATH, render_nanjamonja_rules
 
 RULES_GUIDES = {
@@ -38,6 +39,7 @@ RULES_GUIDES = {
     "the-game": THE_GAME_RULES_PATH,
     "coyote": COYOTE_RULES_PATH,
     "nanjamonja": NANJA_RULES_PATH,
+    "onsoku-hanten": ONSOKU_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -52,6 +54,7 @@ RULES_RENDERERS = {
     "the-game": render_the_game_rules,
     "coyote": render_coyote_rules,
     "nanjamonja": render_nanjamonja_rules,
+    "onsoku-hanten": render_onsoku_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
