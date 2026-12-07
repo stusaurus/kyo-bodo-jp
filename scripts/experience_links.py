@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "codenames": (
+        "コードネーム", "ひとことに複数の意味を託して、仲間の連想を待ちたい",
+        "ヒントは一語と数。味方だけに通じる言い方を探し、仲間は何枚目で止めるかを相談します。2025年新版の標準は4人以上の対抗戦・約15分です。",
+        "https://hobbyjapan.games/codename/",
+    ),
     "king-of-tokyo-new": (
         "新・キング・オブ・トーキョー", "ダイスを振り直して狙いを変え、街であと一周粘るか決めたい",
         "街に入れば1点、次の手番をそこで迎えれば2点。ただし街の外からの攻撃は街に集まり、中ではハートの目で回復できません。対戦・脱落あり。2〜6人、約30分。",
@@ -139,8 +144,9 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
-    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new")),
+    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames")),
     "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new")),
+    "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
@@ -190,6 +196,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "codenames":
+            related.insert(0, link(u, e, guide_path(key) + "#cn-example", "「惑星・2」で、望遠鏡を選ばない理由を図で見る"))
         if key == "king-of-tokyo-new":
             related.insert(0, link(u, e, guide_path(key) + "#kt-swap", "街の内と外。同じ攻撃の目が誰に届く？"))
         if key == "dixit":
