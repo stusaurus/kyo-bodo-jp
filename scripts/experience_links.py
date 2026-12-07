@@ -6,6 +6,11 @@ TITLE = {
         "布を選ぶたび時間が進む。今の穴に合う布を取るか、次の手番を早めるかを考える2人対戦です。",
         "https://hobbyjapan.games/patchwork/",
     ),
+    "blokus": (
+        "ブロックス", "相手と接しながら、角から陣地を広げたい",
+        "同色は角でつなぎ、別色なら辺で接しても構いません。置ける場所が減っていく中、次に伸ばせる角を残す陣取りです。",
+        "https://mattel.co.jp/toys/mattel_games/mattel_games-11132/",
+    ),
     "quarto": (
         "クアルト", "置く手より、相手に渡す駒を読みたい",
         "背の高い駒が三つ並ぶと、次に高い駒を渡すことが危険になります。自分で置く駒を選べない2人専用の4目並べです。",
@@ -73,7 +78,8 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus")),
+    "family": ("家族で遊ぶ", "", ("blokus",)),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
@@ -141,6 +147,8 @@ def cards(keys, u, e, scene=False):
             related.insert(0, link(u, e, guide_path(key) + "#cy-fox", "同じ最大値が二つ。キツネで消える札を見る"))
         if key == "onsoku-hanten":
             related.insert(0, link(u, e, guide_path(key) + "#os-service", "「チャー」のあと、どの声が続く？"))
+        if key == "blokus":
+            related.insert(0, link(u, e, guide_path(key) + "#bk-corners", "角はつながる。辺で接する場合を図で比べる"))
         if key == "quarto":
             related.insert(0, link(u, e, guide_path(key) + "#qt-handoff", "どの駒を渡すと、相手に4目が揃う？"))
         if key == "nanjamonja":
