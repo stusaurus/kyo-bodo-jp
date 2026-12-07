@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "carcassonne": (
+        "カルカソンヌ", "一枚ずつ地図を広げ、誰かの道が完成する瞬間を楽しみたい",
+        "自分が置いた一枚で相手の道が完成することも。街を完成させる得点と、早めにコマを回収して置き直す判断が楽しい、2〜5人・約35分の配置ゲームです。",
+        "https://www.mobius-games.co.jp/HansimGluck/Carcassonne21.html",
+    ),
     "haigyo": (
         "ハゲタカのえじき", "全員でめくって、同じ数字が消える瞬間を楽しみたい",
         "高い札も同じ数字が出れば候補から外れます。プラスは残った最大、マイナスは残った最小。家族や友人と一斉に札を開く、2〜6人・約20分の読み合いです。",
@@ -103,8 +108,8 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister")),
-    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne")),
+    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
@@ -154,6 +159,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "carcassonne":
+            related.insert(0, link(u, e, guide_path(key) + "#cc-join", "相手の一枚で自分の道が完成する例を見る"))
         if key == "haigyo":
             related.insert(0, link(u, e, guide_path(key) + "#hg-collision", "13が重なると、＋点は誰が取る？"))
         if key == "lost-cities":
