@@ -608,6 +608,7 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   padding: 4px 14px; border: 1px solid #b9c3c6; border-radius: 8px;
   background: #fffdf7; font-size: 14px; font-weight: 700; cursor: pointer;
 }
+.shelf-switch + .filter-count { margin: 12px 0 24px; }
 .shelf-switch input { width: 18px; height: 18px; accent-color: var(--ink); margin: 0; }
 .shelf-switch:focus-within { outline: 3px solid var(--blue); outline-offset: 3px; }
 .shelf-switch:has(input:checked) { background: var(--ink); color: white; }
@@ -648,4 +649,24 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   .game-hero-purchase p { font-size: 12px; }
   .detail-story > p, .detail-story .howto, .decision-box p { font-size: 14px; }
   .catalog-body .shelf-move, .catalog-body .shelf-appeal { font-size: 13px; }
+}
+
+/* Keep the outbound arrow legible with Japanese font sets that omit the glyph. */
+.btn.rakuten > span[aria-hidden="true"] {
+  width: 11px; height: 11px; position: relative; font-size: 0;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+}
+.btn.rakuten > span[aria-hidden="true"]::after {
+  content: ""; position: absolute; width: 13px; height: 2px; background: currentColor;
+  right: -1px; top: -1px; transform: rotate(-45deg); transform-origin: right center;
+}
+@media (max-width:360px) {
+  .games-catalog { grid-template-columns: 1fr; gap: 16px; }
+  .games-catalog .catalog-card {
+    display: grid; grid-template-columns: 78px minmax(0,1fr); align-items: center;
+    gap: 14px; padding-block: 12px; border-top: 1px solid var(--line);
+  }
+  .games-catalog .catalog-media { height: 96px; padding: 8px; }
+  .games-catalog .catalog-body { padding: 0; }
+  .games-catalog .catalog-meta, .games-catalog .catalog-arrow { font-size: 12px; }
 }
