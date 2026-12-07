@@ -25,6 +25,7 @@ from scripts.rules_the_game import PATH as THE_GAME_RULES_PATH, render_the_game_
 from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
 from scripts.rules_quarto import PATH as QUARTO_RULES_PATH, render_quarto_rules
 from scripts.rules_blokus import PATH as BLOKUS_RULES_PATH, render_blokus_rules
+from scripts.rules_penguin_party import PATH as PENGUIN_PARTY_RULES_PATH, render_penguin_party_rules
 from scripts.rules_nana_toridori import PATH as NANA_TORIDORI_RULES_PATH, render_nana_toridori_rules
 from scripts.rules_pig10 import PATH as PIG10_RULES_PATH, render_pig10_rules
 from scripts.rules_onsoku import PATH as ONSOKU_RULES_PATH, render_onsoku_rules
@@ -48,6 +49,7 @@ RULES_GUIDES = {
     "blokus": BLOKUS_RULES_PATH,
     "pig-10": PIG10_RULES_PATH,
     "nana-toridori": NANA_TORIDORI_RULES_PATH,
+    "penguin-party": PENGUIN_PARTY_RULES_PATH,
 }
 RULES_RENDERERS = {
     "lost-cities": lost_cities_rules,
@@ -67,6 +69,7 @@ RULES_RENDERERS = {
     "blokus": render_blokus_rules,
     "pig-10": render_pig10_rules,
     "nana-toridori": render_nana_toridori_rules,
+    "penguin-party": render_penguin_party_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")

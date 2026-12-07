@@ -16,6 +16,11 @@ TITLE = {
         "間にある札を先に出すと、同じ数字が隣り合います。前の札を差し込む場所も大事。3〜6人用とパスが限られる2人用があります。",
         "https://arclightgames.jp/product/767toridori/",
     ),
+    "penguin-party": (
+        "ペンギンパーティ", "色の足場をつくり、置き場所を読みたい",
+        "青と黄の上には青か黄。下に置いた1枚が、自分にも相手にも足場になります。2〜6人、15分です。",
+        "https://www.newgamesorder.jp/games/penguinparty",
+    ),
     "pig-10": (
         "ぴっぐテン", "数字を声に出して、ぴったり10をねらいたい",
         "10なら自分、11以上なら前の人が積み札を取ります。手札の数字だけでなく、0や5で次の人に残す数字も考える、約15分のカードゲームです。",
@@ -88,9 +93,9 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori")),
-    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party")),
+    "family": ("家族で遊ぶ", "", ("blokus", "pig-10", "nana-toridori", "penguin-party")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
@@ -164,6 +169,8 @@ def cards(keys, u, e, scene=False, sid=None):
                 related.insert(0, link(u, e, guide_path(key) + "#nt-duel", "2人用では、パスに使える札が2枚。その違いを見る"))
             else:
                 related.insert(0, link(u, e, guide_path(key) + "#nt-join", "離れた2を、真ん中の3からつなげる図を見る"))
+        if key == "penguin-party":
+            related.insert(0, link(u, e, guide_path(key) + ("#pp-two" if sid == "two-player" else "#pp-stack"), "2人用では最下段が何枚になる？" if sid == "two-player" else "青と黄の上に置ける色を図で見る"))
         if key == "pig-10":
             related.insert(0, link(u, e, guide_path(key) + "#p10-ten", "10なら自分、11なら前の人。その一手を比べる"))
         if key == "quarto":

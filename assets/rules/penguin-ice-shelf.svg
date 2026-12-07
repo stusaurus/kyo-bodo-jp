@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="薄明の氷棚に寄り集まるペンギンたちのシルエット">
+ <defs>
+ <linearGradient id="pp-sky" x2=".32" y2="1"><stop stop-color="#162539"/><stop offset="1" stop-color="#e49b96"/></linearGradient>
+ <linearGradient id="pp-sea" x2=".14" y2="1"><stop stop-color="#687892"/><stop offset="1" stop-color="#122c43"/></linearGradient>
+ <linearGradient id="pp-ice" x2=".63" y2=".91"><stop stop-color="#faf2ed"/><stop offset="1" stop-color="#81b0c2"/></linearGradient>
+ <path id="pp-bird" d="M-29 49q8-12 17-14-9-21-3-42 3-11 11-19-2-14 9-24 12-8 27 1 9 7 10 19l14 6-18 4-1 7q11 10 10 29-1 10-7 21l14 5-4 5-31 1-25 3h-22z"/>
+ </defs>
+ <path fill="url(#pp-sky)" d="M0 0h760v235H0z"/>
+ <circle cx="585" cy="100" r="51" fill="#fbd0a5" opacity=".86"/>
+ <path fill="#c0a2ac" opacity=".45" d="M0 111l170-13 71 14-128 7L0 124zm389 47 97-7 95 9 131-7 48 11H419z"/>
+ <path fill="#645a73" d="M0 213l71-39 54 14 111-34 97 55 51 20H0zm553 10 82-45 51 5 74-24v79H549z"/>
+ <path fill="url(#pp-sea)" d="M0 223h760v137H0z"/>
+ <path fill="none" stroke="#cfc4c5" opacity=".52" d="M7 250h67m19 0h18m447-17h128m-173 11h63m91 13h68m-165 47h98m19 0h30M0 284h78m-8 40h117m501 10h62"/>
+ <path fill="#143b54" d="m39 307 96-43 160-11 192 10 122 29-112 33-88 4-154 17-107-11z"/>
+ <path fill="#527c9c" d="m39 287 96-44 160-11 192 10 122 29-24 27-90 19-88 4-154 15-107-10-89-23z"/>
+ <path fill="url(#pp-ice)" d="m39 287 96-44 160-11 192 10 122 29-120 26-90-1-147 14-107-6z"/>
+ <path fill="#e8ebeb" opacity=".72" d="m55 287 91-35 76-5 58 3-75 14-12 13-77 22zm270-45 137 8 123 21-90 7-123 1-24-14-68-7z"/>
+ <path fill="none" stroke="#769eb5" stroke-width="1.6" opacity=".8" d="m150 305 32-12 33-7 12-11m21 36 29-17 26-3 25-11m79 17-16-10 19-6m68 17 24-13 43-7m-440 10 41-14m256-8 31-2"/>
+ <g fill="#32485d" opacity=".32"><ellipse cx="202" cy="271" rx="42" ry="7"/><ellipse cx="301" cy="264" rx="44" ry="8"/><ellipse cx="378" cy="278" rx="45" ry="7"/><ellipse cx="474" cy="274" rx="40" ry="6"/></g>
+ <g fill="#253044" stroke="#a499a4" stroke-width="2"><use href="#pp-bird" transform="translate(202 237) scale(.64) rotate(-9)"/><use href="#pp-bird" transform="translate(300 221) scale(.83)"/><use href="#pp-bird" transform="translate(377 242) scale(-.68 .68)"/><use href="#pp-bird" transform="translate(475 246) scale(-.52 .52) rotate(8)"/></g>
+ <g fill="#ddc5b8"><path d="M204 236q4-12 13-15l8 2q1 7-3 18l-1 17-12 9q-12-14-5-31zm97-19q6-18 22-19l9 6q-5 10-8 18 3 27-16 38-14-6-11-27zM381 229q-6-14-15-14l-8 3q2 13 7 20-1 21 8 30 12-5 11-19zM477 237q-5-10-12-10-7 2-4 8 5 7 4 19 5 12 11 14 8-12 1-31z"/></g>
+ <path fill="none" stroke="#fff1db" opacity=".75" d="M299 184q8-7 21-1m49 20q10-6 16 2m-177 1q9-7 15-2m247 21q9-4 13 2"/>
+ </svg>
