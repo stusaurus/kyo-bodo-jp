@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720" role="img" aria-label="色の工房。木の台を交わる二本の溝に陶片を並べるオリジナル挿絵。" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="wood" x1=".10" y1="0" x2=".92" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#a56643"/><stop offset=".35" stop-color="#704333"/><stop offset=".72" stop-color="#422d2d"/><stop offset="1" stop-color="#282128"/></linearGradient>
+ <radialGradient id="light" cx=".23" cy=".11" r=".84"><stop stop-color="#ffe3aa" stop-opacity=".64"/><stop offset=".48" stop-color="#ad734e" stop-opacity=".18"/><stop offset="1" stop-color="#151820" stop-opacity=".65"/></radialGradient>
+ <linearGradient id="beech" x1="0" y1="0" x2=".86" y2="1"><stop stop-color="#ecd6a8"/><stop offset=".6" stop-color="#b99065"/><stop offset="1" stop-color="#916646"/></linearGradient>
+ <linearGradient id="channel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#502f29"/><stop offset=".64" stop-color="#816044"/><stop offset="1" stop-color="#caa879"/></linearGradient>
+ <linearGradient id="blue" x1=".15" y1="0" x2=".75" y2="1"><stop stop-color="#91afaf"/><stop offset=".42" stop-color="#4e7f91"/><stop offset="1" stop-color="#20425b"/></linearGradient>
+ <linearGradient id="red" x1=".2" y1="0" x2=".81" y2="1"><stop stop-color="#cf8770"/><stop offset=".56" stop-color="#a55146"/><stop offset="1" stop-color="#68363c"/></linearGradient>
+ <linearGradient id="amber" x1=".13" y1=".07" x2=".82" y2="1"><stop stop-color="#f1cf89"/><stop offset=".54" stop-color="#b58343"/><stop offset="1" stop-color="#755037"/></linearGradient>
+ <linearGradient id="sage" x1=".23" y1="0" x2=".9" y2="1"><stop stop-color="#b4bc8a"/><stop offset=".53" stop-color="#6f9174"/><stop offset="1" stop-color="#3d645d"/></linearGradient>
+ <linearGradient id="metal" x1=".2" y1=".02" x2=".7" y2="1"><stop stop-color="#c9a471"/><stop offset=".36" stop-color="#825546"/><stop offset=".57" stop-color="#dabc85"/><stop offset="1" stop-color="#60453c"/></linearGradient>
+ <filter id="cardshadow" x="-35%" y="-40%" width="180%" height="195%"><feDropShadow dx="4" dy="13" stdDeviation="9" flood-color="#251322" flood-opacity=".58"/></filter>
+ <filter id="workshadow" x="-30%" y="-45%" width="170%" height="205%"><feDropShadow dx="14" dy="28" stdDeviation="25" flood-color="#221923" flood-opacity=".68"/></filter>
+ <filter id="lightgrain"><feTurbulence type="fractalNoise" baseFrequency=".47" numOctaves="3" seed="25" stitchTiles="stitch"/></filter>
+ <pattern id="rake" width="190" height="72" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)">
+  <path d="M-2 2c38 9 42-9 87-3s67 11 107 1M0 13c42 10 54-13 95-6s66 17 96 4M-4 26c37 11 73-8 108-7s60 14 94 6M-8 45c35 5 68-14 120-6s48 8 87 1M0 60c40 9 53-12 94-6s60 8 102 0" fill="none" stroke="#eac18d" stroke-opacity=".20" stroke-width="1.5"/>
+  <path d="M-4 6c34 9 45-8 86-1s60 9 110 2M-8 27c44 10 71-12 104-7s66 14 105 6M-9 63c39 7 58-9 99-10s63 13 106 6" fill="none" stroke="#291a24" stroke-opacity=".23" stroke-width="2"/>
+ </pattern>
+ <clipPath id="inset"><rect x="-4" y="-7" width="644" height="424" rx="23"/></clipPath>
+ <g id="ring"><circle cx="0" cy="0" r="23" fill="none" stroke="#29494f" stroke-opacity=".40" stroke-width="12"/><circle cx="-1" cy="-2" r="21" fill="none" stroke="#f9dca7" stroke-width="9"/><path d="M-16-15a21 21 0 0 1 31-1" fill="none" stroke="#fff5d0" stroke-opacity=".81" stroke-width="3"/></g>
+ <g id="leaf"><path d="M-28 15c4-34 23-44 47-48 5 29-7 46-47 48z" fill="#ecd0a2"/><path d="M-23 10 12-23m-25 20v-16m9 9 14 1" fill="none" stroke="#8f7357" stroke-width="2.5" stroke-linecap="round"/><path d="M-28 15c5-33 23-44 46-48" fill="none" stroke="#fff4ce" stroke-opacity=".82" stroke-width="2"/></g>
+ <g id="arch"><path d="M-27 21V-2a27 27 0 0 1 54 0v23h-13V-2a14 14 0 1 0-28 0v23z" fill="#f0d5a3"/><path d="M-27 19V-2a27 27 0 0 1 45-21" fill="none" stroke="#fff5c9" stroke-width="3"/></g>
+ <g id="notch"><path d="m-29 0 26-26 29 29-23 25z" fill="none" stroke="#f2d3a1" stroke-width="7" stroke-linejoin="round"/><path d="m-29 0 26-26" stroke="#fff1c6" stroke-width="2"/></g>
+ <g id="tileEdge"><rect x="-50" y="-45" width="100" height="91" rx="15" transform="translate(2 6)" fill="#382930"/><path d="M-40-31q-8 11-5 25" fill="none" stroke="#f0c296" stroke-opacity=".56" stroke-width="3" stroke-linecap="round"/><path d="M37 24q-4 14-15 17" fill="none" stroke="#332c33" stroke-opacity=".55" stroke-width="3"/></g>
+</defs>
+<!-- Editorial workbench. The two fixture grooves explain a crossing, not an actual branded board. -->
+<rect width="1080" height="720" fill="url(#wood)"/>
+<path d="M-30 169 1100 18M-35 373 1085 248M-25 574 1110 441" fill="none" stroke="#2a2025" stroke-width="5" opacity=".46"/>
+<rect width="1080" height="720" fill="url(#rake)" opacity=".77"/>
+<rect width="1080" height="720" fill="url(#light)"/>
+<g transform="translate(214 172) rotate(-11 320 200)" filter="url(#workshadow)">
+ <rect x="1" y="12" width="635" height="416" rx="24" fill="#3f2b2c"/>
+ <rect x="-4" y="1" width="642" height="418" rx="26" fill="#795839"/>
+ <rect x="-4" y="-9" width="644" height="424" rx="23" fill="url(#beech)" stroke="#f0cd96" stroke-opacity=".63" stroke-width="3"/>
+ <g clip-path="url(#inset)">
+  <rect x="-4" y="-7" width="645" height="425" fill="url(#rake)" opacity=".72"/>
+  <path d="M-4 206h644v105H-4zM352-10h116v425H352z" fill="#513a34" opacity=".31"/>
+  <path d="M-4 188h644v102H-4zM351-10h115v425H351z" fill="url(#channel)"/>
+  <path d="M-2 193h353m115 0h175M-2 283h351m116 0h176M357-8v197m0 99v126M459-9v197m0 102v124" fill="none" stroke="#eed0a0" stroke-opacity=".54" stroke-width="3"/>
+  <path d="M-5 198h353m118 0h175M362-10v193m0 107v123" fill="none" stroke="#342a2b" stroke-opacity=".51" stroke-width="4"/>
+  <g transform="translate(102 233) rotate(-4)" filter="url(#cardshadow)"><use href="#tileEdge"/><rect x="-50" y="-45" width="100" height="91" rx="15" fill="url(#blue)"/><use href="#ring"/><path d="M-40-31q-8 11-5 25" fill="none" stroke="#f0d3a2" stroke-opacity=".53" stroke-width="3"/></g>
+  <g transform="translate(234 237) rotate(3)" filter="url(#cardshadow)"><use href="#tileEdge"/><rect x="-50" y="-45" width="100" height="91" rx="15" fill="url(#blue)"/><use href="#leaf"/></g>
+  <g transform="translate(407 65) rotate(-4)" filter="url(#cardshadow)"><use href="#tileEdge"/><rect x="-50" y="-45" width="100" height="91" rx="15" fill="url(#amber)"/><use href="#arch"/></g>
+  <g transform="translate(410 336) rotate(2)" filter="url(#cardshadow)"><use href="#tileEdge"/><rect x="-50" y="-45" width="100" height="91" rx="15" fill="url(#red)"/><use href="#arch"/></g>
+  <g transform="translate(408 234) rotate(8)" filter="url(#cardshadow)"><use href="#tileEdge"/><rect x="-50" y="-45" width="100" height="91" rx="15" fill="url(#blue)" stroke="#ddb787" stroke-width="3"/><use href="#arch"/><path d="M-38-32c8-6 18-8 32-8" fill="none" stroke="#e9e4b2" stroke-opacity=".68" stroke-width="3" stroke-linecap="round"/></g>
+  <path d="m332 202 11 3m-10 48 9-2m132-54 11-3m-11 60 11 2" stroke="#e8c999" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+ </g>
+ <path d="M16 397h613" stroke="#dfb47c" stroke-opacity=".55" stroke-width="2"/>
+</g>
+<g transform="translate(836 168) rotate(22)" filter="url(#cardshadow)">
+ <path d="m0 0 91 14 13 105-96 5-18-94z" fill="#e9ca95"/>
+ <path d="m3 9 82 15 10 83-80 5L-3 31z" fill="#c88f6d"/>
+ <path d="M18 37q49-24 54 24T28 95Q8 71 18 37Z" fill="#ead0a2"/>
+ <path d="M37 44q-24 25 4 48m14-46q23 21-5 46M19 68h48" fill="none" stroke="#8f553f" stroke-width="2" opacity=".65"/>
+</g>
+<g transform="translate(907 443) rotate(-18)" filter="url(#cardshadow)"><use href="#tileEdge"/><rect x="-50" y="-45" width="100" height="91" rx="15" fill="url(#sage)"/><use href="#notch"/></g>
+<g transform="translate(191 581) rotate(14)" filter="url(#cardshadow)"><use href="#tileEdge"/><rect x="-50" y="-45" width="100" height="91" rx="15" fill="url(#red)"/><use href="#leaf"/></g>
+<g transform="translate(761 607) rotate(-18)" opacity=".86" filter="url(#cardshadow)">
+ <path d="M0-4h229l22 5-22 5H0z" fill="url(#metal)"/><path d="m229-4 24 5-24 5" fill="#e6c888"/><path d="M56-2h151" stroke="#e4b785" opacity=".52"/>
+</g>
+<g transform="translate(39 94)" opacity=".66"><path d="M0 0h127M0 9h89M0 18h71" fill="none" stroke="#f0cb96" stroke-opacity=".40" stroke-width="2"/>
+<circle cx="21" cy="54" r="2.4" fill="#f0cb96"/><circle cx="34" cy="56" r="1.7" fill="#f0cb96"/><circle cx="44" cy="50" r="2.3" fill="#f0cb96"/></g>
+<rect width="1080" height="720" fill="#eed0ab" opacity=".046" filter="url(#lightgrain)" pointer-events="none"/>
+</svg>

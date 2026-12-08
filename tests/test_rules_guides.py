@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "qwirkle": ("qw-junction", "qw-hero-art", "横と縦の6点"),
     "wavelength": ("wl-example", "wl-street-image", "的の中心が右か左か"),
     "harmonies": ("ha-height", "ha-riparian-art", "高さ2の樹木なら、茶1枚の上に緑1枚。"),
     "mysterium-park": ("mp-clue", "mp-lantern-art", "ランタンと水たまり。どちらを手がかりに読む？"),
@@ -68,6 +69,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "qwirkle": ("qw-hero-art", "rules/qwirkle-glaze-register.svg", 720, "実物のタイルや商品画像ではありません。"),
             "wavelength": ("wl-street-image", "rules/wavelength-blue-hour-signal.webp", 720, "製品・盤面・カードではありません。"),
             "mysterium-park": ("mp-lantern-art", "rules/mysterium-park-closing-time.webp", 720, "商品やカードの画像ではありません。"),
             "harmonies": ("ha-riparian-art", "rules/harmonies-riparian-field-note.webp", 720, "商品や盤面の画像ではありません。"),
@@ -105,7 +107,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -271,3 +273,20 @@ def test_wavelength_signed_rule_order_and_two_player_variant():
     assert page.index("両方が決めてから") < page.index("手番チーム</span><strong>3点") < page.index("相手チーム</span><strong>1点")
     assert all("wavelength" in SCENES[s][2] for s in ("friends", "large-group", "two-player"))
     assert all("wavelength" not in SCENES[s][2] for s in ("cooperative", "short"))
+
+def test_qwirkle_join_scores_only_changed_lines_and_respects_edition():
+    from scripts.rules_qwirkle import EXAMPLE, JP, PRODUCT, RULES
+    from scripts.experience_links import SCENES
+    board = {(x, y): (color, shape) for x, y, color, shape in EXAMPLE}
+    row = [board[x, 0] for x in (-2, -1, 0)]
+    column = [board[0, y] for y in (-2, -1, 0)]
+    assert len(board) == 6
+    assert {c for c, _ in row} == {"blue"} and len({s for _, s in row}) == 3
+    assert {s for _, s in column} == {"arch"} and len({c for c, _ in column}) == 3
+    assert len(row) + len(column) == 6
+    assert board[-1, -1][0] == board[0, -1][0]
+    assert board[-1, -1][1] == board[-1, 0][1]
+    html = site.RULES_RENDERERS["qwirkle"](site.shell, site.u, site.asset)
+    for fact in (JP, PRODUCT, RULES, "2〜4人", "30〜60分", "6歳以上", "合計108枚", "交換の手番は0点", "最後の一枚にも6点"):
+        assert fact in html
+    assert {key for key, (_, _, games) in SCENES.items() if "qwirkle" in games} == {"two-player", "family", "think"}
