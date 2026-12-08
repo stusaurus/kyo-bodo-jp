@@ -27,3 +27,16 @@ def test_dragomino_uses_four_existing_discovery_routes():
         assert fragment in scene_experiences(name, u, site.e)
     for name in ('cooperative', 'large-group'):
         assert fragment not in scene_experiences(name, u, site.e)
+
+
+def test_japanese_catalog_age_and_legal_nonmatching_placement_are_aligned():
+    from data.catalog import GAMES, VERIFIED_SPECS_SOURCES
+
+    entry = next(g for g in GAMES if g['game_id'] == 'dragomino')
+    assert (entry['players_min'], entry['players_max'], entry['play_time_min'], entry['play_time_max'], entry['age']) == (2, 4, 15, 15, 6)
+    assert entry['specs_source'] == VERIFIED_SPECS_SOURCES['dragomino'] == JP
+    assert entry['rakuten_query'] == 'ドラゴミノ 日本語版 ボードゲーム'
+    choose, place, collect = entry['how_to_play']
+    assert '1枚' in choose
+    assert '辺で接する' in place and '違う地形でも置ける' in place
+    assert '同じ地形が新しく辺で接した組ごと' in collect and '1個' in collect

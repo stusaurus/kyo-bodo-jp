@@ -91,7 +91,7 @@ g("bomb-busters","ボムバスターズ",2,5,30,30,10,"3433553443122","見えな
 g("catan-junior","カタン ジュニア版",2,4,30,30,6,"1244415255133","カタンの交換と開拓の楽しさを6歳から遊びやすくした入門版。","サイコロで資源を受け取る|資源を使って船や海賊の拠点を作る|先に7つの海賊キャンプを建てる","家族|子ども|初心者","カタン ジュニア版 ジーピー ボードゲーム","family|children|beginner"),
 g("rhino-hero","キャプテン・リノ",2,5,10,10,5,"1153515255145","カードのビルを高く積むだけで大人も子どもも声が出る。","壁カードを立てる|指示に合わせて床カードを重ねる|崩さず手札をなくした人が勝ち","家族|子ども|短時間","キャプテン リノ HABA ボードゲーム","family|children|beginner|short"),
 g("animal-upon-animal","ワニに乗る？",2,4,15,15,4,"1153415255135","木の動物をワニの上へ積む、4歳から楽しめる定番バランスゲーム。","サイコロを振る|指示された数の動物をワニの上へ積む|先に自分の動物を置ききれば勝ち","家族|幼児|子ども","ワニに乗る HABA ボードゲーム","family|children|beginner|short"),
-g("dragomino","ドラゴミノ",2,4,15,15,5,"1242415255125","地形をつなぎながらドラゴンの赤ちゃんを探すキッズ向けタイルゲーム。","地形ドミノを1枚選ぶ|同じ地形が触れるよう自分の島へ置く|つながった地形から卵をめくりドラゴンを集める","家族|子ども|短時間","ドラゴミノ 日本語版 ボードゲーム","family|children|beginner|short"),
+g("dragomino","ドラゴミノ",2,4,15,15,6,"1242415255125","地形をつなぎながらドラゴンの赤ちゃんを探すキッズ向けタイルゲーム。","場から地形ドミノを1枚選ぶ|自分の島に辺で接するように置く（違う地形でも置ける）|同じ地形が新しく辺で接した組ごとに、たまごを1個めくる","家族|子ども|短時間","ドラゴミノ 日本語版 ボードゲーム","family|children|beginner|short"),
 g("ice-cool","アイスクール",2,4,30,30,6,"1143515255143","ペンギン駒を指ではじいて校内を走らせる爽快アクションゲーム。","箱を組み合わせて学校を作る|ペンギン駒を指ではじいて魚を集める|風紀委員は他のペンギンを捕まえる","家族|子ども|アクション","アイスクール 日本語版 ボードゲーム","family|children|beginner|party"),
 g("qwirkle","クワークル",2,4,30,60,6,"2422314355122","色か形をそろえて並べるだけなのに先を読むほど伸びるタイルゲーム。","手札のタイルを場へ並べる|色か形のルールを守って列を伸ばす|6枚そろうクワークルで高得点を狙う","家族|小学生|考える","クワークル 日本語版 Qwirkle","family|children|strategy"),
 g("resistance-avalon","レジスタンス：アヴァロン",5,10,30,30,13,"3435522111552","正体を隠した善悪陣営が会話で主導権を奪い合う大人数の名作。","秘密の役職を受け取る|代表メンバーを選んで任務へ送る|任務の成否と会話から敵味方を見抜く","大人数|友達|心理戦","レジスタンス アヴァロン 日本語版 ボードゲーム","friends|large_group|party"),
@@ -135,6 +135,7 @@ g("magic-maze-pocket","マジックメイズ・ポケット",2,8,15,15,8,"223145
 # game into a cooperative recommendation.
 COOPERATIVE_IDS={"magic-maze-pocket","ito","ito-rainbow","codenames-duet","just-one","the-mind","hanabi","pandemic","the-crew-deep-sea","dorfromantik","sky-team","the-game","bandido","zombie-kidz","forbidden-island","mysterium-park","bomb-busters"}
 VERIFIED_SPECS_SOURCES = {
+    "dragomino": "https://tendaysgames.shop-pro.jp/?pid=163285200",  # テンデイズゲームズ日本語版
     # 2026-12-03: primary maker/distributor and retained Japanese product titles.
     "nine-tiles": "https://oinkgames.com/ja/games/analog/nine-tiles/",
     "the-crew-deep-sea": "https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html",
