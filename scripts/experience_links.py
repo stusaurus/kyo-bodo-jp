@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "dragomino": (
+        "ドラゴミノ", "つながった地形から、何が出るか一緒に見守りたい",
+        "同じ地形の辺を二つ合わせると、たまごを二つめくれます。別々の島を育て、見つけたキッズドラゴンの数を競う2〜4人・15分のゲームです。",
+        "https://tendaysgames.shop-pro.jp/?pid=163285200",
+    ),
     "hanabi": (
         "花火 / HANABI", "自分には見えない札を、仲間のひと言から読みたい",
         "一色か一つの数字だけ。該当する札は全部伝えるので、言われなかった札にも意味があります。2〜5人で5色の列を伸ばす、約30分の協力ゲームです。",
@@ -188,11 +193,11 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("hanabi", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("dragomino", "hanabi", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
     "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost")),
-    "family": ("家族で遊ぶ", "", ("just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
+    "family": ("家族で遊ぶ", "", ("dragomino", "just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
@@ -241,6 +246,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "dragomino":
+            related.insert(0, link(u, e, guide_path(key) + "#dg-two-eggs", "一枚置いて、たまごが二つになる理由を見る"))
         if key == "hanabi":
             related.insert(0, link(u, e, guide_path(key) + "#hn-signal", "「赤」が2枚あるとき、何枚を指す？"))
         if key == "jaipur":
