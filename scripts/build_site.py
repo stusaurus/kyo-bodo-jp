@@ -45,12 +45,14 @@ from scripts.rules_codenames import PATH as CN_RULES_PATH, render_codenames_rule
 from scripts.rules_tokyo import PATH as TOKYO_RULES_PATH, render_tokyo_rules
 from scripts.rules_dixit import PATH as DIXIT_RULES_PATH, render_dixit_rules
 
+from scripts.rules_jaipur import PATH as JAIPUR_RULES_PATH, render_jaipur_rules
 from scripts.rules_codenames_duet import PATH as DUET_RULES_PATH, render_codenames_duet_rules
 from scripts.rules_sky_team import PATH as SKY_RULES_PATH, render_sky_team_rules
 from scripts.rules_deep_sea_boost import PATH as DB_RULES_PATH, render_deep_sea_boost_rules
 from scripts.rules_splendor_duel import PATH as SD_RULES_PATH, render_splendor_duel_rules
 
 RULES_GUIDES = {
+    "jaipur": JAIPUR_RULES_PATH,
     "codenames-duet": DUET_RULES_PATH,
     "sky-team": SKY_RULES_PATH,
     "deep-sea-adventure-boost": DB_RULES_PATH,
@@ -88,6 +90,7 @@ RULES_GUIDES = {
     "carcassonne": CARCASSONNE_RULES_PATH,
 }
 RULES_RENDERERS = {
+    "jaipur": render_jaipur_rules,
     "codenames-duet": render_codenames_duet_rules,
     "sky-team": render_sky_team_rules,
     "deep-sea-adventure-boost": render_deep_sea_boost_rules,
@@ -1318,7 +1321,7 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("shelf-mark.svg","rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg"):
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg"):
         (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)

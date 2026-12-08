@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "jaipur": (
+        "ジャイプル", "早く売るか、もう一枚集めて大きく売るかを読み合いたい",
+        "布の高い値札を先に取るか、次の手番で3枚売りのボーナスを狙うか。2人それぞれの売る順番で値札が変わります。日本語版は約30分。",
+        "https://hobbyjapan.games/jaipur/",
+    ),
     "codenames-duet": (
         "コードネーム：デュエット", "二人で違う手がかりを持ち寄り、一語で伝えたい",
         "自分の面では危険でも、相手の面では味方かもしれません。向かい合ってヒントを交わし、15語を一緒に見つけます。2人から、約15分です。",
@@ -178,7 +183,7 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
     "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost")),
     "family": ("家族で遊ぶ", "", ("just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
@@ -186,7 +191,7 @@ SCENES = {
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
-    "couple": ("ふたりで過ごす場面から選ぶ", "", ("splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
+    "couple": ("ふたりで過ごす場面から選ぶ", "", ("jaipur", "splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
 }
 
 
@@ -231,6 +236,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "jaipur":
+            related.insert(0, link(u, e, guide_path(key) + "#ja-ledger", "布を今売るか、もう一枚待つかを図で見る"))
         if key == "codenames-duet":
             related.insert(0, link(u, e, guide_path(key) + "#du-facing", "同じ「灯台」が当たりにもなる理由を図で見る"))
         if key == "sky-team":
