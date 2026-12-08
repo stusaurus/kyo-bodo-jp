@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "sky-team": (
+        "スカイチーム", "ふたりで、声を出さずに相手の一手を読みたい",
+        "先に作戦を話し、ダイスを振ったら目は見せず、会話も止めます。置かれた一個から必要な一手を考えて着陸へ。日本語版は2人専用、20分です。",
+        "https://sugorokuya.jp/p/sky-team",
+    ),
     "deep-sea-adventure-boost": (
         "海底探険 深版", "仲間と空気を分け合いながら、引き返すタイミングで競いたい",
         "誰かが空気を使えば、全員の帰り道に影響します。3個のダイスから2個を選ぶか、先にブーストを宣言して3個を足すか。2〜6人、約30分の競争です。",
@@ -168,13 +173,13 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("sky-team", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
     "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost")),
     "family": ("家族で遊ぶ", "", ("just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "sky-team", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
-    "cooperative": ("協力して遊ぶ", "", ("just-one", "bandido", "the-mind", "ito", "the-game")),
+    "cooperative": ("協力して遊ぶ", "", ("sky-team", "just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
 }
@@ -221,6 +226,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "sky-team":
+            related.insert(0, link(u, e, guide_path(key) + "#st-example", "同じ4と2で、傾きと速度がどう変わる？"))
         if key == "deep-sea-adventure-boost":
             related.insert(0, link(u, e, guide_path(key) + "#db-boost", "同じ3・3・2で、空気1つを使うとどうなる？"))
         if key == "splendor-duel":
