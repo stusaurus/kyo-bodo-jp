@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "wingspan": ("wn-chain", "wn-marsh-art", "カードを引いたら、湿地の右の鳥から戻る"),
     "catan": ("ct-market", "ct-coast", "同じ「8」で、二人に木材。道が分かれるのはそのあと"),
     "insider-game": ("in-replay", "in-roundtable", "答えに近づいた質問が、次の手がかり"),
     "the-crew-deep-sea": ("cd-pass", "cd-cover", "勝てるときに、勝たない"),
@@ -62,6 +63,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "wingspan": ("wn-marsh-art", "rules/wingspan-reed-observatory.webp", 792, "商品画像や実際のカードではありません。"),
             "catan": ("ct-coast", "rules/catan-copper-estuary.svg", 560, "商品画像や実際の盤面ではありません。"),
             "insider-game": ("in-roundtable", "rules/insider-roundtable-echo.svg", 620, "商品やカードの図ではありません。"),
             "the-crew-deep-sea": ("cd-cover", "rules/crew-deep-sea-pressure-station.svg", 550, "実物のカードや商品画像ではありません。"),
@@ -93,7 +95,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)

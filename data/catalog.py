@@ -135,6 +135,7 @@ g("magic-maze-pocket","マジックメイズ・ポケット",2,8,15,15,8,"223145
 # game into a cooperative recommendation.
 COOPERATIVE_IDS={"magic-maze-pocket","ito","ito-rainbow","codenames-duet","just-one","the-mind","hanabi","pandemic","the-crew-deep-sea","dorfromantik","sky-team","the-game","bandido","zombie-kidz","forbidden-island","mysterium-park","bomb-busters"}
 VERIFIED_SPECS_SOURCES = {
+    "wingspan": "https://arclightgames.jp/product/437byw/",
     "catan": "https://gp-inc.biz/items/catan-standard/",
     "dragomino": "https://tendaysgames.shop-pro.jp/?pid=163285200",  # テンデイズゲームズ日本語版
     # 2026-12-03: primary maker/distributor and retained Japanese product titles.

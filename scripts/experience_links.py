@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "wingspan": (
+        "ウイングスパン", "好きな鳥を迎えて、同じ一手をだんだん豊かにしたい",
+        "湿地に鳥が増えると、カードを引いたあと、右の鳥から順に能力をたどります。森林・草原とどれを先に育てるかも楽しみ。基本セットは1〜5人、40〜70分。",
+        "https://arclightgames.jp/product/437byw/",
+    ),
     "catan": (
         "カタン", "物の交換を持ちかけて、次の行き先を決めたい",
         "同じ出目でも開拓地と都市では受け取る量が違います。余った木材を羊毛と交換して開拓地を建てるか、木材を残して街道を伸ばすか。3〜4人、約60分。",
@@ -223,7 +228,9 @@ SCENES = {
     "family": ("家族で遊ぶ", "", ("dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames", "insider-game")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
-    "long": ("じっくり遊ぶ", "", ("catan",)),
+    "long": ("じっくり遊ぶ", "", ("catan", "wingspan")),
+    "solo": ("1人で遊ぶ", "", ("wingspan",)),
+    "think": ("じっくり考える", "", ("wingspan",)),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
@@ -272,6 +279,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "wingspan":
+            related.insert(0, link(u, e, guide_path(key) + "#wn-chain", "湿地で引いたあと、右の鳥から戻る理由を見る"))
         if key == "catan":
             related.insert(0, link(u, e, guide_path(key) + "#ct-market", "木材を渡すか、街道を伸ばすかを図で見る"))
         if key == "insider-game":
