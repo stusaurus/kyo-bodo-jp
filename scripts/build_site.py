@@ -48,6 +48,7 @@ from scripts.rules_dixit import PATH as DIXIT_RULES_PATH, render_dixit_rules
 from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
 from scripts.rules_catan import PATH as CATAN_RULES_PATH, render_catan_rules
 from scripts.rules_wingspan import PATH as WINGSPAN_RULES_PATH, render_wingspan_rules
+from scripts.rules_ticket_ride_europe import PATH as TICKET_RIDE_EUROPE_PATH, render_ticket_ride_europe_rules
 from scripts.rules_insider import PATH as INSIDER_RULES_PATH, render_insider_rules
 from scripts.rules_crew_deep_sea import PATH as CREW_DEEP_SEA_RULES_PATH, render_crew_deep_sea_rules
 from scripts.rules_dobble import PATH as DOBBLE_RULES_PATH, render_dobble_rules
@@ -63,6 +64,7 @@ RULES_GUIDES = {
     "geistesblitz": GEISTESBLITZ_RULES_PATH,
     "catan": CATAN_RULES_PATH,
     "wingspan": WINGSPAN_RULES_PATH,
+    "ticket-ride-europe": TICKET_RIDE_EUROPE_PATH,
     "insider-game": INSIDER_RULES_PATH,
     "the-crew-deep-sea": CREW_DEEP_SEA_RULES_PATH,
     "dobble": DOBBLE_RULES_PATH,
@@ -109,6 +111,7 @@ RULES_RENDERERS = {
     "geistesblitz": render_geistesblitz_rules,
     "catan": render_catan_rules,
     "wingspan": render_wingspan_rules,
+    "ticket-ride-europe": render_ticket_ride_europe_rules,
     "insider-game": render_insider_rules,
     "the-crew-deep-sea": render_crew_deep_sea_rules,
     "dobble": render_dobble_rules,
@@ -1347,7 +1350,7 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("shelf-mark.svg","rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg", "assets/rules/hanabi-midnight-river.svg", "assets/rules/dragomino-moss-and-snow.svg", "assets/rules/dobble-signal-observatory.svg", "assets/rules/geistesblitz-darkroom.svg", "assets/rules/crew-deep-sea-pressure-station.svg", "assets/rules/insider-roundtable-echo.svg", "assets/rules/catan-copper-estuary.svg", "assets/rules/wingspan-reed-observatory.webp"):
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg", "assets/rules/hanabi-midnight-river.svg", "assets/rules/dragomino-moss-and-snow.svg", "assets/rules/dobble-signal-observatory.svg", "assets/rules/geistesblitz-darkroom.svg", "assets/rules/crew-deep-sea-pressure-station.svg", "assets/rules/insider-roundtable-echo.svg", "assets/rules/catan-copper-estuary.svg", "assets/rules/wingspan-reed-observatory.webp", "assets/rules/ticket-ride-europe-night-viaduct.webp"):
         (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
