@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "dobble": ("do-match", "do-observatory", "大きさは違っても、同じ印"),
     "dragomino": ("dg-two-eggs", "dg-landscape", "森のたまご1個 ＋ 雪のたまご1個"),
     "hanabi": ("hn-signal", "hn-art", "該当する1番と3番を両方指します"),
     "jaipur": ("ja-ledger", "ja-routes", "今の手番で布を2枚売る"),
@@ -57,6 +58,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "dobble": ("do-observatory", "rules/dobble-signal-observatory.svg", 480, "実物のカードや商品画像ではありません。"),
             "dragomino": ("dg-landscape", "rules/dragomino-moss-and-snow.svg", 480, "実物のタイルや商品画像ではありません。"),
             "hanabi": ("hn-art", "rules/hanabi-midnight-river.svg", 520, "実物のカード・商品画像ではありません。"),
             "jaipur": ("ja-art", "rules/jaipur-indigo-bazaar.svg", 480, "実物のカード・商品画像ではありません。"),
@@ -83,7 +85,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1000 if game == "hanabi" else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{920 if game == "dobble" else 1000 if game == "hanabi" else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
