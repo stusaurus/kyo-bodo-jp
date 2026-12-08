@@ -46,6 +46,7 @@ from scripts.rules_tokyo import PATH as TOKYO_RULES_PATH, render_tokyo_rules
 from scripts.rules_dixit import PATH as DIXIT_RULES_PATH, render_dixit_rules
 
 from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
+from scripts.rules_catan import PATH as CATAN_RULES_PATH, render_catan_rules
 from scripts.rules_insider import PATH as INSIDER_RULES_PATH, render_insider_rules
 from scripts.rules_crew_deep_sea import PATH as CREW_DEEP_SEA_RULES_PATH, render_crew_deep_sea_rules
 from scripts.rules_dobble import PATH as DOBBLE_RULES_PATH, render_dobble_rules
@@ -59,6 +60,7 @@ from scripts.rules_splendor_duel import PATH as SD_RULES_PATH, render_splendor_d
 
 RULES_GUIDES = {
     "geistesblitz": GEISTESBLITZ_RULES_PATH,
+    "catan": CATAN_RULES_PATH,
     "insider-game": INSIDER_RULES_PATH,
     "the-crew-deep-sea": CREW_DEEP_SEA_RULES_PATH,
     "dobble": DOBBLE_RULES_PATH,
@@ -103,6 +105,7 @@ RULES_GUIDES = {
 }
 RULES_RENDERERS = {
     "geistesblitz": render_geistesblitz_rules,
+    "catan": render_catan_rules,
     "insider-game": render_insider_rules,
     "the-crew-deep-sea": render_crew_deep_sea_rules,
     "dobble": render_dobble_rules,
@@ -1152,8 +1155,10 @@ def three_player_guide():
                 raise ValueError("Three-player guide includes unsupported game")
             source = (f'<a href="{e(g["specs_source"])}" rel="noopener noreferrer" target="_blank">人数・時間の出典</a>'
                       if g.get("specs_source") else "販売版の仕様を要確認")
+            catan_rule = (f'<br><a class="text-link" href="{u(CATAN_RULES_PATH)}#ct-market">木材を交換する一手</a>'
+                          if g["game_id"] == "catan" else "")
             rows.append(
-                f'<tr><th scope="row"><a href="{u("games/"+g["game_id"]+"/")}">{e(g["title"])}</a></th>'
+                f'<tr><th scope="row"><a href="{u("games/"+g["game_id"]+"/")}">{e(g["title"])}</a>{catan_rule}</th>'
                 f'<td>{e(player_label(g))}</td><td>{format_play_time(g)}</td>'
                 f'<td>{g["age"]}歳〜</td><td>{"協力" if g["cooperative"] else "対戦・その他"}</td>'
                 f'<td>{source}</td></tr>'
@@ -1339,7 +1344,7 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("shelf-mark.svg","rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg", "assets/rules/hanabi-midnight-river.svg", "assets/rules/dragomino-moss-and-snow.svg", "assets/rules/dobble-signal-observatory.svg", "assets/rules/geistesblitz-darkroom.svg", "assets/rules/crew-deep-sea-pressure-station.svg", "assets/rules/insider-roundtable-echo.svg"):
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg", "assets/rules/hanabi-midnight-river.svg", "assets/rules/dragomino-moss-and-snow.svg", "assets/rules/dobble-signal-observatory.svg", "assets/rules/geistesblitz-darkroom.svg", "assets/rules/crew-deep-sea-pressure-station.svg", "assets/rules/insider-roundtable-echo.svg", "assets/rules/catan-copper-estuary.svg"):
         (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)

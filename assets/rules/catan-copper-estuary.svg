@@ -1,0 +1,34 @@
+<svg width="1000" height="560" viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+<title id="title">銅版画風の川港</title><desc id="desc">手前の川、針葉樹の林、木材を運ぶ道が続く高台の町。実際の盤面とは関係のないイラスト。</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#192f39"/><stop offset=".72" stop-color="#9b775b"/><stop offset="1" stop-color="#e0a874"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#47726e"/><stop offset="1" stop-color="#143b46"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1c888"/><stop offset="1" stop-color="#cf8959"/></linearGradient>
+ <pattern id="marks" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><path d="M1 0v7" stroke="#f7ce91" stroke-opacity=".21" stroke-width=".8"/></pattern>
+ <pattern id="waves" width="42" height="12" patternUnits="userSpaceOnUse"><path d="M0 10h16m8-4h16" stroke="#d7c39a" stroke-opacity=".31" stroke-width="1"/></pattern>
+ <path id="fir" d="M0-41l-7 14h4l-11 12h7L-18-4h16V4h4v-8h16L8-15h6L4-27h4z"/>
+ <g id="house"><path d="M0 10V-9l15-15 17 15V10z" fill="#db9b68"/><path d="m-5-9 20-20L37-9h-7L15-22 2-9z" fill="#713b37"/><path d="M8 10v-11h7v11m4-17h6v6h-6" fill="#3e5353"/><path d="M26-29h4v14h-4z" fill="#73453b"/></g>
+</defs>
+<path d="M0 0h1000v560H0z" fill="url(#sky)"/>
+<circle cx="747" cy="133" r="78" fill="url(#sun)"/><path d="M671 151h157m-148 11h140m-132 10h128m-109 11h93" stroke="#9d5b43" stroke-width="1" opacity=".48"/>
+<path d="M0 288Q180 257 296 247T458 210l66-22 63-22 49 11 61 36 63 7 84-17 68-36 54 13 34 21v150H0z" fill="#6b6c61"/>
+<path d="M0 304q160-6 266-51l103-8 48-14 108-48 56 2 56 43 77 8 91-17 93-40 46-18 56 14v251H0z" fill="#555d55"/>
+<path d="M0 315h1000v245H0z" fill="url(#sea)"/><path d="M0 348h1000v212H0z" fill="url(#waves)"/>
+<path d="M0 420q147-37 276-68t247-75q63-27 121-45l63 2q-63 16-96 47-47 51-75 66-36 18-84 23-101 6-192 47t-135 95L0 560z" fill="#77715a"/>
+<path d="M0 420q147-37 276-68t247-75q63-27 121-45l63 2q-63 16-96 47-47 51-75 66-36 18-84 23-101 6-192 47t-135 95L0 560z" fill="url(#marks)"/>
+<path d="M1000 273q-70-3-124 24-23 13-83 30-88 26-115 72-20 27-6 44 30 31 109 31 121 5 219-50z" fill="#7e7256"/>
+<path d="M1000 273q-70-3-124 24-23 13-83 30-88 26-115 72-20 27-6 44 30 31 109 31 121 5 219-50z" fill="url(#marks)"/>
+<g fill="none" stroke="#ddae79" stroke-width="1.3" opacity=".57">
+ <path d="M684 412q52-18 113-18t169-45m-262 70q69-4 132-19t117-47m-245 89q47 10 116-5t146-68m-223 93q99 1 211-66M120 468q51-38 111-50t162-46m-211 61q68-38 131-47t160-49m-237 69q76-27 134-43t140-64"/>
+</g>
+<path d="M153 485q96-74 175-93 68-16 109-44t82-50m216 133q26-26 59-33t78-41 104-61" fill="none" stroke="#372d37" stroke-width="11" opacity=".85"/>
+<path d="M153 485q96-74 175-93 68-16 109-44t82-50m216 133q26-26 59-33t78-41 104-61" fill="none" stroke="#e6bc81" stroke-width="3.3" stroke-dasharray="4 5" opacity=".9"/>
+<g fill="#263e3c">
+ <use href="#fir" x="420" y="345"/><use href="#fir" x="445" y="330" transform="rotate(-2 445 330)"/><use href="#fir" x="468" y="318"/><use href="#fir" x="504" y="297"/><use href="#fir" x="526" y="282"/><use href="#fir" x="560" y="278"/><use href="#fir" x="573" y="268"/><use href="#fir" x="609" y="259"/>
+ <use href="#fir" x="907" y="324"/><use href="#fir" x="931" y="310"/><use href="#fir" x="958" y="312"/><use href="#fir" x="980" y="299"/>
+ </g>
+<g transform="translate(769 372) scale(1.05)"><use href="#house"/><use href="#house" x="38" y="23" transform="scale(.89)"/><use href="#house" x="75" y="-12"/><use href="#house" x="96" y="23" transform="scale(.8)"/></g>
+<path d="M750 395v36m4-27 37 12m-39-6 51 16m-51-9 38 12" stroke="#d6a774" stroke-width="3" fill="none"/>
+<path d="m647 439 48-7-8 12-26 5z" fill="#4a3634"/><path d="m668 436 1-37 19 31-18 2m5-26 18 22-10 4" fill="#ead6ad" stroke="#806659" stroke-width="1"/>
+<g fill="none" stroke="#e2ba7c"><path d="M20 20h960v520H20z" opacity=".44"/><path d="M920 75h60m-30-30v60m-12-41 24 24m-24 0 24-24" opacity=".72"/></g>
+</svg>

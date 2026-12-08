@@ -28,7 +28,7 @@ def player_label(game):
 
 
 GAMES=[
-g("catan","カタン",3,4,60,90,10,"3434413143121","資源交換のひと言から毎回ドラマが生まれる定番戦略ゲーム。","資源を受け取る|資源を交換して道や街を建てる|先に規定点へ到達した人が勝ち","友達とじっくり|家族の休日|戦略ゲーム","カタン スタンダード ボードゲーム","friends|family|strategy"),
+g("catan","カタン",3,4,60,60,8,"3434413143121","資源交換のひと言から毎回ドラマが生まれる定番戦略ゲーム。","出目に合う土地から全員が資源を受け取る|資源を交換して街道や開拓地を建てる|自分の手番で10点以上に達すれば勝ち","友達とじっくり|家族の休日|戦略ゲーム","カタン スタンダード ボードゲーム","friends|family|strategy"),
 g("carcassonne","カルカソンヌ",2,5,35,45,7,"2422314454222","タイルを置くだけなのに先読みが止まらない。","地形タイルを1枚引く|絵がつながるように置く|完成した地形から得点する","夫婦で30分|家族|配置ゲーム","カルカソンヌ 日本語版 ボードゲーム","couple|family|strategy"),
 g("splendor","宝石の煌き",2,4,30,30,10,"2412314443112","軽いルールでしっかり考えられる宝石集め。","宝石トークンを取る|宝石でカードを買う|誰かが15点に達したラウンドの終了時、最も得点が高い人が勝ち","夫婦|友達|初心者戦略","宝石の煌き 日本語版 ボードゲーム","couple|friends|strategy"),
 g("dobble","ドブル",2,8,15,15,6,"1123513554555","見つけた瞬間に声が出る反射神経ゲーム。","カードを2枚見る|共通するマークを探す|先に見つけて宣言する","小学生|短時間|大人数","ドブル 日本語版 ボードゲーム","children|family|large_group|beginner"),
@@ -135,6 +135,7 @@ g("magic-maze-pocket","マジックメイズ・ポケット",2,8,15,15,8,"223145
 # game into a cooperative recommendation.
 COOPERATIVE_IDS={"magic-maze-pocket","ito","ito-rainbow","codenames-duet","just-one","the-mind","hanabi","pandemic","the-crew-deep-sea","dorfromantik","sky-team","the-game","bandido","zombie-kidz","forbidden-island","mysterium-park","bomb-busters"}
 VERIFIED_SPECS_SOURCES = {
+    "catan": "https://gp-inc.biz/items/catan-standard/",
     "dragomino": "https://tendaysgames.shop-pro.jp/?pid=163285200",  # テンデイズゲームズ日本語版
     # 2026-12-03: primary maker/distributor and retained Japanese product titles.
     "nine-tiles": "https://oinkgames.com/ja/games/analog/nine-tiles/",
