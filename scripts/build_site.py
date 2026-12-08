@@ -38,6 +38,7 @@ from scripts.rules_pig10 import PATH as PIG10_RULES_PATH, render_pig10_rules
 from scripts.rules_onsoku import PATH as ONSOKU_RULES_PATH, render_onsoku_rules
 from scripts.rules_nanjamonja import PATH as NANJA_RULES_PATH, render_nanjamonja_rules
 
+from scripts.rules_just_one import PATH as JO_RULES_PATH, render_just_one_rules
 from scripts.rules_sea_salt import PATH as SS_RULES_PATH, render_sea_salt_rules
 from scripts.rules_gobblet import PATH as GG_RULES_PATH, render_gobblet_rules
 from scripts.rules_codenames import PATH as CN_RULES_PATH, render_codenames_rules
@@ -45,6 +46,7 @@ from scripts.rules_tokyo import PATH as TOKYO_RULES_PATH, render_tokyo_rules
 from scripts.rules_dixit import PATH as DIXIT_RULES_PATH, render_dixit_rules
 
 RULES_GUIDES = {
+    "just-one": JO_RULES_PATH,
     "sea-salt-paper": SS_RULES_PATH,
     "gobblet-gobblers": GG_RULES_PATH,
     "codenames": CN_RULES_PATH,
@@ -77,6 +79,7 @@ RULES_GUIDES = {
     "carcassonne": CARCASSONNE_RULES_PATH,
 }
 RULES_RENDERERS = {
+    "just-one": render_just_one_rules,
     "sea-salt-paper": render_sea_salt_rules,
     "gobblet-gobblers": render_gobblet_rules,
     "codenames": render_codenames_rules,
@@ -1302,7 +1305,7 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("shelf-mark.svg","rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg"):
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg"):
         (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)

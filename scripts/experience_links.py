@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "just-one": (
+        "ジャスト・ワン", "仲間の連想を想像して、あえて違う一語を選びたい",
+        "同じヒントは一つも残りません。別々の言葉を持ち寄って、回答者の一度の答えを支えます。2025年日本語版は3〜7人・20分。",
+        "https://arclightgames.jp/product/707sjh/",
+    ),
     "sea-salt-paper": (
         "シーソルト＆ペーパー", "確実に点を取るか、相手にもう一手を渡すかで迷いたい",
         "ストップならそのまま採点。ラストチャンスなら追いつかれるまでは大丈夫ですが、超えられると手札の通常点を受け取れません。2〜4人、約30分。",
@@ -154,12 +159,12 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
-    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper")),
-    "family": ("家族で遊ぶ", "", ("gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new")),
+    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one")),
+    "family": ("家族で遊ぶ", "", ("just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
-    "cooperative": ("協力して遊ぶ", "", ("bandido", "the-mind", "ito", "the-game")),
+    "cooperative": ("協力して遊ぶ", "", ("just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
 }
@@ -206,6 +211,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "just-one":
+            related.insert(0, link(u, e, guide_path(key) + "#jo-cut", "「星」が二つ、回答者に残るヒントは？"))
         if key == "sea-salt-paper":
             related.insert(0, link(u, e, guide_path(key) + "#ss-tide", "8点が8・11・3点に分かれる図を見る"))
         if key == "gobblet-gobblers":
