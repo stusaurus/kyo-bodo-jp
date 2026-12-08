@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "splendor-duel": (
+        "宝石の煌き：デュエル", "ふたりで同じ盤を見ながら、次の一列を読み合いたい",
+        "縦・横・斜めに続く宝石を取ると、相手の取れる列が変わります。威信・王冠・同色の三つから、相手とは別の勝ち筋を選べます。2人専用、約30分です。",
+        "https://hobbyjapan.games/splendor_duel/",
+    ),
     "just-one": (
         "ジャスト・ワン", "仲間の連想を想像して、あえて違う一語を選びたい",
         "同じヒントは一つも残りません。別々の言葉を持ち寄って、回答者の一度の答えを支えます。2025年日本語版は3〜7人・20分。",
@@ -158,7 +163,7 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
     "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one")),
     "family": ("家族で遊ぶ", "", ("just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
@@ -166,7 +171,7 @@ SCENES = {
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
-    "couple": ("ふたりで過ごす場面から選ぶ", "", ("sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
+    "couple": ("ふたりで過ごす場面から選ぶ", "", ("splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
 }
 
 
@@ -211,6 +216,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "splendor-duel":
+            related.insert(0, link(u, e, guide_path(key) + "#sd-line", "斜めの3個は取れて、金は飛び越せない理由を見る"))
         if key == "just-one":
             related.insert(0, link(u, e, guide_path(key) + "#jo-cut", "「星」が二つ、回答者に残るヒントは？"))
         if key == "sea-salt-paper":
