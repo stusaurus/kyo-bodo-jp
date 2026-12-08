@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "wavelength": (
+        "ウェーブレングス", "同じ言葉から浮かんだ、微妙に違う景色を話したい",
+        "「放課後の商店街」はどれくらいにぎやか？ 近い位置を相談し、相手は的の中心が針より左右どちらかを読みます。日本語版は約30〜45分。2人は協力ルールから。",
+        "https://hobbyjapan.games/wavelength/",
+    ),
     "mysterium-park": (
         "ミステリウムパーク", "同じ絵から浮かんだ違う考えを、声に出して比べたい",
         "幽霊は絵だけを渡し、霊能者同士は自由に相談。「光」か「雨」か、見方の違いから無実の人物を絞ります。日本語版は2〜6人、公式目安約28分。",
@@ -243,8 +248,8 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
-    "friends": ("友達と遊ぶ", "", ("mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "friends": ("友達と遊ぶ", "", ("wavelength", "mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz")),
     "family": ("家族で遊ぶ", "", ("harmonies", "dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames", "insider-game")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
@@ -253,7 +258,7 @@ SCENES = {
     "think": ("じっくり考える", "", ("harmonies", "sagrada", "wingspan", "ticket-ride-europe")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("mysterium-park", "the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game")),
-    "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
+    "large-group": ("大人数で遊ぶ", "", ("wavelength", "coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("jaipur", "splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
 }
 
@@ -299,6 +304,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "wavelength":
+            related.insert(0, link(u, e, guide_path(key) + "#wl-example", "「放課後の商店街」、右か左かを図で見る"))
         if key == "mysterium-park":
             related.insert(0, link(u, e, guide_path(key) + "#mp-clue", "同じ絵の「光」と「雨」、どう読み分ける？"))
         if key == "harmonies":

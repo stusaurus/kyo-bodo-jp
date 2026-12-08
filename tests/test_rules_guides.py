@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "wavelength": ("wl-example", "wl-street-image", "的の中心が右か左か"),
     "harmonies": ("ha-height", "ha-riparian-art", "高さ2の樹木なら、茶1枚の上に緑1枚。"),
     "mysterium-park": ("mp-clue", "mp-lantern-art", "ランタンと水たまり。どちらを手がかりに読む？"),
     "sagrada": ("sg-neighbor", "sg-glazier-art", "青の2と黄の4。両方の隣に置けるのは？"),
@@ -67,6 +68,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "wavelength": ("wl-street-image", "rules/wavelength-blue-hour-signal.webp", 720, "製品・盤面・カードではありません。"),
             "mysterium-park": ("mp-lantern-art", "rules/mysterium-park-closing-time.webp", 720, "商品やカードの画像ではありません。"),
             "harmonies": ("ha-riparian-art", "rules/harmonies-riparian-field-note.webp", 720, "商品や盤面の画像ではありません。"),
             "sagrada": ("sg-glazier-art", "rules/sagrada-glazier-workshop.webp", 720, "商品画像や実際の盤面ではありません。"),
@@ -103,7 +105,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -259,3 +261,13 @@ def test_mysterium_park_keeps_both_investigations_within_the_same_six_turns_and_
     assert "修理職人と裏通り" in page and "照明係と星空劇場" not in page
     from scripts.experience_links import SCENES as DISCOVERY_SCENES
     assert "mysterium-park" not in DISCOVERY_SCENES["short"][2]
+
+
+def test_wavelength_signed_rule_order_and_two_player_variant():
+    from scripts.experience_links import SCENES
+    from scripts.rules_wavelength import JP, RULES
+    page = site.RULES_RENDERERS["wavelength"](site.shell, site.u, site.asset)
+    assert all(k in page for k in (JP, RULES, "先攻0点、後攻1点", "4点の部分が全部見えなければ", "確定した針より、的の中心が右か左か", "手番側が4点なら相手は0点", "得点でまだ負けているなら", "どちらかが10点に達した", "公式ルールには2〜5人に向く協力ルール"))
+    assert page.index("両方が決めてから") < page.index("手番チーム</span><strong>3点") < page.index("相手チーム</span><strong>1点")
+    assert all("wavelength" in SCENES[s][2] for s in ("friends", "large-group", "two-player"))
+    assert all("wavelength" not in SCENES[s][2] for s in ("cooperative", "short"))
