@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "harmonies": (
+        "ハーモニーズ", "きれいな景色のなかに、動物の居場所まで作りたい",
+        "上に載せた緑が同じでも、幹が一枚か二枚かで来られる動物が変わります。地形の高さとつながりを考える、1〜4人の景観づくり。",
+        "https://hobbyjapan.games/harmonies/",
+    ),
     "sagrada": (
         "サグラダ", "きれいに埋めるだけでなく、次の一マスを残しておきたい",
         "左の青とは違う色でも、同じ出目なら置けません。先にどこを埋めるか迷う、色と数字の窓づくり。旧版基本セットは1〜4人、30〜45分。",
@@ -233,14 +238,14 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
     "friends": ("友達と遊ぶ", "", ("catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz")),
-    "family": ("家族で遊ぶ", "", ("dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
+    "family": ("家族で遊ぶ", "", ("harmonies", "dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames", "insider-game")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "long": ("じっくり遊ぶ", "", ("catan", "wingspan", "ticket-ride-europe")),
-    "solo": ("1人で遊ぶ", "", ("wingspan", "sagrada")),
-    "think": ("じっくり考える", "", ("sagrada", "wingspan", "ticket-ride-europe")),
+    "solo": ("1人で遊ぶ", "", ("wingspan", "sagrada", "harmonies")),
+    "think": ("じっくり考える", "", ("harmonies", "sagrada", "wingspan", "ticket-ride-europe")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
@@ -289,6 +294,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "harmonies":
+            related.insert(0, link(u, e, guide_path(key) + "#ha-height", "同じ緑でも、どの高さの木なら動物が来る？"))
         if key == "sagrada":
             related.insert(0, link(u, e, guide_path(key) + "#sg-neighbor", "空いた一マスに、青・緑・紫のどれが入る？"))
         if key == "ticket-ride-europe":
