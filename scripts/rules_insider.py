@@ -22,7 +22,7 @@ def render_insider_rules(shell, u, asset):
 <style>
 .in-dossier{{max-width:63rem;margin:auto;background:#fbf2e7;color:#362e38;border:1px solid #c8ac9e}}
 .in-cover{{display:grid;grid-template-columns:1fr 1.08fr;align-items:center;gap:clamp(.8rem,2vw,1.9rem);padding:clamp(.85rem,4vw,2.5rem);background:#292239;color:#f7ebdb;border-bottom:4px solid #c88e80}}
-.in-cover h1{{font-size:clamp(1.78rem,4.4vw,3.08rem);line-height:1.22;margin:.37em 0 .48em;color:#fff1db;overflow-wrap:anywhere}}.in-cover h1 small{{display:block;font-size:.61em;font-weight:560;color:#f0baad}}
+.in-cover h1{{font-size:clamp(1.63rem,3.3vw,2.5rem);line-height:1.22;margin:.37em 0 .48em;color:#fff1db;overflow-wrap:anywhere}}.in-game-name{{display:inline-block;white-space:nowrap}}.in-cover h1 small{{display:block;font-size:.61em;font-weight:560;color:#f0baad}}
 .in-kicker{{color:#ffcfa9;font-weight:780;letter-spacing:.12em;margin:0;font-size:.85rem}}.in-cover p:not(.in-kicker){{line-height:1.62;margin:.46rem 0}}.in-spec{{color:#fdc9a9;font-weight:760}}
 .in-cover img{{display:block;width:100%;height:auto;max-height:370px;border:1px solid #b18280}}
 .in-pages{{max-width:49rem;margin:auto;padding:clamp(.8rem,3vw,2.25rem)}}
@@ -44,10 +44,10 @@ def render_insider_rules(shell, u, asset):
 .in-roles dt{{font-weight:800;color:#532d4a}}.in-roles dd{{margin:.2rem 0 0}}
 .in-sep{{margin:1.45rem 0 0;padding-top:.5rem;border-top:1px solid #c6a99b}}
 .in-source{{display:flex;flex-wrap:wrap;gap:0 .75rem}}
-@media(max-width:650px){{.in-cover{{grid-template-columns:1fr;gap:.55rem}}.in-cover img{{max-height:225px;width:100%;object-fit:contain;background:#302439}}.in-cover h1{{font-size:clamp(1.54rem,6vw,2.05rem)}}.in-roles{{grid-template-columns:1fr}}.in-transcript li{{gap:.43rem;padding:.44rem .55rem}}}}
+@media(max-width:760px){{.in-cover{{grid-template-columns:1fr;gap:.55rem}}.in-cover img{{max-height:225px;width:100%;object-fit:contain;background:#302439}}.in-cover h1{{font-size:clamp(1.54rem,6vw,2.05rem)}}.in-roles{{grid-template-columns:1fr}}.in-transcript li{{gap:.43rem;padding:.44rem .55rem}}}}
 </style>
 <article class="in-dossier">
-<header class="in-cover"><div><p class="in-kicker">一つの答え、二つの謎</p><h1>インサイダー・ゲーム<small>の遊び方</small></h1><p>さっきは助かったひと言。答えが出た途端、「どうしてあの人はそこまで分かった？」に変わります。</p><p class="in-spec">4〜8人・約15分・9歳以上</p></div>
+<header class="in-cover"><div><p class="in-kicker">一つの答え、二つの謎</p><h1><span class="in-game-name">インサイダー・ゲーム</span><small>の遊び方</small></h1><p>さっきは助かったひと言。答えが出た途端、「どうしてあの人はそこまで分かった？」に変わります。</p><p class="in-spec">4〜8人・約15分・9歳以上</p></div>
 <img class="in-roundtable" src="{asset('rules/insider-roundtable-echo.svg')}" width="900" height="620" decoding="async" alt="同じ円卓を囲む四人と中心の疑問符を描いたオリジナルの挿絵。商品やカードの図ではありません。"></header>
 <nav class="in-route" aria-label="遊び方の目次"><a href="#in-replay">会話の図</a><a href="#in-roles">知っていること</a><a href="#in-vote">見破る場面</a></nav>
 <div class="in-pages">

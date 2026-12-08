@@ -21,7 +21,7 @@ const buy=p=>p.locator('[data-game-id="insider-game"][data-track^="rakuten"]').e
  A.ok(await p.evaluate(()=>[...document.scripts].some(t=>t.textContent.includes('game_detail_view')&&t.textContent.includes('insider-game'))));
  await p.getByRole('link',{name:'遊び方を詳しく見る',exact:true}).click();
  A.equal(new URL(p.url()).pathname,prefix+guide);
- A.equal(await p.locator('main h1').textContent(),'インサイダー・ゲームの遊び方');await p.locator('.in-roundtable').evaluate(x=>x.decode());A.ok(await hasRoom(p));
+ A.equal(await p.locator('main h1').textContent(),'インサイダー・ゲームの遊び方');A.ok(await p.locator('.in-game-name').evaluate(n=>{const box=n.getBoundingClientRect(),head=n.closest('h1').getBoundingClientRect();return box.width<=head.width+1&&box.height<=parseFloat(getComputedStyle(n).lineHeight)*1.1;}));await p.locator('.in-roundtable').evaluate(x=>x.decode());A.ok(await hasRoom(p));
  A.equal(await p.locator('.in-dossier button,.in-dossier input,.in-dossier canvas,.in-dossier iframe').count(),0);
  A.equal(await p.locator('link[rel=canonical]').getAttribute('href'),'https://stusaurus.github.io/kyo-bodo-jp/'+guide);
  A.ok(await p.locator('.in-route a').evaluateAll(a=>a.every(e=>e.getBoundingClientRect().height>=44)));
