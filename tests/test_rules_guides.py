@@ -6,6 +6,7 @@ from scripts import build_site as site
 
 EXPECTED = {
     "harmonies": ("ha-height", "ha-riparian-art", "高さ2の樹木なら、茶1枚の上に緑1枚。"),
+    "mysterium-park": ("mp-clue", "mp-lantern-art", "ランタンと水たまり。どちらを手がかりに読む？"),
     "sagrada": ("sg-neighbor", "sg-glazier-art", "青の2と黄の4。両方の隣に置けるのは？"),
     "ticket-ride-europe": ("te-tunnel", "te-night-rail", "紫3枚で始めたトンネル。追加は2枚。"),
     "wingspan": ("wn-chain", "wn-marsh-art", "カードを引いたら、湿地の右の鳥から戻る"),
@@ -66,6 +67,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "mysterium-park": ("mp-lantern-art", "rules/mysterium-park-closing-time.webp", 720, "商品やカードの画像ではありません。"),
             "harmonies": ("ha-riparian-art", "rules/harmonies-riparian-field-note.webp", 720, "商品や盤面の画像ではありません。"),
             "sagrada": ("sg-glazier-art", "rules/sagrada-glazier-workshop.webp", 720, "商品画像や実際の盤面ではありません。"),
             "ticket-ride-europe": ("te-night-rail", "rules/ticket-ride-europe-night-viaduct.webp", 720, "商品画像や実際の盤面ではありません。"),
@@ -101,7 +103,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -245,3 +247,15 @@ def test_haigyo_simultaneous_reveal_uses_unique_extremes_and_tracks_undefined_ze
     guide = site.RULES_RENDERERS["haigyo"](site.shell, site.u, site.asset)
     for text in ("2〜6人", "＋1〜＋10と−1〜−5", "合わせて＋5点", "最後に誰も取れない札は誰の得点にもなりません", MOEBIUS, SHEET):
         assert text in guide
+
+
+def test_mysterium_park_keeps_both_investigations_within_the_same_six_turns_and_final_pair():
+    page = site.RULES_RENDERERS["mysterium-park"](site.shell, site.u, site.asset)
+    for fact in ("2〜6人", "10歳以上", "公式目安 約28分", "幽霊は1人", "幻視カードを7枚", "チケットトークンを3個",
+                 "今回無実にする人物", "まず目撃者", "場所からまた6晩になるわけではありません。",
+                 "色も目撃者の印もない3マス", "人物に結びつく絵1枚、場所に結びつく絵1枚",
+                 "MYST_PARK_RULES_EN_BD.pdf"):
+        assert fact in page
+    assert "修理職人と裏通り" in page and "照明係と星空劇場" not in page
+    from scripts.experience_links import SCENES as DISCOVERY_SCENES
+    assert "mysterium-park" not in DISCOVERY_SCENES["short"][2]
