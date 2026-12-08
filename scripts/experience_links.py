@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "geistesblitz": (
+        "おばけキャッチ", "色と形を見分けて、全員いっせいに手を伸ばしたい",
+        "正しい色で写っていればそのコマ。どれも違えば、写っていない色と形に切り替えます。国内向け通常版は2〜8人、20〜30分。",
+        "https://mobiusgames.shop-pro.jp/?pid=144928683",
+    ),
     "dobble": (
         "ドブル", "同じ印を、相手より先に見つけて声に出したい",
         "大小が違っても同じ印は一つ。名前を呼んで中央の札を取ったら、次は取った札が新しい基準です。通常の日本語版は2〜8人、約15分。",
@@ -198,9 +203,9 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("dragomino", "hanabi", "dobble", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
-    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost")),
-    "family": ("家族で遊ぶ", "", ("dragomino", "just-one", "dobble", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
+    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz")),
+    "family": ("家族で遊ぶ", "", ("dragomino", "just-one", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
@@ -251,6 +256,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "geistesblitz":
+            related.insert(0, link(u, e, guide_path(key) + "#gb-eliminate", "いすが写真にないのに、赤いいすを取る理由を見る"))
         if key == "dobble":
             related.insert(0, link(u, e, guide_path(key) + "#do-match", "大きさが違う風車を、なぜ同じ印と数える？"))
         if key == "dragomino":
