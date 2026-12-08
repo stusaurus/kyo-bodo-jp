@@ -53,7 +53,7 @@ g("hanabi","花火",2,5,20,30,8,"2432534443433","自分の手札だけ見えな�
 g("dixit","ディクシット",3,8,30,45,8,"1125523444542","絵を見て浮かぶ言葉から人柄が見える。","語り手が絵に一言つける|他の人も似た絵を混ぜる|語り手の絵を当てる","家族|友達|会話","ディクシット 日本語版","family|friends|party"),
 g("sushi-go-party","スシゴー パーティ",2,8,20,30,8,"2233434554543","かわいい寿司を回して集めるドラフトゲーム。","手札から1枚選ぶ|残りを隣へ回す|組み合わせで得点する","家族|友達|大人数","Gamewright Sushi Go Party","family|friends|large_group"),
 g("scout","SCOUT",2,5,20,20,9,"2432323543334","手札の並び替え禁止が悩ましいカードゲーム。","配られた手札順を保つ|場より強い組を出すか1枚取る|手札を減らして得点する","友達|短時間|カード好き","SCOUT オインクゲームズ","friends|strategy|short"),
-g("insider-game","インサイダー・ゲーム",4,8,15,20,9,"1225542444554","答えを知る内通者を会話から探す。","マスターがお題を確認|全員で質問して答えを当てる|答えの後でインサイダーを探す","友達|初対面|大人数","インサイダーゲーム オインクゲームズ","friends|large_group|party"),
+g("insider-game","インサイダー・ゲーム",4,8,15,15,9,"1225542444554","答えを知る内通者を会話から探す。","マスターとインサイダーがお題を知る|5分以内に質問でお題を当てる|正解後に全員でインサイダーを探す","友達|初対面|大人数","インサイダーゲーム オインクゲームズ","friends|large_group|party"),
 g("fake-artist","エセ芸術家ニューヨークへ行く",5,10,20,30,8,"1125552344553","1本ずつ線を描きエセ芸術家を見破る。","お題を共有するが1人だけ知らない|順番に線を1本描く|お題を知らない人を投票する","大人数|友達|笑える","エセ芸術家ニューヨークへ行く","friends|large_group|party"),
 g("cockroach-poker","ごきぶりポーカー",2,6,20,30,8,"1324543444543","嘘をつくか見抜くかだけで笑えるブラフゲーム。","カードを伏せて誰かへ渡す|内容を宣言する|受け手は本当か嘘かを判断する","友達|飲み会|ブラフ","ごきぶりポーカー 日本語版","friends|party"),
 g("geistesblitz","おばけキャッチ",2,8,20,30,8,"1123514554554","条件に合うコマを最速でつかむ反射神経ゲーム。","カードをめくる|条件に合うコマを判断する|一番早く正しいコマを取る","家族|子ども|友達","おばけキャッチ 日本語版","family|children|friends"),
@@ -138,6 +138,7 @@ VERIFIED_SPECS_SOURCES = {
     "dragomino": "https://tendaysgames.shop-pro.jp/?pid=163285200",  # テンデイズゲームズ日本語版
     # 2026-12-03: primary maker/distributor and retained Japanese product titles.
     "nine-tiles": "https://oinkgames.com/ja/games/analog/nine-tiles/",
+    "insider-game": "https://oinkgames.com/ja/games/analog/insider/",
     "the-crew-deep-sea": "https://gp-inc.biz/items/thecrew_deepseamission/",
     "mandala": "https://hobbyjapan.games/mandala/",
     "ticket-ride-europe": "https://hobbyjapan.games/ttr_euro/",
