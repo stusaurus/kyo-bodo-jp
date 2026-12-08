@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "deep-sea-adventure-boost": (
+        "海底探険 深版", "仲間と空気を分け合いながら、引き返すタイミングで競いたい",
+        "誰かが空気を使えば、全員の帰り道に影響します。3個のダイスから2個を選ぶか、先にブーストを宣言して3個を足すか。2〜6人、約30分の競争です。",
+        "https://oinkgames.com/ja/games/analog/deep-sea-adventure-boost/",
+    ),
     "splendor-duel": (
         "宝石の煌き：デュエル", "ふたりで同じ盤を見ながら、次の一列を読み合いたい",
         "縦・横・斜めに続く宝石を取ると、相手の取れる列が変わります。威信・王冠・同色の三つから、相手とは別の勝ち筋を選べます。2人専用、約30分です。",
@@ -164,8 +169,8 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
-    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one")),
-    "family": ("家族で遊ぶ", "", ("just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new")),
+    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost")),
+    "family": ("家族で遊ぶ", "", ("just-one", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
@@ -216,6 +221,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "deep-sea-adventure-boost":
+            related.insert(0, link(u, e, guide_path(key) + "#db-boost", "同じ3・3・2で、空気1つを使うとどうなる？"))
         if key == "splendor-duel":
             related.insert(0, link(u, e, guide_path(key) + "#sd-line", "斜めの3個は取れて、金は飛び越せない理由を見る"))
         if key == "just-one":
