@@ -138,7 +138,7 @@ VERIFIED_SPECS_SOURCES = {
     "dragomino": "https://tendaysgames.shop-pro.jp/?pid=163285200",  # テンデイズゲームズ日本語版
     # 2026-12-03: primary maker/distributor and retained Japanese product titles.
     "nine-tiles": "https://oinkgames.com/ja/games/analog/nine-tiles/",
-    "the-crew-deep-sea": "https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html",
+    "the-crew-deep-sea": "https://gp-inc.biz/items/thecrew_deepseamission/",
     "mandala": "https://hobbyjapan.games/mandala/",
     "ticket-ride-europe": "https://hobbyjapan.games/ttr_euro/",
     # Japanese distributor/publisher specifications checked 2026-11-27.

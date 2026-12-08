@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "the-crew-deep-sea": (
+        "ザ・クルー 深海に眠る遺跡", "勝てる一巡を、あえて仲間に譲りたい",
+        "任務の札が正しい人に渡るよう、同じ色でも出す数字を選びます。通信は限られ、一人ずつの推測が全員の成否を決めます。約20分、通常3〜5人・2人は別ルール。",
+        "https://gp-inc.biz/items/thecrew_deepseamission/",
+    ),
     "geistesblitz": (
         "おばけキャッチ", "色と形を見分けて、全員いっせいに手を伸ばしたい",
         "正しい色で写っていればそのコマ。どれも違えば、写っていない色と形に切り替えます。国内向け通常版は2〜8人、20〜30分。",
@@ -204,12 +209,12 @@ TITLE = {
 }
 SCENES = {
     "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new")),
-    "friends": ("友達と遊ぶ", "", ("dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz")),
+    "friends": ("友達と遊ぶ", "", ("the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz")),
     "family": ("家族で遊ぶ", "", ("dragomino", "just-one", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames",)),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
-    "cooperative": ("協力して遊ぶ", "", ("hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game")),
+    "cooperative": ("協力して遊ぶ", "", ("the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game")),
     "large-group": ("大人数で遊ぶ", "", ("coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("jaipur", "splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
 }
@@ -256,6 +261,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "the-crew-deep-sea":
+            related.insert(0, link(u, e, guide_path(key) + "#cd-pass", "緑の1を選んで仲間に一巡を渡す図を見る"))
         if key == "geistesblitz":
             related.insert(0, link(u, e, guide_path(key) + "#gb-eliminate", "いすが写真にないのに、赤いいすを取る理由を見る"))
         if key == "dobble":
