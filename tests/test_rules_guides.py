@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "nmbr9": ("nm-support", "nm-hero-art", "下のA・Bの両方に乗り"),
     "qwirkle": ("qw-junction", "qw-hero-art", "横と縦の6点"),
     "wavelength": ("wl-example", "wl-street-image", "的の中心が右か左か"),
     "harmonies": ("ha-height", "ha-riparian-art", "高さ2の樹木なら、茶1枚の上に緑1枚。"),
@@ -69,6 +70,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "nmbr9": ("nm-hero-art", "rules/nmbr9-strata-pavilion.svg", 720, "実物のタイルや商品画像ではありません。"),
             "qwirkle": ("qw-hero-art", "rules/qwirkle-glaze-register.svg", 720, "実物のタイルや商品画像ではありません。"),
             "wavelength": ("wl-street-image", "rules/wavelength-blue-hour-signal.webp", 720, "製品・盤面・カードではありません。"),
             "mysterium-park": ("mp-lantern-art", "rules/mysterium-park-closing-time.webp", 720, "商品やカードの画像ではありません。"),
@@ -107,7 +109,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -290,3 +292,15 @@ def test_qwirkle_join_scores_only_changed_lines_and_respects_edition():
     for fact in (JP, PRODUCT, RULES, "2〜4人", "30〜60分", "6歳以上", "合計108枚", "交換の手番は0点", "最後の一枚にも6点"):
         assert fact in html
     assert {key for key, (_, _, games) in SCENES.items() if "qwirkle" in games} == {"two-player", "family", "think"}
+
+def test_nmbr9_support_failures_and_zero_based_score():
+    from scripts.rules_nmbr9 import SUPPORT_CASES, SCORE_SAMPLE, JP, RULES
+    from scripts.experience_links import SCENES
+    for key, _, blocks, result, _ in SUPPORT_CASES:
+        valid = None not in blocks and len(set(blocks)) >= 2
+        assert valid == (key == "split") == (result == "置ける")
+    assert sum(value * floor for value, floor in SCORE_SAMPLE) == 20
+    assert {k for k,(_,_,items) in SCENES.items() if "nmbr9" in items} == {"solo","short","family","think"}
+    page = site.RULES_RENDERERS["nmbr9"](site.shell, site.u, site.asset)
+    for fact in ("全員が同じ数字", "20枚目を全員が置いたら終了", "テーブルに触れるのは、0階", "角だけではつながりません", "裏返しはできません", "同点なら勝利を分けます", JP, RULES):
+        assert fact in page
