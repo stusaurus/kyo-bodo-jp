@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "challengers": (
+        "チャレンジャーズ！", "試合の前に仲間を選び、次の相手と対戦したい",
+        "山札をつくったら、試合では順番にめくる旗取り。攻めは合計し、守りは旗を持つ最後の1枚だけ。1〜8人・約45分・8歳以上。2人・1人は決勝なし。",
+        "https://hobbyjapan.games/challengers/",
+    ),
     "zombie-kidz": (
         "ゾンビキッズ：進化の封印", "先回りして、仲間と同じ場所で落ち合いたい",
         "四つの門は、同じ校庭で仲間と会って初めて施錠できます。ゾンビが3体集まりそうな部屋を先に空けるか、門へ行くか。日本語版は2〜4人・約15分・7歳以上。",
@@ -278,13 +283,13 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters", "mandala", "zogen", "zombie-kidz")),
-    "friends": ("友達と遊ぶ", "", ("wavelength", "mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz", "bomb-busters", "zogen")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters", "mandala", "zogen", "zombie-kidz", "challengers")),
+    "friends": ("友達と遊ぶ", "", ("wavelength", "mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz", "bomb-busters", "zogen", "challengers")),
     "family": ("家族で遊ぶ", "", ("nmbr9", "qwirkle", "harmonies", "dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost", "zogen", "zombie-kidz")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames", "insider-game")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "nmbr9", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo", "mandala", "zogen", "zombie-kidz")),
-    "long": ("じっくり遊ぶ", "", ("catan", "wingspan", "ticket-ride-europe")),
-    "solo": ("1人で遊ぶ", "", ("nmbr9", "wingspan", "sagrada", "harmonies")),
+    "long": ("じっくり遊ぶ", "", ("catan", "wingspan", "ticket-ride-europe", "challengers")),
+    "solo": ("1人で遊ぶ", "", ("nmbr9", "wingspan", "sagrada", "harmonies", "challengers")),
     "think": ("じっくり考える", "", ("nmbr9", "qwirkle", "harmonies", "sagrada", "wingspan", "ticket-ride-europe", "bomb-busters", "mandala")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("mysterium-park", "the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game", "bomb-busters", "zombie-kidz")),
@@ -334,6 +339,10 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "challengers":
+            related.insert(0, link(u, e, guide_path(key) + "#ch-tie", "同点で旗が動く場面を図で見る"))
+            if sid in {"solo", "two-player"}:
+                related.append(link(u, e, guide_path(key) + "#ch-modes", "1人・2人の勝敗の違いを読む"))
         if key == "zombie-kidz":
             related.insert(0, link(u, e, guide_path(key) + "#zk-meet", "ひとりで門を閉められない理由を図で見る"))
         if key == "zogen":

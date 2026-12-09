@@ -7,6 +7,7 @@ from scripts import build_site as site
 EXPECTED = {
     "zogen": ("zg-diff", "zg-micro-art", "入れ替えは、数が同じでも2つの変化"),
     "zombie-kidz": ("zk-meet", "zk-gate-art", "二人が同じ校庭に着いて、初めて施錠できる"),
+    "challengers": ("ch-tie", "ch-arena", "守りが5。攻めの2＋3でも旗を取れる"),
     "mandala": ("md-six", "md-sand-art", "紫2枚 × 4点 ＝ 8点"),
     "bomb-busters": ("bb-match", "bb-hero-art", "自分の5は伏せたまま。"),
     "nmbr9": ("nm-support", "nm-hero-art", "下のA・Bの両方に乗り"),
@@ -76,6 +77,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         approved_editorial = {
             "zogen": ("zg-micro-art", "rules/zogen-microscope-register.svg", 520, "実物のカードや商品画像ではありません。"),
             "zombie-kidz": ("zk-gate-art", "rules/zombie-kidz-evening-gate.svg", 520, "実物の盤や商品画像ではありません。"),
+            "challengers": ("ch-arena", "rules/challengers-arena-lights.svg", 500, "公式のカードや盤ではありません。"),
             "mandala": ("md-sand-art", "rules/mandala-pigment-delta.svg", 520, "実物のカードや商品画像ではありません。"),
             "bomb-busters": ("bb-hero-art", "rules/bomb-busters-signal-archive.svg", 680, "実物のタイルや商品画像ではありません。"),
             "nmbr9": ("nm-hero-art", "rules/nmbr9-strata-pavilion.svg", 720, "実物のタイルや商品画像ではありません。"),
@@ -361,4 +363,16 @@ def test_zombie_kidz_joint_gate_and_first_game_only():
     assert {name for name, (_,_,ids) in SCENES.items() if "zombie-kidz" in ids} == {"two-player","short","family","cooperative"}
     html=site.RULES_RENDERERS["zombie-kidz"](site.shell,site.u,site.asset)
     for text in ("白なら出ません", "最大2体", "ゾンビが3体以上いるマスには入れません", "一人だけ先に着く", "色の目が出てゾンビを置かなければならないのに、待機列が空", "勝敗に関係なく", "封筒の中身は紹介しません", JP, MAKER):
+        assert text in html
+
+
+def test_challengers_equal_power_final_guard_and_player_modes():
+    from scripts.experience_links import SCENES, TITLE
+    from scripts.rules_challengers import MATCH_EXAMPLE, JP, RULEBOOK
+    flag, attackers, new_flag = MATCH_EXAMPLE
+    assert attackers[0] < flag and sum(attackers) == flag and new_flag == attackers[-1] < flag
+    assert TITLE["challengers"][3] == JP
+    assert {key for key, (_, _, games) in SCENES.items() if "challengers" in games} == {"solo","two-player","friends","long"}
+    html=site.RULES_RENDERERS["challengers"](site.shell,site.u,site.asset)
+    for text in ("同じ強さで奪えます", "前の攻撃の合計5ではなく", "同名札は同じ席", "置く必要のある別名札", "決勝なし", "11ファン以上", "ロボットも勝ったトロフィーを取ります", JP, RULEBOOK):
         assert text in html

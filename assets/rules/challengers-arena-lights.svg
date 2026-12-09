@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="title desc">
+<title id="title">ライトが灯る旗取り大会の会場</title><desc id="desc">紺色の観覧席、オレンジの照明、中央の旗。公式のカードも盤も使っていないイラスト。</desc>
+<defs>
+ <linearGradient id="night" x2="0" y2="1"><stop stop-color="#102039"/><stop offset=".7" stop-color="#263548"/><stop offset="1" stop-color="#152b36"/></linearGradient>
+ <linearGradient id="turf" x2="0" y2="1"><stop stop-color="#235657"/><stop offset="1" stop-color="#122c35"/></linearGradient>
+ <linearGradient id="flag" x2="1" y2="1"><stop stop-color="#ffeead"/><stop offset=".38" stop-color="#ffc371"/><stop offset="1" stop-color="#e87854"/></linearGradient>
+ <linearGradient id="beam" x2=".35" y2="1"><stop stop-color="#ffe3a1" stop-opacity=".58"/><stop offset="1" stop-color="#e8c484" stop-opacity="0"/></linearGradient>
+ <pattern id="stands" width="28" height="14" patternUnits="userSpaceOnUse"><path d="M0 12h28" stroke="#668a96" stroke-opacity=".18"/><circle cx="6" cy="5" r="1.6" fill="#bd9783" opacity=".36"/><circle cx="21" cy="8" r="1.3" fill="#7b99a2" opacity=".5"/></pattern>
+ <pattern id="chalk" width="8" height="7" patternUnits="userSpaceOnUse"><path d="M0 2h3m3 3h2" stroke="#aee2cb" stroke-opacity=".12"/></pattern>
+</defs>
+<path fill="url(#night)" d="M0 0h1120v500H0z"/>
+<path fill="#101c2e" d="M0 251V91l143 23 124 27 133 16 160 9 160-9 133-16 124-27 143-23v160Z"/>
+<path d="M0 93l266 51 169 25 125 4 125-4 169-25 266-51v135l-164 28H162L0 228Z" fill="url(#stands)"/>
+<path d="M0 110l270 54 164 16 126 5 126-5 164-16 270-54M0 141l282 48 173 11h210l173-11 282-48M0 176l281 44 363 6 197-8 279-42" fill="none" stroke="#75929c" stroke-opacity=".30" stroke-width="3"/>
+<path d="M0 114v-20L270 146l-1 34zM1120 114V94l-270 52 1 34z" fill="#172d42" stroke="#4c6d7e" stroke-width="2"/>
+<path d="M0 279l392-62h336l392 62v221H0Z" fill="url(#turf)"/>
+<path d="M0 302l399-81h322l399 81v198H0Z" fill="url(#chalk)"/>
+<path d="M68 467l329-239h326l329 239M145 464h830M232 404h656M283 366h554M334 322h452M365 285h390M560 224v251" fill="none" stroke="#c0dcba" stroke-opacity=".58" stroke-width="3"/>
+<ellipse cx="560" cy="363" rx="111" ry="41" fill="#254e50" stroke="#b2ccb0" stroke-width="4" stroke-opacity=".65"/>
+<path d="M152 91l37 9 310 334H48zM968 92l-37 9-310 333h451z" fill="url(#beam)" opacity=".66"/>
+<path d="M152 212V65m816 147V65M143 217h18m798 0h18" fill="none" stroke="#192c3d" stroke-width="11"/>
+<g stroke="#986c53" stroke-width="2" fill="#ffdf9c"><rect x="109" y="63" width="86" height="23" rx="4"/><rect x="925" y="63" width="86" height="23" rx="4"/><path d="M123 69h58m758 0h58" stroke="#fff1c7" stroke-width="5"/></g>
+<ellipse cx="562" cy="368" rx="42" ry="8" fill="#102c39"/>
+<path d="M552 363V176" stroke="#151f32" stroke-width="13" stroke-linecap="round"/>
+<path d="M555 362V175" stroke="#ecca90" stroke-width="5" stroke-linecap="round"/>
+<path d="M558 184c57-26 105 32 165 5-28 44-38 71-95 64-32-4-47-19-70-11Z" fill="url(#flag)" stroke="#603a39" stroke-width="4"/>
+<path d="M566 190c46-14 93 30 137 8-47 38-90-22-137 18" fill="none" stroke="#fff0b2" stroke-opacity=".66" stroke-width="3"/>
+<circle cx="555" cy="169" r="8" fill="#fff2b7" stroke="#785344" stroke-width="3"/>
+<path d="M204 444l42-33h41l-34 33zM917 444l-43-33h-41l34 33z" fill="#f99568" opacity=".74"/>
+<g fill="#c6a889" opacity=".7"><circle cx="206" cy="227" r="3"/><circle cx="230" cy="239" r="2"/><circle cx="920" cy="231" r="2"/><circle cx="897" cy="225" r="3"/><circle cx="418" cy="201" r="2"/><circle cx="694" cy="202" r="2"/></g>
+</svg>
