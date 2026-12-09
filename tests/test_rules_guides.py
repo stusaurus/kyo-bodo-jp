@@ -6,6 +6,7 @@ from scripts import build_site as site
 
 EXPECTED = {
     "zogen": ("zg-diff", "zg-micro-art", "入れ替えは、数が同じでも2つの変化"),
+    "zombie-kidz": ("zk-meet", "zk-gate-art", "二人が同じ校庭に着いて、初めて施錠できる"),
     "mandala": ("md-six", "md-sand-art", "紫2枚 × 4点 ＝ 8点"),
     "bomb-busters": ("bb-match", "bb-hero-art", "自分の5は伏せたまま。"),
     "nmbr9": ("nm-support", "nm-hero-art", "下のA・Bの両方に乗り"),
@@ -74,6 +75,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
             "zogen": ("zg-micro-art", "rules/zogen-microscope-register.svg", 520, "実物のカードや商品画像ではありません。"),
+            "zombie-kidz": ("zk-gate-art", "rules/zombie-kidz-evening-gate.svg", 520, "実物の盤や商品画像ではありません。"),
             "mandala": ("md-sand-art", "rules/mandala-pigment-delta.svg", 520, "実物のカードや商品画像ではありません。"),
             "bomb-busters": ("bb-hero-art", "rules/bomb-busters-signal-archive.svg", 680, "実物のタイルや商品画像ではありません。"),
             "nmbr9": ("nm-hero-art", "rules/nmbr9-strata-pavilion.svg", 720, "実物のタイルや商品画像ではありません。"),
@@ -115,7 +117,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9", "mandala", "zogen") else 1060 if game == "bomb-busters" else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9", "mandala", "zogen", "zombie-kidz") else 1060 if game == "bomb-busters" else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -349,3 +351,14 @@ def test_zogen_publisher_exact_and_one_species_change():
     assert {name for name,(_,_,ids) in SCENES.items() if "zogen" in ids} == {"two-player","short","friends","family"}
     html=site.RULES_RENDERERS["zogen"](site.shell,site.u,site.asset)
     assert all(t in html for t in ("2〜6人","約20分","6歳以上","16枚","残り3枚",JP,EN))
+
+
+def test_zombie_kidz_joint_gate_and_first_game_only():
+    from scripts.experience_links import SCENES, TITLE
+    from scripts.rules_zombie_kidz import CASES, JP, MAKER
+    assert CASES == {"arrive_together": (2, True), "alone": (1, True), "different_gates": (2, False)}
+    assert TITLE["zombie-kidz"][3] == JP
+    assert {name for name, (_,_,ids) in SCENES.items() if "zombie-kidz" in ids} == {"two-player","short","family","cooperative"}
+    html=site.RULES_RENDERERS["zombie-kidz"](site.shell,site.u,site.asset)
+    for text in ("白なら出ません", "最大2体", "ゾンビが3体以上いるマスには入れません", "一人だけ先に着く", "色の目が出てゾンビを置かなければならないのに、待機列が空", "勝敗に関係なく", "封筒の中身は紹介しません", JP, MAKER):
+        assert text in html

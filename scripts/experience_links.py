@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "zombie-kidz": (
+        "ゾンビキッズ：進化の封印", "先回りして、仲間と同じ場所で落ち合いたい",
+        "四つの門は、同じ校庭で仲間と会って初めて施錠できます。ゾンビが3体集まりそうな部屋を先に空けるか、門へ行くか。日本語版は2〜4人・約15分・7歳以上。",
+        "https://suppe.sugorokuya.jp/items/190088",
+    ),
     "zogen": (
         "ゾーゲン", "みんなで一つだけの違いを見つけ、変わった名前を呼びたい",
         "中央の札が変わるたび、足したか消えた一種類を見つけ、名前を言って出します。入れ替えは、見た目の数が同じでも二つの変化。国内版は2〜6人、約20分、6歳以上。",
@@ -273,16 +278,16 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters", "mandala", "zogen")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters", "mandala", "zogen", "zombie-kidz")),
     "friends": ("友達と遊ぶ", "", ("wavelength", "mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz", "bomb-busters", "zogen")),
-    "family": ("家族で遊ぶ", "", ("nmbr9", "qwirkle", "harmonies", "dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost", "zogen")),
+    "family": ("家族で遊ぶ", "", ("nmbr9", "qwirkle", "harmonies", "dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost", "zogen", "zombie-kidz")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames", "insider-game")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "nmbr9", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo", "mandala", "zogen")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "nmbr9", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo", "mandala", "zogen", "zombie-kidz")),
     "long": ("じっくり遊ぶ", "", ("catan", "wingspan", "ticket-ride-europe")),
     "solo": ("1人で遊ぶ", "", ("nmbr9", "wingspan", "sagrada", "harmonies")),
     "think": ("じっくり考える", "", ("nmbr9", "qwirkle", "harmonies", "sagrada", "wingspan", "ticket-ride-europe", "bomb-busters", "mandala")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
-    "cooperative": ("協力して遊ぶ", "", ("mysterium-park", "the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game", "bomb-busters")),
+    "cooperative": ("協力して遊ぶ", "", ("mysterium-park", "the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game", "bomb-busters", "zombie-kidz")),
     "large-group": ("大人数で遊ぶ", "", ("wavelength", "coyote", "ito", "6nimmt")),
     "couple": ("ふたりで過ごす場面から選ぶ", "", ("jaipur", "splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor", "mandala")),
 }
@@ -329,6 +334,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "zombie-kidz":
+            related.insert(0, link(u, e, guide_path(key) + "#zk-meet", "ひとりで門を閉められない理由を図で見る"))
         if key == "zogen":
             related.insert(0, link(u, e, guide_path(key) + "#zg-diff", "数が変わらない入れ替えがだめな理由を見る"))
         if key == "mandala":
