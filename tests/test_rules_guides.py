@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "bomb-busters": ("bb-match", "bb-hero-art", "自分の5は伏せたまま。"),
     "nmbr9": ("nm-support", "nm-hero-art", "下のA・Bの両方に乗り"),
     "qwirkle": ("qw-junction", "qw-hero-art", "横と縦の6点"),
     "wavelength": ("wl-example", "wl-street-image", "的の中心が右か左か"),
@@ -70,6 +71,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "bomb-busters": ("bb-hero-art", "rules/bomb-busters-signal-archive.svg", 680, "実物のタイルや商品画像ではありません。"),
             "nmbr9": ("nm-hero-art", "rules/nmbr9-strata-pavilion.svg", 720, "実物のタイルや商品画像ではありません。"),
             "qwirkle": ("qw-hero-art", "rules/qwirkle-glaze-register.svg", 720, "実物のタイルや商品画像ではありません。"),
             "wavelength": ("wl-street-image", "rules/wavelength-blue-hour-signal.webp", 720, "製品・盤面・カードではありません。"),
@@ -109,7 +111,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9") else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9") else 1060 if game == "bomb-busters" else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -304,3 +306,16 @@ def test_nmbr9_support_failures_and_zero_based_score():
     page = site.RULES_RENDERERS["nmbr9"](site.shell, site.u, site.asset)
     for fact in ("全員が同じ数字", "20枚目を全員が置いたら終了", "テーブルに触れるのは、0階", "角だけではつながりません", "裏返しはできません", "同点なら勝利を分けます", JP, RULES):
         assert fact in page
+
+
+def test_bomb_busters_deduction_and_japanese_edition():
+    from scripts.rules_bomb_busters import JP, RULES, STANDS, EXAMPLE
+    from scripts.experience_links import SCENES, TITLE
+    assert STANDS == {2:(2,2), 3:(2,1,1), 4:(1,1,1,1), 5:(1,1,1,1,1)}
+    assert EXAMPLE['caller_blue'] == EXAMPLE['match'] and EXAMPLE['miss'] != EXAMPLE['match']
+    assert EXAMPLE['left_clue'] < EXAMPLE['match'] < EXAMPLE['right_clue']
+    page=site.RULES_RENDERERS["bomb-busters"](site.shell,site.u,site.asset)
+    assert all(x in page for x in (JP,RULES,"10歳以上","2人は各2台","自分の5は伏せたまま。","ダイヤル＋1",'id="bb-match"','data-bb-outcome="match"','data-bb-outcome="miss"'))
+    assert "外れても新しい手がかりが残る" in TITLE["bomb-busters"][2]
+    assert {k for k,(_,_,ids) in SCENES.items() if "bomb-busters" in ids} == {"two-player","friends","think","cooperative"}
+    assert '<iframe' not in page and '<canvas' not in page

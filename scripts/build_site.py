@@ -52,6 +52,7 @@ from scripts.rules_harmonies import PATH as HARMONIES_PATH, render_harmonies_rul
 from scripts.rules_mysterium_park import PATH as MYSTERIUM_PARK_PATH, render_mysterium_park_rules
 from scripts.rules_wavelength import PATH as WAVELENGTH_PATH, render_wavelength_rules
 from scripts.rules_qwirkle import PATH as QWIRKLE_PATH, render_qwirkle_rules
+from scripts.rules_bomb_busters import PATH as BOMB_BUSTERS_PATH, render_bomb_busters_rules
 from scripts.rules_nmbr9 import PATH as NMBR9_PATH, render_nmbr9_rules
 from scripts.rules_sagrada import PATH as SAGRADA_PATH, render_sagrada_rules
 from scripts.rules_ticket_ride_europe import PATH as TICKET_RIDE_EUROPE_PATH, render_ticket_ride_europe_rules
@@ -73,6 +74,7 @@ RULES_GUIDES = {
     "harmonies": HARMONIES_PATH,
     "mysterium-park": MYSTERIUM_PARK_PATH,
     "qwirkle": QWIRKLE_PATH,
+    "bomb-busters": BOMB_BUSTERS_PATH,
     "nmbr9": NMBR9_PATH,
     "wavelength": WAVELENGTH_PATH,
     "sagrada": SAGRADA_PATH,
@@ -126,6 +128,7 @@ RULES_RENDERERS = {
     "harmonies": render_harmonies_rules,
     "mysterium-park": render_mysterium_park_rules,
     "qwirkle": render_qwirkle_rules,
+    "bomb-busters": render_bomb_busters_rules,
     "nmbr9": render_nmbr9_rules,
     "wavelength": render_wavelength_rules,
     "sagrada": render_sagrada_rules,
@@ -1368,7 +1371,7 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("shelf-mark.svg","rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
-    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg", "assets/rules/hanabi-midnight-river.svg", "assets/rules/dragomino-moss-and-snow.svg", "assets/rules/dobble-signal-observatory.svg", "assets/rules/geistesblitz-darkroom.svg", "assets/rules/crew-deep-sea-pressure-station.svg", "assets/rules/insider-roundtable-echo.svg", "assets/rules/catan-copper-estuary.svg", "assets/rules/wingspan-reed-observatory.webp", "assets/rules/ticket-ride-europe-night-viaduct.webp", "assets/rules/sagrada-glazier-workshop.webp", "assets/rules/harmonies-riparian-field-note.webp", "assets/rules/mysterium-park-closing-time.webp", "assets/rules/wavelength-blue-hour-signal.webp", "assets/rules/qwirkle-glaze-register.svg", "assets/rules/nmbr9-strata-pavilion.svg"):
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg", "assets/rules/hanabi-midnight-river.svg", "assets/rules/dragomino-moss-and-snow.svg", "assets/rules/dobble-signal-observatory.svg", "assets/rules/geistesblitz-darkroom.svg", "assets/rules/crew-deep-sea-pressure-station.svg", "assets/rules/insider-roundtable-echo.svg", "assets/rules/catan-copper-estuary.svg", "assets/rules/wingspan-reed-observatory.webp", "assets/rules/ticket-ride-europe-night-viaduct.webp", "assets/rules/sagrada-glazier-workshop.webp", "assets/rules/harmonies-riparian-field-note.webp", "assets/rules/mysterium-park-closing-time.webp", "assets/rules/wavelength-blue-hour-signal.webp", "assets/rules/qwirkle-glaze-register.svg", "assets/rules/nmbr9-strata-pavilion.svg", "assets/rules/bomb-busters-signal-archive.svg"):
         (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
