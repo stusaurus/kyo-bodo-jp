@@ -6,6 +6,41 @@ JP_PRODUCT = "https://hobbyjapan.games/patchwork/"
 PUBLISHER_REVISED = "https://www.lookout-spiele.de/en/games/patchworkre.html"
 
 
+
+def turn_rail(people):
+    cells = []
+    for step in range(2, 6):
+        tokens = people.get(step, ())
+        marks = "".join(
+            f'<i class="pw-spool pw-spool-{kind}"></i>' for kind in tokens
+        )
+        cells.append(f'<span class="pw-tempo-stitch"><b>{step}</b><span>{marks}</span></span>')
+    return '<div class="pw-tempo-rail" aria-hidden="true">' + "".join(cells) + '</div>'
+
+
+def turn_tempo(u):
+    # The rows are alternatives from the same starting position, not sequential turns.
+    initial = turn_rail({2: ("self",), 4: ("other",)})
+    sewn = turn_rail({4: ("other", "self")})
+    skipped = turn_rail({4: ("other",), 5: ("self",)})
+    return f'''<section id="pw-tempo" class="pw-tempo" aria-labelledby="pw-tempo-title">
+ <p class="pw-label">時間コマだけに注目</p>
+ <h3 id="pw-tempo-title">追いつくか、追い越すか</h3>
+ <div class="pw-tempo-start">
+  <p><b>同じ出発点</b> <span>自分は2、相手は4。<br>後ろの自分から動きます。</span></p>{initial}
+ </div>
+ <div class="pw-tempo-grid">
+  <figure><p class="pw-label">布を取る</p><h4>2から4へ。次も自分。</h4>{sewn}
+   <figcaption>相手と同じ4に着いたら、<strong>今動いた自分のコマを上に重ねる</strong>。次も自分が動きます。</figcaption>
+  </figure>
+  <figure><p class="pw-label">見送る</p><h4>2から5へ。次は相手。</h4>{skipped}
+   <figcaption>相手の1マス先の5まで進む。今度は<strong>4に残った相手が後ろ</strong>なので、相手が動きます。</figcaption>
+  </figure>
+ </div>
+ <p class="pw-tempo-key"><span><i class="pw-spool pw-spool-self" aria-hidden="true"></i>自分</span><span><i class="pw-spool pw-spool-other" aria-hidden="true"></i>相手</span><small>説明用の縫い目とコマ。製品の盤面ではありません。</small></p>
+ <p class="pw-tempo-nav"><a href="#pw-ledger">同じ例で、ボタンが何個残るか見る</a><a href="{u('scenes/two-player/#two-player-quick-filter')}">2人で遊ぶ作品の比較へ</a></p>
+</section>'''
+
 def render_patchwork_rules(shell, u, asset):
     """Static complete-enough reference guide; no play state or scripted interactions."""
     ring = "".join(
@@ -51,15 +86,7 @@ def render_patchwork_rules(shell, u, asset):
  <p class="pw-lead">この布はぴったり。でも、取ると時間が進む。</p>
  <p class="pw-scope">2人で自分の9×9マスのキルトを作ります。得点は、残したボタンから空きマスの失点を引くのが基本です。</p>
  <p class="pw-first-read"><b>最初に覚えること</b><span>布を取るとボタンを払い、取らずに進むとボタンが増える。</span></p>
- <svg class="pw-sampler" viewBox="0 0 470 122" role="img" aria-label="布見本、糸、ボタンを並べた仕立て帳の挿絵。付属品や配置を再現した図ではありません。">
-  <defs><pattern id="pw-thread" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4M1 0v4" stroke="#50372f" stroke-opacity=".14" stroke-width=".75"/></pattern><pattern id="pw-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#f1dcb6"/><circle cx="9" cy="9" r="1.3" fill="#f1dcb6"/></pattern></defs>
-  <path d="M15 93q66 18 119-7t103 3 86-6 118-24" stroke="#8f5c59" fill="none" stroke-width="1.6" stroke-dasharray="3 4"/>
-  <g transform="rotate(-9 87 58)"><rect x="44" y="17" width="98" height="78" rx="4" fill="#ab7a79"/><rect x="44" y="17" width="98" height="78" rx="4" fill="url(#pw-dots)"/><path d="M52 25h82v62H52Z" fill="none" stroke="#f4e4cb" stroke-dasharray="3 4"/></g>
-  <g transform="rotate(7 148 56)"><rect x="110" y="20" width="112" height="77" rx="3" fill="#688e82"/><rect x="110" y="20" width="112" height="77" rx="3" fill="url(#pw-thread)"/><path d="M116 30h100M116 36h100m-100 41h100m-100 6h100" stroke="#b8c1a0" stroke-width="1.5" opacity=".8"/><path d="M120 29h92v62h-92Z" fill="none" stroke="#f6e9ce" stroke-dasharray="3 4"/></g>
-  <path d="M226 45q32-25 81-1t39 37q-9 12-24 2t16-23q28-12 78 3" fill="none" stroke="#8b5153" stroke-width="2.4" stroke-linecap="round"/>
-  <g fill="#b78d5f" stroke="#7b513e" stroke-width="2"><circle cx="271" cy="60" r="19"/><circle cx="289" cy="96" r="13"/><circle cx="387" cy="51" r="20"/></g>
-  <g fill="#5f4136"><circle cx="267" cy="57" r="2.1"/><circle cx="275" cy="57" r="2.1"/><circle cx="267" cy="64" r="2.1"/><circle cx="275" cy="64" r="2.1"/><circle cx="286" cy="96" r="1.7"/><circle cx="292" cy="96" r="1.7"/><circle cx="383" cy="48" r="2.1"/><circle cx="391" cy="48" r="2.1"/><circle cx="383" cy="55" r="2.1"/><circle cx="391" cy="55" r="2.1"/></g>
- </svg>
+ <img class="pw-sampler" src="{asset("rules/patchwork-tailors-table.webp")}" width="1120" height="370" decoding="async" alt="糸が渡る仕立て台に、織り目の異なる布、縫い針、ボタン。付属品や配置を再現した図ではありません。">
 </header>
 <nav class="pw-toc" aria-label="このページの目次">
  <a href="#pw-setup">準備</a><a href="#pw-turn">手番</a><a href="#pw-example">一手の例</a><a href="#pw-score">終了・得点</a><a href="#pw-check">迷ったとき</a>
@@ -108,7 +135,8 @@ def render_patchwork_rules(shell, u, asset):
     <p>4では相手のコマの上に重ねるので、次も自分。取らずに進む場合は2から5まで進み、収入印は通りますが、新しい布がないので収入は1個のままです。</p>
   </div>
  </div>
- <div class="pw-ledger" aria-label="同じ場面で取る場合と見送る場合の比較">
+ {turn_tempo(u)}
+ <div class="pw-ledger" id="pw-ledger" aria-label="同じ場面で取る場合と見送る場合の比較">
   <div><h3>取る：4に着く</h3><p class="pw-calc"><span>手持ち 5</span><span>購入 −2</span><span>収入 ＋2</span></p><p><strong>残り5個</strong>。布が増え、次も自分。</p></div>
   <div><h3>見送る：5に着く</h3><p class="pw-calc"><span>手持ち 5</span><span>進行 ＋3</span><span>収入 ＋1</span></p><p><strong>残り9個</strong>。布は増えず、次は相手。</p></div>
  </div>

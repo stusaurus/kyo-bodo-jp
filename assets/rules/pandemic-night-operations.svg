@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 400" width="1100" height="400">
+<title>十九時四十分の作戦卓</title>
+<desc>夜の作戦室と架空の都市のメモ。商品や公式ゲーム盤とは異なる独自作品。</desc>
+<defs>
+ <linearGradient id="bg" x2="88%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#142e47"/><stop offset="1" stop-color="#0b1a29"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#f8c180" stop-opacity=".52"/><stop offset=".48" stop-color="#c88850" stop-opacity=".19"/><stop offset="1" stop-color="#c88850" stop-opacity="0"/></radialGradient>
+ <linearGradient id="table" x1="0%" y1="100%" x2="100%" y2="0%" gradientUnits="objectBoundingBox"><stop stop-color="#1b3d46"/><stop offset=".7" stop-color="#436865"/><stop offset="1" stop-color="#684e42"/></linearGradient>
+ <linearGradient id="paper" x2="100%" y2="100%" gradientUnits="objectBoundingBox"><stop stop-color="#d0dfbe"/><stop offset="1" stop-color="#8ab0a3"/></linearGradient>
+ <pattern id="grain" width="33" height="8" patternUnits="userSpaceOnUse"><path d="M0 1h33m-33 4h33m-23 2h18" stroke="#bdc3a0" stroke-opacity=".17" stroke-width=".8"/></pattern>
+ <pattern id="grid" width="38" height="26" patternUnits="userSpaceOnUse"><path d="M0 0h38v26" fill="none" stroke="#355e60" stroke-opacity=".62" stroke-width="1"/></pattern>
+</defs>
+<path fill="url(#bg)" d="M0 0h1100v400H0z"/>
+<path fill="#152638" stroke="#426471" stroke-width="7" d="M30 25h322v189H30z"/>
+<path fill="#254352" d="M36 31h310v170H36z"/>
+<path fill="#193744" d="M40 176l24-35 26 5 18-34 16 8 23-30 20 22 15-43 14 18 17-25 22 32 36-36 13 24 25-11 33 31v88H40z"/>
+<path d="M140 34v162m102-162v162M33 96h316M35 155h311" stroke="#0f2734" stroke-width="7"/>
+<path fill="#9bb8aa" opacity=".52" d="M68 163h3v11h-3zm18-22h4v8h-4zm39 4h4v9h-4zm165-24h3v19h-3zm-221-2h2v4h-2zm153-64h4v4h-4zm80 41h3v10h-3z"/>
+<path fill="#10232e" d="M0 228l344-67 756 10v229H0z"/>
+<path fill="url(#table)" d="M0 245l353-74 747 17v212H0z"/>
+<path fill="url(#grain)" d="M0 245l353-74 747 17v212H0z"/>
+<ellipse cx="715" cy="196" rx="397" ry="250" fill="url(#lamp)"/>
+<path d="M857 0l-5 59q41 6 74 62H776q25-45 62-61l9-60z" fill="#68423a" stroke="#b98654" stroke-width="3"/>
+<path d="M779 121h144l-8 10H788z" fill="#f5bc74"/><path d="M804 124h92" stroke="#fff2b0" stroke-width="6" stroke-linecap="round"/>
+<g transform="translate(318 186) skewX(-18)">
+ <path d="M24 13h538v183H20Z" fill="#183b43"/>
+ <path d="M10 2h531l17 181H4z" fill="url(#paper)"/>
+ <path d="M22 13h498l15 152H17z" fill="url(#grid)"/>
+ <path d="M47 113l71-54 46 12 30-30 60 42 75-17 17 46 65 6 61-37m-251 38 33-36 36 34 39-51m-3 75 22-29 38 28" fill="none" stroke="#23535a" stroke-width="5" stroke-linejoin="round"/>
+ <path d="M48 113l70-54 46 12 30-30m135 25 17 46 65 6" fill="none" stroke="#f2aa58" stroke-width="4"/>
+ <g fill="#c7e0c6" stroke="#264c50" stroke-width="3"><circle cx="47" cy="113" r="8"/><circle cx="118" cy="59" r="8"/><circle cx="164" cy="71" r="8"/><circle cx="194" cy="41" r="8"/><circle cx="254" cy="83" r="9"/><circle cx="346" cy="112" r="8"/><circle cx="411" cy="118" r="8"/><circle cx="472" cy="81" r="8"/></g>
+ <circle cx="329" cy="66" r="16" fill="none" stroke="#9d452f" stroke-width="3"/><circle cx="329" cy="66" r="8" fill="#b45839"/>
+ <path d="M35 141h96m-93 8h56m290 5 50 1" stroke="#456971" stroke-width="3"/>
+</g>
+<path d="M945 269l92-19 52 49-101 22-65-26z" fill="#20353a"/><path d="M937 269l91-19 39 40-91 23-62-24z" fill="#a97c52"/>
+<path d="M962 270l70-16m-49 22 63-14m-56 29 58-14" stroke="#574844" stroke-width="2"/>
+<g stroke="#122d38" stroke-width="2"><circle cx="866" cy="312" r="11" fill="#e6ab55"/><circle cx="838" cy="320" r="11" fill="#76b7b1"/><circle cx="895" cy="304" r="11" fill="#9b9bd8"/><circle cx="924" cy="297" r="11" fill="#d1846b"/></g>
+<path d="M158 294l108 71m-99-63-15 8 7-20z" stroke="#e7aa6d" stroke-width="5" fill="#d39157" stroke-linecap="round"/>
+<path d="M90 235l39-14 59 21-49 32-62-17z" fill="#c6d2b9"/><path d="M107 244l36-11m-29 17 38-14m-23 17 30-11" stroke="#5e807c" stroke-width="2"/>
+</svg>

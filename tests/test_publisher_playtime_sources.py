@@ -81,7 +81,7 @@ def test_scout_and_love_letter_second_edition_publisher_specs():
 def test_nine_tiles_and_crew_publisher_estimates_and_short_filter():
     for gid, pmax, age, duration, source in (
         ("nine-tiles", 4, 6, 15, "https://oinkgames.com/ja/games/analog/nine-tiles/"),
-        ("the-crew-deep-sea", 5, 10, 20, "https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html"),
+        ("the-crew-deep-sea", 5, 10, 20, "https://gp-inc.biz/items/thecrew_deepseamission/"),
     ):
         g = site.BY_ID[gid]
         assert (g["players_min"],g["players_max"],g["age"]) == (2,pmax,age)

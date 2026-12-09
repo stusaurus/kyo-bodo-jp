@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480">
+<defs><linearGradient id="night" x2=".15" y2="1"><stop stop-color="#12222f"/><stop offset=".62" stop-color="#2e5558"/><stop offset="1" stop-color="#091f28"/></linearGradient>
+<linearGradient id="floor" x2="0" y2="1"><stop stop-color="#28464c"/><stop offset="1" stop-color="#0a1f29"/></linearGradient>
+<radialGradient id="warm"><stop stop-color="#f1dc98" stop-opacity=".88"/><stop offset=".44" stop-color="#d6a15f" stop-opacity=".5"/><stop offset="1" stop-color="#b57653" stop-opacity="0"/></radialGradient>
+<radialGradient id="green"><stop stop-color="#c9e9c2" stop-opacity=".57"/><stop offset=".6" stop-color="#6ab693" stop-opacity=".33"/><stop offset="1" stop-color="#589c91" stop-opacity="0"/></radialGradient>
+<pattern id="rain" width="29" height="20" patternUnits="userSpaceOnUse"><path d="m3 9 5-7m9 18 4-6" stroke="#9fbfb7" opacity=".14"/></pattern></defs>
+<path fill="url(#night)" d="M0 0h960v480H0z"/>
+<path fill="url(#floor)" d="M0 295q245 1 472-36 250-34 488 20v201H0z"/>
+<path fill="#102934" d="M0 12 347 67 463 263 354 305 0 440zM960 8 616 80 498 259 604 304 960 434z"/>
+<path fill="#294c51" d="m0 91 338-4 113 158-47 11-87-147L0 146zM960 80l-332 24-108 135 46 17 93-130 301-5z" opacity=".6"/>
+<path fill="none" stroke="#89a59a" opacity=".36" d="m0 172 339-43 78 135m543-102-286-21-116 114M0 373l335-92m625 107-349-95M404 275l77-20 80 22"/>
+<circle cx="202" cy="238" r="166" fill="url(#warm)"/><circle cx="742" cy="239" r="164" fill="url(#green)"/>
+<path fill="#e5c686" opacity=".83" d="m131 129 139 16 11 110-150 40z"/><path fill="#91bd9a" opacity=".78" d="m819 124-134 22-9 113 143 32z"/>
+<path fill="none" stroke="#243c3d" stroke-width="10" d="m143 123 142 16 12 125-156 47-15-8-7-182zM807 118l-134 23-12 126 158 41 9-10 4-181z"/>
+<path fill="none" stroke="#315050" stroke-width="5" d="m192 138 3 141m48-137 6 121m-115-43 149-15m487-68-3 139m-49-131-5 118m108-49-141-16"/>
+<path fill="#192f35" d="M305 281c6-21 33-25 42-12 9 11-2 44 9 55l-48 6c4-18 12-28 9-40-9-1-12-5-12-9zm341-4c-7-20-26-24-39-12-13 12 0 38-14 54l50 11c-1-13-10-30-7-41 10-2 13-7 10-12z"/>
+<path fill="none" stroke="#acb6a0" opacity=".31" stroke-linecap="round" d="m122 376 154-37m55 11 88-26m-200 96 170-49m81 49 91-7m-258 40 137-42m335-41-168-30m38 59 177 36m-207-32-81-25m-214-64 107-29"/>
+<path fill="url(#rain)" d="M0 0h960v480H0z"/>
+</svg>

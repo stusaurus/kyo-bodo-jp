@@ -10,6 +10,7 @@ from scripts.fetch_rakuten import match_item, valid_url
 from scripts.two_player_quick_filter import format_play_time, render_two_player_quick_filter
 from scripts.gift_guide import GIFT_GROUPS, render_gift_guide
 from scripts.play_journal import JOURNAL, journal_paths, journal_home, render_journal, render_article
+from scripts.experience_links import related_experience, scene_experiences
 from scripts.rules_guides import RULES_GUIDES as EXPEDITION_GUIDES, lost_cities_rules
 from scripts.rules_patchwork import render_patchwork_rules
 from scripts.rules_bandido import render_bandido_rules
@@ -22,8 +23,90 @@ from scripts.rules_the_mind import PATH as MIND_RULES_PATH, render_the_mind_rule
 from scripts.rules_lama import PATH as LAMA_RULES_PATH, render_lama_rules
 from scripts.rules_the_game import PATH as THE_GAME_RULES_PATH, render_the_game_rules
 from scripts.rules_coyote import PATH as COYOTE_RULES_PATH, render_coyote_rules
+from scripts.rules_quarto import PATH as QUARTO_RULES_PATH, render_quarto_rules
+from scripts.rules_blokus import PATH as BLOKUS_RULES_PATH, render_blokus_rules
+from scripts.rules_haigyo import PATH as HAIGYO_RULES_PATH, render_haigyo_rules
+from scripts.rules_splendor import PATH as SPLENDOR_RULES_PATH, render_splendor_rules
+from scripts.rules_azul import PATH as AZUL_RULES_PATH, render_azul_rules
+from scripts.rules_cascadia import PATH as CASCADIA_RULES_PATH, render_cascadia_rules
+from scripts.rules_kingdomino import PATH as KINGDOMINO_RULES_PATH, render_kingdomino_rules
+from scripts.rules_carcassonne import PATH as CARCASSONNE_RULES_PATH, render_carcassonne_rules
+from scripts.rules_geister import PATH as GEISTER_RULES_PATH, render_geister_rules
+from scripts.rules_penguin_party import PATH as PENGUIN_PARTY_RULES_PATH, render_penguin_party_rules
+from scripts.rules_nana_toridori import PATH as NANA_TORIDORI_RULES_PATH, render_nana_toridori_rules
+from scripts.rules_pig10 import PATH as PIG10_RULES_PATH, render_pig10_rules
+from scripts.rules_onsoku import PATH as ONSOKU_RULES_PATH, render_onsoku_rules
+from scripts.rules_nanjamonja import PATH as NANJA_RULES_PATH, render_nanjamonja_rules
+
+from scripts.rules_just_one import PATH as JO_RULES_PATH, render_just_one_rules
+from scripts.rules_sea_salt import PATH as SS_RULES_PATH, render_sea_salt_rules
+from scripts.rules_gobblet import PATH as GG_RULES_PATH, render_gobblet_rules
+from scripts.rules_codenames import PATH as CN_RULES_PATH, render_codenames_rules
+from scripts.rules_tokyo import PATH as TOKYO_RULES_PATH, render_tokyo_rules
+from scripts.rules_dixit import PATH as DIXIT_RULES_PATH, render_dixit_rules
+
+from scripts.rules_geistesblitz import PATH as GEISTESBLITZ_RULES_PATH, render_geistesblitz_rules
+from scripts.rules_catan import PATH as CATAN_RULES_PATH, render_catan_rules
+from scripts.rules_wingspan import PATH as WINGSPAN_RULES_PATH, render_wingspan_rules
+from scripts.rules_harmonies import PATH as HARMONIES_PATH, render_harmonies_rules
+from scripts.rules_mysterium_park import PATH as MYSTERIUM_PARK_PATH, render_mysterium_park_rules
+from scripts.rules_wavelength import PATH as WAVELENGTH_PATH, render_wavelength_rules
+from scripts.rules_qwirkle import PATH as QWIRKLE_PATH, render_qwirkle_rules
+from scripts.rules_bomb_busters import PATH as BOMB_BUSTERS_PATH, render_bomb_busters_rules
+from scripts.rules_mandala import PATH as MANDALA_PATH, render_mandala_rules
+from scripts.rules_zogen import PATH as ZOGEN_PATH, render_zogen_rules
+from scripts.rules_zombie_kidz import PATH as ZOMBIE_KIDZ_PATH, render_zombie_kidz_rules
+from scripts.rules_challengers import PATH as CHALLENGERS_PATH, render_challengers_rules
+from scripts.rules_pandemic import PATH as PANDEMIC_PATH, render_pandemic_rules
+from scripts.rules_cat_box import PATH as CAT_BOX_PATH, render_cat_box_rules
+from scripts.rules_nmbr9 import PATH as NMBR9_PATH, render_nmbr9_rules
+from scripts.rules_sagrada import PATH as SAGRADA_PATH, render_sagrada_rules
+from scripts.rules_ticket_ride_europe import PATH as TICKET_RIDE_EUROPE_PATH, render_ticket_ride_europe_rules
+from scripts.rules_insider import PATH as INSIDER_RULES_PATH, render_insider_rules
+from scripts.rules_crew_deep_sea import PATH as CREW_DEEP_SEA_RULES_PATH, render_crew_deep_sea_rules
+from scripts.rules_dobble import PATH as DOBBLE_RULES_PATH, render_dobble_rules
+from scripts.rules_dragomino import PATH as DRAGOMINO_RULES_PATH, render_dragomino_rules
+from scripts.rules_hanabi import PATH as HANABI_RULES_PATH, render_hanabi_rules
+from scripts.rules_jaipur import PATH as JAIPUR_RULES_PATH, render_jaipur_rules
+from scripts.rules_codenames_duet import PATH as DUET_RULES_PATH, render_codenames_duet_rules
+from scripts.rules_sky_team import PATH as SKY_RULES_PATH, render_sky_team_rules
+from scripts.rules_deep_sea_boost import PATH as DB_RULES_PATH, render_deep_sea_boost_rules
+from scripts.rules_splendor_duel import PATH as SD_RULES_PATH, render_splendor_duel_rules
 
 RULES_GUIDES = {
+    "geistesblitz": GEISTESBLITZ_RULES_PATH,
+    "catan": CATAN_RULES_PATH,
+    "wingspan": WINGSPAN_RULES_PATH,
+    "harmonies": HARMONIES_PATH,
+    "mysterium-park": MYSTERIUM_PARK_PATH,
+    "qwirkle": QWIRKLE_PATH,
+    "bomb-busters": BOMB_BUSTERS_PATH,
+    "mandala": MANDALA_PATH,
+    "zogen": ZOGEN_PATH,
+    "zombie-kidz": ZOMBIE_KIDZ_PATH,
+    "challengers": CHALLENGERS_PATH,
+    "pandemic": PANDEMIC_PATH,
+    "cat-in-the-box": CAT_BOX_PATH,
+    "nmbr9": NMBR9_PATH,
+    "wavelength": WAVELENGTH_PATH,
+    "sagrada": SAGRADA_PATH,
+    "ticket-ride-europe": TICKET_RIDE_EUROPE_PATH,
+    "insider-game": INSIDER_RULES_PATH,
+    "the-crew-deep-sea": CREW_DEEP_SEA_RULES_PATH,
+    "dobble": DOBBLE_RULES_PATH,
+    "dragomino": DRAGOMINO_RULES_PATH,
+    "hanabi": HANABI_RULES_PATH,
+    "jaipur": JAIPUR_RULES_PATH,
+    "codenames-duet": DUET_RULES_PATH,
+    "sky-team": SKY_RULES_PATH,
+    "deep-sea-adventure-boost": DB_RULES_PATH,
+    "splendor-duel": SD_RULES_PATH,
+    "just-one": JO_RULES_PATH,
+    "sea-salt-paper": SS_RULES_PATH,
+    "gobblet-gobblers": GG_RULES_PATH,
+    "codenames": CN_RULES_PATH,
+    "king-of-tokyo-new": TOKYO_RULES_PATH,
+    "dixit": DIXIT_RULES_PATH,
     **EXPEDITION_GUIDES,
     "patchwork": "guides/rules/patchwork/",
     "bandido": "guides/rules/bandido/",
@@ -35,8 +118,55 @@ RULES_GUIDES = {
     "lama": LAMA_RULES_PATH,
     "the-game": THE_GAME_RULES_PATH,
     "coyote": COYOTE_RULES_PATH,
+    "nanjamonja": NANJA_RULES_PATH,
+    "onsoku-hanten": ONSOKU_RULES_PATH,
+    "quarto": QUARTO_RULES_PATH,
+    "blokus": BLOKUS_RULES_PATH,
+    "pig-10": PIG10_RULES_PATH,
+    "nana-toridori": NANA_TORIDORI_RULES_PATH,
+    "penguin-party": PENGUIN_PARTY_RULES_PATH,
+    "geister": GEISTER_RULES_PATH,
+    "haigyo": HAIGYO_RULES_PATH,
+    "splendor": SPLENDOR_RULES_PATH,
+    "azul": AZUL_RULES_PATH,
+    "cascadia": CASCADIA_RULES_PATH,
+    "kingdomino": KINGDOMINO_RULES_PATH,
+    "carcassonne": CARCASSONNE_RULES_PATH,
 }
 RULES_RENDERERS = {
+    "geistesblitz": render_geistesblitz_rules,
+    "catan": render_catan_rules,
+    "wingspan": render_wingspan_rules,
+    "harmonies": render_harmonies_rules,
+    "mysterium-park": render_mysterium_park_rules,
+    "qwirkle": render_qwirkle_rules,
+    "bomb-busters": render_bomb_busters_rules,
+    "mandala": render_mandala_rules,
+    "zogen": render_zogen_rules,
+    "zombie-kidz": render_zombie_kidz_rules,
+    "challengers": render_challengers_rules,
+    "pandemic": render_pandemic_rules,
+    "cat-in-the-box": render_cat_box_rules,
+    "nmbr9": render_nmbr9_rules,
+    "wavelength": render_wavelength_rules,
+    "sagrada": render_sagrada_rules,
+    "ticket-ride-europe": render_ticket_ride_europe_rules,
+    "insider-game": render_insider_rules,
+    "the-crew-deep-sea": render_crew_deep_sea_rules,
+    "dobble": render_dobble_rules,
+    "dragomino": render_dragomino_rules,
+    "hanabi": render_hanabi_rules,
+    "jaipur": render_jaipur_rules,
+    "codenames-duet": render_codenames_duet_rules,
+    "sky-team": render_sky_team_rules,
+    "deep-sea-adventure-boost": render_deep_sea_boost_rules,
+    "splendor-duel": render_splendor_duel_rules,
+    "just-one": render_just_one_rules,
+    "sea-salt-paper": render_sea_salt_rules,
+    "gobblet-gobblers": render_gobblet_rules,
+    "codenames": render_codenames_rules,
+    "king-of-tokyo-new": render_tokyo_rules,
+    "dixit": render_dixit_rules,
     "lost-cities": lost_cities_rules,
     "patchwork": render_patchwork_rules,
     "bandido": render_bandido_rules,
@@ -48,6 +178,20 @@ RULES_RENDERERS = {
     "lama": render_lama_rules,
     "the-game": render_the_game_rules,
     "coyote": render_coyote_rules,
+    "nanjamonja": render_nanjamonja_rules,
+    "onsoku-hanten": render_onsoku_rules,
+    "quarto": render_quarto_rules,
+    "blokus": render_blokus_rules,
+    "pig-10": render_pig10_rules,
+    "nana-toridori": render_nana_toridori_rules,
+    "penguin-party": render_penguin_party_rules,
+    "geister": render_geister_rules,
+    "haigyo": render_haigyo_rules,
+    "splendor": render_splendor_rules,
+    "azul": render_azul_rules,
+    "cascadia": render_cascadia_rules,
+    "kingdomino": render_kingdomino_rules,
+    "carcassonne": render_carcassonne_rules,
 }
 SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
@@ -1029,7 +1173,7 @@ def scene_page(s):
         choice_link += '<p><a class="text-link" href="#group-size-comparison">4〜8人の人数別候補を比較 →</a></p>'
 
     scene_h1 = ("2人用・2人でも遊べる" if s["scene_id"] == "two-player" else s["title"])
-    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p><a class="text-link" href="{u("diagnosis/?src=scene_page")}">{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>{choice_link}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
+    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p><a class="text-link" href="{u("diagnosis/?src=scene_page")}">{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>{choice_link}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_experiences(s["scene_id"],u,e)}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
     schema=json.dumps({"@context":"https://schema.org","@type":"ItemList","name":s["title"]+"ボードゲーム","itemListElement":[{"@type":"ListItem","position":i+1,"url":canon("games/"+g["game_id"]+"/"),"name":g["title"]} for i,g in enumerate(ranked)]},ensure_ascii=False)
     seo={
         "two-player":("2人用ボードゲームおすすめ比較｜2人専用と2人対応の違い", "2人でできるボードゲームを2人専用と複数人数対応に分けて紹介。カップル・友人・夫婦で、遊べる時間・対戦か協力か・対象年齢を確認。人気順位ではありません。"),
@@ -1056,8 +1200,10 @@ def three_player_guide():
                 raise ValueError("Three-player guide includes unsupported game")
             source = (f'<a href="{e(g["specs_source"])}" rel="noopener noreferrer" target="_blank">人数・時間の出典</a>'
                       if g.get("specs_source") else "販売版の仕様を要確認")
+            catan_rule = (f'<br><a class="text-link" href="{u(CATAN_RULES_PATH)}#ct-market">木材を交換する一手</a>'
+                          if g["game_id"] == "catan" else "")
             rows.append(
-                f'<tr><th scope="row"><a href="{u("games/"+g["game_id"]+"/")}">{e(g["title"])}</a></th>'
+                f'<tr><th scope="row"><a href="{u("games/"+g["game_id"]+"/")}">{e(g["title"])}</a>{catan_rule}</th>'
                 f'<td>{e(player_label(g))}</td><td>{format_play_time(g)}</td>'
                 f'<td>{g["age"]}歳〜</td><td>{"協力" if g["cooperative"] else "対戦・その他"}</td>'
                 f'<td>{source}</td></tr>'
@@ -1243,6 +1389,9 @@ def main():
     shutil.copy2(ROOT/"assets/media.js",SITE/"assets/media.js")
     for filename in ("shelf-mark.svg","rules-expedition.css","rules-patchwork.css","rules-bandido.css"):
         shutil.copy2(ROOT/"assets"/filename,SITE/"assets"/filename)
+    for editorial_art in ("assets/rules/bandido-shale-tableau.webp", "assets/rules/patchwork-tailors-table.webp", "assets/rules/hagetaka-dusk-ridge.webp", "assets/rules/lost-cities-mist-crossing.webp", "assets/rules/carcassonne-walled-hills.webp", "assets/rules/kingdomino-surveyor-map.webp", "assets/rules/cascadia-watershed.webp", "assets/rules/azul-glazed-atelier.webp", "assets/rules/splendor-gem-ledger.webp", "assets/rules/dixit-thread-of-night.webp", "assets/rules/tokyo-after-dark-signal.webp", "assets/rules/codenames-dispatch-room.svg", "assets/rules/gobblet-cutaway.svg", "assets/rules/sea-salt-tidal-evening.svg", "assets/rules/just-one-proofing-desk.svg", "assets/rules/splendor-duel-cutter.svg", "assets/rules/deep-sea-boost-dive-log.svg", "assets/rules/sky-team-dawn-approach.svg", "assets/rules/duet-two-windows.svg", "assets/rules/jaipur-indigo-bazaar.svg", "assets/rules/hanabi-midnight-river.svg", "assets/rules/dragomino-moss-and-snow.svg", "assets/rules/dobble-signal-observatory.svg", "assets/rules/geistesblitz-darkroom.svg", "assets/rules/crew-deep-sea-pressure-station.svg", "assets/rules/insider-roundtable-echo.svg", "assets/rules/catan-copper-estuary.svg", "assets/rules/wingspan-reed-observatory.webp", "assets/rules/ticket-ride-europe-night-viaduct.webp", "assets/rules/sagrada-glazier-workshop.webp", "assets/rules/harmonies-riparian-field-note.webp", "assets/rules/mysterium-park-closing-time.webp", "assets/rules/wavelength-blue-hour-signal.webp", "assets/rules/qwirkle-glaze-register.svg", "assets/rules/nmbr9-strata-pavilion.svg", "assets/rules/bomb-busters-signal-archive.svg", "assets/rules/mandala-pigment-delta.svg", "assets/rules/zogen-microscope-register.svg", "assets/rules/zombie-kidz-evening-gate.svg", "assets/rules/challengers-arena-lights.svg", "assets/rules/pandemic-night-operations.svg", "assets/rules/cat-box-night-window.svg"):
+        (SITE/editorial_art).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT/editorial_art, SITE/editorial_art)
     for verification in ROOT.glob("google*.html"): shutil.copy2(verification,SITE/verification.name)
     write("assets/styles.css",CSS);write("assets/analytics.js",ANALYTICS);write("assets/diagnosis.js",DIAGNOSIS);write("assets/today.js",TODAY)
     shutil.copy2(ROOT/"assets/decision-insights.js", SITE/"assets/decision-insights.js")
@@ -1259,7 +1408,10 @@ def main():
     write("index.html",home());write("diagnosis/index.html",diagnosis());write("games/index.html",games_index());write("scenes/index.html",scenes_index())
     for g in GAMES: write("games/"+g["game_id"]+"/index.html",game_page(g))
     for gid, render in RULES_RENDERERS.items():
-        write(RULES_GUIDES[gid]+"index.html",render(shell,u,asset))
+        route = related_experience(gid,u,e)
+        def rules_shell(title, desc, body, path="", extra=""):
+            return shell(title, desc, body+route, path, extra)
+        write(RULES_GUIDES[gid]+"index.html",render(rules_shell,u,asset))
     for s in SCENES: write("scenes/"+s["scene_id"]+"/index.html",scene_page(s))
     write("guides/three-player/index.html",three_player_guide())
     write("guides/two-player-cooperative/index.html",two_player_cooperative_guide())

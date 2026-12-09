@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 530" role="img" aria-labelledby="title desc">
+ <title id="title">影の伸びる夜の写真室</title><desc id="desc">写真室の銅色の閃光が赤い椅子と風で揺れる布を照らす、独自のイラスト。</desc>
+ <defs>
+  <linearGradient id="walls" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#191625"/><stop offset=".55" stop-color="#30253b"/><stop offset="1" stop-color="#17151e"/></linearGradient>
+  <radialGradient id="flash" cx=".44" cy=".46" r=".54"><stop stop-color="#ffe0ac" stop-opacity=".88"/><stop offset=".16" stop-color="#f4ac7b" stop-opacity=".54"/><stop offset=".66" stop-color="#b46b6b" stop-opacity=".12"/><stop offset="1" stop-color="#562f42" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cloth" x2="1" y2=".7"><stop stop-color="#e8c8ab"/><stop offset=".28" stop-color="#e3ae96"/><stop offset=".54" stop-color="#a97087"/><stop offset=".83" stop-color="#855d75"/><stop offset="1" stop-color="#593a57"/></linearGradient>
+  <linearGradient id="iron" x2="1" y2=".65"><stop stop-color="#b78c81"/><stop offset=".25" stop-color="#5b3d43"/><stop offset=".7" stop-color="#392735"/><stop offset="1" stop-color="#a47a62"/></linearGradient>
+  <linearGradient id="chair" x2=".75" y2="1"><stop stop-color="#d67b6e"/><stop offset=".38" stop-color="#954c53"/><stop offset=".85" stop-color="#4e2940"/><stop offset="1" stop-color="#825259"/></linearGradient>
+  <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#42303b"/><stop offset="1" stop-color="#211a2a"/></linearGradient>
+  <pattern id="etch" width="29" height="19" patternUnits="userSpaceOnUse"><path d="M1 5h4m8 9h3m7-11h4M2 18h1" stroke="#ffe1aa" stroke-opacity=".25" stroke-width=".7"/><path d="M6 8h3m10 9h4m-11-8h2" stroke="#140f1d" stroke-opacity=".68" stroke-width=".9"/></pattern>
+  <pattern id="shelf" width="170" height="63" patternUnits="userSpaceOnUse"><path d="M0 62h170M43 3v29m86 29V33" fill="none" stroke="#c28c78" stroke-opacity=".20" stroke-width="2"/><path d="M0 31h170" stroke="#1c1621" opacity=".32"/></pattern>
+ </defs>
+ <path fill="url(#walls)" d="M0 0h1000v530H0Z"/><path fill="url(#shelf)" d="M0 0h1000v419H0Z"/>
+ <path d="M72 412V112c0-38 39-68 83-68s83 30 83 68v304M822 410V107c0-34 28-63 73-63s73 29 73 63v305" fill="none" stroke="#694e54" stroke-width="18" opacity=".65"/>
+ <path d="M0 410h1000v120H0Z" fill="url(#floor)"/><path d="M0 440h1000m-1000 32h1000m-1000 38h1000M120 530l151-119m38 119 92-119m98 119 16-119m193 119-55-119m246 119L788 411" fill="none" stroke="#76514f" stroke-opacity=".42" stroke-width="2"/>
+ <ellipse cx="480" cy="276" rx="438" ry="252" fill="url(#flash)"/>
+ <path d="M422 23Q556 38 632 90l142 102-348 133 41-194z" fill="#f6ae8d" opacity=".08"/>
+ <ellipse cx="683" cy="479" rx="231" ry="35" fill="#120e19" opacity=".62"/>
+ <ellipse cx="265" cy="438" rx="176" ry="22" fill="#100d16" opacity=".67"/>
+ <g transform="rotate(-9 682 343)">
+  <path d="M639 340 601 188Q596 173 613 164l87-43c16-9 29 1 32 18l37 148-16 14-46-150-82 41 39 146z" fill="url(#chair)" stroke="#472a3a" stroke-width="5"/>
+  <path d="m631 193 76-36 42 141-80 42z" fill="#5c384a" stroke="#b76867" stroke-width="4"/><path d="m650 203 51-26 34 105-52 29z" fill="#7f3e50"/>
+  <path d="M636 340 567 379q2 16 20 21l128 29 83-56q14-10-4-19l-45-56z" fill="url(#chair)" stroke="#492935" stroke-width="5"/>
+  <path d="m588 369 116 35 72-47-38-42z" fill="#bd6d5d" stroke="#dc9775" stroke-width="3"/>
+  <path d="M586 398l15 85h12l-8-79m111 20 17 70 10-5-9-74m56-39 5 64 12-7 2-66" fill="#74424a" stroke="#3d2939" stroke-width="5"/>
+  <path d="m601 174 107-53m-120 240 137 35m-94-214 72-35" stroke="#efac88" fill="none" stroke-width="2" opacity=".48"/>
+ </g>
+ <path d="M147 405h198l-30 46H127Z" fill="#8a6153" stroke="#49333b" stroke-width="6"/><path d="M130 438h197v18H130Z" fill="#47303a"/>
+ <path d="M197 339l74-36 54 25-11 78-126 13-35-40z" fill="url(#iron)" stroke="#302132" stroke-width="7"/><path d="M205 342l63-28 35 18-6 57-106 16-19-25z" fill="#211925" stroke="#b4856d" stroke-width="3"/>
+ <path d="M226 326l-10-25 53-22 33 17-1 24z" fill="url(#iron)" stroke="#442c3c" stroke-width="5"/>
+ <ellipse cx="250" cy="368" rx="40" ry="30" transform="rotate(-12 250 368)" fill="#402b39" stroke="#b18570" stroke-width="7"/><ellipse cx="252" cy="367" rx="25" ry="18" transform="rotate(-12 252 367)" fill="#271d31" stroke="#725b68" stroke-width="3"/><path d="m239 373 20-13m-14-7 14 2" stroke="#dcc5b7" stroke-width="2.1" opacity=".54"/>
+ <path d="M429-8q31 65 56 95t93 48q45 10 38 56-26 33-94 51-45 10-62 44-10-47-53-63-61-21-75-60 5-40 66-69 24-21 31-102z" fill="url(#cloth)" stroke="#c18882" stroke-width="2"/>
+ <path d="M431 0q47 99 72 109m-74-11q-41 36-14 72t30 69m9-115q41 27 97 35m-186 13q15 29 70 49m41-40q34 21 85 2" fill="none" stroke="#ffe0bd" stroke-width="4" opacity=".29"/>
+ <path d="m363 265 13-22 11 25 27 9-27 10-11 28-13-27-27-8z" fill="#ffe3ac" opacity=".79"/><path d="m375 259 9 15 18 5-18 5-8 18-7-17-17-6 18-4z" fill="#ffefcb"/>
+ <path d="M306 228l18 11m91 41 27-6m-45 41 11 20m-89-35-15 12m96-98 9-19M808 92l20-8m-18 8 17 12" stroke="#ebac83" stroke-width="2" opacity=".72"/>
+ <path d="M0 0h1000v530H0z" fill="url(#etch)" opacity=".46"/>
+ <path d="M28 30h150m-150 0v82m944-82H825m147 0v82M28 500h150m-150 0v-64m944 64H825m147 0v-64" fill="none" stroke="#d5a17a" stroke-width="1.6" opacity=".56"/>
+</svg>

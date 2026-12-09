@@ -103,7 +103,7 @@ async function visibleIds(page){
       assert(five.includes('the-crew-deep-sea')&&!five.includes('nine-tiles'));
       for(const [gid,minutes,source] of [
         ['nine-tiles',15,'https://oinkgames.com/ja/games/analog/nine-tiles/'],
-        ['the-crew-deep-sea',20,'https://www.gp-inc.jp/cardgame_thecrew_deepseamission.html']
+        ['the-crew-deep-sea',20,'https://gp-inc.biz/items/thecrew_deepseamission/']
       ]){
         const detail=await ctx.newPage();
         try{

@@ -1,3 +1,4 @@
+from scripts.experience_links import atlas_experiences, cooperative_table_compare
 """Original editorial guides for enjoying games already owned; no sales claims."""
 JOURNAL = (
     {
@@ -87,7 +88,8 @@ def mechanism_atlas(u, e):
     for title, description, example, preference, game, name, art in MECHANISMS:
         link = f'<p><a class="text-link" href="{u("games/" + game + "/")}">{e(name)}の作品情報を見る</a></p>' if game else ""
         cards.append(f'<section class="step-card mechanism-entry"><h3>{e(title)}</h3>{mechanism_figure(art, e(title) + "の模式図")}<p>{e(description)}</p><p><strong>架空の例：</strong>{e(example)}</p><p><strong>こんな人に：</strong>{e(preference)}</p>{link}</section>')
-    return '<section id="mechanism-atlas" aria-labelledby="mechanism-title"><h2 id="mechanism-title">6種類の仕組み</h2><div class="journal-grid">' + "".join(cards) + '</div></section>'
+    jump = f'<a class="text-link" style="display:inline-flex;align-items:center;min-height:44px" href="#compare-cooperation">協力ゲームの声の使い方を比べる</a>'
+    return '<section id="mechanism-atlas" aria-labelledby="mechanism-title"><h2 id="mechanism-title">6種類の仕組み</h2>' + jump + '<div class="journal-grid">' + "".join(cards) + '</div>' + cooperative_table_compare(u, e) + '</section>'
 
 def journal_art(article):
     """Original editorial vector, not a depiction of any commercial game."""
@@ -215,7 +217,7 @@ def render_article(article, shell, u, e):
             '<article class="section journal-body"><div class="journal-tips">' + "".join(
                 f'<section class="step-card"><span class="step-no">{i:02}</span><h2>{e(title)}</h2><p>{e(body)}</p></section>'
                 for i, (title, body) in enumerate(article["sections"], 1)
-            ) + '</div>' + (dice_experiment() if article["slug"] == "two-dice-probability" else mechanism_atlas(u, e) if article["slug"] == "game-mechanisms" else "") + '<p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
+            ) + '</div>' + (dice_experiment() if article["slug"] == "two-dice-probability" else mechanism_atlas(u, e) + atlas_experiences(u, e) if article["slug"] == "game-mechanisms" else "") + '<p class="small">ここで紹介するのは遊び方の提案です。個々のゲームの公式ルールを変更するものではありません。</p>'
             '</article><section class="section"><h2>次に遊ぶ作品を探すなら</h2><p>' +
             ' ／ '.join(f'<a class="text-link" href="{u(path)}">{e(label)}</a>' for path,label in article["links"]) +
             '</p></section><section class="section journal-related"><h2>次に読みたい記事</h2>' +

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 326" role="img" aria-label="月夜の石造りの路地で、二つの影が別々の出口をうかがう独自イラスト">
+<defs>
+<linearGradient id="gs-sky" x2=".3" y2="1"><stop stop-color="#171d33"/><stop offset="1" stop-color="#6b6275"/></linearGradient>
+<linearGradient id="gs-fog" x2="0" y2="1"><stop stop-color="#d0d0db" stop-opacity=".8"/><stop offset="1" stop-color="#aaaabb" stop-opacity="0"/></linearGradient>
+<linearGradient id="gs-lit" x2=".9" y2=".88"><stop stop-color="#ab9aa1"/><stop offset="1" stop-color="#343547"/></linearGradient>
+<radialGradient id="gs-light"><stop stop-color="#ffdc89" stop-opacity=".78"/><stop offset="1" stop-color="#f0a95b" stop-opacity="0"/></radialGradient>
+<pattern id="gs-mortar" width="57" height="25" patternUnits="userSpaceOnUse"><path d="M0 1h57M22 0v12m18 0v12M0 12h57" stroke="#a79ca2" stroke-opacity=".27" fill="none"/></pattern>
+</defs>
+<path d="M0 0h920v326H0z" fill="url(#gs-sky)"/>
+<circle cx="657" cy="68" r="27" fill="#e7cfc6"/><circle cx="663" cy="62" r="27" fill="#343248"/>
+<path d="M0 175l97-41 77 22 58-62 92 46 35-47 61 68 101-32 44 39 72-70 39 47 64-31 80 22 100-37v159H0z" fill="#414155"/>
+<path d="M0 177q208 3 346 27t241-5 333-31v97H0z" fill="url(#gs-fog)" opacity=".51"/>
+<path d="M0 38l75-9 102 35 75 108v66H0zm920-7-113 29-95 48-54 130h262z" fill="#282d40"/>
+<path d="M0 49l84 3 110 43 51 91v54H0zm920-7-100 31-89 45-64 122h253z" fill="url(#gs-mortar)" opacity=".92"/>
+<path d="m0 236 220-33 139 17h210l111-17 240 33v90H0z" fill="url(#gs-lit)"/>
+<path d="M0 280q225-40 460-30 235-10 460 30m-920 27q232-32 460-26 235-6 460 26M187 326l140-95m84 95 37-104m93 104-44-104m205 104-138-95" stroke="#c6b7b7" opacity=".43" fill="none" stroke-width="1.6"/>
+<path d="M42 249V157a53 53 0 0 1 106 0v80m610 0v-79a51 51 0 0 1 102 0v92" fill="#1d2639" stroke="#b09a90" stroke-width="8"/>
+<path d="M44 187h102m621 0h88M59 176v74m13-83v79m54-78v77m650-77v74m17-80v78m50-64v67" stroke="#57566a" fill="none"/>
+<circle cx="149" cy="173" r="71" fill="url(#gs-light)"/><circle cx="762" cy="169" r="61" fill="url(#gs-light)"/>
+<g stroke="#b39169" fill="#e5a955" stroke-width="2"><path d="m139 169 9-11 9 11-2 17h-14zm614-4 9-11 9 11-2 17h-14z"/></g>
+<g fill="#bcd4da" stroke="#6c8797" stroke-width="2">
+<path d="M300 246q38-12 47-29 8-19 2-36-6-21 14-31 17-9 36 7 16 16 5 37-12 23 30 38-22 13-55 6-20 17-39 6-24 13-40 2z" opacity=".78"/>
+<path d="M504 243q62-20 48-52-10-26 13-39 22-12 38 12 12 16 0 34-15 21 33 42-27 9-43 1-17 14-36 5-18 10-53-3z" opacity=".7"/>
+</g><path d="M375 175l1 3m18-6 1 4m174-3 1 4m16-6 1 4" stroke="#303d4f" stroke-width="4" stroke-linecap="round"/>
+<path d="M35 289q55 1 108-17m570-1 72 10m-631 26 86-8m445 9 118 6m-525-62 56-2" stroke="#e5c9ab" opacity=".35" fill="none"/>
+</svg>

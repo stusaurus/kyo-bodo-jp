@@ -1,101 +1,101 @@
 game_id	作品	遊び方詳細ページの状態	作業先
-catan	カタン	未着手	
-carcassonne	カルカソンヌ	未着手	
-splendor	宝石の煌き	未着手	
-dobble	ドブル	未着手	
+catan	カタン	品質検証中	/guides/rules/catan/
+carcassonne	カルカソンヌ	品質検証中	Draft #152 / guides/rules/carcassonne/
+splendor	宝石の煌き	品質検証中	Draft #152 / guides/rules/splendor/
+dobble	ドブル	品質検証中	Draft #152 / guides/rules/dobble/
 ito	ito	公開済み	/guides/rules/ito/
 ito-rainbow	ito レインボー	未着手	
-nanjamonja	ナンジャモンジャ	未着手	
+nanjamonja	ナンジャモンジャ	品質検証中	Draft #152 / guides/rules/nanjamonja/
+onsoku-hanten	音速飯店	品質検証中	Draft #152 / guides/rules/onsoku-hanten/
 hannin-wa-odoru	犯人は踊る	未着手	
-codenames	コードネーム	未着手	
-codenames-duet	コードネーム：デュエット	未着手	
+codenames	コードネーム	品質検証中	Draft #152 / guides/rules/codenames/
+codenames-duet	コードネーム：デュエット	品質検証中	/guides/rules/codenames-duet/
 love-letter	ラブレター	公開済み	#121 / guides/rules/love-letter/
 coyote	コヨーテ	公開済み	#129 / guides/rules/coyote/
 haa-game	はぁって言うゲーム	未着手	
 ubongo	ウボンゴ	未着手	
-blokus	ブロックス	未着手	
+blokus	ブロックス	品質検証中	Draft #152 / guides/rules/blokus/
 word-basket	ワードバスケット	未着手	
-onsoku-hanten	音速飯店	未着手	
 6nimmt	ニムト	公開済み	guides/rules/6nimmt/
 skull	スカル	未着手	
-just-one	ジャスト・ワン	未着手	
+just-one	ジャスト・ワン	品質検証中	guides/rules/just-one/
 the-mind	ザ・マインド	公開済み	/guides/rules/the-mind/
-hanabi	花火	未着手	
-dixit	ディクシット	未着手	
+hanabi	花火	品質検証中	guides/rules/hanabi/
+dixit	ディクシット	品質検証中	Draft #152 / guides/rules/dixit/
 sushi-go-party	スシゴー パーティ	未着手	
 scout	SCOUT	公開済み	#121 / guides/rules/scout/
-insider-game	インサイダー・ゲーム	未着手	
+insider-game	インサイダー・ゲーム	品質検証中	オインクゲームズ通常版、4〜8人・約15分・9歳以上。Draft #152
 fake-artist	エセ芸術家ニューヨークへ行く	未着手	
 cockroach-poker	ごきぶりポーカー	未着手	
-geistesblitz	おばけキャッチ	未着手	
-quarto	クアルト	未着手	
-gobblet-gobblers	ゴブレットゴブラーズ	未着手	
+geistesblitz	おばけキャッチ	品質検証中	通常版、20〜30分に訂正。Draft #152
+quarto	クアルト	品質検証中	Draft #152 / guides/rules/quarto/
+gobblet-gobblers	ゴブレットゴブラーズ	品質検証中	guides/rules/gobblet-gobblers/
 patchwork	パッチワーク	公開済み	#116
-jaipur	ジャイプル	未着手	
+jaipur	ジャイプル	品質検証中	guides/rules/jaipur/
 lost-cities	ロストシティ	公開済み	#116
-azul	アズール	未着手	
-pandemic	パンデミック	未着手	
-the-crew-deep-sea	ザ・クルー 深海に眠る遺跡	未着手	
+azul	アズール	品質検証中	Draft #152 / guides/rules/azul/
+pandemic	パンデミック	品質検証中	Draft #152 / guides/rules/pandemic/
+the-crew-deep-sea	ザ・クルー 深海に眠る遺跡	品質検証中	完全日本語版（ジーピー 4543471003461）。Draft #152
 heat	ヒート	未着手	
-challengers	チャレンジャーズ！	未着手	
+challengers	チャレンジャーズ！	品質検証中	Draft #152 / guides/rules/challengers/
 dorfromantik	ドーフロマンティック	未着手	
 nine-tiles	ナインタイル	修正中	Draft PR #120（公開保留）
 machi-koro	街コロ（新装版）	未着手	
-kingdomino	キングドミノ	未着手	
+kingdomino	キングドミノ	品質検証中	Draft #152 / guides/rules/kingdomino/
 take-it-easy	テイク・イット・イージー	未着手	
 neu	ノイ	未着手	
-haigyo	ハゲタカのえじき	未着手	
+haigyo	ハゲタカのえじき	品質検証中	Draft #152 / guides/rules/haigyo/
 bohnanza	ボーナンザ	未着手	
-cat-in-the-box	キャット・イン・ザ・ボックス	未着手	
-sea-salt-paper	シーソルト＆ペーパー	未着手	
-harmonies	ハーモニーズ	未着手	
-splendor-duel	宝石の煌き：デュエル	未着手	
-sky-team	スカイチーム	未着手	
+cat-in-the-box	キャット・イン・ザ・ボックス	品質検証中	Draft #152 / guides/rules/cat-in-the-box/
+sea-salt-paper	シーソルト＆ペーパー	品質検証中	guides/rules/sea-salt-paper/
+harmonies	ハーモニーズ	品質検証中	Draft #152 / guides/rules/harmonies/
+splendor-duel	宝石の煌き：デュエル	品質検証中	guides/rules/splendor-duel/
+sky-team	スカイチーム	品質検証中	/guides/rules/sky-team/
 seven-wonders-duel	世界の七不思議：デュエル	未着手	
-mandala	マンダラ	未着手	
+mandala	マンダラ	品質検証中	Draft #152 / guides/rules/mandala/
 the-game	ザ・ゲーム	公開済み	#128 / guides/rules/the-game/
 bandido	バンディド	公開済み	#116
-zombie-kidz	ゾンビキッズ：進化の封印	未着手	
+zombie-kidz	ゾンビキッズ：進化の封印	品質検証中	Draft #152 / guides/rules/zombie-kidz/
 forbidden-island	禁断の島	未着手	
-mysterium-park	ミステリウムパーク	未着手	
-bomb-busters	ボムバスターズ	未着手	
+mysterium-park	ミステリウムパーク	品質検証中	Draft #152 / guides/rules/mysterium-park/
+bomb-busters	ボムバスターズ	品質検証中	Draft #152 / guides/rules/bomb-busters/
 catan-junior	カタン ジュニア版	未着手	
 rhino-hero	キャプテン・リノ	未着手	
 animal-upon-animal	ワニに乗る？	未着手	
-dragomino	ドラゴミノ	未着手	
+dragomino	ドラゴミノ	品質検証中	Draft #152 / guides/rules/dragomino/
 ice-cool	アイスクール	未着手	
-qwirkle	クワークル	未着手	
+qwirkle	クワークル	品質検証中	Draft #152 / guides/rules/qwirkle/
 resistance-avalon	レジスタンス：アヴァロン	未着手	
 testplay-no	テストプレイなんてしてないよ	未着手	
 quiz-iisen	クイズいいセン行きまSHOW！	未着手	
-wavelength	ウェーブレングス	未着手	
+wavelength	ウェーブレングス	品質検証中	Draft #152 / guides/rules/wavelength/
 saboteur	お邪魔者	未着手	
 camel-up	キャメルアップ	未着手	
 werewolf-dx	人狼DX 新装版	未着手	
 timebomb-q	タイムボムQ	未着手	
-cascadia	カスカディア	未着手	
-ticket-ride-europe	チケット・トゥ・ライド ヨーロッパ	未着手	
-wingspan	ウイングスパン	未着手	
+cascadia	カスカディア	品質検証中	Draft #152 / guides/rules/cascadia/
+ticket-ride-europe	チケット・トゥ・ライド ヨーロッパ	品質検証中	Draft #152 / guides/rules/ticket-ride-europe/
+wingspan	ウイングスパン	品質検証中	Wingspan基本版・オリジナル観察図・既存の仕組み/1人/じっくり/思考へ接続。Draftのみ。
 terraforming-mars	テラフォーミング・マーズ	未着手	
-sagrada	サグラダ	未着手	
+sagrada	サグラダ	品質検証中	Draft #152 / guides/rules/sagrada/
 hellapagos	ヘルパゴス	未着手	
 nana-card-game	ナナカードゲーム	未着手	
 lama	ラマ	公開済み	/guides/rules/lama/
 ark-nova	アーク・ノヴァ 新たなる方舟	未着手	
-nana-toridori	ナナトリドリ	未着手	
+nana-toridori	ナナトリドリ	品質検証中	Draft #152 / guides/rules/nana-toridori/
 incan-gold-rediscovered	インカの黄金 再発掘	未着手	
 ciao-ciao	チャオチャオ	未着手	
-nmbr9	ナンバーナイン	未着手	
+nmbr9	ナンバーナイン	品質検証中	Draft #152 / guides/rules/nmbr9/
 houseki-ippai	宝石がいっぱい！	未着手	
 animal-old-maid	どうぶつババ抜き	未着手	
 ding	ディング！	未着手	
 eggsposed	ばれたま	未着手	
 dominion-2nd	ドミニオン：第二版	未着手	
-deep-sea-adventure-boost	海底探険 深版	未着手	
+deep-sea-adventure-boost	海底探険 深版	品質検証中	Draft #152 / guides/rules/deep-sea-adventure-boost/
 telestrations-2nd	テレストレーション（二版）	未着手	
-pig-10	ぴっぐテン	未着手	
-zogen	ゾーゲン	未着手	
-king-of-tokyo-new	新・キング・オブ・トーキョー	未着手	
-geister	ガイスター	未着手	
-penguin-party	ペンギンパーティ	未着手	
+pig-10	ぴっぐテン	品質検証中	Draft #152 / guides/rules/pig-10/
+zogen	ゾーゲン	品質検証中	Draft #152 / guides/rules/zogen/
+king-of-tokyo-new	新・キング・オブ・トーキョー	品質検証中	Draft #152 / guides/rules/king-of-tokyo-new/
+geister	ガイスター	品質検証中	Draft #152 / guides/rules/geister/
+penguin-party	ペンギンパーティ	品質検証中	Draft #152 / guides/rules/penguin-party/
 magic-maze-pocket	マジックメイズ・ポケット	未着手	

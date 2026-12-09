@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 670 380" role="img" aria-labelledby="nt-art-title">
+<title id="nt-art-title">夕暮れの枝に集まる三羽</title>
+<defs>
+<linearGradient id="nt-sky" x2=".2" y2="1"><stop stop-color="#122e40"/><stop offset="1" stop-color="#577e78"/></linearGradient>
+<linearGradient id="nt-wing" x2=".7" y2="1"><stop stop-color="#e8b576"/><stop offset="1" stop-color="#824a40"/></linearGradient>
+<pattern id="nt-weave" patternUnits="userSpaceOnUse" width="37" height="29"><path d="M2 5l4 1m15 19 5-1M19 11h4m9 6 3 1" stroke="#fff4c5" opacity=".18"/></pattern>
+<g id="nt-bird">
+<path d="m-26 15-68 58 24-3 39-29-17 35 18-7 30-37" fill="#223a48" stroke="#142f38" stroke-width="2"/>
+<path d="M-39 5c16-30 33-35 56-28 16-24 47-12 54 11 8 25-19 54-52 57-29 4-76-12-58-40" fill="currentColor" stroke="#1b3343" stroke-width="2"/>
+<path d="m60-12 22 7-19 9-3-5z" fill="#ecad65"/><path d="M67-12 80-5H64" stroke="#9a6745" fill="none"/>
+<path d="M-35 20C-23 15-3-9 14-4c31 8 18 32-28 41 10-6 9-7 8-8l-19 8 5-7-19 5 9-8-12 1Z" fill="url(#nt-wing)" stroke="#674a39" stroke-width="2"/>
+<path d="M-26 22Q-3 5 15 1m-36 25q24-17 42-18m-32 23q21-13 35-19m-22 20 17-12" fill="none" stroke="#f6d28f" stroke-width="1.45" stroke-linecap="round"/>
+<path d="M29 6q28-4 33 13-7 16-36 21 6-18 3-34" fill="#f6dfad" opacity=".6"/>
+<path d="M24-24q17-13 35 1m-38 4l14-9m-8 12l12-7m-9 10l13-7" fill="none" stroke="#f4dc99" stroke-width="1.25" opacity=".78"/>
+<circle cx="52" cy="-17" r="4.7" fill="#17282c"/><circle cx="53" cy="-18" r="1.5" fill="#fff3d3"/>
+<path d="m11 43 3 8 11 1m-4-11 5 7 10-1" stroke="#e5b36f" fill="none" stroke-width="2.3" stroke-linecap="round"/>
+</g>
+<path id="nt-leaf" d="M0 0q0-18 18-26C20-12 11-3 0 0Z"/>
+</defs>
+<rect width="670" height="380" fill="url(#nt-sky)"/><circle cx="506" cy="103" r="68" fill="#e8b171" opacity=".14"/><circle cx="506" cy="103" r="50" fill="#ebbd7b"/><circle cx="506" cy="103" r="44" fill="#f1cc88"/>
+<path d="M0 264 61 211l18 11 49-45 40 40 53-17 53 51 60-47 52 22 39-25 48 36 55-27 60 16 36-39 46 42v151H0Z" fill="#294d56"/>
+<path d="M0 299l66-32 26 10 37-22 61 25 37-16 62 18 44-17 62 18 96-31 60 25 49-16 70 18v101H0Z" fill="#20404a"/>
+<rect width="670" height="380" fill="url(#nt-weave)"/>
+<path d="M8 335c124-70 210-84 290-56 71 25 121-39 205-28 68 9 112 40 167 17v27c-70 27-121-10-178-16-62-6-116 52-212 27C197 284 122 312 12 361z" fill="#383434"/>
+<path d="M10 342c113-64 210-77 287-54 76 23 117-41 202-28 68 10 104 35 171 17m-652 72c114-62 196-68 269-50 76 20 135-41 204-32 78 11 116 36 170 18" stroke="#896445" fill="none" stroke-width="2"/>
+<path d="M120 303q-41-23-86-69m383 59 78 54m81-62q33-32 84-54" stroke="#6b6550" stroke-width="5" fill="none"/>
+<g fill="#8eac84"><use href="#nt-leaf" transform="translate(52 251) rotate(-86)"/><use href="#nt-leaf" transform="translate(78 271) rotate(11)"/><use href="#nt-leaf" transform="translate(607 261) rotate(-20)"/><use href="#nt-leaf" transform="translate(640 238) rotate(54)"/><use href="#nt-leaf" transform="translate(466 330) rotate(65)"/><use href="#nt-leaf" transform="translate(479 337) rotate(140)"/></g>
+<g fill="none" stroke="#c1cbb0" opacity=".72"><path d="M64 91h77m-40 9h50m160-34h72m-34 9h57m138 103h63m-42 9h48"/><path d="m162 144 6-4 6 4 6-4 6 4m207-25 5-4 5 4 5-4 5 4"/></g>
+<g fill="#ffe6b3"><circle cx="109" cy="45" r="2"/><circle cx="227" cy="77" r="1.6"/><circle cx="377" cy="106" r="1.7"/><circle cx="582" cy="50" r="2"/><path d="M262 51v12m-6-6h12m348 16v10m-5-5h10" stroke="#ffdeb0"/></g>
+<use href="#nt-bird" transform="translate(185 236) scale(.90)" color="#77aaa4"/>
+<use href="#nt-bird" transform="translate(325 229) scale(-1.03 1.03)" color="#ba7463"/>
+<use href="#nt-bird" transform="translate(454 213) scale(.84)" color="#769a91"/>
+</svg>
