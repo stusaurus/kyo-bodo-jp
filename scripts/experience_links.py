@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "mandala": (
+        "マンダラ", "ふたりで色の取り順を読み、後半の高い点を育てたい",
+        "6色がそろったら、最後に置いた人ではなく、野の枚数が多い人が先に山の色を選びます。今の器を増やすか、次に高くなる色を川へ残すか。国内版は2人・約20分。",
+        "https://hobbyjapan.games/mandala/",
+    ),
     "bomb-busters": (
         "ボムバスターズ", "数字を伏せたまま、仲間と手がかりをつなぎたい",
         "仲間の並び順と情報トークンから、手元と同じ数字を探します。外れても新しい手がかりが残る一方で、ダイヤルは進みます。日本語版は2〜5人・30分。思い込みを見直し、次の一手をつなぐ協力ゲームです。",
@@ -263,18 +268,18 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters", "mandala")),
     "friends": ("友達と遊ぶ", "", ("wavelength", "mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz", "bomb-busters")),
     "family": ("家族で遊ぶ", "", ("nmbr9", "qwirkle", "harmonies", "dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames", "insider-game")),
-    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "nmbr9", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo")),
+    "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "nmbr9", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo", "mandala")),
     "long": ("じっくり遊ぶ", "", ("catan", "wingspan", "ticket-ride-europe")),
     "solo": ("1人で遊ぶ", "", ("nmbr9", "wingspan", "sagrada", "harmonies")),
-    "think": ("じっくり考える", "", ("nmbr9", "qwirkle", "harmonies", "sagrada", "wingspan", "ticket-ride-europe", "bomb-busters")),
+    "think": ("じっくり考える", "", ("nmbr9", "qwirkle", "harmonies", "sagrada", "wingspan", "ticket-ride-europe", "bomb-busters", "mandala")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("mysterium-park", "the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game", "bomb-busters")),
     "large-group": ("大人数で遊ぶ", "", ("wavelength", "coyote", "ito", "6nimmt")),
-    "couple": ("ふたりで過ごす場面から選ぶ", "", ("jaipur", "splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor")),
+    "couple": ("ふたりで過ごす場面から選ぶ", "", ("jaipur", "splendor-duel", "sea-salt-paper", "patchwork", "bandido", "geister", "cascadia", "azul", "splendor", "mandala")),
 }
 
 
@@ -319,6 +324,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "mandala":
+            related.insert(0, link(u, e, guide_path(key) + "#md-six", "6色目を置いたのに、なぜ相手が先に取る？"))
         if key == "bomb-busters":
             related.insert(0, link(u, e, guide_path(key) + "#bb-match", "仲間の青い5を探す、一手の図解を見る"))
         if key == "nmbr9":

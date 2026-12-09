@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "mandala": ("md-six", "md-sand-art", "紫2枚 × 4点 ＝ 8点"),
     "bomb-busters": ("bb-match", "bb-hero-art", "自分の5は伏せたまま。"),
     "nmbr9": ("nm-support", "nm-hero-art", "下のA・Bの両方に乗り"),
     "qwirkle": ("qw-junction", "qw-hero-art", "横と縦の6点"),
@@ -71,6 +72,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         assert 'data-affiliate=' not in html
         article = re.search(r"<article\b.*?</article>", html, re.S).group()
         approved_editorial = {
+            "mandala": ("md-sand-art", "rules/mandala-pigment-delta.svg", 520, "実物のカードや商品画像ではありません。"),
             "bomb-busters": ("bb-hero-art", "rules/bomb-busters-signal-archive.svg", 680, "実物のタイルや商品画像ではありません。"),
             "nmbr9": ("nm-hero-art", "rules/nmbr9-strata-pavilion.svg", 720, "実物のタイルや商品画像ではありません。"),
             "qwirkle": ("qw-hero-art", "rules/qwirkle-glaze-register.svg", 720, "実物のタイルや商品画像ではありません。"),
@@ -111,7 +113,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9") else 1060 if game == "bomb-busters" else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9", "mandala") else 1060 if game == "bomb-busters" else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -319,3 +321,17 @@ def test_bomb_busters_deduction_and_japanese_edition():
     assert "外れても新しい手がかりが残る" in TITLE["bomb-busters"][2]
     assert {k for k,(_,_,ids) in SCENES.items() if "bomb-busters" in ids} == {"two-player","friends","think","cooperative"}
     assert '<iframe' not in page and '<canvas' not in page
+
+
+def test_mandala_local_edition_and_valid_color_split():
+    from scripts.rules_mandala import EXAMPLE, JP, RULES
+    from scripts.experience_links import SCENES
+    mountain, own, other = [EXAMPLE[k] for k in ("mountain", "own", "other")]
+    assert len(set(mountain) | set(own) | set(other)) == sum(map(len,(mountain,own,other))) == 6
+    assert sum(own.values()) == 3 and sum(other.values()) == 1
+    assert mountain["紫"] * EXAMPLE["river_purple"] == 8 and mountain["黄"] == 1 and EXAMPLE["next_river"] == 5
+    assert {name for name,(_,_,ids) in SCENES.items() if "mandala" in ids} == {"two-player","short","think","couple"}
+    html = site.RULES_RENDERERS["mandala"](site.shell,site.u,site.asset)
+    assert JP in html and RULES in html and "2人専用" in html and "7歳以上" in html and "約20分" in html
+    assert "最後に置かなかった人から" in html and "野が空だった人も選びます" in html and "上限の8枚" in html
+    assert "最後の器" not in html and 'data-md-zone="mountain"' in html
