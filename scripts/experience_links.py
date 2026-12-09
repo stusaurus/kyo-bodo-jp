@@ -1,6 +1,11 @@
 """Editorial routes into existing pages, not additional indexes or rankings."""
 ATLAS = "journal/game-mechanisms/"
 TITLE = {
+    "cat-in-the-box": (
+        "キャット・イン・ザ・ボックス", "手札の数字は残したまま、出す色だけをその場で決めたい",
+        "同じ色と数字は一度だけ。先頭と違う色を出すと、自分だけその先頭色が使えなくなります。2〜5人・約30分・13歳以上（ホビージャパンの2022年版）。",
+        "https://hobbyjapan.games/catinthebox/",
+    ),
     "pandemic": (
         "パンデミック：新たなる試練", "目先の危機を止める人と、次の準備をする人で協力したい",
         "同じ色の4個目を置く代わりに隣へ連鎖。どこを先に助けるか話し合いながら、4色の治療薬を見つける協力ゲームです。2〜4人・約45分・8歳以上。",
@@ -288,14 +293,14 @@ TITLE = {
     ),
 }
 SCENES = {
-    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters", "mandala", "zogen", "zombie-kidz", "challengers", "pandemic")),
-    "friends": ("友達と遊ぶ", "", ("wavelength", "mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz", "bomb-busters", "zogen", "challengers", "pandemic")),
+    "two-player": ("2人で遊ぶ", "#two-player-quick-filter", ("qwirkle", "wavelength", "mysterium-park", "harmonies", "sagrada", "ticket-ride-europe", "dragomino", "hanabi", "dobble", "geistesblitz", "jaipur", "sky-team", "codenames-duet", "splendor-duel", "gobblet-gobblers", "sea-salt-paper", "patchwork", "lost-cities", "quarto", "blokus", "nana-toridori", "penguin-party", "geister", "carcassonne", "kingdomino", "cascadia", "azul", "splendor", "king-of-tokyo-new", "bomb-busters", "mandala", "zogen", "zombie-kidz", "challengers", "pandemic", "cat-in-the-box")),
+    "friends": ("友達と遊ぶ", "", ("wavelength", "mysterium-park", "catan", "insider-game", "the-crew-deep-sea", "dixit", "king-of-tokyo-new", "codenames", "sea-salt-paper", "just-one", "deep-sea-adventure-boost", "geistesblitz", "bomb-busters", "zogen", "challengers", "pandemic", "cat-in-the-box")),
     "family": ("家族で遊ぶ", "", ("nmbr9", "qwirkle", "harmonies", "dragomino", "just-one", "catan", "dobble", "geistesblitz", "gobblet-gobblers", "blokus", "pig-10", "nana-toridori", "penguin-party", "haigyo", "carcassonne", "kingdomino", "dixit", "king-of-tokyo-new", "deep-sea-adventure-boost", "zogen", "zombie-kidz")),
     "first-meeting": ("初対面で遊ぶ", "", ("codenames", "insider-game")),
     "short": ("20分以内から選ぶ", "#short-time-finder", ("love-letter", "scout", "nmbr9", "insider-game", "the-crew-deep-sea", "dobble", "dragomino", "sky-team", "codenames-duet", "gobblet-gobblers", "lama", "bandido", "the-mind", "nanjamonja", "onsoku-hanten", "quarto", "pig-10", "nana-toridori", "penguin-party", "geister", "haigyo", "mandala", "zogen", "zombie-kidz")),
     "long": ("じっくり遊ぶ", "", ("catan", "wingspan", "ticket-ride-europe", "challengers", "pandemic")),
     "solo": ("1人で遊ぶ", "", ("nmbr9", "wingspan", "sagrada", "harmonies", "challengers")),
-    "think": ("じっくり考える", "", ("nmbr9", "qwirkle", "harmonies", "sagrada", "wingspan", "ticket-ride-europe", "bomb-busters", "mandala")),
+    "think": ("じっくり考える", "", ("nmbr9", "qwirkle", "harmonies", "sagrada", "wingspan", "ticket-ride-europe", "bomb-busters", "mandala", "cat-in-the-box")),
     "laugh": ("笑えるゲームから選ぶ", "", ("nanjamonja", "onsoku-hanten")),
     "cooperative": ("協力して遊ぶ", "", ("mysterium-park", "the-crew-deep-sea", "hanabi", "sky-team", "codenames-duet", "just-one", "bandido", "the-mind", "ito", "the-game", "bomb-busters", "zombie-kidz", "pandemic")),
     "large-group": ("大人数で遊ぶ", "", ("wavelength", "coyote", "ito", "6nimmt")),
@@ -344,6 +349,8 @@ def cards(keys, u, e, scene=False, sid=None):
             [link(u, e, focus_path(key), "この体験を仕組み図鑑で見る")] if scene else
             [scene_link(sid, u, e, key) for sid, (_, _, games) in SCENES.items() if key in games]
         )
+        if key == "cat-in-the-box":
+            related.insert(0, link(u, e, guide_path(key) + "#cbx-trick", "青の5を出せないとき、黄の5を選ぶ一手を見る"))
         if key == "pandemic":
             related.insert(0, link(u, e, guide_path(key) + "#pd-chain", "4個目を置かずに連鎖する一手を図で見る"))
         if key == "challengers":

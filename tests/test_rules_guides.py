@@ -9,6 +9,7 @@ EXPECTED = {
     "zombie-kidz": ("zk-meet", "zk-gate-art", "二人が同じ校庭に着いて、初めて施錠できる"),
     "challengers": ("ch-tie", "ch-arena", "守りが5。攻めの2＋3でも旗を取れる"),
     "pandemic": ("pd-chain", "pd-oproom", "同じ色の4個目は置かない。隣へ広がる"),
+    "cat-in-the-box": ("cbx-trick", "cbx-art", "青の5はすでに出た。黄の5なら出せる"),
     "mandala": ("md-six", "md-sand-art", "紫2枚 × 4点 ＝ 8点"),
     "bomb-busters": ("bb-match", "bb-hero-art", "自分の5は伏せたまま。"),
     "nmbr9": ("nm-support", "nm-hero-art", "下のA・Bの両方に乗り"),
@@ -80,6 +81,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
             "zombie-kidz": ("zk-gate-art", "rules/zombie-kidz-evening-gate.svg", 520, "実物の盤や商品画像ではありません。"),
             "challengers": ("ch-arena", "rules/challengers-arena-lights.svg", 500, "公式のカードや盤ではありません。"),
             "pandemic": ("pd-oproom", "rules/pandemic-night-operations.svg", 400, "公式の盤やカードではありません。"),
+            "cat-in-the-box": ("cbx-art", "rules/cat-box-night-window.svg", 500, "公式のカードや盤ではありません。"),
             "mandala": ("md-sand-art", "rules/mandala-pigment-delta.svg", 520, "実物のカードや商品画像ではありません。"),
             "bomb-busters": ("bb-hero-art", "rules/bomb-busters-signal-archive.svg", 680, "実物のタイルや商品画像ではありません。"),
             "nmbr9": ("nm-hero-art", "rules/nmbr9-strata-pavilion.svg", 720, "実物のタイルや商品画像ではありません。"),
@@ -121,7 +123,7 @@ def test_distinct_static_guides_have_correct_crosslinks():
         if game in approved_editorial:
             css_class, artwork_path, height, disclaimer = approved_editorial[game]
             pattern = (r'<img class="' + css_class + r'" src="' + re.escape(site.asset(artwork_path))
-                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9", "mandala", "zogen", "zombie-kidz") else 1060 if game == "bomb-busters" else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1100 if game == "pandemic" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
+                       + fr'" width="{1080 if game in ("ticket-ride-europe", "sagrada", "harmonies", "mysterium-park", "wavelength", "qwirkle", "nmbr9", "mandala", "zogen", "zombie-kidz", "cat-in-the-box") else 1060 if game == "bomb-busters" else 1056 if game == "wingspan" else 900 if game == "insider-game" else 920 if game == "dobble" else 1000 if game in ("hanabi", "geistesblitz", "the-crew-deep-sea", "catan") else 840 if game == "gobblet-gobblers" else 960 if game in ("codenames","sea-salt-paper","just-one","splendor-duel","deep-sea-adventure-boost","sky-team","codenames-duet","jaipur","dragomino") else 1180 if game == "king-of-tokyo-new" else 1140 if game == "cascadia" else 1100 if game == "pandemic" else 1120}" height="{height}" decoding="async" alt="[^"]+' + re.escape(disclaimer) + r'">')
             article, count = re.subn(pattern, "", article)
             assert count == 1
         assert not re.search(r"<(?:button|img|canvas|iframe|script)\b", article)
@@ -397,3 +399,21 @@ def test_pandemic_round_chain_and_jp_errata():
     assert {key for key, (_, _, games) in SCENES.items() if "pandemic" in games} == {"two-player","friends","cooperative","long"}
     html=site.RULES_RENDERERS["pandemic"](site.shell,site.u,site.asset)
     assert all(x in html for x in ("3個ずつ", "プレイヤー札2枚", "感染の捨て札だけ", "Aには戻りません", "4色すべての治療薬", "発見済みの色で盤上のコマがゼロなら根絶", JP, RULEBOOK))
+
+
+def test_cat_box_independent_trick_trace_and_JP_clarification():
+    from scripts.experience_links import SCENES, TITLE
+    from scripts.rules_cat_box import TRICK, EARLIER, PARADOX, JP, RULEBOOK
+    used=set(EARLIER)
+    for _, color, number in TRICK:
+        assert (color,number) not in used
+        used.add((color,number))
+    lead=TRICK[0][1]
+    winner=max(TRICK,key=lambda row:(2 if row[1]=="赤" else int(row[1]==lead),row[2]))
+    assert winner==("C","青",4)
+    options, colors, blocked=PARADOX
+    assert set(blocked)=={(c,n) for n in options for c in colors}
+    assert {k for k, (_, _, gs) in SCENES.items() if "cat-in-the-box" in gs}=={"two-player","friends","think"}
+    assert TITLE["cat-in-the-box"][3]==JP
+    h=site.RULES_RENDERERS["cat-in-the-box"](site.shell,site.u,site.asset)
+    assert all(x in h for x in ("この回を取るのはC。", "自分のボードの青の目印を外します", "4回以下", "予想はありません", "4色の欄にも目印を戻します", JP, RULEBOOK))
