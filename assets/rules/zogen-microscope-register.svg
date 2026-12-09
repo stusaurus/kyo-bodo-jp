@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520" role="img" aria-label="二つの顕微鏡観察窓と光の筋。オリジナルの抽象イラスト">
+<defs>
+ <linearGradient id="room" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#09262e"/><stop offset=".55" stop-color="#10444c"/><stop offset="1" stop-color="#153c38"/></linearGradient>
+ <radialGradient id="lens"><stop stop-color="#b9dbc4"/><stop offset=".73" stop-color="#74aab1"/><stop offset="1" stop-color="#295864"/></radialGradient>
+ <radialGradient id="lens2"><stop stop-color="#e1d899"/><stop offset=".74" stop-color="#aab875"/><stop offset="1" stop-color="#476859"/></radialGradient>
+ <linearGradient id="beam"><stop stop-color="#ffefab" stop-opacity=".085"/><stop offset=".51" stop-color="#ddf0aa" stop-opacity=".27"/><stop offset="1" stop-color="#c9f0d7" stop-opacity="0"/></linearGradient>
+ <pattern id="grid" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M44 0H0V44" fill="none" stroke="#74b4a6" stroke-opacity=".14" stroke-width="1"/></pattern>
+ <pattern id="pin" width="24" height="25" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r=".8" fill="#d9e6b7"/><circle cx="11" cy="20" r=".6" fill="#f1ebc9"/><circle cx="18" cy="15" r="1" fill="#5b8f7d"/></pattern>
+ <clipPath id="l"><circle cx="306" cy="244" r="146"/></clipPath><clipPath id="r"><circle cx="754" cy="250" r="152"/></clipPath>
+ <filter id="blur"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<rect width="1080" height="520" fill="url(#room)"/><rect x="30" y="22" width="1020" height="474" fill="url(#grid)" stroke="#618e81" opacity=".85"/>
+<path d="M0 432C174 278 454 127 836 52L1080 29V94C794 117 416 265 204 435Z" fill="url(#beam)"/>
+<path d="M0 411C255 223 549 130 866 60M86 494c244-174 499-302 893-356" fill="none" stroke="#a6d2be" stroke-opacity=".29"/>
+<path d="M418 328c88-87 144-113 225-139M405 372c90-57 154-103 243-111" fill="none" stroke="#e6efc6" stroke-opacity=".38" stroke-width="2" stroke-dasharray="2 12"/>
+<circle cx="306" cy="244" r="165" fill="#052229" opacity=".8" filter="url(#blur)"/><circle cx="754" cy="250" r="169" fill="#062624" opacity=".8" filter="url(#blur)"/>
+<g fill="none" stroke="#b7c993" stroke-width="1.6"><circle cx="306" cy="244" r="156"/><circle cx="754" cy="250" r="163"/><path d="M151 244h-25m180-156V66m156 178h22m-178 156v25m285-175h-25m188-163V64m163 186h22m-185 163v24"/></g>
+<circle cx="306" cy="244" r="146" fill="url(#lens)"/><circle cx="754" cy="250" r="152" fill="url(#lens2)"/>
+<g clip-path="url(#l)">
+ <rect x="146" y="80" width="330" height="330" fill="url(#pin)" opacity=".65"/>
+ <path d="M98 268c70-102 203-186 425-193M146 330c126-100 251-130 374-146M124 363c55-12 143-104 327-108" fill="none" stroke="#d1f0cd" stroke-opacity=".65" stroke-width="2"/>
+ <g fill="none" stroke="#336e74" opacity=".83"><path stroke-width="3" d="M251 188c-42 95-18 161 55 177 80 18 141-74 121-142-20-68-131-119-176-35Z"/><path stroke-width="1.7" d="M227 202c-32 80-4 136 63 159 55 18 100-15 111-63m-187-56c47-26 96-30 127-3 35 31 17 66-12 78"/></g>
+ <g fill="#398087"><circle cx="219" cy="194" r="10"/><circle cx="340" cy="169" r="6"/><circle cx="272" cy="224" r="9"/><circle cx="324" cy="272" r="12"/><circle cx="394" cy="207" r="10"/><circle cx="389" cy="282" r="7"/></g>
+ <g fill="#dcf7d1" opacity=".9"><circle cx="221" cy="192" r="4"/><circle cx="339" cy="166" r="2.4"/><circle cx="268" cy="221" r="3.5"/><circle cx="321" cy="268" r="4"/><circle cx="391" cy="203" r="3.3"/></g>
+</g>
+<g clip-path="url(#r)">
+ <rect x="596" y="78" width="340" height="360" fill="url(#pin)" opacity=".76"/>
+ <g stroke="#f4efbb" fill="none" opacity=".8"><path d="M575 303c121-117 240-175 416-174M623 325c114-93 204-119 327-118" stroke-width="2"/><path d="M609 359c97-12 242-193 394-179"/></g>
+ <g fill="none" stroke="#527758"><path d="M643 257c-7-75 82-123 158-79 37 21 62 81 38 124-22 43-74 78-117 50-36-22-74-42-79-95z" stroke-width="3"/><path d="M672 245c20-43 77-49 111-28 43 24 39 66 3 103m-77-100c-35 52-5 110 48 112 52 0 81-41 73-92" stroke-width="1.8"/></g>
+ <circle cx="812" cy="202" r="29" fill="#f2ecb8" fill-opacity=".79"/><circle cx="812" cy="202" r="21" fill="none" stroke="#68764c" stroke-width="2"/><circle cx="812" cy="202" r="8.5" fill="#3f695c"/><path d="M812 163v-16m0 110v-16m-40-39h-16m110 0h-16" stroke="#426858" stroke-width="2"/>
+ <g fill="#477463"><circle cx="698" cy="241" r="7"/><circle cx="749" cy="282" r="11"/><circle cx="836" cy="284" r="12"/><circle cx="784" cy="317" r="5"/></g>
+ <g fill="#e6f4c6"><circle cx="696" cy="238" r="3"/><circle cx="746" cy="278" r="4"/><circle cx="834" cy="280" r="4"/></g>
+</g>
+<g stroke="#91bfa7" stroke-width="1" fill="none" opacity=".62"><path d="M66 77h64m-46-11v27m920 38h-57m39-12v24M70 407h70m-52-12v24m887-9h55m-28-15v27"/><path d="M206 461h666" stroke-dasharray="2 15"/></g>
+</svg>
