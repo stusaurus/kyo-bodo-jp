@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "hanabi": ("hn-clue", "hn-night", "1枚目と3枚目を指します"),
     "lost-cities": ("example", "expedition-plate", "6を先に出す"),
     "patchwork": ("pw-example", "pw-sampler", "残り9個"),
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
@@ -115,3 +116,13 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+
+def test_hanabi_tracks_japanese_edition_and_shared_clue_example():
+    html = site.RULES_RENDERERS["hanabi"](site.shell, site.u, site.asset)
+    for phrase in ("4981932027180", "2〜5人・約30分・10歳以上", "2〜3人なら1人5枚", "1枚目と3枚目",
+                   "8枚すべて使える状態", "引いた人を含め", "3回目の失敗", "実際の商品ではありません"):
+        assert phrase in html
+    assert "色の雪崩" not in html
+    product = site.game_page(site.BY_ID["hanabi"])
+    assert "10歳〜" in product and "https://hobbyjapan.games/hanabi/" in product
