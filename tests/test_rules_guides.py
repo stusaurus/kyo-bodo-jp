@@ -5,6 +5,7 @@ from pathlib import Path
 from scripts import build_site as site
 
 EXPECTED = {
+    "blokus": ("bk-example", "bk-mosaic", "同じ色は角だけつなぐ"),
     "lost-cities": ("example", "expedition-plate", "6を先に出す"),
     "patchwork": ("pw-example", "pw-sampler", "残り9個"),
     "bandido": ("example", "bd-cutaway", "カードの境目で道を確認"),
@@ -115,3 +116,13 @@ def test_the_game_turn_switch_is_only_after_last_draw():
     assert '残りは5枚' in example and '手札は6枚' in example
     assert '山札は空' in example and '1枚も置けなければ終了' in example
     assert '実際のカードではありません' in example
+
+def test_blokus_bjv44_contact_geometry_and_number_of_players():
+    from scripts.rules_blokus import OWN, CORNER, EDGE, OTHER, START, contacts
+    assert contacts(CORNER, OWN) == (0, 1)
+    assert contacts(EDGE, OWN)[0] == contacts(OTHER, OWN)[0] == 1
+    assert (0, 0) in START
+    html = site.RULES_RENDERERS["blokus"](site.shell, site.u, site.asset)
+    for fact in ("20×20", "21ピース", "時計回り", "＋15点", "さらに＋5点",
+                 "一人2色", "4色目", "BJV44", "2022/07/Blokus.pdf", "3 ＋ 4 ＝ 7マス"):
+        assert fact in html
