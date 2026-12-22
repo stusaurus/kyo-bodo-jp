@@ -9,6 +9,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/deploy-pages.yml"
+      - "cloudflare/**"
   schedule:
     - cron: "35 20 * * *"
   workflow_dispatch:
