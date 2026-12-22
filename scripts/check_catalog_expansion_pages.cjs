@@ -77,7 +77,7 @@ function serve(port) {
         await page.locator('.game-hero-card').waitFor();
         assert.equal((await page.locator('.game-detail-hero h1').innerText()).trim(),game.title);
         assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),
-                     'https://stusaurus.github.io'+relative);
+                     'https://choice-kurashi.com'+relative);
         const meta=await page.locator('.game-fast-facts').innerText();
         for(const value of [game.players,game.time,game.age]) {
           assert(meta.includes(value),game.id+' missing '+value+' in facts: '+meta);

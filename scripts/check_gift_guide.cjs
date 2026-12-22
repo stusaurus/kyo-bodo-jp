@@ -42,7 +42,7 @@ function server(){
       const res=await page.goto('http://127.0.0.1:'+port+guidePath,{waitUntil:'domcontentloaded'});
       assert.equal(res.status(),200);
       assert((await page.title()).includes('ボードゲームのプレゼント'));
-      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://stusaurus.github.io'+guidePath);
+      assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://choice-kurashi.com'+guidePath);
       assert.equal(await page.locator('h1').count(),1);
       assert.equal(await page.locator('.gift-checklist-grid li').count(),3);
       assert.equal(await page.locator('.gift-age').count(),3);

@@ -16,7 +16,7 @@ baseline.mkdir(parents=True,exist_ok=True)
 archive = subprocess.check_output(['git','archive',base_sha],cwd=root)
 with tarfile.open(fileobj=io.BytesIO(archive)) as tar:
     tar.extractall(baseline,filter='data')
-with urllib.request.urlopen('https://stusaurus.github.io/kyo-bodo-jp/data/rakuten.json',timeout=30) as response:
+with urllib.request.urlopen('https://choice-kurashi.com/kyo-bodo-jp/data/rakuten.json',timeout=30) as response:
     offers = response.read()
 for directory in (baseline,root):
     (directory/'data'/'rakuten_cache.json').write_bytes(offers)

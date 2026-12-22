@@ -4,3 +4,5 @@ site/
 data/rakuten_cache.json
 data/rakuten_audit.json
 node_modules/
+cf-dist/
+moved/

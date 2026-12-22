@@ -9,6 +9,7 @@ on:
       - "scripts/**"
       - "tests/**"
       - ".github/workflows/deploy-pages.yml"
+      - "cloudflare/**"
   schedule:
     - cron: "35 20 * * *"
   workflow_dispatch:
@@ -59,12 +60,12 @@ jobs:
       - name: Build static site
         env:
           SITE_BASE_PATH: /kyo-bodo-jp/
-          SITE_ORIGIN: https://stusaurus.github.io
+          SITE_ORIGIN: https://choice-kurashi.com
           GA_MEASUREMENT_ID: G-Q1N14V276G
         run: python scripts/build_site.py
       - name: Generate SEO discovery files
         env:
-          SITE_URL: https://stusaurus.github.io/kyo-bodo-jp/
+          SITE_URL: https://choice-kurashi.com/kyo-bodo-jp/
         run: python scripts/generate_seo_files.py
       - name: Validate generated site before publishing
         run: python scripts/validate_site.py
@@ -84,10 +85,34 @@ jobs:
         with:
           name: indexnow-change-plan
           path: indexnow-plan.json
+      - name: Build the moved-page copy for the former address
+        run: >-
+          python scripts/build_moved_stubs.py --site site --out moved
+          --old https://stusaurus.github.io/kyo-bodo-jp/
+          --new https://choice-kurashi.com/kyo-bodo-jp/
+          --name "きょうボド"
+
+      # The real site lives at https://choice-kurashi.com/kyo-bodo-jp/.
+      # Deploy it first; the former address gets moved pages only after this
+      # succeeds, so it never points at a missing new page.
+      - name: Deploy verified site to the new address (Cloudflare)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: "false"
+        run: |
+          set -euo pipefail
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::CLOUDFLARE_API_TOKEN is not set; refusing to publish."
+            exit 1
+          fi
+          rm -rf cf-dist && mkdir -p cf-dist
+          cp -R site cf-dist/kyo-bodo-jp
+          npx --yes wrangler@4 deploy --config cloudflare/wrangler.jsonc
+
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: moved
   deploy:
     needs: build
     environment:

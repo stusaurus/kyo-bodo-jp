@@ -48,7 +48,7 @@ function makeServer(){
       assert((await page.title()).includes('2人で協力するボードゲーム比較'));
       assert((await page.locator('h1').innerText()).includes('2人で協力する'));
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),
-        'https://stusaurus.github.io'+target);
+        'https://choice-kurashi.com'+target);
       const rowIds=await page.locator('tr[data-cooperative-game]').evaluateAll(
         xs=>xs.map(x=>x.dataset.cooperativeGame));
       const groupedIds=partitions.flat().map(g=>g.game_id);

@@ -311,7 +311,7 @@ function serve(root,port){return new Promise(resolve=>{
    assert.equal(after.schema['@type'],'ItemList');
    assert.equal(after.schema.name,before.schema.name);
    assert.deepEqual(after.schema.itemListElement.map(x=>({url:x.url,name:x.name,position:x.position})),
-     after.cards.map((c,i)=>({url:'https://stusaurus.github.io/kyo-bodo-jp/games/'+c.game+'/',
+     after.cards.map((c,i)=>({url:'https://choice-kurashi.com/kyo-bodo-jp/games/'+c.game+'/',
        name:c.title,position:i+1})),
      'Structured-data ItemList must exactly match approved page cards, not an invented ranking');
    const family=await context.newPage();const familyErrors=[];

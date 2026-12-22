@@ -4,7 +4,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlparse, unquote
 import json, xml.etree.ElementTree as ET, sys
-ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/'site';BASE='/kyo-bodo-jp/';ORIGIN='https://stusaurus.github.io'
+ROOT=Path(__file__).resolve().parents[1];SITE=ROOT/'site';BASE='/kyo-bodo-jp/';ORIGIN='https://choice-kurashi.com'
 sys.path.insert(0,str(ROOT))
 from data.catalog import GAMES
 from scripts.seo_discovery_graph import audit_discovery
@@ -37,13 +37,13 @@ for path in SITE.rglob('*.html'):
     # HTML links, sitemap and JSON-LD are otherwise valid.
     for asset in p.assets:
         dest=urlparse(asset)
-        if not dest.path.startswith(BASE) or dest.netloc not in ('','stusaurus.github.io'):continue
+        if not dest.path.startswith(BASE) or dest.netloc not in ('','choice-kurashi.com'):continue
         target=(SITE/unquote(dest.path[len(BASE):])).resolve()
         assert target.is_relative_to(SITE.resolve()),(rel,asset,'path traversal')
         assert target.is_file(),(rel,asset,'missing deployed script or stylesheet')
     for link in p.links:
         dest=urlparse(link)
-        if not dest.path.startswith(BASE) or dest.netloc not in ('','stusaurus.github.io'):continue
+        if not dest.path.startswith(BASE) or dest.netloc not in ('','choice-kurashi.com'):continue
         target=SITE/unquote(dest.path[len(BASE):])
         if target.is_dir():target=target/'index.html'
         assert target.exists(),(rel,link)

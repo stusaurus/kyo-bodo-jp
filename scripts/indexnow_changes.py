@@ -8,8 +8,8 @@ from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
-BASE = "https://stusaurus.github.io/kyo-bodo-jp/"
-HOST = "stusaurus.github.io"
+BASE = "https://choice-kurashi.com/kyo-bodo-jp/"
+HOST = "choice-kurashi.com"
 MANIFEST = "indexnow-content-manifest.json"
 PLAN = Path("indexnow-plan.json")
 RECEIPT = Path("indexnow-receipt.txt")
@@ -71,11 +71,19 @@ def previous_manifest(current):
         acknowledged = RECEIPT.exists() and RECEIPT.read_text().strip() == digest(raw)
         pending = [] if acknowledged else pending
     except HTTPError as exc:
-        if exc.code != 404:
+        # 404: no manifest yet. 522: Cloudflare has no route for this path yet
+        # (first deployment to a new address).
+        if exc.code not in (404, 522):
             raise
         # First deployment with a manifest: compare real live HTML, not guesses.
         from concurrent.futures import ThreadPoolExecutor
-        urls = sitemap_urls(read_public(BASE + "sitemap.xml"))
+        try:
+            urls = sitemap_urls(read_public(BASE + "sitemap.xml"))
+        except HTTPError as missing:
+            if missing.code not in (404, 522):
+                raise
+            # Nothing is published at this address yet: every page is new.
+            return {}, []
         previous = {url: "removed" for url in urls if url not in current}
         common = [url for url in urls if url in current]
         with ThreadPoolExecutor(max_workers=4) as pool:
