@@ -37,7 +37,7 @@ function serve(){
       assert.equal(response.status(),200);
       assert((await page.title()).includes('カップル・夫婦で遊べる2人用ボードゲーム'));
       assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),
-        'https://stusaurus.github.io'+base+'scenes/couple/');
+        'https://choice-kurashi.com'+base+'scenes/couple/');
       const choices=page.locator('.couple-choice-card');
       assert.equal(await choices.count(),3);
       const discovered=await choices.locator('a[data-source="couple_choice"]').evaluateAll(

@@ -39,6 +39,23 @@ def test_initial_baseline_compares_live_content():
         assert pending == []
         assert m.changes(previous,current) == [b,c]
 
+@pytest.mark.parametrize("code", [404, 522])
+def test_first_deploy_to_new_address_notifies_every_page(code):
+    a,b = [m.BASE+x+"/" for x in "ab"]
+    def read(url):
+        raise HTTPError(url,code,"not published yet",{},None)
+    current = {a:m.digest(b"a"),b:m.digest(b"b")}
+    with patch.object(m,"read_public",side_effect=read):
+        previous, pending = m.previous_manifest(current)
+    assert (previous, pending) == ({}, [])
+    assert m.changes(previous,current) == [a,b]
+
+def test_other_http_errors_still_stop_the_plan():
+    def read(url):
+        raise HTTPError(url,500,"server error",{},None)
+    with patch.object(m,"read_public",side_effect=read), pytest.raises(HTTPError):
+        m.previous_manifest({m.BASE: m.digest(b"x")})
+
 def test_notify_no_changes_makes_no_submission(tmp_path):
     plan = tmp_path/"plan.json"
     plan.write_text(json.dumps({"manifest_sha256":m.digest(b"manifest"),"urls":[]}))

@@ -53,7 +53,7 @@ SITE=ROOT/"site"
 BASE=os.environ.get("SITE_BASE_PATH","/kyo-bodo-jp/")
 if not BASE.startswith("/"): BASE="/"+BASE
 if not BASE.endswith("/"): BASE+="/"
-ORIGIN=os.environ.get("SITE_ORIGIN","https://stusaurus.github.io").rstrip("/")
+ORIGIN=os.environ.get("SITE_ORIGIN","https://choice-kurashi.com").rstrip("/")
 GA=os.environ.get("GA_MEASUREMENT_ID","").strip()
 SITE_URL=ORIGIN+BASE
 SCENES=json.loads((ROOT/"data/scenes.json").read_text(encoding="utf-8"))

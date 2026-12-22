@@ -22,7 +22,7 @@ jobs:
           /tmp/seo-audit/node_modules/.bin/playwright install --with-deps chromium
       - name: Audit public desktop and mobile pages
         env:
-          SEO_BASE: https://stusaurus.github.io/kyo-bodo-jp/
+          SEO_BASE: https://choice-kurashi.com/kyo-bodo-jp/
           SEO_PATHS: "scenes/two-player/,scenes/couple/,scenes/children/,scenes/short/,scenes/solo/,guides/two-player-cooperative/,guides/gift-board-games/,games/ito/,games/mandala/,games/quarto/,games/nana-toridori/,games/incan-gold-rediscovered/,games/ciao-ciao/,games/nmbr9/,games/houseki-ippai/,games/animal-old-maid/,games/ding/,games/eggsposed/,games/dominion-2nd/,games/deep-sea-adventure-boost/,games/telestrations-2nd/,games/pig-10/,games/zogen/,games/king-of-tokyo-new/,games/geister/,games/penguin-party/,games/magic-maze-pocket/,scenes/family/,scenes/large-group/,journal/,journal/teach-rules/,journal/family-game-night/,journal/winter-game-gathering/,journal/two-dice-probability/,journal/game-mechanisms/"
         run: |
           node <<'AUDIT_NODE'

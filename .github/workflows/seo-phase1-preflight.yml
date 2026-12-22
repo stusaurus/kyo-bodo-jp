@@ -45,7 +45,7 @@ jobs:
           node --check scripts/check_rakuten_preorder.cjs
       - name: Validate diagnosis, game pages and SEO files
         env:
-          SITE_URL: https://stusaurus.github.io/kyo-bodo-jp/
+          SITE_URL: https://choice-kurashi.com/kyo-bodo-jp/
         run: |
           python -m pip install --quiet pytest
           pytest -q

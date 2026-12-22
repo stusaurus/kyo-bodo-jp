@@ -327,6 +327,8 @@ def request_items(keyword):
         ENDPOINT+"?"+urllib.parse.urlencode(p),
         headers={
             "accessKey":ACCESS_KEY,
+            # The Rakuten app is registered with the former address; keep sending it
+            # until the app registration itself is updated.
             "Origin":"https://stusaurus.github.io",
             "Referer":"https://stusaurus.github.io/kyo-bodo-jp/",
             "User-Agent":"kyo-bodo-jp/0.3",

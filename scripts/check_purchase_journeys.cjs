@@ -47,7 +47,7 @@ async function inspectOffer(page,gid,width,route){
   assert.equal(new URL(page.url()).pathname,base+'games/'+gid+'/');
   assert((await page.locator('main h1').innerText()).includes(g.title));
   assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),
-    'https://stusaurus.github.io'+base+'games/'+gid+'/');
+    'https://choice-kurashi.com'+base+'games/'+gid+'/');
   const hero=page.locator('.game-hero-purchase a.game-hero-purchase-link');
   const panel=page.locator('.product-panel a.btn.rakuten.large');
   assert.equal(await hero.count(),1);

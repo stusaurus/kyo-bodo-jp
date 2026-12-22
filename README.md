@@ -2,8 +2,8 @@
 
 ## 公開サイト
 
-- [きょうボド：人数・時間・気分から遊ぶゲームを診断](https://stusaurus.github.io/kyo-bodo-jp/)
-- [2人で遊べるボードゲームを比較する](https://stusaurus.github.io/kyo-bodo-jp/scenes/two-player/)
+- [きょうボド：人数・時間・気分から遊ぶゲームを診断](https://choice-kurashi.com/kyo-bodo-jp/)
+- [2人で遊べるボードゲームを比較する](https://choice-kurashi.com/kyo-bodo-jp/scenes/two-player/)
 
 公開サイト内にはアフィリエイト広告を含む場合があります。人数・遊び方・対象年齢は購入前に販売店や商品版で確認してください。
 

@@ -14,7 +14,7 @@ def test_two_player_format_is_above_comparison_table_without_changing_seo():
     assert page.index("data-two-player-format") < page.index('id="two-player-comparison"')
     assert page.count('data-format-group=') == 2
     assert page.count('<h1') == 1
-    assert '<link rel="canonical" href="https://stusaurus.github.io/kyo-bodo-jp/scenes/two-player/"' in page
+    assert '<link rel="canonical" href="https://choice-kurashi.com/kyo-bodo-jp/scenes/two-player/"' in page
     assert "掲載人数が2人だけ" in page
     assert "2人を含む複数人数に対応" in page
     assert "人気ランキングではありません" in page
