@@ -11,11 +11,23 @@ import re
 from pathlib import Path
 import time
 import xml.etree.ElementTree as ET
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from urllib.parse import quote
 from zoneinfo import ZoneInfo
 
-SITE = "https://stusaurus.github.io/kyo-bodo-jp/"
+SITE = "https://choice-kurashi.com/kyo-bodo-jp/"
+# The new address is one Search Console domain property shared with other
+# sites, so every query below carries SITE_FILTER.
+GSC_PROPERTY = "sc-domain:choice-kurashi.com"
+SITE_FILTER = {"dimensionFilterGroups": [{"groupType": "and", "filters": [{
+    "dimension": "page", "operator": "includingRegex",
+    "expression": r"^https://choice-kurashi\.com/kyo-bodo-jp/"}]}]}
+# Before 2026-12-22 the site was here. GA4 kept one property for both hosts;
+# Search Console keeps the former address separately, for comparison only.
+FORMER_SITE = "https://stusaurus.github.io/kyo-bodo-jp/"
+HOSTS = ("choice-kurashi.com", "stusaurus.github.io")
+HOST_FILTER = {"filter": {"fieldName": "hostName", "inListFilter": {
+    "values": list(HOSTS), "caseSensitive": True}}}
 GA4_PROPERTY = "556462193"
 CAMPAIGN = "gift_guide_20261119"
 CAMPAIGN_LAUNCH = dt.date(2026, 11, 20)
@@ -84,7 +96,7 @@ def parse_gsc(site_payload, page_payload, window):
                 top_pages[url] = metrics(row)
     return {"source": "GSC Search Analytics API", "status": (
                 "OBSERVED_ROWS" if site_rows else "NO_OBSERVED_ROWS"),
-            "site_property": SITE, "window": [d.isoformat() for d in window],
+            "site": SITE, "site_property": GSC_PROPERTY, "window": [d.isoformat() for d in window],
             "site_metrics": metrics(site_rows[0]) if site_rows else None,
             "pages": {p: top_pages.get(SITE + p) for p in PAGES},
             "page_rows_returned": len(page_rows),
@@ -280,7 +292,7 @@ def fetch_inspections(session):
         url = SITE + path
         try:
             payload = safe_json(session.post(INSPECTION_API, json={
-                "inspectionUrl": url, "siteUrl": SITE, "languageCode": "en-US"
+                "inspectionUrl": url, "siteUrl": GSC_PROPERTY, "languageCode": "en-US"
             }, timeout=30), "GSC_INSPECTION")
             pages[path] = parse_inspection(payload, url)
         except Exception:
@@ -325,7 +337,7 @@ def parse_inventory_sitemap(raw):
 def read_public_inventory():
     # Never send Google credentials to the public website.
     url = SITE + "sitemap.xml"
-    with urlopen(url, timeout=15) as response:
+    with urlopen(Request(url, headers={"User-Agent": "KyoBodo-Measurement/1.0"}), timeout=15) as response:
         if response.status != 200 or response.geturl() != url:
             raise ValueError("unexpected sitemap response")
         return parse_inventory_sitemap(response.read(262145))
@@ -359,7 +371,7 @@ def fetch_index_inventory(session, today, priority):
             continue
         try:
             response = session.post(INSPECTION_API, json={
-                "inspectionUrl": SITE + path, "siteUrl": SITE, "languageCode": "en-US"
+                "inspectionUrl": SITE + path, "siteUrl": GSC_PROPERTY, "languageCode": "en-US"
             }, timeout=8)
             if response.status_code in (401, 403, 429):
                 stop_reason = "API_AUTH_OR_QUOTA_STOP"
@@ -414,7 +426,7 @@ def parse_sitemap_status(payload):
 
 
 def fetch_sitemap_status(session):
-    endpoint = (GSC_API + "/sites/" + quote(SITE, safe="") +
+    endpoint = (GSC_API + "/sites/" + quote(GSC_PROPERTY, safe="") +
                 "/sitemaps/" + quote(SITE + "sitemap.xml", safe=""))
     try:
         return parse_sitemap_status(safe_json(session.get(endpoint, timeout=30), "GSC_SITEMAP"))
@@ -422,17 +434,34 @@ def fetch_sitemap_status(session):
         return {"status": "UNAVAILABLE", "reason": "SITEMAP_API_FAILED"}
 
 
+def fetch_former_address(session, window):
+    """Site-wide totals of the old address; failure never affects the new one."""
+    result = {"site": FORMER_SITE, "window": [d.isoformat() for d in window], "site_metrics": None}
+    try:
+        rows = safe_json(session.post(
+            GSC_API + "/sites/" + quote(FORMER_SITE, safe="") + "/searchAnalytics/query",
+            json={"startDate": window[0].isoformat(), "endDate": window[1].isoformat(),
+                  "type": "web", "dataState": "final"}, timeout=45), "GSC_FORMER").get("rows", [])
+        if not isinstance(rows, list) or len(rows) > 1:
+            raise ValueError("unexpected aggregation")
+        result.update(status="OBSERVED_ROWS" if rows else "NO_OBSERVED_ROWS",
+                      site_metrics=metrics(rows[0]) if rows else None)
+    except Exception:
+        result["status"] = "UNAVAILABLE"
+    return result
+
+
 def fetch_gsc(session, today):
     windows = report_dates(today)
     access = safe_json(session.get(GSC_API + "/sites", timeout=30), "GSC_ACCESS")
     authorized = access.get("siteEntry", [])
-    if not any(x.get("siteUrl") == SITE and x.get("permissionLevel") in
+    if not any(x.get("siteUrl") == GSC_PROPERTY and x.get("permissionLevel") in
                ("siteOwner", "siteFullUser", "siteRestrictedUser") for x in authorized):
         return unavailable("GSC", "EXACT_SITE_PERMISSION_MISSING", "NOT_AUTHORIZED")
     start, end = windows["gsc"]
     base = {"startDate": start.isoformat(), "endDate": end.isoformat(),
-            "type": "web", "dataState": "final"}
-    endpoint = GSC_API + "/sites/" + quote(SITE, safe="") + "/searchAnalytics/query"
+            "type": "web", "dataState": "final", **SITE_FILTER}
+    endpoint = GSC_API + "/sites/" + quote(GSC_PROPERTY, safe="") + "/searchAnalytics/query"
     def query(payload):
         return safe_json(session.post(endpoint, json=payload, timeout=45), "GSC_QUERY")
     site = query(base)
@@ -443,6 +472,7 @@ def fetch_gsc(session, today):
         result["search_queries"] = parse_gsc_queries(disclosed, (start, end))
     except Exception:
         result["search_queries"] = {"status": "UNAVAILABLE", "reason": "QUERY_API_FAILED", "rows": None}
+    result["former_address"] = fetch_former_address(session, (start, end))
     result["url_inspection"] = fetch_inspections(session)
     result["sitemap_status"] = fetch_sitemap_status(session)
     result["index_inventory"] = fetch_index_inventory(session, today, result["url_inspection"]["pages"])
@@ -473,7 +503,7 @@ def fetch_ga4(session, today, campaign=CAMPAIGN):
         expressions = [
             exact("sessionManualCampaignName", campaign),
             exact("sessionManualSourceMedium", "note / referral"),
-            exact("hostName", "stusaurus.github.io"),
+            HOST_FILTER,
         ]
         if only_target_events:
             # Real GA4 sessions also contain page_view, session_start, etc.
@@ -626,7 +656,7 @@ def fetch_organic(session, today):
                   "dimensionFilter": {"andGroup": {"expressions": filters}},
                   "limit": 10000}, timeout=45), "GA4_ORGANIC_QUERY")
     channel = exact("sessionDefaultChannelGroup", "Organic Search")
-    host = exact("hostName", "stusaurus.github.io")
+    host = HOST_FILTER
     site_path = {"filter": {"fieldName": "pagePath", "stringFilter": {
         "matchType": "BEGINS_WITH", "value": "/kyo-bodo-jp/"}}}
     events = query(["sessionDefaultChannelGroup", "eventName", "pagePath"],
@@ -670,7 +700,10 @@ def to_markdown(report):
              "- 未取得・未観測は **0ではなく不明** として記録します。", ""]
     if "site_metrics" in b:
         lines += ["### GSC（確定データだけ）", "- 期間：" + " ～ ".join(b["window"]),
-                  "- 全体：" + str(b["site_metrics"] or "不明"), ""]
+                  "- 全体：" + str(b["site_metrics"] or "不明")]
+        if "former_address" in b:
+            lines.append("- 旧住所の全体（比較用）：" + str(b["former_address"]["site_metrics"] or "不明"))
+        lines.append("")
         for p, m in b["pages"].items():
             lines.append("- " + (p or "トップ") + "：" + (str(m) if m else "不明"))
     if "search_queries" in b:

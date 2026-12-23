@@ -19,7 +19,8 @@ def row(dimensions, values):
 class FreeOfficialMeasurementTests(TestCase):
     def test_exact_properties_are_not_other_sites(self):
         self.assertEqual(m.GA4_PROPERTY, "556462193")
-        self.assertEqual(m.SITE, "https://stusaurus.github.io/kyo-bodo-jp/")
+        self.assertEqual(m.SITE, "https://choice-kurashi.com/kyo-bodo-jp/")
+        self.assertEqual(m.GSC_PROPERTY, "sc-domain:choice-kurashi.com")
         self.assertEqual(m.CAMPAIGN, "gift_guide_20261119")
 
     def test_recent_publication_not_in_completed_ga4_days(self):
@@ -196,7 +197,7 @@ class FreeOfficialMeasurementTests(TestCase):
                 filters = {x["filter"]["fieldName"]: x["filter"] for x in expressions}
                 assert filters["sessionManualCampaignName"]["stringFilter"]["value"] == m.CAMPAIGN
                 assert filters["sessionManualSourceMedium"]["stringFilter"]["value"] == "note / referral"
-                assert filters["hostName"]["stringFilter"]["value"] == "stusaurus.github.io"
+                assert filters["hostName"]["inListFilter"]["values"] == ["choice-kurashi.com", "stusaurus.github.io"]
                 if "eventCount" in [x["name"] for x in json["metrics"]]:
                     # Many real sessions also include page_view and session_start.
                     # Require a server-side filter before simulating only the allowed event row.
@@ -269,6 +270,8 @@ class FreeOfficialMeasurementTests(TestCase):
             def json(self):
                 return {"siteEntry": [
                     {"siteUrl": "https://stusaurus.github.io/",
+                     "permissionLevel": "siteOwner"},
+                    {"siteUrl": m.FORMER_SITE,
                      "permissionLevel": "siteOwner"}]}
         class Session:
             def get(self, *args, **kwargs):
@@ -278,6 +281,48 @@ class FreeOfficialMeasurementTests(TestCase):
         r = m.fetch_gsc(Session(), dt.date(2026, 11, 20))
         self.assertEqual(r["status"], "NOT_AUTHORIZED")
         self.assertEqual(r["reason"], "EXACT_SITE_PERMISSION_MISSING")
+
+    def test_gsc_queries_are_limited_to_this_site_and_keep_the_former_address_apart(self):
+        import re
+        class Response:
+            def __init__(self, data, status=200):
+                self.data, self.status_code = data, status
+            def json(self):
+                return self.data
+        class Session:
+            former_status = 200
+            def __init__(self):
+                self.queries = []
+            def get(self, url, **kwargs):
+                return Response({"siteEntry": [{"siteUrl": m.GSC_PROPERTY,
+                                                "permissionLevel": "siteRestrictedUser"}]})
+            def post(self, url, json, **kwargs):
+                former = m.quote(m.FORMER_SITE, safe="") in url
+                self.queries.append((former, json))
+                if former and self.former_status != 200:
+                    return Response({}, self.former_status)
+                shown = 100 if former else 7
+                return Response({"rows": [] if json.get("dimensions") else [
+                    {"clicks": 1, "impressions": shown, "ctr": 1 / shown, "position": 9}]})
+        for status, expected in ((200, 100), (403, None)):
+            session = Session()
+            session.former_status = status
+            with mock.patch.object(m, "fetch_inspections", return_value={"pages": {}}), \
+                 mock.patch.object(m, "fetch_sitemap_status", return_value={"status": "UNAVAILABLE"}), \
+                 mock.patch.object(m, "fetch_index_inventory", return_value={"status": "UNAVAILABLE"}):
+                result = m.fetch_gsc(session, dt.date(2026, 12, 30))
+            self.assertEqual(result["site_metrics"]["impressions"], 7)
+            former = result["former_address"]["site_metrics"]
+            self.assertEqual(former["impressions"] if former else None, expected)
+            for is_former, body in session.queries:
+                if is_former:
+                    self.assertNotIn("dimensionFilterGroups", body)
+                    continue
+                pattern = body["dimensionFilterGroups"][0]["filters"][0]["expression"]
+                self.assertTrue(re.search(pattern, m.SITE + "games/ito/"))
+                for other in ("https://choice-kurashi.com/daily-cost-jp/", m.FORMER_SITE,
+                              "https://choice-kurashi.com/kyo-bodo-jp-other/"):
+                    self.assertIsNone(re.search(pattern, other))
 
     def test_inspection_missing_is_unknown_and_foreign_canonical_is_not_exposed(self):
         url = m.SITE + "scenes/children/"
@@ -344,7 +389,7 @@ class FreeOfficialMeasurementTests(TestCase):
                 self.calls = []
             def post(self, endpoint, json, **kwargs):
                 assert endpoint == m.INSPECTION_API
-                assert json["siteUrl"] == m.SITE
+                assert json["siteUrl"] == m.GSC_PROPERTY
                 self.calls.append(json["inspectionUrl"])
                 if json["inspectionUrl"].endswith("scenes/couple/"):
                     raise RuntimeError("untrusted response")
@@ -392,7 +437,7 @@ class FreeOfficialMeasurementTests(TestCase):
                 return {"path": m.SITE + "sitemap.xml", "isPending": True}
         class Session:
             def get(self, endpoint, **kwargs):
-                assert endpoint == (m.GSC_API + "/sites/" + quote(m.SITE, safe="") +
+                assert endpoint == (m.GSC_API + "/sites/" + quote(m.GSC_PROPERTY, safe="") +
                     "/sitemaps/" + quote(m.SITE + "sitemap.xml", safe=""))
                 return Response()
         result = m.fetch_sitemap_status(Session())
@@ -425,7 +470,7 @@ class FreeOfficialMeasurementTests(TestCase):
                 self.urls = []
             def post(self, endpoint, json, **kwargs):
                 assert endpoint == m.INSPECTION_API
-                assert json["siteUrl"] == m.SITE
+                assert json["siteUrl"] == m.GSC_PROPERTY
                 self.urls.append(json["inspectionUrl"])
                 return Response()
         session = Session()
