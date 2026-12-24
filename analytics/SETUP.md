@@ -5,7 +5,8 @@
 ## 現在の状態
 
 - 公式GA4 property **556462193**（Measurement IDではなくプロパティID）
-- Search Console URL-prefix property **https://stusaurus.github.io/kyo-bodo-jp/**
+- Search Console ドメインプロパティ **sc-domain:choice-kurashi.com**（他サイトと共有のため、必ず **https://choice-kurashi.com/kyo-bodo-jp/** のページだけに絞って読む）
+- 2026-12-22 以前の住所 https://stusaurus.github.io/kyo-bodo-jp/ のURL-prefixプロパティは、比較用に全体の数字だけ読む
 - note第2記事 https://note.com/kyo_bodo_jp/n/n168b6eda559b
 - 許可済みキャンペーン：**two_player_trial_20261118**、**gift_guide_20261119**、**preschool_gift_20261127**（UTM source / medium はすべて **note / referral**）。記事別に集計し合算しない。既存JSONの `ga4` はギフト第2記事の互換フィールド、`note_campaigns` に3記事の結果を格納する。
 - このPRは **APIの読み取り処理を安全に用意するだけ**。接続・認証、取得成功、noteからの訪問件数、楽天確定成果は証明していない。
@@ -18,7 +19,7 @@
 1. 既存のGoogle Cloud環境を使い、**Google Analytics Data API** と **Google Search Console API** の読み取りを許可する。新たな有料プランを契約しない。
 2. GitHub Actionsから短命トークンを得る **Workload Identity Federation（OIDC）** を許可する。GitHub subject / attribute.repositoryを **stusaurus/kyo-bodo-jp** に限定する。日用品など別リポジトリへの信頼設定があっても、きょうボドの権限とみなさない。長期サービスアカウント鍵のJSONを発行・共有しない。
 3. 対象のGoogleサービスアカウントに、きょうボドGA4 property **556462193** の **閲覧者**（read-only）権限を付ける。**GA4画面で権限を確認**し、他サイトのプロパティ権限を流用しない。
-4. 同じサービスアカウントをSearch Consoleの上記 **正確なURL-prefixプロパティ** のユーザーとして追加する（読み取りが可能な権限）。親の github.io プロパティだけでは、本レポートは権限不足として停止する。
+4. 同じサービスアカウントをSearch Consoleの上記 **ドメインプロパティ** と **旧住所のURL-prefixプロパティ** のユーザーとして追加する（読み取りが可能な権限）。親の github.io プロパティだけでは、本レポートは権限不足として停止する。
 5. **きょうボドのGitHubリポジトリだけ**で Settings → Secrets and variables → Actions → Variables を開き、次の２つを追加する。
    - \`KYO_GCP_WIF_PROVIDER\`: \`projects/＜Google Cloud project number＞/locations/global/workloadIdentityPools/＜pool＞/providers/＜provider＞\`
    - \`KYO_GCP_SERVICE_ACCOUNT\`: \`＜read-only-account＞@＜project＞.iam.gserviceaccount.com\`
@@ -38,7 +39,7 @@
 
 ### 本番データが取得できないときの無料代替
 
-Google管理画面からGA4レポートとGSC「検索パフォーマンス」の必要な期間を**CSVで書き出してこのチャットに添付**すれば、追加の有料サービスやAPI認証設定なしで分析できる。選択するGA4プロパティは556462193で、GSCプロパティは上記きょうボドのURL-prefixのみ。他サイトを選ばない。
+Google管理画面からGA4レポートとGSC「検索パフォーマンス」の必要な期間を**CSVで書き出してこのチャットに添付**すれば、追加の有料サービスやAPI認証設定なしで分析できる。選択するGA4プロパティは556462193で、GSCは上記ドメインプロパティで、ページを /kyo-bodo-jp/ に絞る。他サイトを選ばない。
 
 ### 根拠
 
