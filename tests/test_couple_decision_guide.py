@@ -1,4 +1,4 @@
-"""A focused couple discovery path without popularity or affiliate claims."""
+"""A focused couple discovery path without popularity claims; shop links are disclosed."""
 from data.catalog_qa_baseline import CATALOG_COUNT, SHORT_COUNT, SOLO_COUNT
 import importlib.util
 import re
@@ -40,7 +40,12 @@ def test_couple_guide_has_three_real_two_player_choices():
         assert f'対象{game["age"]}歳〜' in html
         assert m.e(game["how_to_play"][1]) in html
     guide = html.split('id="couple-choose"', 1)[1].split("</section>", 1)[0]
-    assert 'data-affiliate="rakuten"' not in guide
+    assert guide.count('class="answer-shop"') == 3
+    for gid in ("ito", "codenames-duet", "patchwork"):
+        attr, rel = m.outgoing_tracking(m.BY_ID[gid])
+        assert f'{attr} data-game-id="{gid}" data-source="couple_answer"' in guide
+        assert f'rel="{rel}"' in guide
+    assert "広告（楽天アフィリエイト）を含みます" in guide
     assert 'data-track="game_detail_click"' in guide
     assert m.u("scenes/two-player/") in guide
     assert m.u("guides/two-player-cooperative/") in guide

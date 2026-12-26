@@ -831,6 +831,7 @@ def couple_choice_guide():
             f'<a class="btn secondary" data-track="game_detail_click" '
             f'data-game-id="{e(gid)}" data-source="couple_choice" '
             f'href="{u("games/" + gid + "/")}">詳細・購入先を確認 →</a>'
+            f'<span class="answer-shop">{shop_link(game, "couple_answer")}</span>'
             '</article>'
         )
     return (
@@ -842,7 +843,8 @@ def couple_choice_guide():
         'まず遊び方を1つ選び、人数・時間・対象年齢・ルールを確かめてください。</p>'
         '<div class="couple-choice-grid">' + ''.join(cards) + '</div>'
         '<p class="small">3作品は掲載データに基づく比較例で、人気順・実際の試遊評価ではありません。'
-        '説明・準備の時間は別に見込み、購入する版の情報を確認してください。</p>'
+        '説明・準備の時間は別に見込み、購入する版の情報を確認してください。'
+        '商品リンクには広告（楽天アフィリエイト）を含みます。</p>'
         f'<p><a class="text-link" href="{u("scenes/two-player/")}">'
         '2人対応のほかの候補も比較する →</a> '
         f'<a class="text-link" href="{u("guides/two-player-cooperative/")}">'
