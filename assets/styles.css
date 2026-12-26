@@ -670,3 +670,4 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
   .games-catalog .catalog-body { padding: 0; }
   .games-catalog .catalog-meta, .games-catalog .catalog-arrow { font-size: 12px; }
 }
+.two-player-search-answer .answer-shop{display:block;margin:10px 0 18px}

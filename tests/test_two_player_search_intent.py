@@ -74,3 +74,13 @@ def test_two_player_hero_links_to_full_quick_filter_only_on_two_player_page():
     for other in m.SCENES:
         if other["scene_id"] != "two-player":
             assert 'href="#two-player-quick-filter"' not in m.scene_page(other)
+
+
+def test_two_player_answer_links_each_example_to_a_shop_with_disclosure():
+    answer = m.two_player_search_answer()
+    assert answer.count('class="answer-shop"') == 3
+    for gid in ("patchwork", "sky-team", "gobblet-gobblers"):
+        attr, rel = m.outgoing_tracking(m.BY_ID[gid])
+        assert f'{attr} data-game-id="{gid}" data-source="two_player_search_answer"' in answer
+        assert f'rel="{rel}"' in answer
+    assert "広告を含みます" in answer

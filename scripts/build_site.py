@@ -851,6 +851,14 @@ def couple_choice_guide():
     )
 
 
+def shop_link(g, source):
+    """The same shop link as the game cards, without the card around it."""
+    url, _, label = load_rakuten(g)
+    tracking_attr, link_rel = outgoing_tracking(g)
+    return (f'<a class="btn secondary" {tracking_attr} data-game-id="{e(g["game_id"])}" '
+            f'data-source="{e(source)}" target="_blank" rel="{link_rel}" href="{e(url)}">{label}</a>')
+
+
 def two_player_search_answer():
     """Direct answer to the two-person purchase question using catalog facts."""
     paths = (
@@ -874,7 +882,8 @@ def two_player_search_answer():
             f'<a data-track="game_detail_click" data-source="two_player_search_answer" '
             f'data-game-id="{e(gid)}" href="{u("games/" + gid + "/")}">{e(g["title"])}</a>'
             f'（{format_play_time(g)}、対象{g["age"]}歳〜）'
-            f' — {e(g["how_to_play"][1])}</li>'
+            f' — {e(g["how_to_play"][1])}'
+            f'<span class="answer-shop">{shop_link(g, "two_player_search_answer")}</span></li>'
         )
     return (
         '<section class="section two-player-search-answer" aria-labelledby="two-player-answer-title">'
@@ -886,6 +895,7 @@ def two_player_search_answer():
         '<ul>' + ''.join(entries) + '</ul>'
         '<p class="small">これは掲載仕様から選んだ比較例で、人気順・実遊評価ではありません。'
         '2人専用という人数表記は、楽しさの優劣を保証しません。'
+        '楽天へのリンクには広告を含みます。'
         '購入前に販売版の人数・対象年齢・所要時間を確認してください。</p>'
         '</section>'
     )
