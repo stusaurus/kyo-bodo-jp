@@ -883,6 +883,11 @@ FIRST_PICKS = {
         ("15分の協力", "magic-maze-pocket", {"time": 15, "cooperative": True}),
         ("20分の対戦", "scout", {"time": 20, "cooperative": False}),
     )),
+    "solo": ("1人で遊ぶなら、この3本から比べる", (
+        ("15分・6歳から", "bandido", {"players": (1,), "time": 15, "age": 6}),
+        ("20分以内・8歳から", "the-game", {"players": (1,), "time": 20, "age": 8}),
+        ("じっくり遊ぶ本格派・14歳から", "ark-nova", {"players": (1,), "time": 150, "age": 14, "cooperative": False}),
+    )),
     "gift": ("プレゼントなら、年齢でこの3本から比べる", (
         ("4歳から・15分", "nanjamonja", {"players": (2, 4), "time": 15, "age": 4}),
         ("6歳から・15分", "nine-tiles", {"players": (2, 4), "time": 15, "age": 6}),
