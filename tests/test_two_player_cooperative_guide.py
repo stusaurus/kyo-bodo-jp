@@ -68,6 +68,8 @@ def test_context_explanations_are_source_bounded_not_fabricated_rankings():
         assert phrase in html
         assert f'data-source="two_player_cooperative_examples"' in html
         assert f'data-game-id="{gid}"' in html
+        assert m.shop_link(m.BY_ID[gid], "two_player_cooperative_answer") in html
+    assert "PR・購入先のリンク" in html
     exact_count=sum(g["players_min"] == g["players_max"] == 2 for g in eligible())
     assert f"2人だけの協力ゲームは<strong>{exact_count}本</strong>" in html
 

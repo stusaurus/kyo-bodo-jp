@@ -1181,7 +1181,8 @@ def two_player_cooperative_guide():
             '" data-source="two_player_cooperative_examples" href="' +
             u("games/" + gid + "/") + '"><strong>' + e(g["title"]) + '</strong></a>'
             '<p>' + e(action) + '。' + format_play_time(g) +
-            '／対象' + str(g["age"]) + '歳〜</p></article>'
+            '／対象' + str(g["age"]) + '歳〜</p>'
+            '<span class="answer-shop">' + shop_link(g, "two_player_cooperative_answer") + '</span></article>'
         )
 
     schema = json.dumps({
@@ -1210,6 +1211,7 @@ def two_player_cooperative_guide():
 <h2 id="two-coop-method-heading">2人でも、協力のしかたはこんなに違う</h2>
 <p>同じ目標を達成するゲームでも、話せる量や実際にすることは異なります。
 以下は掲載されているルールからの比較例です。人気や難易度の順位ではありません。</p>
+<p class="small">PR・購入先のリンクには楽天アフィリエイト広告を含みます。価格・在庫・版は販売ページでご確認ください。</p>
 <div class="two-coop-method-grid">{''.join(examples)}</div>
 </section>
 <section class="section two-coop-guide" id="two-coop-by-time" aria-labelledby="two-coop-by-time-heading">
