@@ -12,6 +12,8 @@ def pages():
     for key in SCENES:
         yield key, m.scene_page(next(s for s in m.SCENES if s["scene_id"] == key))
     yield "three-player", m.three_player_guide()
+    yield "gift", m.render_gift_guide(m.BY_ID, m.supports_players, m.card, m.shell, m.e, m.u, m.canon,
+                                      m.player_label, m.format_play_time, first_picks=m.first_picks("gift"))
 
 
 def test_picks_come_right_after_the_hero_with_shop_links():
