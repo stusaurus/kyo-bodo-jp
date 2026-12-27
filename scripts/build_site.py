@@ -861,6 +861,67 @@ def shop_link(g, source):
             f'data-source="{e(source)}" target="_blank" rel="{link_rel}" href="{e(url)}">{label}</a>')
 
 
+# (label, game, conditions the catalog facts must meet for that label)
+FIRST_PICKS = {
+    "large-group": ("5人以上で集まるなら、この3本から比べる", (
+        ("9人以上でも一緒に・協力", "ito-rainbow", {"players": (5, 9, 10), "cooperative": True}),
+        ("8人まで・絵の伝言", "telestrations-2nd", {"players": (5, 8)}),
+        ("8人まで・15分・6歳から", "pig-10", {"players": (5, 8), "time": 15, "age": 6}),
+    )),
+    "children": ("小学生と遊ぶなら、この3本から比べる", (
+        ("6歳から・15分の対戦", "penguin-party", {"players": (2, 4), "time": 15, "age": 6, "cooperative": False}),
+        ("7歳から・15分の協力", "zombie-kidz", {"players": (2, 4), "time": 15, "age": 7, "cooperative": True}),
+        ("7歳から・30分の街づくり", "machi-koro", {"players": (2, 4), "time": 30, "age": 7}),
+    )),
+    "family": ("家族4人なら、この3本から比べる", (
+        ("4歳から・15分", "nanjamonja", {"players": (4,), "time": 15, "age": 4}),
+        ("6歳から・15分の協力", "bandido", {"players": (4,), "time": 15, "age": 6, "cooperative": True}),
+        ("8歳から・30分", "deep-sea-adventure-boost", {"players": (4,), "time": 30, "age": 8}),
+    )),
+    "short": ("20分以内なら、この3本から比べる", (
+        ("5分の対戦", "love-letter", {"time": 5, "cooperative": False}),
+        ("15分の協力", "magic-maze-pocket", {"time": 15, "cooperative": True}),
+        ("20分の対戦", "scout", {"time": 20, "cooperative": False}),
+    )),
+    "three-player": ("3人なら、この3本から比べる", (
+        ("20分以内の対戦", "lama", {"players": (3,), "time": 20, "cooperative": False}),
+        ("20分以内の協力", "the-crew-deep-sea", {"players": (3,), "time": 20, "cooperative": True}),
+        ("30分の対戦", "machi-koro", {"players": (3,), "time": 30, "cooperative": False}),
+    )),
+}
+
+
+def first_picks(key):
+    """Answer first: three different ways to play, each checked against the catalog."""
+    if key not in FIRST_PICKS:
+        return ""
+    heading, picks = FIRST_PICKS[key]
+    cards = []
+    for label, gid, needs in picks:
+        g = BY_ID[gid]
+        if (not all(supports_players(g, n) for n in needs.get("players", ()))
+                or g["play_time_max"] > needs.get("time", g["play_time_max"])
+                or g["age"] > needs.get("age", g["age"])
+                or bool(g["cooperative"]) != needs.get("cooperative", bool(g["cooperative"]))):
+            raise ValueError(f"First pick label does not match the catalog: {key}/{gid}")
+        cards.append(
+            f'<li class="first-pick" data-first-pick="{e(gid)}"><h3>{e(label)}</h3>'
+            f'<a data-track="game_detail_click" data-source="first_picks" data-game-id="{e(gid)}" '
+            f'href="{u("games/" + gid + "/")}"><strong>{e(g["title"])}</strong></a>'
+            f'<p>{e(player_label(g))}／{format_play_time(g)}／対象{g["age"]}歳〜</p>'
+            f'<p>{e(" → ".join(g["how_to_play"]))}</p>'
+            f'<span class="answer-shop">{shop_link(g, "first_picks")}</span></li>'
+        )
+    return (
+        f'<section class="section first-picks" aria-labelledby="first-picks-title-{key}">'
+        f'<div class="eyebrow">PR・先に答え</div><h2 id="first-picks-title-{key}">{e(heading)}</h2>'
+        f'<ul class="first-pick-grid">{"".join(cards)}</ul>'
+        '<p class="small">掲載仕様から、遊び方の違うものを選んだ比較例です。人気順・実遊評価ではありません。'
+        '楽天へのリンクには広告を含みます。購入前に、販売版の人数・対象年齢・価格・在庫を確認してください。</p>'
+        '</section>'
+    )
+
+
 def two_player_search_answer():
     """Direct answer to the two-person purchase question using catalog facts."""
     paths = (
@@ -1041,7 +1102,7 @@ def scene_page(s):
         choice_link += '<p><a class="text-link" href="#group-size-comparison">4〜8人の人数別候補を比較 →</a></p>'
 
     scene_h1 = ("2人用・2人でも遊べる" if s["scene_id"] == "two-player" else s["title"])
-    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p><a class="text-link" href="{u("diagnosis/?src=scene_page")}">{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>{choice_link}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
+    body=f'''<section class="scene-page-hero" style="--scene-sprite:url('{asset("scene-sprite.webp")}')"><div class="scene-hero-card"><div class="scene-hero-copy"><div class="breadcrumb"><a href="{u()}">ホーム</a> / <a href="{u("scenes/")}">シーン</a> / {e(s["title"])}</div><div class="eyebrow">{"PLAY SOLO" if s["scene_id"] == "solo" else "PLAY TOGETHER"}</div><h1>{e(scene_h1)}<br>ボードゲーム</h1><p>{e(s["intro"])}</p><a class="text-link" href="{u("diagnosis/?src=scene_page")}">{"1人用を診断で探す" if s["scene_id"] == "solo" else "このメンバーで診断する"} <span class="arrow" aria-hidden="true">→</span></a>{choice_link}</div><div class="scene-art s{scene_i}" aria-hidden="true"></div></div></section>{first_picks(s["scene_id"])}{two_player_search_answer() if s["scene_id"] == "two-player" else ""}{render_two_player_quick_filter(GAMES,u,asset,player_label,supports_players) if s["scene_id"] == "two-player" else ""}{two_player_rule_contrasts() if s["scene_id"] == "two-player" else ""}{two_player_format_guide() if s["scene_id"] == "two-player" else ""}{family_four_player_choices() if s["scene_id"] == "family" else ""}{group_size_choices() if s["scene_id"] == "large-group" else ""}{children_search_answer() if s["scene_id"] == "children" else ""}{children_age_filter() if s["scene_id"] == "children" else ""}{couple_choice_guide() if s["scene_id"] == "couple" else ""}{scene_comparison_table(s, ranked)}{short_time_finder() if s["scene_id"] == "short" else ""}{scene_selection_guide(s, ranked)}<section class="section"><div class="scene-result-head"><div><div class="eyebrow">FOR THIS MOMENT</div><h2>このシーンに合う{len(ranked)}本</h2></div><span>{order_note}</span></div><div class="grid">{"".join(card(g,"scene_page",i+1) for i,g in enumerate(ranked))}</div></section><script>document.addEventListener("DOMContentLoaded",function(){{kyoTrack("scene_view",{{scene_id:{json.dumps(s["scene_id"])},game_count:{len(ranked)}}})}})</script>'''
     schema=json.dumps({"@context":"https://schema.org","@type":"ItemList","name":s["title"]+"ボードゲーム","itemListElement":[{"@type":"ListItem","position":i+1,"url":canon("games/"+g["game_id"]+"/"),"name":g["title"]} for i,g in enumerate(ranked)]},ensure_ascii=False)
     seo={
         "two-player":("2人用ボードゲームおすすめ比較｜2人専用と2人対応の違い", "2人でできるボードゲームを2人専用と複数人数対応に分けて紹介。カップル・友人・夫婦で、遊べる時間・対戦か協力か・対象年齢を確認。人気順位ではありません。"),
@@ -1095,6 +1156,7 @@ def three_player_guide():
         f'<nav aria-label="3人向け作品の分類"><a href="#three-short">20分以内（{len(quick)}本）</a>　'
         f'<a href="#three-coop">協力型・21分以上（{len(coop)}本）</a>　'
         f'<a href="#three-other">その他・21分以上（{len(other)}本）</a></nav></section>'
+        + first_picks("three-player")
         + table("20分以内で遊べる3人対応作品", quick, "three-short")
         + table("3人で協力する21分以上の作品", coop, "three-coop")
         + table("3人対応・21分以上のその他の作品", other, "three-other")
