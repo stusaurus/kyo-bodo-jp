@@ -674,3 +674,13 @@ footer p { color: #c6d0d8; font-size: 10px; max-width: 680px; line-height: 2; ma
 .couple-choice-card .answer-shop{display:block;margin-top:10px}
 .two-coop-method-card .answer-shop{display:block;margin-top:12px}
 .couple-choice-card .answer-shop .btn{width:100%}
+.first-pick-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:20px 0;padding:0}
+.first-pick{min-width:0;display:flex;flex-direction:column;gap:8px;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px;overflow-wrap:anywhere}
+.first-pick h3,.first-pick p{margin:0}
+.first-pick h3{font-size:15px;line-height:1.5}
+.first-pick p{font-size:14px;line-height:1.7}
+.first-pick strong{font-size:19px;line-height:1.5}
+.first-pick .answer-shop{margin-top:auto;padding-top:6px}
+.first-pick .answer-shop .btn{width:100%}
+.first-pick a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media(max-width:760px){.first-pick-grid{grid-template-columns:minmax(0,1fr)}.first-pick{padding:16px}}
