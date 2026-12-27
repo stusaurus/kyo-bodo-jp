@@ -883,6 +883,11 @@ FIRST_PICKS = {
         ("15分の協力", "magic-maze-pocket", {"time": 15, "cooperative": True}),
         ("20分の対戦", "scout", {"time": 20, "cooperative": False}),
     )),
+    "gift": ("プレゼントなら、年齢でこの3本から比べる", (
+        ("4歳から・15分", "nanjamonja", {"players": (2, 4), "time": 15, "age": 4}),
+        ("6歳から・15分", "nine-tiles", {"players": (2, 4), "time": 15, "age": 6}),
+        ("8歳から・20分以内の協力", "the-game", {"players": (2, 4), "time": 20, "age": 8, "cooperative": True}),
+    )),
     "three-player": ("3人なら、この3本から比べる", (
         ("20分以内の対戦", "lama", {"players": (3,), "time": 20, "cooperative": False}),
         ("20分以内の協力", "the-crew-deep-sea", {"players": (3,), "time": 20, "cooperative": True}),
@@ -1340,7 +1345,8 @@ def main():
     write("guides/three-player/index.html",three_player_guide())
     write("guides/two-player-cooperative/index.html",two_player_cooperative_guide())
     write("guides/gift-board-games/index.html",render_gift_guide(
-        BY_ID, supports_players, card, shell, e, u, canon, player_label, format_play_time))
+        BY_ID, supports_players, card, shell, e, u, canon, player_label, format_play_time,
+        first_picks=first_picks("gift")))
     paths=["", "diagnosis/","games/","scenes/","guides/two-player-cooperative/","guides/three-player/","guides/gift-board-games/"]+["games/"+g["game_id"]+"/" for g in GAMES]+["scenes/"+s["scene_id"]+"/" for s in SCENES]
     write("journal/index.html",render_journal(shell,u,e))
     for article in JOURNAL:

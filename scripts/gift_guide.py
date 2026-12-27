@@ -150,7 +150,7 @@ def gift_recipient_finder(by_id, selections, supports_players, e, u, player_labe
     )
 
 
-def render_gift_guide(by_id, supports_players, card, shell, e, u, canon, player_label, format_play_time):
+def render_gift_guide(by_id, supports_players, card, shell, e, u, canon, player_label, format_play_time, first_picks=""):
     selections = gift_groups(by_id, supports_players)
     sections = []
     for group, games in selections:
@@ -202,6 +202,7 @@ def render_gift_guide(by_id, supports_players, card, shell, e, u, canon, player_
         + '<a href="#gift-preschool">4歳・5歳の候補を見る →</a>' + navigation + '</nav>'
         f'<p><a class="text-link" href="{u("scenes/children/")}#children-age-compare">6〜12歳・人数・時間・協力型から全掲載候補を比較する →</a></p>'
         '</section>'
+        + first_picks
         + gift_recipient_finder(by_id, selections, supports_players, e, u, player_label, format_play_time) +
         '<section class="section gift-checklist" aria-labelledby="gift-checklist-title">'
         '<div class="eyebrow">BEFORE YOU GIFT</div>'
