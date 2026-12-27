@@ -5,7 +5,7 @@ import pytest
 
 from scripts import build_site as m
 
-SCENES = ("large-group", "children", "family", "short")
+SCENES = ("solo", "large-group", "children", "family", "short")
 
 
 def pages():
